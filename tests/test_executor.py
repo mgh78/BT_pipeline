@@ -154,6 +154,16 @@ def test_scene2_pouring_again_fails():
     assert 'holds no liquid' in events(result)[-1]['reason']
 
 
+def test_scene8_a_test_tube_cannot_be_poured_from():
+    result = run('scene8', document(
+        '<FindOne name="FindTube" key="tube" type="test tube"/>',
+        '<FindOne name="FindOther" key="other" type="test tube" nth="2"/>',
+        '<Pour name="PourTube" source="{tube}" target="{other}"/>'))
+    assert result['status'] == 'FAILURE'
+    assert events(result)[-1]['reason'] == 'transparent_test_tube_1 cannot pour'
+    assert table(result)['transparent_test_tube_1']['holds_liquid']
+
+
 # --- 5 and 6: the loose colour rule and a HasCount choice ------------------------------
 
 def test_scene8_loose_liquid_colour_finds_the_tubes():

@@ -21,8 +21,15 @@ _MISSING = object()   # a property no object has never matches
 # --- Rule tables ----------------------------------------------------------------
 
 # Objects that already stand in or on another object when the scene starts. The scene files
-# do not record this, so it is written here by hand, from the scene photos.
+# do not record this. These entries come from the Unity scenes, which measure which objects
+# start inside a location (scene8 was first written by hand, from its photo, and agrees).
 INITIAL_ON = {
+    'scene4': {'brown_cuboid': 'dark_green_crate_1', 'red_cuboid_1': 'dark_green_crate_1',
+               'red_cuboid_2': 'dark_green_crate_1', 'red_cuboid_3': 'dark_green_crate_1',
+               'red_cuboid_4': 'dark_green_crate_1'},
+    'scene7': {obj: 'brown_palette' for obj in (
+        'blue_cube_1', 'blue_cube_2', 'green_cube_1', 'green_cube_2', 'yellow_cube',
+        'red_cuboid_1', 'red_cuboid_2', 'red_cuboid_3', 'red_cuboid_4', 'red_cuboid_5')},
     'scene8': {
         'transparent_test_tube_1': 'grey_test_tube_holder',
         'transparent_test_tube_2': 'grey_test_tube_holder',
@@ -30,9 +37,9 @@ INITIAL_ON = {
     },
 }
 
-# Graspable objects that can be poured into. Every object that is not graspable is a
-# container as well.
-POURABLE_INTO = ('measuring cylinder', 'test tube', 'bottle', 'cup', 'bowl')
+# Containers that can pour and can be poured into. Test tubes can do neither in the
+# Unity simulation.
+POUR_CONTAINERS = ('measuring cylinder', 'bowl', 'bottle', 'cup', 'mortar')
 
 # Which cap or lid type closes which object types.
 CAPS_FIT = {'test tube cap': ('test tube',)}
@@ -68,8 +75,10 @@ POUR_RULES = [
      '{source} is closed and cannot be poured from'),
     (lambda w, source, target: source.id != target.id,
      '{source} cannot be poured into itself'),
-    (lambda w, source, target: not target.graspable or target.type in POURABLE_INTO,
-     '{target} is not a container'),
+    (lambda w, source, target: source.type in POUR_CONTAINERS,
+     '{source} cannot pour'),
+    (lambda w, source, target: target.type in POUR_CONTAINERS,
+     '{target} cannot be poured into'),
     (lambda w, source, target: not target.closed,
      '{target} is closed; nothing can be poured into a closed container'),
 ]
@@ -122,6 +131,11 @@ class MockWorld(World):
         self.objects = copy.deepcopy(list(objects))
         self.faults = []
         self._events = []
+        # Every liquid that has reached each object, in order, as Unity's `liquids`: a
+        # container is "mixed" once two different liquids have reached it, even if the
+        # first was poured out in between.
+        self._liquids = {o.id: [o.liquid_color] if o.holds_liquid and o.liquid_color else []
+                         for o in self.objects}
 
     @classmethod
     def from_scene(cls, scene):
@@ -164,10 +178,11 @@ class MockWorld(World):
 
     def pour(self, source, target):
         def effect(source, target):
-            if target.holds_liquid and target.liquid_color != source.liquid_color:
-                target.liquid_color = 'mixed'
-            else:
-                target.liquid_color = source.liquid_color
+            reached = self._liquids.setdefault(target.id, [])
+            for name in self._liquids.get(source.id) or [source.liquid_color]:
+                if name and name not in reached:
+                    reached.append(name)
+            target.liquid_color = 'mixed' if len(reached) > 1 else source.liquid_color
             target.holds_liquid = True
             source.holds_liquid = False
             source.liquid_color = ''

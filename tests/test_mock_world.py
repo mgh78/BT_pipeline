@@ -44,6 +44,12 @@ def lab():
         thing('cap_1', 'test tube cap', 0.50, 0.40, color='yellow'),
         thing('cap_2', 'test tube cap', 0.55, 0.40, color='yellow'),
         thing('cube', 'cube', 0.30, 0.00, color='red'),
+        thing('red_cylinder', 'measuring cylinder', 0.45, 0.10, color='transparent',
+              holds_liquid=True, liquid_color='red'),
+        thing('black_cylinder', 'measuring cylinder', 0.45, 0.20, color='transparent',
+              holds_liquid=True, liquid_color='black'),
+        thing('empty_cylinder', 'measuring cylinder', 0.45, 0.30, color='transparent'),
+        thing('box', 'box', 0.70, 0.30, color='blue'),
     ])
 
 
@@ -111,34 +117,59 @@ def test_place_refusals(obj, location, named):
 
 # --- pour -------------------------------------------------------------------------
 
-def test_pour_into_a_bowl_and_into_a_tube():
+def test_pour_into_a_bowl_and_into_a_cylinder():
     world = lab()
-    assert world.pour(get(world, 'red_tube'), get(world, 'empty_tube')).action_happened
-    tube = get(world, 'empty_tube')
-    assert tube.holds_liquid and tube.liquid_color == 'red'
-    source = get(world, 'red_tube')
+    assert world.pour(get(world, 'red_cylinder'), get(world, 'empty_cylinder')).action_happened
+    cylinder = get(world, 'empty_cylinder')
+    assert cylinder.holds_liquid and cylinder.liquid_color == 'red'
+    source = get(world, 'red_cylinder')
     assert not source.holds_liquid and source.liquid_color == ''
-    assert world.pour(get(world, 'black_tube'), get(world, 'bowl')).action_happened
+    assert world.pour(get(world, 'black_cylinder'), get(world, 'bowl')).action_happened
     assert get(world, 'bowl').liquid_color == 'black'
 
 
 def test_pour_different_colours_mixes():
     world = lab()
-    assert world.pour(get(world, 'red_tube'), get(world, 'black_tube')).action_happened
-    assert get(world, 'black_tube').liquid_color == 'mixed'
+    assert world.pour(get(world, 'red_cylinder'), get(world, 'black_cylinder')).action_happened
+    assert get(world, 'black_cylinder').liquid_color == 'mixed'
+
+
+def test_the_same_liquid_twice_stays_that_liquid():
+    world = lab()
+    assert world.pour(get(world, 'red_cylinder'), get(world, 'empty_cylinder')).action_happened
+    assert world.pour(get(world, 'empty_cylinder'), get(world, 'red_cylinder')).action_happened
+    assert get(world, 'red_cylinder').liquid_color == 'red'
+
+
+def test_a_container_is_mixed_once_two_liquids_reached_it():
+    # As Unity's liquid_name: the red was poured out before the black came in.
+    world = lab()
+    assert world.pour(get(world, 'red_cylinder'), get(world, 'empty_cylinder')).action_happened
+    assert world.pour(get(world, 'black_cylinder'), get(world, 'red_cylinder')).action_happened
+    assert get(world, 'red_cylinder').liquid_color == 'mixed'
 
 
 def test_pour_refusals():
     world = lab()
-    outcome = world.pour(get(world, 'empty_tube'), get(world, 'bowl'))
-    assert not outcome.action_happened and 'empty_tube' in outcome.reason
-    assert world.close(get(world, 'red_tube'), get(world, 'cap_1')).action_happened
+    outcome = world.pour(get(world, 'empty_cylinder'), get(world, 'bowl'))
+    assert not outcome.action_happened and 'empty_cylinder' in outcome.reason
+    outcome = world.pour(get(world, 'black_cylinder'), get(world, 'cube'))
+    assert not outcome.action_happened and outcome.reason == 'cube cannot be poured into'
+
+
+def test_a_test_tube_cannot_pour_or_be_poured_into():
+    world = lab()
     outcome = world.pour(get(world, 'red_tube'), get(world, 'bowl'))
-    assert not outcome.action_happened and 'red_tube' in outcome.reason
-    outcome = world.pour(get(world, 'black_tube'), get(world, 'red_tube'))
-    assert not outcome.action_happened and 'closed' in outcome.reason
-    outcome = world.pour(get(world, 'black_tube'), get(world, 'cube'))
-    assert not outcome.action_happened and 'cube' in outcome.reason
+    assert not outcome.action_happened and outcome.reason == 'red_tube cannot pour'
+    outcome = world.pour(get(world, 'red_cylinder'), get(world, 'empty_tube'))
+    assert not outcome.action_happened and outcome.reason == 'empty_tube cannot be poured into'
+    assert get(world, 'red_cylinder').holds_liquid and not get(world, 'empty_tube').holds_liquid
+
+
+def test_a_box_cannot_be_poured_into():
+    world = lab()
+    outcome = world.pour(get(world, 'red_cylinder'), get(world, 'box'))
+    assert not outcome.action_happened and outcome.reason == 'box cannot be poured into'
 
 
 # --- shake ------------------------------------------------------------------------
@@ -313,6 +344,21 @@ def test_the_scene8_tubes_start_in_the_holder():
     world = MockWorld.from_scene(load_scene('scene8'))
     assert all(t.on == 'grey_test_tube_holder' for t in world.perceive({'type': 'test tube'}))
     assert all(c.on is None for c in world.perceive({'type': 'test tube cap'}))
+
+
+def test_scene4_cuboids_start_in_the_left_crate():
+    world = MockWorld.from_scene(load_scene('scene4'))
+    cuboids = world.perceive({'type': 'cuboid'})
+    assert ids(cuboids) and len(cuboids) == 5
+    assert all(c.on == 'dark_green_crate_1' for c in cuboids)
+
+
+def test_scene7_ten_objects_start_on_the_palette():
+    world = MockWorld.from_scene(load_scene('scene7'))
+    on_palette = [o.id for o in world.objects if o.on == 'brown_palette']
+    assert sorted(on_palette) == sorted([
+        'blue_cube_1', 'blue_cube_2', 'green_cube_1', 'green_cube_2', 'yellow_cube',
+        'red_cuboid_1', 'red_cuboid_2', 'red_cuboid_3', 'red_cuboid_4', 'red_cuboid_5'])
 
 
 # --- the gaps in the rules --------------------------------------------------------------

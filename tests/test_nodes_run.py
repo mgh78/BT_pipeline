@@ -191,12 +191,20 @@ def test_place_fails_with_the_worlds_reason():
 
 
 def test_pour_acts_through_the_world():
-    world = table()
-    root, nodes = run(world, FIND_TUBE, FIND_BOX,
-                      '<Pour name="PourTube" source="{tube}" target="{box}"/>')
+    # Test tubes cannot pour and boxes cannot be poured into, so this uses a cylinder
+    # and a bowl.
+    world = MockWorld([
+        thing('cylinder', 'measuring cylinder', 0.45, 0.25, color='transparent',
+              holds_liquid=True, liquid_color='black'),
+        thing('bowl', 'bowl', 0.65, -0.1, color='yellow', graspable=False),
+    ])
+    root, nodes = run(world,
+                      '<FindOne name="FindCylinder" key="cylinder" type="measuring cylinder"/>',
+                      '<FindOne name="FindBowl" key="bowl" type="bowl"/>',
+                      '<Pour name="PourCylinder" source="{cylinder}" target="{bowl}"/>')
     assert root.status == SUCCESS
-    assert world.perceive({'type': 'box'})[0].liquid_color == 'transparent red'
-    assert nodes['PourTube'].feedback_message == 'poured tube into box'
+    assert world.perceive({'type': 'bowl'})[0].liquid_color == 'black'
+    assert nodes['PourCylinder'].feedback_message == 'poured cylinder into bowl'
 
 
 def test_pour_fails_with_the_worlds_reason():
