@@ -1,0 +1,13 @@
+<!-- scene8: close a tube with a cap and shake it 2 times; shake another tube without a cap -->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindTube" key="tube" type="test tube"/>
+      <FindOne name="FindCap" key="cap" type="test tube cap"/>
+      <Close name="CloseTube" obj="{tube}" closing_obj="{cap}"/>
+      <Shake name="ShakeClosedTube" obj="{tube}" times="2"/>
+      <FindOne name="FindOpenTube" key="opentube" type="test tube" closed="False"/>
+      <Shake name="ShakeOpenTube" obj="{opentube}" times="2"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

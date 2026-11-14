@@ -1,0 +1,12 @@
+<!-- scene2_2: two cylinders poured into the bowl, which is then mixed -->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindBowl" key="bowl" type="bowl"/>
+      <FindOne name="FindBlackCylinder" key="black" type="measuring cylinder" liquid_color="black"/>
+      <Pour name="PourBlack" source="{black}" target="{bowl}"/>
+      <FindOne name="FindGreenCylinder" key="green" type="measuring cylinder" liquid_color="dark green"/>
+      <Pour name="PourGreen" source="{green}" target="{bowl}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

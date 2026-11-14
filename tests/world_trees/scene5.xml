@@ -1,0 +1,10 @@
+<!-- scene5: the leftmost cylinder poured into the middle one -->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftCylinder" key="left" type="measuring cylinder" position="leftmost"/>
+      <FindOne name="FindMiddleCylinder" key="middle" type="measuring cylinder" position="leftmost" nth="2"/>
+      <Pour name="PourLeftIntoMiddle" source="{left}" target="{middle}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

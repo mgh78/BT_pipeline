@@ -1,0 +1,12 @@
+<!-- scene3: every cube into the red box -->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRedBox" key="box" type="box" color="red"/>
+      <FindAll name="FindCubes" key="cubes" type="cube"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Place name="PlaceCube" obj="{cube}" location="{box}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

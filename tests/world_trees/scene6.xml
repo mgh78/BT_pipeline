@@ -1,0 +1,22 @@
+<!-- scene6: the marked packages on the palette, the others in the blue box -->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEveryObject" key="objects" graspable="True"/>
+      <ForEach name="ForEachObject" source_key="objects" target_key="object">
+        <Selector name="ChooseObjectDestination" memory="true">
+          <Sequence name="PlaceMarkedObjectInPalette" memory="true">
+            <HasProperty name="ObjectIsMarked" obj="{object}" property="marked" value="True"/>
+            <FindOne name="FindPalette" key="palette" type="palette"/>
+            <Place name="PlaceMarkedObject" obj="{object}" location="{palette}"/>
+          </Sequence>
+          <Sequence name="PlaceUnmarkedObjectInBlueBox" memory="true">
+            <HasProperty name="ObjectIsUnmarked" obj="{object}" property="marked" value="False"/>
+            <FindOne name="FindBlueBox" key="bluebox" type="box" color="blue"/>
+            <Place name="PlaceUnmarkedObject" obj="{object}" location="{bluebox}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

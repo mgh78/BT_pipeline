@@ -1,0 +1,10 @@
+<!-- scene7: the yellow cube into the red box -->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindYellowCube" key="cube" type="cube" color="yellow"/>
+      <FindOne name="FindRedBox" key="box" type="box" color="red"/>
+      <Place name="PlaceYellowCube" obj="{cube}" location="{box}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

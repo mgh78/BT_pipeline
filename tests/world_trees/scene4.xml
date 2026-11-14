@@ -1,0 +1,12 @@
+<!-- scene4: two red cuboids into the right crate -->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRightCrate" key="crate" type="crate" position="rightmost"/>
+      <FindAll name="FindRedCuboids" key="cuboids" type="cuboid" color="red" limit="2"/>
+      <ForEach name="ForEachCuboid" source_key="cuboids" target_key="cuboid">
+        <Place name="PlaceCuboid" obj="{cuboid}" location="{crate}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
