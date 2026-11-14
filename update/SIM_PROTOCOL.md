@@ -22,12 +22,19 @@ Neither side may change it alone. If something here does not work, stop and repo
 ## Requests and responses
 
 Every request is a JSON object with `id` (an integer chosen by the client) and `cmd`.
-Every response repeats the `id` and has `ok` (true/false). When `ok` is false it also has
-`code` (a fixed word, see the table at the end) and `reason` (one plain sentence that names
-the objects).
+Every response repeats the `id` and has a success field:
+
+- `act` responses have **`action_happened`** (true/false). It is the same field as
+  `Outcome.action_happened` in the pipeline.
+- Every other response has `ok` (true/false).
+
+When the success field is false, the response also has `code` (a fixed word, see the table
+at the end) and `reason` (one plain sentence that names the objects). This holds for every
+failure of an `act` request, including `busy`, `bad_request` and `unknown_object`.
 
 Unity handles one request at a time, in order. A request that arrives while an action is
-running gets `ok: false, code: "busy"`.
+running gets `code: "busy"`, with `action_happened: false` for an `act` request and
+`ok: false` for any other.
 
 **Positions** are in metres in the robot base frame: right-handed, z up, x from near to far,
 y from left (−) to right (+). This is the frame of the scene files and of `SCENES.md`.
@@ -123,14 +130,17 @@ Plus `mode`: `"object"` or `"arm"`.
 Response:
 
 ```json
-{"id": 4, "ok": true, "code": "", "reason": "", "fault": "",
+{"id": 4, "action_happened": true, "code": "", "reason": "", "fault": "",
  "duration_s": 31.2,
  "details": { … },
  "objects": [ …the full state after the action, as in `state`… ]}
 ```
 
-- `ok: false` means the action was refused or did not reach its goal (`code` says which).
-  A refused action changes nothing.
+- `action_happened: false` means the action was refused or did not reach its goal (`code`
+  says which). A refused action changes nothing. So a Place answered with
+  `not_in_location` has `action_happened: false`, although the object was moved.
+- `action_happened: true` means the action reached its goal. Something may still have gone
+  wrong physically; that is `fault`.
 - `fault` is set when the action was carried out but something went wrong physically:
   `"spill"` (liquid lost) or `"disturbed"` (another object moved more than 1 cm). Both can
   appear, comma-separated: `"spill,disturbed"`.
