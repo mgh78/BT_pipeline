@@ -248,6 +248,25 @@ class App(customtkinter.CTk):
             font=('Arial', 11))
         self.judge_effort_menu.set(config.JUDGE_REASONING_EFFORT)
         self.judge_effort_menu.grid(row=1, column=3, pady=(6, 0))
+
+        # Where the Execution tab runs a tree: the mock world, or Unity in one of its two
+        # modes. They set the payload, not config.py.
+        customtkinter.CTkLabel(models, text='world', text_color='gray60',
+                               font=('Arial', 10)).grid(row=2, column=0, padx=(0, 4),
+                                                        pady=(6, 0))
+        self.world_selector = customtkinter.CTkSegmentedButton(
+            models, values=['Mock', 'Unity'], font=('Arial', 11),
+            command=self.world_changed)
+        self.world_selector.set(config.EXECUTION_WORLD.capitalize())
+        self.world_selector.grid(row=2, column=1, pady=(6, 0), sticky='w')
+        customtkinter.CTkLabel(models, text='mode', text_color='gray60',
+                               font=('Arial', 10)).grid(row=2, column=2, padx=(10, 4),
+                                                        pady=(6, 0))
+        self.unity_mode_selector = customtkinter.CTkSegmentedButton(
+            models, values=['Object', 'Arm'], font=('Arial', 11),
+            command=self.world_changed)
+        self.unity_mode_selector.set(config.UNITY_ACTION_MODE.capitalize())
+        self.unity_mode_selector.grid(row=2, column=3, pady=(6, 0), sticky='w')
         self.mode_changed()
 
         self.run_button = customtkinter.CTkButton(
@@ -311,7 +330,10 @@ class App(customtkinter.CTk):
         self.judge_box.configure(state='disabled')
 
         self.execution_view = ExecutionView(self.tabs.tab('Execution'),
-                                            on_status=self.status, fg_color='transparent')
+                                            on_status=self.status,
+                                            world_settings=self.execution_settings,
+                                            fg_color='transparent')
+        self.world_changed()
         self.execution_view.grid(row=0, column=0, sticky='nsew')
 
     # --- Running --------------------------------------------------------
@@ -321,6 +343,21 @@ class App(customtkinter.CTk):
         """The mode chosen in the selector."""
         title = self.mode_selector.get()
         return next(mode for mode in modes.MODES.values() if mode.title == title)
+
+    def execution_settings(self):
+        """Where the Execution tab runs a tree, as chosen in the World and Mode selectors."""
+        world = self.world_selector.get().lower()
+        return {'world': world,
+                'unity_mode': self.unity_mode_selector.get().lower() if world == 'unity'
+                else None,
+                'time_scale': config.UNITY_TIME_SCALE if world == 'unity' else None}
+
+    def world_changed(self, _value=None):
+        """The Mode selector only means something for Unity."""
+        unity = self.world_selector.get() == 'Unity'
+        self.unity_mode_selector.configure(state='normal' if unity else 'disabled')
+        if hasattr(self, 'payload'):
+            self.payload['execution'] = self.execution_settings()
 
     def models_changed(self, _model=None):
         """Enable an effort menu only for a model that takes a reasoning effort."""
@@ -371,6 +408,7 @@ class App(customtkinter.CTk):
             'judge_model': self.judge_menu.get(),
             'generation_reasoning_effort': self.effort_menu.get(),
             'judge_reasoning_effort': self.judge_effort_menu.get(),
+            'execution': self.execution_settings(),
             'mode': mode,
         }
         self.running = True

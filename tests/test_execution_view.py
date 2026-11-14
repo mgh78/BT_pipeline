@@ -130,3 +130,11 @@ def test_the_text_needs_no_customtkinter():
     done = subprocess.run([sys.executable, '-c', code], cwd=root, capture_output=True,
                           text=True)
     assert done.stdout.strip() == 'ok', done.stderr
+
+
+def test_the_header_says_where_the_tree_ran():
+    result = execute(SCENE6_TREE, MockWorld.from_scene(load_scene('scene6')))
+    lines = execution_lines(result, 1, {'world': 'unity', 'unity_mode': 'arm', 'time_scale': 2})
+    assert lines[3] == ('World: unity    Mode: arm    Time scale: 2', 'plain')
+    assert execution_lines(result, 1, {'world': 'mock'})[3] == ('World: mock', 'plain')
+    assert texts(execution_lines(result, 1))[3] == ''        # no world given: no line

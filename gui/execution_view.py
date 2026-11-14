@@ -1,7 +1,9 @@
 """The Execution tab: run the chosen attempt's tree on the mock world, and show all of it.
 
-Every click builds a fresh mock world from the run's scene and calls
-modules/executor.py: execute(). The whole result is shown at once, read-only: a header,
+Every click builds a fresh world of the run's scene, the mock world or Unity as the window's
+World selector says (modules/worlds.py: build_world()), and calls
+modules/executor.py: execute(). With Unity the call waits for every action, so the window
+does not respond until the run is over. The whole result is shown at once, read-only: a header,
 every tick, and the table at the end (see gui/execution_text.py).
 """
 
@@ -11,8 +13,7 @@ import customtkinter
 
 from gui.execution_text import execution_lines
 from modules.executor import execute
-from modules.mock_world import MockWorld
-from modules.scene import load_scene
+from modules.worlds import UnityError, build_world, describe, release
 
 MONOSPACE = ('Menlo', 11) if os.name != 'nt' else ('Consolas', 11)
 FAMILY = MONOSPACE[0]
@@ -45,12 +46,15 @@ STYLES = {
 class ExecutionView(customtkinter.CTkFrame):
     """A Run tree button, the reason it is off, and the read-only execution text."""
 
-    def __init__(self, master, on_status=None, **kwargs):
+    def __init__(self, master, on_status=None, world_settings=None, **kwargs):
         super().__init__(master, **kwargs)
         self.on_status = on_status or (lambda *_args, **_kwargs: None)
+        # Where to run: {'world', 'unity_mode', 'time_scale'}; the mock world by default.
+        self.world_settings = world_settings or (lambda: {'world': 'mock'})
         self._xml = None
         self._scene = None
         self._attempt = None
+        self.last_execution = None   # where the last run ran: {'world', 'unity_mode', 'time_scale'}
 
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(1, weight=1)
@@ -89,7 +93,8 @@ class ExecutionView(customtkinter.CTkFrame):
         else:
             self.run_button.configure(state='normal')
             self.reason_label.configure(
-                text=f'Runs attempt {attempt["n"]} on a fresh mock world of {scene}.',
+                text=f'Runs attempt {attempt["n"]} on a fresh world of {scene} (World '
+                     f'selector).',
                 text_color='gray60')
 
     def unavailable(self, reason):
@@ -100,17 +105,32 @@ class ExecutionView(customtkinter.CTkFrame):
     def run(self):
         if not self._xml:
             return
+        wanted = self.world_settings()
         try:
-            world = MockWorld.from_scene(load_scene(self._scene))
+            world, chosen = build_world(self._scene, wanted.get('world'),
+                                        wanted.get('unity_mode'), wanted.get('time_scale'))
+        except UnityError as error:
+            self._show([(str(error), 'FAILURE')])
+            self.on_status(str(error), error=True)
+            return
+        except Exception as error:  # noqa: BLE001 - shown in the tab instead
+            self._show([(f'The world could not be built: {type(error).__name__}: {error}',
+                         'FAILURE')])
+            self.on_status(f'Running attempt {self._attempt["n"]} failed: {error}', error=True)
+            return
+        try:
             result = execute(self._xml, world)
         except Exception as error:  # noqa: BLE001 - shown in the tab instead
             self._show([(f'The tree could not be run: {type(error).__name__}: {error}',
                          'FAILURE')])
             self.on_status(f'Running attempt {self._attempt["n"]} failed: {error}', error=True)
             return
-        self._show(execution_lines(result, self._attempt['n']))
-        self.on_status(f'Attempt {self._attempt["n"]} ran on the mock world of {self._scene}: '
-                       f'{result["status"]} after {result["ticks"]} tick(s).',
+        finally:
+            release(world)
+        self.last_execution = chosen
+        self._show(execution_lines(result, self._attempt['n'], chosen))
+        self.on_status(f'Attempt {self._attempt["n"]} ran on {describe(chosen)} '
+                       f'({self._scene}): {result["status"]} after {result["ticks"]} tick(s).',
                        error=result['status'] != 'SUCCESS')
 
     def _disable(self, reason):

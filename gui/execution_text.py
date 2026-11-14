@@ -12,10 +12,14 @@ from modules.executor import event_line, event_outcome
 LEAVES = set(xml_tree.LEAVES)
 
 
-def execution_lines(result, attempt=None):
-    """``[(text, style)]`` for one executor result: header, every tick, the final table."""
+def execution_lines(result, attempt=None, execution=None):
+    """``[(text, style)]`` for one executor result: header, every tick, the final table.
+
+    ``execution`` is where it ran, ``{'world', 'unity_mode', 'time_scale'}``; shown in the
+    header when given.
+    """
     lines = []
-    lines += _header(result, attempt)
+    lines += _header(result, attempt, execution)
     previous = {}
     for entry in result['trace']:
         lines += _tick(entry, previous)
@@ -40,7 +44,7 @@ def last_failure(result):
     return f'{node["node"]} ({node["type"]}): {node["feedback"]}'
 
 
-def _header(result, attempt):
+def _header(result, attempt, execution=None):
     faults = result['final_table']['faults']
     title = f'Attempt {attempt}' if attempt is not None else 'Execution'
     lines = [(f'{title}: {result["status"]}', f'header_{result["status"]}'),
@@ -49,6 +53,12 @@ def _header(result, attempt):
     failure = last_failure(result)
     lines.append((f'Last failure: {failure}' if failure else 'Last failure: none',
                   'FAILURE' if failure else 'muted'))
+    if execution:
+        world = execution.get('world', 'mock')
+        where = (f'World: unity    Mode: {execution.get("unity_mode")}    '
+                 f'Time scale: {execution.get("time_scale")}' if world == 'unity'
+                 else 'World: mock')
+        lines.append((where, 'plain'))
     for message in result['check_errors']:
         lines.append((f'  check: {message}', 'FAILURE'))
     lines.append(('', 'plain'))
