@@ -4,8 +4,8 @@ Unity is the server; this connects to it, sends one request at a time and waits 
 answer. Every message, both ways, is a 4-byte big-endian length followed by that many bytes
 of UTF-8 JSON.
 
-``request()`` returns Unity's response whether ``ok`` is true or false: a refused action is
-an answer. It raises ``UnityError`` only when there is no valid answer at all: Unity cannot
+``request()`` returns Unity's response whether its success field is true or false (``ok``,
+or ``action_happened`` for ``act``): a refused action is an answer. It raises ``UnityError`` only when there is no valid answer at all: Unity cannot
 be reached, the connection drops, the reply is not JSON or carries the wrong id, or the
 timeout passes.
 """
@@ -65,7 +65,7 @@ class UnityClient:
     # --- Requests --------------------------------------------------------------------
 
     def request(self, cmd, **fields):
-        """Send one request and return Unity's response dict (``ok`` true or false)."""
+        """Send one request and return Unity's response dict, refused or not."""
         self.connect()
         request_id = self._next_id
         self._next_id += 1
