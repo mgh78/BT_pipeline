@@ -5,7 +5,7 @@ the tags gui/execution_view.py colours.
 """
 
 from modules import xml_tree
-from modules.executor import event_line, event_outcome
+from modules.executor import event_line, event_outcome, where_text
 
 # The node types that act or check; the others (Sequence, Selector, decorators) only pass
 # their children's status up.
@@ -116,8 +116,7 @@ def _final_table(result):
     lines = [('The table at the end', 'title'), ('Where the graspable objects are', 'section')]
     for obj in objects:
         if obj['graspable']:
-            lines.append((f'  {obj["id"]}: {"on " + obj["on"] if obj["on"] else "on the table"}',
-                          'plain'))
+            lines.append((f'  {obj["id"]}: {where_text(obj, objects)}', 'plain'))
 
     lines.append(('Closed', 'section'))
     closed = [obj for obj in objects if obj['closed']]

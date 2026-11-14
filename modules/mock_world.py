@@ -106,7 +106,10 @@ class MockWorld(World):
         def effect(obj, closing_obj):
             obj.closed = True
             obj.closed_by = closing_obj.id
-            closing_obj.on = obj.id
+            # The cap is lifted onto the container. `on` means a location, as in
+            # SIM_PROTOCOL.md, and a container is not one: the cap's place is recorded
+            # only in the container's closed_by.
+            closing_obj.on = None
             return Outcome(action_happened=True)
         return self._act('Close', effect, obj=obj, closing_obj=closing_obj)
 

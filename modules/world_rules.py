@@ -32,7 +32,7 @@ ORDERS = {
 
 # Each action's rules, checked in order: (test, reason when the test fails). A test gets
 # the world (anything with an ``objects`` list) and the action's arguments; the reason is
-# formatted with the arguments.
+# formatted with the arguments, or is a function of the world and the arguments.
 PLACE_RULES = [
     (lambda w, obj, location: obj.graspable,
      '{obj} is fixed and cannot be grasped'),
@@ -40,8 +40,9 @@ PLACE_RULES = [
      '{location} is not a place to put things'),
     (lambda w, obj, location: obj.id != location.id,
      '{obj} cannot be placed on itself'),
-    (lambda w, obj, location: not any(o.closed_by == obj.id for o in w.objects),
-     '{obj} closes {obj.on} and cannot be moved on its own'),
+    (lambda w, obj, location: closed_by_cap(w.objects, obj.id) is None,
+     lambda w, obj, location: f'{obj.id} closes {closed_by_cap(w.objects, obj.id)} and '
+                              f'cannot be moved on its own'),
 ]
 
 POUR_RULES = [
@@ -75,12 +76,23 @@ CLOSE_RULES = [
      '{closing_obj} is fixed and cannot be grasped'),
     (lambda w, obj, closing_obj: not obj.closed,
      '{obj} is already closed'),
-    (lambda w, obj, closing_obj: not any(o.closed_by == closing_obj.id for o in w.objects),
+    (lambda w, obj, closing_obj: closed_by_cap(w.objects, closing_obj.id) is None,
      '{closing_obj} already closes another container; one cap closes one container'),
 ]
 
 RULES = {'Place': PLACE_RULES, 'Pour': POUR_RULES, 'Shake': SHAKE_RULES,
          'Close': CLOSE_RULES}
+
+
+def closed_by_cap(objects, cap_id):
+    """The id of the container this cap closes, or None. A cap's place is recorded only in
+    the container's closed_by: a cap is not in or on a location, so its `on` says nothing
+    about it (SIM_PROTOCOL.md)."""
+    for obj in objects:
+        closed_by = obj['closed_by'] if isinstance(obj, dict) else obj.closed_by
+        if closed_by == cap_id:
+            return obj['id'] if isinstance(obj, dict) else obj.id
+    return None
 
 
 # --- Building objects -------------------------------------------------------------
@@ -153,7 +165,8 @@ def refusal(world, action, resolved):
     """The Outcome that refuses this action, by the first rule it breaks; None if none."""
     for test, reason in RULES[action]:
         if not test(world, **resolved):
-            return Outcome(action_happened=False, reason=reason.format(**resolved))
+            text = reason(world, **resolved) if callable(reason) else reason.format(**resolved)
+            return Outcome(action_happened=False, reason=text)
     return None
 
 

@@ -154,6 +154,15 @@ def test_scene2_pouring_again_fails():
     assert 'holds no liquid' in events(result)[-1]['reason']
 
 
+def test_a_cap_on_a_tube_is_shown_as_closing_it():
+    result = run('scene8', document(
+        '<FindOne name="FindTube" key="tube" type="test tube"/>',
+        '<FindOne name="FindCap" key="cap" type="test tube cap"/>',
+        '<Close name="CloseTube" obj="{tube}" closing_obj="{cap}"/>'))
+    assert table(result)['yellow_test_tube_cap_1']['on'] is None
+    assert '  yellow_test_tube_cap_1: closes transparent_test_tube_1' in format_trace(result)
+
+
 def test_scene8_a_test_tube_cannot_be_poured_from():
     result = run('scene8', document(
         '<FindOne name="FindTube" key="tube" type="test tube"/>',

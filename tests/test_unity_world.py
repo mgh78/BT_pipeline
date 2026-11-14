@@ -389,6 +389,19 @@ def test_the_snapshot_says_where_it_ran(fake):
     assert (snapshot['world'], snapshot['mode'], snapshot['time_scale']) == ('unity', 'arm', 2)
 
 
+def test_the_refusal_for_a_closing_cap_names_the_tube_in_both_worlds(fake):
+    expected = ('yellow_test_tube_cap_1 closes transparent_test_tube_1 and cannot be moved '
+                'on its own')
+    unity_world = unity(fake('scene8'))
+    mock_world = MockWorld.from_scene(load_scene('scene8'))
+    for world in (unity_world, mock_world):
+        tube, cap = by_id(world, 'transparent_test_tube_1'), by_id(world, 'yellow_test_tube_cap_1')
+        assert world.close(tube, cap).action_happened
+        assert cap.on is None and tube.closed_by == cap.id
+        outcome = world.place(cap, by_id(world, 'grey_test_tube_holder'))
+        assert not outcome.action_happened and outcome.reason == expected
+
+
 # --- a whole tree ------------------------------------------------------------------------
 
 @pytest.mark.parametrize('tree', [SCENE6_TREE, SCENE6_GRASPABLE])

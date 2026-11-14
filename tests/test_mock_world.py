@@ -213,7 +213,16 @@ def test_close_with_a_matching_cap():
     world = lab()
     assert world.close(get(world, 'red_tube'), get(world, 'cap_1')).action_happened
     tube, cap = get(world, 'red_tube'), get(world, 'cap_1')
-    assert tube.closed and tube.closed_by == 'cap_1' and cap.on == 'red_tube'
+    assert tube.closed and tube.closed_by == 'cap_1'
+    # A cap is not in or on a location: its place is the tube's closed_by, as in Unity.
+    assert cap.on is None
+
+
+def test_a_cap_that_was_in_a_location_is_lifted_by_close():
+    world = lab()
+    assert world.place(get(world, 'cap_1'), get(world, 'bowl')).action_happened
+    assert world.close(get(world, 'red_tube'), get(world, 'cap_1')).action_happened
+    assert get(world, 'cap_1').on is None
 
 
 def test_close_refusals():

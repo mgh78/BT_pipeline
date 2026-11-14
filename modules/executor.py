@@ -8,7 +8,7 @@ whether a run did the right thing.
 import py_trees
 
 import config
-from modules import bt_nodes, xml_tree
+from modules import bt_nodes, world_rules, xml_tree
 from modules.world import WorldObject
 
 # The blackboard's first write to a key, and its reads, under the names the trace uses.
@@ -178,9 +178,10 @@ def format_summary(result):
     for message in result['check_errors']:
         lines.append(f'Check error: {message}')
     lines.append('Where every graspable object ended up:')
-    for obj in result['final_table']['objects']:
+    objects = result['final_table']['objects']
+    for obj in objects:
         if obj['graspable']:
-            lines.append(f'  {obj["id"]}: {_where(obj)}')
+            lines.append(f'  {obj["id"]}: {_where(obj, objects)}')
     lines.append('Faults:')
     for fault in result['final_table']['faults']:
         lines.append(f'  {fault["fault"]}: {fault["reason"]}')
@@ -189,8 +190,16 @@ def format_summary(result):
     return '\n'.join(lines)
 
 
-def _where(obj):
-    parts = [f'on {obj["on"]}' if obj['on'] else 'on the table']
+def where_text(obj, objects):
+    """Where an object is: 'on <location>', 'closes <container>' for a cap, or 'on the table'."""
+    container = world_rules.closed_by_cap(objects, obj['id'])
+    if container:
+        return f'closes {container}'
+    return f'on {obj["on"]}' if obj['on'] else 'on the table'
+
+
+def _where(obj, objects):
+    parts = [where_text(obj, objects)]
     if obj['closed']:
         parts.append(f'closed by {obj["closed_by"]}')
     if obj['holds_liquid']:

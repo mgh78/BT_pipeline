@@ -138,3 +138,11 @@ def test_the_header_says_where_the_tree_ran():
     assert lines[3] == ('World: unity    Mode: arm    Time scale: 2', 'plain')
     assert execution_lines(result, 1, {'world': 'mock'})[3] == ('World: mock', 'plain')
     assert texts(execution_lines(result, 1))[3] == ''        # no world given: no line
+
+
+def test_a_cap_on_a_tube_is_listed_as_closing_it():
+    tree = document('<FindOne name="FindTube" key="tube" type="test tube"/>',
+                    '<FindOne name="FindCap" key="cap" type="test tube cap"/>',
+                    '<Close name="CloseTube" obj="{tube}" closing_obj="{cap}"/>')
+    _, lines = lines_of(tree, scene='scene8')
+    assert '  yellow_test_tube_cap_1: closes transparent_test_tube_1' in texts(lines)
