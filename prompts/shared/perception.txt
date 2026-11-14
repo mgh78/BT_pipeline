@@ -12,8 +12,8 @@ of each one. Describe objects only with these names and values.
   black or transparent red; "" when it holds none.
 - graspable: True for objects the robot can pick up. False for objects that hold or
   support other objects (boxes, crates, bowls, palettes, containers, mortars and test
-  tube holders): these are fixed in place and are only used as places to put things or
-  to pour into.
+  tube holders): these are fixed in place and are places to put things. Of them, only
+  bowls and mortars can also be poured into.
 - holds_liquid: True when the object contains liquid.
 - closed: True when the object is closed with a cap or lid.
 - marked: True when the object carries a marker, such as a marked package.
