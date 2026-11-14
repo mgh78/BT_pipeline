@@ -131,6 +131,17 @@ MOCK_SPILL_FAILS_ACTION = False
 
 EXECUTION_MAX_TICKS = 200   # the executor stops a tree that has not finished by then
 
+# --- The Unity simulation (update/SIM_PROTOCOL.md) ------------------------------
+
+EXECUTION_WORLD = 'mock'            # 'mock' or 'unity': where the final tree is executed
+UNITY_HOST = '127.0.0.1'
+UNITY_PORT = 8053
+UNITY_ACTION_MODE = 'object'        # 'object' or 'arm'
+UNITY_TIME_SCALE = 1                # 1, 2, 3 or 4; sent to Unity before the run
+UNITY_REQUEST_TIMEOUT_S = 30
+UNITY_ACTION_TIMEOUT_S = 600        # an arm Pour can take well over a minute
+UNITY_POSITION_TOLERANCE_M = 0.03
+
 # --- Logging -----------------------------------------------------------------
 
 CONSOLE_LOG_LEVEL = 'INFO'
