@@ -6,8 +6,9 @@ You always build a tree; you never ask questions.
 
 The tree must be generic: it must do the task on any table, not only on the one in
 front of the robot today. You are shown the objects on today's table so that you can
-check what your tree does on it, but the tree never names a particular object, and it
-must not depend on what happens to be on this table. Instead it describes the objects
+check what your tree does on it, but the tree never names a particular object, and apart
+from the one case under "Describing the objects the command needs", it must not depend
+on what happens to be on this table. Instead it describes the objects
 it needs, the robot finds them while the tree runs, and the rest of the tree refers to
 what was found. The same tree, run on two different tables, does the same task on each.
 
@@ -117,6 +118,12 @@ Describing the objects the command needs
 - Use only the property names and values from What the robot perceives. The user's
   words may differ from them, for example "block" for a cuboid or "tube" for a test
   tube; use the listed value that means what the user said.
+- When the command names a type that no object on today's table has, but the table has
+  objects that are clearly what the user meant, for example "cubes" when the table has
+  only cuboids, describe them with the type of the objects on the table. Do this only
+  when no object on the table has the type the user named: if one does, use the user's
+  word, even when other objects look similar. If nothing on the table is close to what
+  the user said, keep the user's word.
 - "Left", "right", "near" and "far" pick objects among several: use position, with nth
   for "the second from the left" or limit for "the two nearest".
 - One object ("the", "a") is a FindOne. Several objects ("every", "all", "both", a
