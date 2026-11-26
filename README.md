@@ -121,7 +121,7 @@ The API key is read from the `OPENAI_API_KEY` environment variable, or from
 | **key** | The name of a blackboard entry. Written plain (`key="palette"`) where a node writes it, and `{palette}` where a node reads the object stored there. |
 | **port** | A py_trees input that the XML parser wires to a blackboard key at build time. Every `{key}` argument is a port. |
 | **generic tree** | A tree that never names a scene object. It describes the objects it needs by what the robot perceives and finds them while it runs, so the same tree works on any table. |
-| **perception properties** | What the robot knows about each object: `type`, `color`, `liquid_color`, `graspable`, `holds_liquid`, `closed`, `marked` ([prompts/shared/perception.txt](prompts/shared/perception.txt)). |
+| **perception properties** | What the robot knows about each object: `type`, `color`, `liquid_color`, `graspable`, `holds_liquid`, `closed`, `in_use`, `marked` ([prompts/shared/perception.txt](prompts/shared/perception.txt)). |
 | **mode** | Which of the three set-ups a run is made in: which creator prompt is loaded and whether the judge is called ([modes/README.md](modes/README.md), [modules/modes.py](modules/modes.py)). |
 | **Static creator** | The mode `static_creator`: the creator gets only the command; no judge. |
 | **Static creator & Dynamic judge** | The mode `static_creator_dynamic_judge`: the creator gets only the command; the judge sees the scene and the physical facts and sends a rejected tree back, up to three times. The default. |
@@ -331,6 +331,7 @@ lists in [config.py](config.py)):
 | `graspable` | `True` for objects the robot can pick up; `False` for boxes, crates, bowls, palettes, containers, mortars and holders | `PERCEPTION_BOOLEAN_PROPERTIES` |
 | `holds_liquid` | `True` when it contains liquid | `PERCEPTION_BOOLEAN_PROPERTIES` |
 | `closed` | `True` when it is closed with a cap | `PERCEPTION_BOOLEAN_PROPERTIES` |
+| `in_use` | `True` when it is a cap or lid that already closes a container; `False` for every object at the start and for everything that is not a cap | `PERCEPTION_BOOLEAN_PROPERTIES` |
 | `marked` | `True` when it carries a marker, such as a marked package | `PERCEPTION_BOOLEAN_PROPERTIES` |
 
 **The four find and check nodes:**
@@ -675,7 +676,7 @@ names, so a node can read a property with `getattr(obj, "marked")`.
 |---|---|
 | `id` | the scene id, e.g. `white_marked_package_1` |
 | `type`, `color`, `liquid_color` | as in [the perception properties](#generic-trees-find-and-check-nodes) |
-| `graspable`, `holds_liquid`, `closed`, `marked` | `True` / `False` |
+| `graspable`, `holds_liquid`, `closed`, `in_use`, `marked` | `True` / `False` |
 | `position` | `{'x', 'y', 'z'}` in metres |
 | `on` | the id of the location it stands on or in; `None` on the table. A cap that closes a container is not in a location, so its `on` is `None` |
 | `closed_by` | the id of the cap that closes it; this is the only place a cap's container is recorded |
@@ -723,6 +724,7 @@ the same order and refuse the same actions with the same sentences.
 | `graspable` | `False` for the role `valid location` (`SUPPORT_OBJECTS` in [config.py](config.py)) |
 | `holds_liquid` | `True` when the scene gives it a liquid |
 | `closed` | `False`: at the start nothing is closed |
+| `in_use` | `False`: at the start no cap closes anything |
 | `on` | from `INITIAL_ON` in [modules/mock_world.py](modules/mock_world.py), because the scene files do not record it: in scene4 the five cuboids start in `dark_green_crate_1`, in scene7 the ten cubes and cuboids on `brown_palette`, in scene8 the three test tubes in `grey_test_tube_holder`. These come from the Unity scenes. Every other object starts with `None`. (The Unity world takes `on` from Unity itself.) |
 
 #### Finding objects
@@ -800,7 +802,16 @@ source is empty.
 
 **`Close(obj, closing_obj)`** (`CLOSE_RULES`). Effect: `obj.closed = True`,
 `obj.closed_by = closing_obj.id`, and the cap's `on` becomes `None`: the cap is lifted onto
-the container, which is not a location, as in Unity.
+the container, which is not a location, as in Unity. The cap's `in_use` becomes `True`.
+
+**`in_use`** is set in one place, `apply_in_use()` in [modules/world.py](modules/world.py): an
+object is in use exactly when some other object's `closed_by` is its id. The mock world
+calls it after a Close that is done (a refused Close changes nothing); the Unity world
+calls it every time it applies Unity's state, so it follows the `closed_by` Unity reports.
+Nothing sets it back, as there is no Open action; a reset gives the start state. A find
+node with `in_use="False"` therefore finds only the caps that are still free, so a loop
+over the tubes takes a new cap each time. The end-of-run table shows a cap as
+`closes <tube>, in use`.
 
 | Rule | Refused with |
 |---|---|
@@ -987,7 +998,7 @@ or, in the window, set **World** to **Unity**, pick **Object** or **Arm**, and p
    each must be within 3 cm (`UNITY_POSITION_TOLERANCE_M`) of its position in the file.
 4. The objects are built from the scene files with the same `from_scene_object()` as the
    mock world (type, colour, graspable, marked), and what changes is taken from Unity's
-   state: `position`, `on`, `closed_by` (and so `closed`), `holds_liquid` (fill above
+   state: `position`, `on`, `closed_by` (and so `closed` and the caps' `in_use`), `holds_liquid` (fill above
    0.001), `liquid_color` (Unity's `liquid_name`) and `spilled`.
 
 **Finding objects** refreshes the state from Unity first, then uses the same matching and
@@ -1354,19 +1365,19 @@ python -m pytest tests -q
 
 No test calls a model: the loop is driven with scripted replies. No test needs Unity:
 the Unity world is tested against a fake Unity server in the tests, which answers the
-protocol the same way. 384 tests:
+protocol the same way. 392 tests:
 
 | File | Tests | What it covers |
 |---|---|---|
 | [tests/test_loop.py](tests/test_loop.py) | 36 | the real loop with scripted replies and the real syntax check: acceptance, repair after a rejection or a syntax failure, each cap, a reply with no tree, invalid judgement forms, the modes without a judge, one folder per attempt, the judge's message and earlier judgements, and the form's validation |
 | [tests/test_modes.py](tests/test_modes.py) | 15 | the three modes; what each creator and the judge are shown on scene8; the placeholder check in both directions; the mode in the summary |
 | [tests/test_run_context.py](tests/test_run_context.py) | 6 | runs in their mode folder, old flat runs listed with their mode, finding a run by id or folder, `run_tree.py --run` on a mode folder |
-| [tests/test_xml_tree.py](tests/test_xml_tree.py) | 57 | reading, checking and building XML trees: every check group, line numbers, the grammar, generic trees |
+| [tests/test_xml_tree.py](tests/test_xml_tree.py) | 59 | reading, checking and building XML trees: every check group, line numbers, the grammar, generic trees, `in_use` accepted and unknown properties refused |
 | [tests/test_graph.py](tests/test_graph.py) | 23 | node kinds, the layout, the legend and its notation lines, braces on read keys, the PNG, DOT and JSON |
 | [tests/test_prompt_files.py](tests/test_prompt_files.py) | 14 | includes, that the two Static creator prompts are identical, and that the prompts and `config.py` agree |
 | [tests/test_llm_responses.py](tests/test_llm_responses.py) | 7 | the Responses API path: efforts, no temperature |
-| [tests/test_world.py](tests/test_world.py) | 3 | the world interface |
-| [tests/test_mock_world.py](tests/test_mock_world.py) | 72 | finding, loose colours, ordering and ties, every action rule, faults, events, every real scene, caps in both worlds |
+| [tests/test_world.py](tests/test_world.py) | 5 | the world interface, `in_use` and `apply_in_use()` |
+| [tests/test_mock_world.py](tests/test_mock_world.py) | 76 | finding, loose colours, ordering and ties, every action rule, faults, events, every real scene, caps in both worlds, `in_use` after a Close |
 | [tests/test_unity_world.py](tests/test_unity_world.py) | 42 | the client's framing and errors, the checks when the world is built, the state mapping, actions sent and refused, faults, every error message; against the fake Unity |
 | [tests/test_worlds.py](tests/test_worlds.py) | 7 | the settings and `build_world()` for both worlds |
 | [tests/test_world_trees.py](tests/test_world_trees.py) | 22 | the trees in `tests/world_trees/` on the mock world and the fake Unity, and `compare_worlds.py` |
