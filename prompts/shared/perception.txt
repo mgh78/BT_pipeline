@@ -16,4 +16,5 @@ of each one. Describe objects only with these names and values.
   bowls and mortars can also be poured into.
 - holds_liquid: True when the object contains liquid.
 - closed: True when the object is closed with a cap or lid.
+- in_use: True when the object is a cap or lid that already closes a container.
 - marked: True when the object carries a marker, such as a marked package.
