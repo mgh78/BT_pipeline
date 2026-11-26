@@ -13,7 +13,7 @@ import copy
 import config
 from core import logging_setup
 from modules import world_rules
-from modules.world import Outcome, World
+from modules.world import Outcome, World, apply_in_use
 # Kept importable from here, where they used to live.
 from modules.world_rules import (CAPS_FIT, ORDERS, POUR_CONTAINERS, colour_matches,  # noqa: F401
                                  from_scene_object)
@@ -110,6 +110,7 @@ class MockWorld(World):
             # SIM_PROTOCOL.md, and a container is not one: the cap's place is recorded
             # only in the container's closed_by.
             closing_obj.on = None
+            apply_in_use(self.objects)
             return Outcome(action_happened=True)
         return self._act('Close', effect, obj=obj, closing_obj=closing_obj)
 

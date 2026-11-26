@@ -357,3 +357,23 @@ def test_a_tree_the_check_built_has_no_world_and_cannot_be_ticked():
     behaviour_tree = py_trees.trees.BehaviourTree(tree)
     with pytest.raises(RuntimeError, match='built without a world'):
         behaviour_tree.tick()
+
+
+def test_in_use_is_a_perception_property():
+    checks, tree = run_checks(document(
+        '<FindOne name="FindTube" key="tube" type="test tube"/>',
+        '<FindOne name="FindFreeCap" key="cap" type="test tube cap" in_use="False"/>',
+        '<HasProperty name="CapIsFree" obj="{cap}" property="in_use" value="False"/>',
+        '<Close name="CloseTube" obj="{tube}" closing_obj="{cap}"/>'))
+    assert failures(checks) == []
+    assert tree.children[1].arguments['in_use'] is False
+
+
+def test_an_unknown_property_is_still_refused():
+    checks, _ = run_checks(document(
+        '<FindOne name="FindFreeCap" key="cap" type="test tube cap" used="False"/>'))
+    assert failures(checks) != []
+    checks, _ = run_checks(document(
+        '<FindOne name="FindCap" key="cap" type="test tube cap"/>',
+        '<HasProperty name="CapIsFree" obj="{cap}" property="used" value="False"/>'))
+    assert failures(checks) != []

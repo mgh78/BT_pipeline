@@ -116,7 +116,8 @@ def _final_table(result):
     lines = [('The table at the end', 'title'), ('Where the graspable objects are', 'section')]
     for obj in objects:
         if obj['graspable']:
-            lines.append((f'  {obj["id"]}: {where_text(obj, objects)}', 'plain'))
+            lines.append((f'  {obj["id"]}: {where_text(obj, objects)}'
+                          f'{", in use" if obj.get("in_use") else ""}', 'plain'))
 
     lines.append(('Closed', 'section'))
     closed = [obj for obj in objects if obj['closed']]

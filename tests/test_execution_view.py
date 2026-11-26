@@ -145,4 +145,4 @@ def test_a_cap_on_a_tube_is_listed_as_closing_it():
                     '<FindOne name="FindCap" key="cap" type="test tube cap"/>',
                     '<Close name="CloseTube" obj="{tube}" closing_obj="{cap}"/>')
     _, lines = lines_of(tree, scene='scene8')
-    assert '  yellow_test_tube_cap_1: closes transparent_test_tube_1' in texts(lines)
+    assert '  yellow_test_tube_cap_1: closes transparent_test_tube_1, in use' in texts(lines)

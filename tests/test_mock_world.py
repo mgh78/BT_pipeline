@@ -402,3 +402,38 @@ def test_a_refused_shake_changes_nothing_with_the_setting_on(monkeypatch):
     before = world.snapshot()
     assert not world.shake(get(world, 'red_tube'), 0).action_happened
     assert world.snapshot() == before
+
+
+# --- in_use ---------------------------------------------------------------------------
+
+CAPS = ('yellow_test_tube_cap_1', 'yellow_test_tube_cap_2', 'yellow_test_tube_cap_3')
+
+
+def test_nothing_is_in_use_at_the_start_of_any_scene():
+    for scene_number in config.SCENES:
+        world = MockWorld.from_scene(load_scene(scene_number))
+        assert not [o.id for o in world.objects if o.in_use], scene_number
+
+
+def test_a_cap_that_closes_a_tube_is_in_use_and_nothing_else_is():
+    world = MockWorld.from_scene(load_scene('scene8'))
+    tube, cap = world._by_id('transparent_test_tube_1'), world._by_id(CAPS[0])
+    assert world.close(tube, cap).action_happened
+    assert [o.id for o in world.objects if o.in_use] == [CAPS[0]]
+    assert world.snapshot()['objects'][[o.id for o in world.objects].index(CAPS[0])]['in_use']
+
+
+def test_free_caps_are_found_by_in_use_false_in_scan_order():
+    world = MockWorld.from_scene(load_scene('scene8'))
+    world.close(world._by_id('transparent_test_tube_1'), world._by_id(CAPS[0]))
+    assert ids(world.perceive({'type': 'test tube cap', 'in_use': False})) == list(CAPS[1:])
+    assert ids(world.perceive({'type': 'test tube cap', 'in_use': True})) == [CAPS[0]]
+
+
+def test_a_refused_close_changes_no_in_use():
+    world = MockWorld.from_scene(load_scene('scene8'))
+    world.close(world._by_id('transparent_test_tube_1'), world._by_id(CAPS[0]))
+    before = {o.id: o.in_use for o in world.objects}
+    outcome = world.close(world._by_id('transparent_test_tube_2'), world._by_id(CAPS[0]))
+    assert not outcome.action_happened
+    assert {o.id: o.in_use for o in world.objects} == before

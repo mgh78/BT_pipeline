@@ -129,14 +129,17 @@ class _Find(_Perception, register=False):
     def __init__(self, name: str, key: str, type: str | None = None,
                  color: str | None = None, liquid_color: str | None = None,
                  graspable: bool | None = None, holds_liquid: bool | None = None,
-                 closed: bool | None = None, marked: bool | None = None,
-                 position: str | None = None, **kwargs):
+                 closed: bool | None = None, in_use: bool | None = None,
+                 marked: bool | None = None, position: str | None = None, **kwargs):
+        # Every property is a named parameter, because py_trees reads the parameters' types
+        # to turn "True" into True. Which of them are properties comes from config.
+        given = locals()
         super().__init__(name=name, **kwargs)
         self.key = key
-        self.properties = {prop: value for prop, value in {
-            'type': type, 'color': color, 'liquid_color': liquid_color,
-            'graspable': graspable, 'holds_liquid': holds_liquid, 'closed': closed,
-            'marked': marked}.items() if value is not None}
+        self.properties = {prop: given[prop] for prop in
+                           ('type', *config.PERCEPTION_COLOR_PROPERTIES,
+                            *config.PERCEPTION_BOOLEAN_PROPERTIES)
+                           if given[prop] is not None}
         self.position = position
 
     def found(self):

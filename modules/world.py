@@ -24,6 +24,7 @@ class WorldObject:
     graspable: bool = True
     holds_liquid: bool = False
     closed: bool = False
+    in_use: bool = False          # a cap or lid that already closes a container (apply_in_use)
     marked: bool = False
     position: dict = field(default_factory=dict)   # {'x', 'y', 'z'} in metres
     on: str | None = None         # id of the object it was placed on or in
@@ -36,6 +37,17 @@ class WorldObject:
     def as_dict(self):
         """Every field as plain JSON-ready data."""
         return asdict(self)
+
+
+def apply_in_use(objects):
+    """Set every object's in_use: True exactly when some other object's closed_by is its id.
+
+    The one rule for in_use, called by both worlds after anything that can change closed_by.
+    Works on WorldObjects.
+    """
+    closing = {obj.closed_by for obj in objects if obj.closed_by}
+    for obj in objects:
+        obj.in_use = obj.id in closing
 
 
 @dataclass

@@ -19,7 +19,7 @@ import config
 from core import logging_setup
 from modules import world_rules
 from modules.unity_client import UnityClient, UnityError
-from modules.world import Outcome, World
+from modules.world import Outcome, World, apply_in_use
 
 log = logging_setup.get_logger('unity_world')
 
@@ -113,6 +113,7 @@ class UnityWorld(World):
             obj.holds_liquid = entry.get('fill', 0) > 0.001
             obj.liquid_color = entry.get('liquid_name', '')
             obj.spilled = bool(entry.get('spilled'))
+        apply_in_use(self.objects)
 
     def _refresh(self):
         self._apply(_ok(self.client.request('state'), 'state')['objects'])

@@ -202,6 +202,8 @@ def _where(obj, objects):
     parts = [where_text(obj, objects)]
     if obj['closed']:
         parts.append(f'closed by {obj["closed_by"]}')
+    if obj.get('in_use'):
+        parts.append('in use')
     if obj['holds_liquid']:
         parts.append(f'holds {obj["liquid_color"]} liquid')
     if obj['spilled']:
