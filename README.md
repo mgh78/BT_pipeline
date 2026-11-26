@@ -3,13 +3,14 @@
 A typed command becomes a behavior tree written in XML, which is checked, built with
 py_trees, judged (in the mode that has a judge), repaired until it is right, and drawn.
 Every run is made in one of [three modes](#the-three-modes), which differ in what the
-tree's creator is shown and whether a judge checks its tree. The tree can then be **run on a mock world**: a plain-Python copy of the scene that applies the
-physical rules, so you can watch, tick by tick, what every node does. Execution in the
-Unity simulator comes later; nothing here talks to a robot.
+tree's creator is shown and whether a judge checks its tree. The tree can then be **run on a world**: the **mock world**, a plain-Python copy of the scene that applies the
+physical rules, or the **Unity simulation** of the same scene, reached over a local TCP
+connection ([Running a tree in Unity](#running-a-tree-in-unity)). Either way you can
+watch, tick by tick, what every node does. Nothing here talks to a real robot.
 
 ```
 Making a tree:   Scene → Command → [ Behavior tree → Syntax check → Judge ] → Graph
-Running a tree:  bt.xml or attempts/NN/tree.xml → mock world of the scene → executor → trace
+Running a tree:  bt.xml or attempts/NN/tree.xml → mock world or Unity, of the scene → executor → trace
 ```
 
 The bracket is a loop. A tree that fails the syntax check, or that the judge rejects, goes
@@ -48,7 +49,7 @@ every file it produced.
 14. [What the judge sees on a later attempt](#what-the-judge-sees-on-a-later-attempt)
 15. [What the generator is told when a tree comes back](#what-the-generator-is-told-when-a-tree-comes-back)
 16. [What the syntax check checks](#what-the-syntax-check-checks)
-17. [Running a tree on the mock world](#running-a-tree-on-the-mock-world)
+17. [Running a tree on a world](#running-a-tree-on-a-world): the mock world, [Unity](#running-a-tree-in-unity), [comparing the two](#compare_worldspy)
 18. [What a run leaves behind](#what-a-run-leaves-behind)
 19. [The graph](#the-graph)
 20. [The prompts](#the-prompts)
@@ -84,6 +85,10 @@ system `python3` does not have py_trees, and macOS has no plain `python` command
 | run one attempt's tree | `python run_tree.py data/runs/<mode id>/<run id>/attempts/01/tree.xml --scene scene8` |
 | run your latest run of a mode | `python run_tree.py --run $(ls -t data/runs/dynamic_creator \| grep -v README \| head -1) --step` |
 | run an old run (made before the modes) | `python run_tree.py --run data/runs/<run id>` |
+| run a tree in Unity (the scene open and in Play) | `python run_tree.py --run <run id> --world unity --unity-mode object` |
+| …with the robot arm, twice as fast | `python run_tree.py --run <run id> --world unity --unity-mode arm --time-scale 2` |
+| run one tree on the mock world and in Unity, and compare | `python compare_worlds.py --run <run id> --unity-mode object` |
+| …the test tree of every scene | `python compare_worlds.py --suite tests/world_trees --unity-mode object` |
 | run the tests | `python -m pytest tests -q` |
 | install the requirements | `pip install -r requirements.txt` |
 
@@ -124,14 +129,17 @@ The API key is read from the `OPENAI_API_KEY` environment variable, or from
 | **generator**, **creator** | The model that writes the tree. In the two Static modes it only translates the command and never checks whether it is physically possible; in the Dynamic creator mode it is asked to. |
 | **syntax check** | The static check of the XML: can this tree be built, and does it follow the grammar? No physical rules. |
 | **judge** | The model that decides whether a tree does what the user asked, in a physically possible way. |
-| **world** | Something a tree can act on. It answers "which objects have these properties?" and carries out actions. Today the mock world; later Unity. |
+| **world** | Something a tree can act on. It answers "which objects have these properties?" and carries out actions. The mock world or the Unity world. |
 | **mock world** | The plain-Python world: a copy of one scene's objects plus the physical rules ([modules/mock_world.py](modules/mock_world.py)). |
+| **Unity world** | The Unity simulation of the scene, behind the same interface ([modules/unity_world.py](modules/unity_world.py)); the protocol is [update/SIM_PROTOCOL.md](update/SIM_PROTOCOL.md). |
+| **Unity mode** | How Unity carries out an action: `object` (the object moves on its own, in seconds) or `arm` (the robot arm does it, 30–95 s per action). |
+| **time scale** | How fast Unity's clock runs: 1, 2, 3 or 4. |
 | **executor** | `execute()` in [modules/executor.py](modules/executor.py): checks a tree, builds it for a world, ticks it to the end and records everything. |
 | **trace** | What the executor records: for every tick, the nodes that ran, the blackboard reads and writes, the blackboard afterwards and the world's events. |
 | **outcome** | The world's answer to an action: did it happen, why not, and did anything go wrong (`Outcome` in [modules/world.py](modules/world.py)). |
 | **done** | An action that was carried out. |
 | **refused** | An action the world would not carry out because a rule was broken. Nothing on the table changes. |
-| **fault** | Something that went physically wrong although the action was carried out. Today only `spill`. |
+| **fault** | Something that went physically wrong although the action was carried out: `spill` (both worlds) or `disturbed` (Unity only: another object moved more than 1 cm). |
 | **registry** | The tag → class map the py_trees parser builds the leaves from. |
 | **old run** | A run made before the modes existed, directly in `data/runs/<run id>/`. It is shown with the mode it matches and "(old run)"; many of them first rewrote the command with the scene's object names (the enrichment stage, since removed). |
 
@@ -142,7 +150,8 @@ The API key is read from the `OPENAI_API_KEY` environment variable, or from
 ```
 pipeline/
 ├── main.py                  opens the window
-├── run_tree.py              runs a tree on the mock world from the terminal
+├── run_tree.py              runs a tree on the mock world or in Unity from the terminal
+├── compare_worlds.py        runs one tree on both worlds and shows where they differ
 ├── config.py                every path and setting, in one place
 ├── requirements.txt
 ├── core/
@@ -164,7 +173,11 @@ pipeline/
 │   ├── graph.py             TreeGraphStage: lays the tree out, the PNG, DOT and JSON
 │   ├── bt_nodes.py          the 8 leaf node classes, REGISTRY and registry(world)
 │   ├── world.py             the world interface: WorldObject, Outcome, World
+│   ├── world_rules.py       what both worlds share: building objects, finding, ordering, the rules
 │   ├── mock_world.py        MockWorld: a scene in Python, with the physical rules
+│   ├── unity_client.py      UnityClient: the TCP connection to Unity, one request at a time
+│   ├── unity_world.py       UnityWorld: the scene in Unity, behind the world interface
+│   ├── worlds.py            build_world(): the one place that chooses mock or Unity
 │   └── executor.py          execute(): run a tree on a world, the trace, the text output
 ├── gui/
 │   ├── app.py               the window and its controller
@@ -182,8 +195,10 @@ pipeline/
 │   ├── shared/              the prompt parts more than one mode includes
 │   └── actions.txt          the older actions with object ids; not used
 ├── tests/                   the test suite
-├── update/                  task notes: what was changed and why, SCENES.md
-└── data/                    runs (data/runs/<mode id>/<run id>/) and logs (not in git)
+│   └── world_trees/         one test tree per scene, for compare_worlds.py --suite
+├── update/                  task notes: what was changed and why, SCENES.md, SIM_PROTOCOL.md
+└── data/                    runs (data/runs/<mode id>/<run id>/), world checks
+                             (data/world_checks/) and logs (not in git)
 ```
 
 ---
@@ -195,7 +210,7 @@ Open it with `python main.py`.
 | Part | What it is |
 |---|---|
 | **Left column: Scene** | The scene menu, the scene photo, and the object list with ids, colours, roles and positions. The judge and the Dynamic creator are shown this list; the Static creator is not. |
-| **Middle column: the command** | The command box; the mode selector (**Static creator**, **Static creator & Dynamic judge**, **Dynamic creator**; the default is `DEFAULT_MODE`), and choosing one puts in the status line what a run in that mode will do; the tree and judge model menus and their reasoning-effort menus (the judge's are enabled only in Static creator & Dynamic judge); **Run pipeline**. |
+| **Middle column: the command** | The command box; the mode selector (**Static creator**, **Static creator & Dynamic judge**, **Dynamic creator**; the default is `DEFAULT_MODE`), and choosing one puts in the status line what a run in that mode will do; the tree and judge model menus and their reasoning-effort menus (the judge's are enabled only in Static creator & Dynamic judge); the **World** selector (**Mock**, **Unity**) and the Unity **Mode** selector (**Object**, **Arm**; enabled only for Unity), which decide where the Execution tab runs a tree; **Run pipeline**. |
 | **Middle column: Pipeline modules** | One panel per stage (Scene, Command, Generation loop, Tree graph): a coloured dot, what it did, how long it took. The Generation loop panel starts with the mode's title, and its details give the mode and the creator's prompt file. Open a panel to see its details and a button for every file it wrote. |
 | **Top right: run menu** | Reopens any past run: every run of the three mode folders and every old run, each shown as `<run id> · <mode title>` (old runs with "(old run)"). **Run folder** opens the run's folder. |
 | **Right column: Attempt menu** | Picks which attempt of the run the tabs below show: `1 · judge rejected`, `2 · judge accepted`, `1 · not judged` (a mode without a judge), `1 · syntax failed`, `1 · no code in the reply`. |
@@ -203,7 +218,7 @@ Open it with `python main.py`.
 | **XML tab** | The attempt's XML, with **Copy**. |
 | **Checks tab** | Every syntax check with its result and line number. |
 | **Judge tab** | The analysis, the verdict, the errors and the reason, and the tree outline the judge was shown. In a mode without a judge: "This mode has no judge." |
-| **Execution tab** | **Run tree** runs the chosen attempt's tree on a fresh mock world of the run's scene and shows the whole execution (see [The Execution tab](#the-execution-tab)). |
+| **Execution tab** | **Run tree** runs the chosen attempt's tree on a fresh world of the run's scene (the mock world, or Unity after a reset, as the World selector says) and shows the whole execution (see [The Execution tab](#the-execution-tab)). |
 | **Bottom: Log** | Every module's log as it happens. Filter by module and level; **Log folder** opens `data/logs/`. |
 
 ---
@@ -635,7 +650,7 @@ shaken" is the judge's to make (or, in the Dynamic creator mode, the creator's),
 
 ---
 
-## Running a tree on the mock world
+## Running a tree on a world
 
 A pipeline run never runs its tree. Running is a separate step: the executor takes an XML
 tree and a world, ticks the tree to the end, and records what every node did.
@@ -650,7 +665,7 @@ XML ──► check_xml() ──► Blackboard.clear() ──► build_tree(xml,
 ### The world interface
 
 [modules/world.py](modules/world.py) defines what any world must offer. The tree's nodes
-only ever talk to this interface, so the mock world and, later, Unity can be swapped
+only ever talk to this interface, so the mock world and the Unity world are swapped
 without changing the nodes.
 
 **`WorldObject`**: one object on the table. Its field names are the perception property
@@ -662,8 +677,8 @@ names, so a node can read a property with `getattr(obj, "marked")`.
 | `type`, `color`, `liquid_color` | as in [the perception properties](#generic-trees-find-and-check-nodes) |
 | `graspable`, `holds_liquid`, `closed`, `marked` | `True` / `False` |
 | `position` | `{'x', 'y', 'z'}` in metres |
-| `on` | the id of the object it stands on or in; `None` on the table |
-| `closed_by` | the id of the cap that closes it |
+| `on` | the id of the location it stands on or in; `None` on the table. A cap that closes a container is not in a location, so its `on` is `None` |
+| `closed_by` | the id of the cap that closes it; this is the only place a cap's container is recorded |
 | `spilled` | liquid was spilled from it |
 
 It prints as its id, so the blackboard stays readable, and `as_dict()` gives it as JSON.
@@ -674,7 +689,7 @@ It prints as its id, so the blackboard stays readable, and `as_dict()` gives it 
 |---|---|
 | `action_happened` | `True` when the action was carried out; `False` when it was refused, and then nothing changed |
 | `reason` | for a refusal, why, in one sentence that names the objects; for a fault, what went wrong |
-| `fault` | something that went physically wrong although the action was carried out (`"spill"`); `''` otherwise |
+| `fault` | something that went physically wrong although the action was carried out (`"spill"`, `"disturbed"`, or both as `"spill,disturbed"`); `''` otherwise |
 
 **`World`**: the methods.
 
@@ -693,6 +708,11 @@ It prints as its id, so the blackboard stays readable, and `as_dict()` gives it 
 builds one from a scene; every call makes **fresh copies**, so two worlds never share an
 object, and the scene files are never changed.
 
+What the two worlds share is in [modules/world_rules.py](modules/world_rules.py): how an
+object is built from the scene, how objects are found and ordered, and the rules that
+refuse an action. Both worlds call the same functions, so they find the same objects in
+the same order and refuse the same actions with the same sentences.
+
 **From a scene object to a `WorldObject`** (`from_scene_object()`):
 
 | Field | From the scene |
@@ -703,7 +723,7 @@ object, and the scene files are never changed.
 | `graspable` | `False` for the role `valid location` (`SUPPORT_OBJECTS` in [config.py](config.py)) |
 | `holds_liquid` | `True` when the scene gives it a liquid |
 | `closed` | `False`: at the start nothing is closed |
-| `on` | from `INITIAL_ON`: the scene8 test tubes start in `grey_test_tube_holder`, because the scene files do not record it. Every other object starts with `None`. |
+| `on` | from `INITIAL_ON` in [modules/mock_world.py](modules/mock_world.py), because the scene files do not record it: in scene4 the five cuboids start in `dark_green_crate_1`, in scene7 the ten cubes and cuboids on `brown_palette`, in scene8 the three test tubes in `grey_test_tube_holder`. These come from the Unity scenes. Every other object starts with `None`. (The Unity world takes `on` from Unity itself.) |
 
 #### Finding objects
 
@@ -743,8 +763,9 @@ a fault means for its status.
 #### The rules: when an action is refused
 
 Each action checks its rules in order and refuses with the **first** one that is broken.
-The tables are at the top of [modules/mock_world.py](modules/mock_world.py). Every action
-also refuses an object id that is not on the table ("… is not on the table").
+The tables are at the top of [modules/world_rules.py](modules/world_rules.py), and both
+worlds use them; the Unity world refuses by them before anything is sent to Unity. Every
+action also refuses an object id that is not on the table ("… is not on the table").
 
 **`Place(obj, location)`** (`PLACE_RULES`). Effect: `obj.on = location.id`, and `obj` takes
 the location's position.
@@ -754,10 +775,11 @@ the location's position.
 | `obj` is graspable | `<obj> is fixed and cannot be grasped` |
 | `location` is not graspable | `<location> is not a place to put things` |
 | they are different objects | `<obj> cannot be placed on itself` |
-| `obj` is not a cap closing something | `<obj> closes <other> and cannot be moved on its own` |
+| `obj` is not a cap closing something (some container's `closed_by` is `obj`) | `<obj> closes <container> and cannot be moved on its own` |
 
 **`Pour(source, target)`** (`POUR_RULES`). Effect: the target holds the source's liquid
-(`"mixed"` when it already held a different colour); the source is empty.
+(`"mixed"` once two different liquids have reached it, even if one was poured on); the
+source is empty.
 
 | Rule | Refused with |
 |---|---|
@@ -765,7 +787,8 @@ the location's position.
 | `source` holds liquid | `<source> holds no liquid` |
 | `source` is not closed | `<source> is closed and cannot be poured from` |
 | they are different objects | `<source> cannot be poured into itself` |
-| `target` is a container: not graspable, or a type in `POURABLE_INTO` (measuring cylinder, test tube, bottle, cup, bowl) | `<target> is not a container` |
+| `source` is a type in `POUR_CONTAINERS` (measuring cylinder, bowl, bottle, cup, mortar); a test tube is not | `<source> cannot pour` |
+| `target` is a type in `POUR_CONTAINERS`; a box, crate, palette, test tube holder or test tube is not | `<target> cannot be poured into` |
 | `target` is not closed | `<target> is closed; nothing can be poured into a closed container` |
 
 **`Shake(obj, times)`** (`SHAKE_RULES`). Effect: none, unless it spills (below).
@@ -776,7 +799,8 @@ the location's position.
 | `times` is a whole number of 1 or more (`True` is not) | `<obj> cannot be shaken <times> times; times must be a whole number of 1 or more` |
 
 **`Close(obj, closing_obj)`** (`CLOSE_RULES`). Effect: `obj.closed = True`,
-`obj.closed_by = closing_obj.id`, and the cap's `on` is `obj`.
+`obj.closed_by = closing_obj.id`, and the cap's `on` becomes `None`: the cap is lifted onto
+the container, which is not a location, as in Unity.
 
 | Rule | Refused with |
 |---|---|
@@ -787,7 +811,8 @@ the location's position.
 
 #### Faults
 
-There is one fault today: **`spill`**. Shaking an object that holds liquid and is not
+The mock world has one fault: **`spill`**. (Unity can also report **`disturbed`**: another
+object moved more than 1 cm.) Shaking an object that holds liquid and is not
 closed sets `spilled = True` and returns
 `Outcome(action_happened=True, fault="spill", reason="<obj> was shaken while open and spilled")`.
 It follows the first physical fact in
@@ -882,8 +907,9 @@ ended up, and the faults.
 
 ### `run_tree.py`
 
-The terminal command around `execute()`. It reads the XML, builds a fresh mock world from
-the scene, calls `execute()` and prints `format_trace()`.
+The terminal command around `execute()`. It reads the XML, builds a fresh world of the
+scene with `build_world()` (the mock world by default, Unity with `--world unity`), prints
+`World: …`, calls `execute()` and prints `format_trace()`.
 
 ```bash
 python run_tree.py --run data/runs/<mode id>/<run id>  # the run's bt.xml, on the run's scene
@@ -892,6 +918,8 @@ python run_tree.py --run data/runs/<run id>            # an old run, made before
 python run_tree.py tree.xml --scene scene6             # any XML file, on the scene you name
 python run_tree.py --run <run id> --step               # pause after every tick (Enter)
 python run_tree.py --run <run id> --json out.json      # also save the full result
+python run_tree.py --run <run id> --world unity        # in Unity (object mode, time scale 1)
+python run_tree.py --run <run id> --world unity --unity-mode arm --time-scale 2
 ```
 
 - `--run` takes a run folder or a run id, finds the run in whichever mode folder it is
@@ -902,19 +930,26 @@ python run_tree.py --run <run id> --json out.json      # also save the full resu
 - In a terminal, refusals and faults are printed in red; written to a file or a pipe, the
   text has no colour codes.
 - Runs from before the switch to XML have no `tree.xml` and cannot be run.
+- `--world`, `--unity-mode` and `--time-scale` default to `EXECUTION_WORLD`,
+  `UNITY_ACTION_MODE` and `UNITY_TIME_SCALE` in [config.py](config.py). With `--json`
+  the file also gets an `execution` block: the world, the Unity mode and the time scale.
+- When Unity cannot be used, the command stops with one sentence that says what to do
+  (see [the errors](#when-unity-cannot-be-used)) and exit code 1.
 
 ### The Execution tab
 
 The same executor, in the window. Reopen a run (or finish one), choose an attempt in the
-**Attempt** menu, open **Execution**, press **Run tree**. Every press uses a fresh mock world
-of the run's scene.
+**Attempt** menu, choose the **World** (and for Unity the **Mode**), open **Execution**,
+press **Run tree**. Every press uses a fresh world of the run's scene: a new mock world,
+or Unity after a `reset`.
 
 - The button is greyed out, with the reason next to it, when the attempt has no XML tree,
   did not pass the syntax check, or a pipeline run is in progress.
 - Choosing another attempt empties the view until **Run tree** is pressed again.
 - The whole execution is shown at once, read-only:
-  1. a header: attempt number, status, why it stopped, ticks, faults, and the last failure
-     (the failed action or check in the last tick of a failed run, or the error);
+  1. a header: attempt number, status, why it stopped, ticks, faults, the last failure
+     (the failed action or check in the last tick of a failed run, or the error), and
+     where it ran (`World: mock`, or `World: unity    Mode: arm    Time scale: 1`);
   2. every tick, under "Tick N": the nodes that ran (SUCCESS green, FAILURE red, RUNNING
      amber, with their feedback), the blackboard reads and writes (writes bold), the
      blackboard after the tick (new keys marked `← new`, changed keys `← changed`), and the
@@ -922,8 +957,92 @@ of the run's scene.
   3. the table at the end: where every graspable object is, what is closed, what holds
      which liquid, and the faults.
 
+  If Unity cannot be used, the tab shows the error sentence instead.
+
 The text comes from `execution_lines()` in [gui/execution_text.py](gui/execution_text.py),
 which needs no window and is tested on its own.
+
+### Running a tree in Unity
+
+`UnityWorld` in [modules/unity_world.py](modules/unity_world.py) is the same world
+interface, carried out in the Unity simulation. Unity is the server, on
+`127.0.0.1:8053`; [modules/unity_client.py](modules/unity_client.py) connects to it and
+sends one request at a time. Every message is a 4-byte big-endian length followed by
+UTF-8 JSON. The protocol is [update/SIM_PROTOCOL.md](update/SIM_PROTOCOL.md).
+
+**Before a run**, open the run's scene in Unity and press **Play**. Then:
+
+```bash
+python run_tree.py --run <run id> --world unity --unity-mode object
+```
+
+or, in the window, set **World** to **Unity**, pick **Object** or **Arm**, and press
+**Run tree**.
+
+**What happens when the world is built** (`UnityWorld.from_scene()`):
+
+1. `hello`: Unity must speak protocol 1, offer the chosen mode, and have this scene open.
+2. `set_time_scale`, then `reset`: the scene goes back to its start.
+3. `state`: every object of the scene file must be in Unity, no other object may be, and
+   each must be within 3 cm (`UNITY_POSITION_TOLERANCE_M`) of its position in the file.
+4. The objects are built from the scene files with the same `from_scene_object()` as the
+   mock world (type, colour, graspable, marked), and what changes is taken from Unity's
+   state: `position`, `on`, `closed_by` (and so `closed`), `holds_liquid` (fill above
+   0.001), `liquid_color` (Unity's `liquid_name`) and `spilled`.
+
+**Finding objects** refreshes the state from Unity first, then uses the same matching and
+ordering as the mock world.
+
+**An action** is first checked against the shared rules. A refused action is **never sent
+to Unity**; its event has `world: "pipeline"`. Otherwise the pipeline sends `act` with the
+action and the mode (Close's `closing_obj` is sent as `cap`) and waits for the answer, which
+in arm mode takes 30–95 s. The answer's `action_happened` becomes the `Outcome`'s, with its
+`reason` and `fault`, and the objects in the answer update the table. Every event also
+records Unity's `code`, `duration_s` and `world: "unity"`. An `act` answer without
+`action_happened`, or a lost connection during an action, makes the action not done (code
+`protocol` or `connection`). The nodes still return only SUCCESS or FAILURE.
+
+`snapshot()` also gives `world`, `mode` and `time_scale`. The connection is closed with
+`disconnect()` (`close()` is the Close action); `run_tree.py` and the Execution tab do
+this through `release()` in [modules/worlds.py](modules/worlds.py), next to
+`build_world()`, the one function both use to choose the world.
+
+#### When Unity cannot be used
+
+The run stops before the first tick with a `UnityError`, whose sentence says what to do:
+
+| Cause | Message (shortened) |
+|---|---|
+| Unity is not in Play, or not running | `Unity is not reachable on 127.0.0.1:8053. Open the scene in Unity and press Play.` |
+| another scene is open | `Unity has scene4 open, but this run is for scene1. Open scene1 in Unity and press Play.` |
+| the objects differ | `Unity's objects do not match scene6: missing in Unity: …; … is 4.2 cm from its position in the scene file (allowed 3 cm).` |
+| the mode is not offered | `Unity does not offer the 'arm' mode (it offers object).` |
+| another protocol | `Unity speaks protocol …, but the pipeline speaks protocol 1. Use the same SIM_PROTOCOL.md on both sides.` |
+| no answer in time | `Unity did not answer "state" within 30 s. Check that the scene is still in Play and not paused.` (`act` waits up to 600 s) |
+| the connection drops, a reply is not JSON or has the wrong id | a sentence naming the request, and to restart Play |
+
+### `compare_worlds.py`
+
+Runs one tree on a fresh mock world and in Unity (after a reset), and shows where the two
+worlds differ. It never decides which one is right.
+
+```bash
+python compare_worlds.py tree.xml --scene scene6 --unity-mode object
+python compare_worlds.py --run <run id> --unity-mode arm           # the run's bt.xml, on its scene
+python compare_worlds.py --suite tests/world_trees --unity-mode object
+```
+
+The output gives both statuses, the events side by side (done or refused in each world,
+Unity's code and seconds; `*` marks a refusal by the pipeline's rules, not sent to Unity),
+every object whose `on`, `closed_by`, `holds_liquid`, `liquid_color` or `spilled` differs
+at the end, the faults of each world, and a verdict: **SAME**, or **DIFFERENT** with the
+number of differences. Everything is saved to `data/world_checks/<timestamp>.json`.
+
+With `--suite`, every `<scene>.xml` in the folder is run on its scene, in the order of
+`SCENES`; before each one it asks you to open that scene in Unity and press Enter, and at
+the end it prints one table of all scenes. [tests/world_trees/](tests/world_trees) holds
+one tree per scene, each with a comment that says what it does. The exit code is 0 only when
+every verdict is SAME.
 
 ### A worked example
 
@@ -1197,6 +1316,12 @@ efforts per run.
 | `JUDGE_FORMAT_RETRIES` | 2 | see the caps |
 | `MOCK_SPILL_FAILS_ACTION` | `False` | whether an action with a fault fails its node (see [Faults](#faults)) |
 | `EXECUTION_MAX_TICKS` | 200 | the executor stops a tree that has not finished by then |
+| `EXECUTION_WORLD` | `mock` | where a tree runs when `run_tree.py` and the window do not choose: `mock` or `unity` |
+| `UNITY_HOST`, `UNITY_PORT` | `127.0.0.1`, `8053` | where Unity's server listens |
+| `UNITY_ACTION_MODE` | `object` | the Unity mode: `object` or `arm` |
+| `UNITY_TIME_SCALE` | 1 | Unity's speed, 1 to 4, sent before the run |
+| `UNITY_REQUEST_TIMEOUT_S`, `UNITY_ACTION_TIMEOUT_S` | 30, 600 | how long to wait for an answer: any request, and an `act` |
+| `UNITY_POSITION_TOLERANCE_M` | 0.03 | how far a Unity object may be from its scene-file position |
 | `CONSOLE_LOG_LEVEL`, `FILE_LOG_LEVEL` | INFO, DEBUG | log levels |
 | `LOG_BACKUP_COUNT` | 10 | days of global logs kept |
 | `GUI_LOG_BUFFER` | 4000 | log records kept for the window's log pane |
@@ -1227,7 +1352,9 @@ receives an effort. The effort that was sent is recorded in `summary.json`.
 python -m pytest tests -q
 ```
 
-No test calls a model: the loop is driven with scripted replies. 302 tests:
+No test calls a model: the loop is driven with scripted replies. No test needs Unity:
+the Unity world is tested against a fake Unity server in the tests, which answers the
+protocol the same way. 384 tests:
 
 | File | Tests | What it covers |
 |---|---|---|
@@ -1239,10 +1366,13 @@ No test calls a model: the loop is driven with scripted replies. 302 tests:
 | [tests/test_prompt_files.py](tests/test_prompt_files.py) | 14 | includes, that the two Static creator prompts are identical, and that the prompts and `config.py` agree |
 | [tests/test_llm_responses.py](tests/test_llm_responses.py) | 7 | the Responses API path: efforts, no temperature |
 | [tests/test_world.py](tests/test_world.py) | 3 | the world interface |
-| [tests/test_mock_world.py](tests/test_mock_world.py) | 65 | finding, loose colours, ordering and ties, every action rule, faults, events, every real scene |
+| [tests/test_mock_world.py](tests/test_mock_world.py) | 72 | finding, loose colours, ordering and ties, every action rule, faults, events, every real scene, caps in both worlds |
+| [tests/test_unity_world.py](tests/test_unity_world.py) | 42 | the client's framing and errors, the checks when the world is built, the state mapping, actions sent and refused, faults, every error message; against the fake Unity |
+| [tests/test_worlds.py](tests/test_worlds.py) | 7 | the settings and `build_world()` for both worlds |
+| [tests/test_world_trees.py](tests/test_world_trees.py) | 22 | the trees in `tests/world_trees/` on the mock world and the fake Unity, and `compare_worlds.py` |
 | [tests/test_nodes_run.py](tests/test_nodes_run.py) | 38 | every node acting on a world, the registry trap, the spill setting |
-| [tests/test_executor.py](tests/test_executor.py) | 27 | whole runs on the real scenes, the trace, stopping, invalid trees, the text output |
-| [tests/test_execution_view.py](tests/test_execution_view.py) | 11 | the Execution tab's text |
+| [tests/test_executor.py](tests/test_executor.py) | 29 | whole runs on the real scenes, the trace, stopping, invalid trees, the text output |
+| [tests/test_execution_view.py](tests/test_execution_view.py) | 13 | the Execution tab's text, and the world it ran on |
 
 ---
 
@@ -1263,7 +1393,8 @@ No test calls a model: the loop is driven with scripted replies. 302 tests:
 `py_trees` was the only addition to the contextual-asr environment. The graph's canvas uses
 tkinter, which comes with Python, and the optional `bt_graph_graphviz.png` needs only the
 Graphviz program (`brew install graphviz`), not a Python package. The mock world and the
-executor use nothing beyond py_trees and the standard library.
+executor use nothing beyond py_trees and the standard library, and the Unity client only
+the standard library (`socket`, `struct`, `json`).
 
 ---
 
@@ -1281,6 +1412,7 @@ Each step of the work is on its own branch, each one built on the one before:
 | `executor` | the nodes act on a world, the executor, `run_tree.py` |
 | `execution-tab` | the Execution tab, the legend's notation, braces on read keys, `action_happened`, done/refused |
 | `three-modes` | enrichment removed; the three modes, each with its prompt folder, README and run folder |
+| `simulation` | the Unity world, the shared world rules, the World and Mode selectors, `compare_worlds.py` |
 
 ---
 
@@ -1290,16 +1422,14 @@ Each step of the work is on its own branch, each one built on the one before:
   checks whether any item is left. If the child reads the loop's target, the run stops with
   `ERROR` (`NoDataAvailable`); if it does not, the child really acts. Fixing it means our own
   `ForEach` class in [modules/bt_nodes.py](modules/bt_nodes.py).
-- **`INITIAL_ON` knows only scene8.** Which objects start on others in the other scenes has
-  to be read from their photos by hand.
 - **No "matching property" relation**, so "the box of the matching colour" gives very large
   trees (see [generic trees](#generic-trees-find-and-check-nodes)).
-- **A spilled container keeps its liquid**, and pouring the same colour into a container
-  gives that colour, not `mixed`.
+- **A spilled container keeps its liquid** in the mock world.
 - **Running is not part of a pipeline run.** The executor's result is not saved in the run
-  folder, and nothing fills `ground_truth` from it.
+  folder, `summary.json` has no `execution` block, and nothing fills `ground_truth` from it.
+- **The window freezes during a Unity run.** The Execution tab waits for every action, which
+  in arm mode can take minutes per action.
 - **Modes 2 and 3 differ in two things at once**: where the knowledge sits and how many
   tries there are (see [modes/README.md](modes/README.md)).
 - **Old runs are not exactly a mode.** Many of them rewrote the command first with the
   removed enrichment stage.
-- **Unity is not connected.** It will be another `World`; the nodes will not change.
