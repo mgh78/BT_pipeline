@@ -53,7 +53,6 @@
         "children": [
           {"_name": "box", "kind": "type", "children": []},
           {"_name": "crate", "kind": "type", "children": []},
-          {"_name": "container", "kind": "type", "children": []},
           {"_name": "bowl", "kind": "type", "dispositions": ["pour_container"], "children": []},
           {"_name": "mortar", "kind": "type", "dispositions": ["pour_container"], "children": []}
         ]

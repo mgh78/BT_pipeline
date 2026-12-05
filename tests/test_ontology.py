@@ -44,6 +44,13 @@ def test_classes_and_types():
     assert ontology.is_graspable('test tube') and not ontology.is_graspable('bowl')
 
 
+def test_container_is_not_a_name_of_the_ontology():
+    # Removed: no scene has one, and "container" is a normal word in the prompts.
+    assert not ontology.known('container')
+    assert 'container' not in config.PERCEPTION_TYPES
+    assert 'container' not in config.SUPPORT_OBJECTS
+
+
 def test_dispositions_are_the_facts_of_the_unity_simulation():
     # Containers with a pouring spout in Unity; only test tubes take a cap.
     assert set(ontology.types_with('pour_container')) == {

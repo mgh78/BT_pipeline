@@ -8,7 +8,7 @@
         measuring cylinder, bottle, cup
     closure (caps and lids that close a container): test tube cap
     receptacle (open containers that stay in place; things are put into them): box,
-        crate, container, bowl, mortar
+        crate, bowl, mortar
     carrier (they stay in place; things are put on them or stand in them):
       palette
       tube_holder (racks that test tubes stand in): test tube holder, foam test tube
