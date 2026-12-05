@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import config  # noqa: E402
 from core.pipeline import StageError  # noqa: E402
+from modules import ontology  # noqa: E402
 from modules.prompt_files import INCLUDE_PATTERN, load_prompt  # noqa: E402
 
 MODES = config.MODES_DIR
@@ -81,7 +82,7 @@ def test_both_prompts_include_the_shared_parts():
     # Both read the generic actions, with {key} references.
     actions = (folder / 'generic_actions.txt').read_text().rstrip('\n')
     assert actions in generation and actions in judge
-    perception = (folder / 'perception.txt').read_text().rstrip('\n')
+    perception = load_prompt(folder / 'perception.txt').rstrip('\n')
     assert perception in generation and perception in judge
     assert (folder / 'physical_facts.txt').read_text().rstrip('\n') in judge
 
@@ -94,10 +95,11 @@ def test_the_generation_prompt_has_no_physical_facts():
 
 
 def test_the_perception_vocabulary_in_the_config_is_in_the_prompt_file():
-    text = (SHARED / 'perception.txt').read_text()
+    text = load_prompt(SHARED / 'perception.txt')
     flat = ' '.join(text.split())
-    for value in config.PERCEPTION_TYPES:
-        assert value in flat, value
+    for value in (*ontology.concrete_types(), *ontology.classes()):
+        if value != ontology.ROOT:
+            assert value in flat, value
     for name in (*config.PERCEPTION_COLOR_PROPERTIES, *config.PERCEPTION_BOOLEAN_PROPERTIES):
         assert f'- {name}:' in text, name
 

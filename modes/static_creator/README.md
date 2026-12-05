@@ -25,7 +25,7 @@ file). In order:
 | The tree is generic: "You are not told which objects are on the table", and it never names an object | `creator_prompt.txt` |
 | The job: translate the command faithfully, not check it; "A separate reviewer checks every tree…" | `creator_prompt.txt` |
 | Robot and workspace | `prompts/shared/robot_and_workspace.txt` |
-| What the robot perceives (types, colours, the True/False properties) | `prompts/shared/perception.txt` |
+| What the robot perceives (types, colours, the True/False properties) | `prompts/shared/perception.txt`, which includes `prompts/shared/object_types.txt` (the types and classes, and the graspable line), generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
 | Writing a tree in XML · The blackboard · Finding and checking objects | `creator_prompt.txt` |
 | Actions (Place, Pour, Shake, Close with `{key}` arguments) | `prompts/shared/generic_actions.txt` |
 | Decorators · Describing the objects the command needs · Where to find objects · Building the tree · Choices, fallbacks and failures · XML format · Follow-up messages · Output | `creator_prompt.txt` |
