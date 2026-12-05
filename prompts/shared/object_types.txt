@@ -1,0 +1,22 @@
+- type: what the object is. Types form a hierarchy: each type belongs to every class
+  above it, and a find node with a type finds objects of that type and of every type
+  below it.
+    block (solid pieces with no opening): cube (a block with equal sides), cuboid (any
+        other rectangular block)
+    package (a closed parcel that is moved as a whole; some carry a marker)
+    liquid_vessel (containers that can hold liquid): test tube, measuring cylinder,
+        bottle, cup
+    closure (caps and lids that close a container): test tube cap
+    receptacle (open containers that stay in place; things are put into them): box,
+        crate, container, bowl, mortar
+    carrier (they stay in place; things are put on them or stand in them):
+      palette
+      tube_holder (racks that test tubes stand in): test tube holder, foam test tube
+          holder
+  The classes (block, liquid_vessel, closure, receptacle, carrier and tube_holder) only
+  group types: perception never reports them as an object's type, but a find node may
+  ask for one. Use the most specific name that means what the user said, and only names
+  from this list.
+- graspable: True for objects the robot can pick up: every block, package, liquid_vessel
+  and closure. False for every receptacle and carrier: these are fixed in place and are
+  places to put things. Of them, only bowl and mortar can also be poured into.

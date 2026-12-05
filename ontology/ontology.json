@@ -1,0 +1,243 @@
+{
+  "_about": "Ontology of the behavior-tree pipeline. One file, read by the prompts, the syntax check, the mock world, the Unity world and the rule checker. Sections: taxonomy (what each object is), capabilities (what it can do), properties (what perception reports about one object), relations (links between objects or types), actions (what each action needs and changes). It follows the simulation branch: modules/world_rules.py, modules/world.py, config.py and prompts/shared/. The location layer (areas of the table) is not part of it yet.",
+  "version": 3,
+
+  "taxonomy": {
+    "_about": "Each node is a kind of its parent (is_a), and says only what an object is. kind=class: a generic group a tree may ask for; perception never reports it. kind=type: a concrete type perception reports, equal to the object's name in the scene file without the word 'marked'. capabilities: what the node can do, inherited by every node below; a type without graspable is fixed.",
+    "_name": "object",
+    "kind": "class",
+    "description": "anything on the table",
+    "children": [
+      {
+        "_name": "block",
+        "kind": "class",
+        "description": "solid pieces with no opening",
+        "capabilities": ["graspable"],
+        "children": [
+          {"_name": "cube", "kind": "type", "description": "a block with equal sides", "children": []},
+          {"_name": "cuboid", "kind": "type", "description": "any other rectangular block", "children": []}
+        ]
+      },
+      {
+        "_name": "package",
+        "kind": "type",
+        "description": "a closed parcel that is moved as a whole; some carry a marker",
+        "capabilities": ["graspable"],
+        "children": []
+      },
+      {
+        "_name": "liquid_vessel",
+        "kind": "class",
+        "description": "containers that can hold liquid",
+        "capabilities": ["graspable"],
+        "children": [
+          {"_name": "test tube", "kind": "type", "capabilities": ["closable"], "children": []},
+          {"_name": "measuring cylinder", "kind": "type", "capabilities": ["pour_container"], "children": []},
+          {"_name": "bottle", "kind": "type", "capabilities": ["pour_container"], "children": []},
+          {"_name": "cup", "kind": "type", "capabilities": ["pour_container"], "children": []}
+        ]
+      },
+      {
+        "_name": "closure",
+        "kind": "class",
+        "description": "caps and lids that close a container",
+        "capabilities": ["graspable"],
+        "children": [
+          {"_name": "test tube cap", "kind": "type", "children": []}
+        ]
+      },
+      {
+        "_name": "receptacle",
+        "kind": "class",
+        "description": "open containers that stay in place; things are put into them",
+        "children": [
+          {"_name": "box", "kind": "type", "children": []},
+          {"_name": "crate", "kind": "type", "children": []},
+          {"_name": "container", "kind": "type", "children": []},
+          {"_name": "bowl", "kind": "type", "capabilities": ["pour_container"], "children": []},
+          {"_name": "mortar", "kind": "type", "capabilities": ["pour_container"], "children": []}
+        ]
+      },
+      {
+        "_name": "carrier",
+        "kind": "class",
+        "description": "they stay in place; things are put on them or stand in them",
+        "children": [
+          {"_name": "palette", "kind": "type", "children": []},
+          {
+            "_name": "tube_holder",
+            "kind": "class",
+            "description": "racks that test tubes stand in",
+            "children": [
+              {"_name": "test tube holder", "kind": "type", "children": []},
+              {"_name": "foam test tube holder", "kind": "type", "children": []}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  "capabilities": {
+    "_about": "What an object can do. Given to taxonomy nodes and inherited by every node below.",
+    "graspable": {
+      "description": "the robot can pick it up and move it; an object without it is fixed and is only used as a place to put things or to pour into",
+      "source": "config.SUPPORT_OBJECTS lists the fixed types"
+    },
+    "pour_container": {
+      "description": "can pour and can be poured into; in the Unity simulation these are the containers with a pouring spout. Pouring from it also needs it to be graspable, so a bowl or mortar can only be poured into.",
+      "source": "world_rules.POUR_CONTAINERS"
+    },
+    "closable": {
+      "description": "can be closed with a closure that fits it (see the relation fits)",
+      "source": "the values of world_rules.CAPS_FIT"
+    }
+  },
+
+  "properties": {
+    "_about": "What perception reports about each object. Trees may use these names in find nodes and HasProperty. static: never changes while a tree runs. dynamic: an action can change it.",
+    "type": {
+      "values": "a concrete type of the taxonomy",
+      "change": "static",
+      "description": "what the object is; a find node with a class finds every type below it"
+    },
+    "color": {
+      "values": "a lowercase colour name, e.g. red, blue, green, dark green, yellow, white, grey, brown, transparent",
+      "change": "static",
+      "matching": "loose: 'green' also matches 'dark green' (world_rules.colour_matches)",
+      "description": "the object's colour; glass objects are transparent"
+    },
+    "liquid_color": {
+      "values": "a lowercase colour name, 'mixed' once two different liquids reached it, or '' when it holds none; in the scenes: black, dark green, red, transparent red",
+      "change": "dynamic",
+      "changed_by": ["Pour"],
+      "matching": "loose, as color",
+      "description": "the colour of the liquid in the object"
+    },
+    "graspable": {
+      "values": "True or False",
+      "change": "static",
+      "derived_from": "capability graspable: True when the object's type has it, False otherwise",
+      "description": "whether the robot can pick the object up"
+    },
+    "holds_liquid": {
+      "values": "True or False",
+      "change": "dynamic",
+      "changed_by": ["Pour"],
+      "description": "whether the object contains liquid"
+    },
+    "closed": {
+      "values": "True or False",
+      "change": "dynamic",
+      "changed_by": ["Close"],
+      "description": "whether the object is closed with a cap or lid"
+    },
+    "in_use": {
+      "values": "True or False",
+      "change": "dynamic",
+      "changed_by": ["Close"],
+      "derived_from": "relation closed_by: True exactly when another object is closed by this one (world.apply_in_use)",
+      "description": "whether a cap or lid already closes a container"
+    },
+    "marked": {
+      "values": "True or False",
+      "change": "static",
+      "derived_from": "the word 'marked' in the object's name in the scene file",
+      "description": "whether the object carries a marker, such as a marked package"
+    }
+  },
+
+  "relations": {
+    "_about": "Links between types (static facts) or between objects (state, changed by actions). State relations are kept by the worlds; trees cannot ask for them directly.",
+    "fits": {
+      "kind": "static",
+      "from": "closure",
+      "to": "closable",
+      "description": "a closure of this type closes a container of that type",
+      "facts": [
+        {"closure": "test tube cap", "container": "test tube"}
+      ],
+      "source": "world_rules.CAPS_FIT"
+    },
+    "on": {
+      "kind": "state",
+      "from": "graspable",
+      "to": "not graspable",
+      "description": "the location an object stands in or on; none when it stands on the table",
+      "set_by": ["Place", "Close (the cap is lifted off its location)"],
+      "initial": "mock_world.INITIAL_ON, measured in the Unity scenes"
+    },
+    "closed_by": {
+      "kind": "state",
+      "from": "closable",
+      "to": "closure",
+      "description": "the cap or lid that closes a container",
+      "set_by": ["Close"],
+      "inverse_property": "in_use"
+    }
+  },
+
+  "actions": {
+    "_about": "The four actions. arguments: what each argument must be. preconditions: checked in this order; the first one that fails refuses the action with its sentence and changes nothing (world_rules.RULES). effects: what changes when the action happens.",
+    "Place": {
+      "description": "puts obj at location",
+      "arguments": {"obj": "graspable", "location": "not graspable"},
+      "preconditions": [
+        {"capability": {"arg": "obj", "name": "graspable"}, "refusal": "{obj} is fixed and cannot be grasped"},
+        {"lacks_capability": {"arg": "location", "name": "graspable"}, "refusal": "{location} is not a place to put things"},
+        {"different": ["obj", "location"], "refusal": "{obj} cannot be placed on itself"},
+        {"property": {"arg": "obj", "name": "in_use", "equals": false}, "refusal": "{obj} closes a container and cannot be moved on its own"}
+      ],
+      "effects": [
+        {"set": "obj.on", "to": "location"},
+        {"set": "obj.position", "to": "location.position"}
+      ]
+    },
+    "Pour": {
+      "description": "pours the liquid in source into target",
+      "arguments": {"source": "graspable pour_container", "target": "pour_container"},
+      "preconditions": [
+        {"capability": {"arg": "source", "name": "graspable"}, "refusal": "{source} is fixed and cannot be grasped"},
+        {"property": {"arg": "source", "name": "holds_liquid", "equals": true}, "refusal": "{source} holds no liquid"},
+        {"property": {"arg": "source", "name": "closed", "equals": false}, "refusal": "{source} is closed and cannot be poured from"},
+        {"different": ["source", "target"], "refusal": "{source} cannot be poured into itself"},
+        {"capability": {"arg": "source", "name": "pour_container"}, "refusal": "{source} cannot pour"},
+        {"capability": {"arg": "target", "name": "pour_container"}, "refusal": "{target} cannot be poured into"},
+        {"property": {"arg": "target", "name": "closed", "equals": false}, "refusal": "{target} is closed; nothing can be poured into a closed container"}
+      ],
+      "effects": [
+        {"set": "target.holds_liquid", "to": true},
+        {"set": "target.liquid_color", "to": "source.liquid_color", "note": "'mixed' once a second, different liquid has reached the target"},
+        {"set": "source.holds_liquid", "to": false},
+        {"set": "source.liquid_color", "to": ""}
+      ]
+    },
+    "Shake": {
+      "description": "shakes obj the given number of times",
+      "arguments": {"obj": "graspable", "times": "whole number of 1 or more"},
+      "preconditions": [
+        {"capability": {"arg": "obj", "name": "graspable"}, "refusal": "{obj} is fixed and cannot be grasped"},
+        {"whole_number_at_least": {"arg": "times", "min": 1}, "refusal": "{obj} cannot be shaken {times} times; times must be a whole number of 1 or more"}
+      ],
+      "effects": [
+        {"when": "obj.holds_liquid and not obj.closed", "set": "obj.spilled", "to": true, "fault": "spill", "note": "the action still happens; the liquid spills"}
+      ]
+    },
+    "Close": {
+      "description": "closes obj with closing_obj",
+      "arguments": {"obj": "closable", "closing_obj": "closure"},
+      "preconditions": [
+        {"fits": {"closure": "closing_obj", "container": "obj"}, "refusal": "{closing_obj} is not a cap or lid that fits {obj}"},
+        {"capability": {"arg": "closing_obj", "name": "graspable"}, "refusal": "{closing_obj} is fixed and cannot be grasped"},
+        {"property": {"arg": "obj", "name": "closed", "equals": false}, "refusal": "{obj} is already closed"},
+        {"property": {"arg": "closing_obj", "name": "in_use", "equals": false}, "refusal": "{closing_obj} already closes another container; one cap closes one container"}
+      ],
+      "effects": [
+        {"set": "obj.closed", "to": true},
+        {"set": "obj.closed_by", "to": "closing_obj"},
+        {"set": "closing_obj.in_use", "to": true},
+        {"set": "closing_obj.on", "to": null}
+      ]
+    }
+  }
+}

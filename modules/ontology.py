@@ -1,0 +1,294 @@
+"""Load the pipeline's ontology (ontology/ontology.json) and answer questions about it.
+
+Standard library only, and no import of config: config itself reads its type lists from
+here. Everything that needs to know what objects are, what they can do, or what an action
+needs goes through this module:
+
+    is_a(t, x)                  does an object of type t match a request for x?
+    concrete_types()            every type perception may report
+    is_graspable(t)             the capability graspable; without it a type is fixed
+    has_capability(t, name)     graspable, pour_container, closable (inherited down)
+    fits(closure_t, container_t)
+    refusal(action, **args)     the first precondition the action breaks, or None
+    perception_type_text()      prompts/shared/object_types.txt (python -m modules.ontology --write)
+    actions_text()              every action with its rules as text (not used by a prompt yet)
+"""
+import json
+import sys
+import textwrap
+from functools import lru_cache
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+ONTOLOGY_FILE = REPO / 'ontology' / 'ontology.json'
+OBJECT_TYPES_PROMPT = REPO / 'prompts' / 'shared' / 'object_types.txt'
+WIDTH = 88                                   # the line width of the other prompt files
+ROOT = 'object'
+CHECKS = ('is_a', 'different', 'property', 'capability', 'lacks_capability', 'fits',
+          'whole_number_at_least')
+
+
+class OntologyError(ValueError):
+    pass
+
+
+# --- Loading and checking the file ----------------------------------------------------
+
+@lru_cache(maxsize=None)
+def load(path=ONTOLOGY_FILE):
+    data = json.loads(Path(path).read_text(encoding='utf-8'))
+    nodes = {}                                   # name -> {parent, kind, description, capabilities}
+
+    def walk(node, parent):
+        name = node['_name']
+        if name in nodes:
+            raise OntologyError(f'{name!r} appears twice in the taxonomy')
+        if node.get('kind') not in ('class', 'type'):
+            raise OntologyError(f'{name!r}: kind must be "class" or "type"')
+        nodes[name] = {'parent': parent, 'kind': node['kind'],
+                       'description': node.get('description', ''),
+                       'capabilities': list(node.get('capabilities', []))}
+        for child in node.get('children', []):
+            walk(child, name)
+
+    walk(data['taxonomy'], None)
+    if data['taxonomy']['_name'] != ROOT:
+        raise OntologyError(f'the taxonomy must start at {ROOT!r}')
+
+    capabilities = {k: v for k, v in data['capabilities'].items() if not k.startswith('_')}
+    properties = {k: v for k, v in data['properties'].items() if not k.startswith('_')}
+    relations = {k: v for k, v in data['relations'].items() if not k.startswith('_')}
+    actions = {k: v for k, v in data['actions'].items() if not k.startswith('_')}
+    onto = {'nodes': nodes, 'capabilities': capabilities, 'properties': properties,
+            'relations': relations, 'actions': actions}
+    _validate(onto)
+    return onto
+
+
+def _ancestors(nodes, name):
+    while name is not None:
+        yield name
+        name = nodes[name]['parent']
+
+
+def _validate(onto):
+    nodes, caps = onto['nodes'], onto['capabilities']
+    for name, node in nodes.items():
+        for cap in node['capabilities']:
+            if cap not in caps:
+                raise OntologyError(f'{name!r}: unknown capability {cap!r}')
+        if node['kind'] == 'class' and not any(nodes[c]['kind'] == 'type' for c in nodes
+                     if name in _ancestors(nodes, c)):
+            raise OntologyError(f'class {name!r} has no type below it')
+    for fact in onto['relations']['fits']['facts']:
+        c, t = fact['closure'], fact['container']
+        if nodes.get(c, {}).get('kind') != 'type' or not _is_a(nodes, c, 'closure'):
+            raise OntologyError(f'fits: {c!r} is not a closure type')
+        if nodes.get(t, {}).get('kind') != 'type' or 'closable' not in _caps(nodes, t):
+            raise OntologyError(f'fits: {t!r} is not a closable type')
+    for action, spec in onto['actions'].items():
+        args = set(spec['arguments'])
+        for pre in spec['preconditions']:
+            check = [k for k in pre if k in CHECKS]
+            if len(check) != 1 or 'refusal' not in pre:
+                raise OntologyError(f'{action}: each precondition needs one check and a refusal')
+            body = pre[check[0]]
+            used = set(body) if check[0] == 'different' else {
+                body[k] for k in ('arg', 'closure', 'container') if k in body}
+            if not used <= args:
+                raise OntologyError(f'{action}: unknown argument in {pre}')
+            if check[0] == 'is_a' and body['class'] not in nodes:
+                raise OntologyError(f'{action}: unknown class {body["class"]!r}')
+            if check[0] == 'property' and body['name'] not in onto['properties']:
+                raise OntologyError(f'{action}: unknown property {body["name"]!r}')
+            if check[0] in ('capability', 'lacks_capability') and body['name'] not in caps:
+                raise OntologyError(f'{action}: unknown capability {body["name"]!r}')
+
+
+def _is_a(nodes, t, x):
+    return t in nodes and x in nodes and x in _ancestors(nodes, t)
+
+
+def _caps(nodes, t):
+    return {c for a in _ancestors(nodes, t) for c in nodes[a]['capabilities']}
+
+
+# --- Questions about types ------------------------------------------------------------
+
+def is_a(t, x):
+    """True when type t is x or lies below x. Unknown names are never a match."""
+    return _is_a(load()['nodes'], t, x)
+
+
+def known(name):
+    return name in load()['nodes']
+
+
+def concrete_types():
+    return [n for n, v in load()['nodes'].items() if v['kind'] == 'type']
+
+
+def classes():
+    return [n for n, v in load()['nodes'].items() if v['kind'] == 'class']
+
+
+def children(name):
+    return [n for n, v in load()['nodes'].items() if v['parent'] == name]
+
+
+def is_graspable(t):
+    return has_capability(t, 'graspable')
+
+
+def capabilities(t):
+    return _caps(load()['nodes'], t) if known(t) else set()
+
+
+def has_capability(t, name):
+    return name in capabilities(t)
+
+
+def types_with(capability):
+    return [t for t in concrete_types() if has_capability(t, capability)]
+
+
+def fits(closure_type, container_type):
+    return any(is_a(closure_type, f['closure']) and is_a(container_type, f['container'])
+               for f in load()['relations']['fits']['facts'])
+
+
+def static_properties():
+    return [n for n, p in load()['properties'].items() if p['change'] == 'static']
+
+
+# --- Checking an action ---------------------------------------------------------------
+
+def _value(obj, name):
+    return obj[name] if isinstance(obj, dict) else getattr(obj, name)
+
+
+def _id_or_value(value):
+    if isinstance(value, (int, float, str)) or value is None:
+        return value
+    return _value(value, 'id')
+
+
+def _holds(pre, args):
+    if 'is_a' in pre:
+        b = pre['is_a']
+        return is_a(_value(args[b['arg']], 'type'), b['class'])
+    if 'different' in pre:
+        a, b = pre['different']
+        return _value(args[a], 'id') != _value(args[b], 'id')
+    if 'property' in pre:
+        b = pre['property']
+        return _value(args[b['arg']], b['name']) == b['equals']
+    if 'capability' in pre:
+        b = pre['capability']
+        return has_capability(_value(args[b['arg']], 'type'), b['name'])
+    if 'lacks_capability' in pre:
+        b = pre['lacks_capability']
+        return not has_capability(_value(args[b['arg']], 'type'), b['name'])
+    if 'fits' in pre:
+        b = pre['fits']
+        return fits(_value(args[b['closure']], 'type'), _value(args[b['container']], 'type'))
+    if 'whole_number_at_least' in pre:
+        b = pre['whole_number_at_least']
+        v = args[b['arg']]
+        return isinstance(v, int) and not isinstance(v, bool) and v >= b['min']
+    raise OntologyError(f'unknown precondition {pre}')
+
+
+def refusal(action, **args):
+    """The refusal sentence of the first precondition this action breaks, or None.
+
+    Arguments are objects with the perception properties as attributes (WorldObject) or
+    dicts with the same keys, plus plain values such as times.
+    """
+    for pre in load()['actions'][action]['preconditions']:
+        if not _holds(pre, args):
+            return pre['refusal'].format(**{k: _id_or_value(v) for k, v in args.items()})
+    return None
+
+
+# --- Prompt text ----------------------------------------------------------------------
+
+def _names(items):
+    items = list(items)
+    return items[0] if len(items) == 1 else ', '.join(items[:-1]) + ' and ' + items[-1]
+
+
+def perception_type_text():
+    """The type and graspable lines of the perception prompt, generated from the taxonomy.
+
+    This is the text of prompts/shared/object_types.txt, which perception.txt includes.
+    """
+    nodes, lines = load()['nodes'], []
+
+    def shown(name):
+        desc = nodes[name]['description']
+        return f'{name} ({desc})' if desc else name
+
+    def walk(name, depth):
+        kids, pad = children(name), '  ' * depth
+        if kids and all(not children(k) for k in kids):
+            lines.extend(textwrap.wrap(f'{shown(name)}: {", ".join(shown(k) for k in kids)}',
+                                       WIDTH, initial_indent=pad, subsequent_indent=pad + '    '))
+            return
+        lines.extend(textwrap.wrap(shown(name) + (':' if kids else ''), WIDTH,
+                                   initial_indent=pad, subsequent_indent=pad + '    '))
+        for k in kids:
+            walk(k, depth + 1)
+
+    def bullet(text):
+        return textwrap.wrap(text, WIDTH, initial_indent='- ', subsequent_indent='  ')
+
+    def para(text):
+        return textwrap.wrap(text, WIDTH, initial_indent='  ', subsequent_indent='  ')
+
+    for top in children(ROOT):
+        walk(top, 2)
+    cls = _names(c for c in classes() if c != ROOT)
+    grasp = _names(n for n in children(ROOT) if 'graspable' in nodes[n]['capabilities'])
+    fixed = _names(n for n in children(ROOT) if 'graspable' not in capabilities(n))
+    fixed_pour = _names(t for t in types_with('pour_container') if not is_graspable(t))
+    return '\n'.join([
+        *bullet('type: what the object is. Types form a hierarchy: each type belongs to every '
+                'class above it, and a find node with a type finds objects of that type and '
+                'of every type below it.'),
+        *lines,
+        *para(f'The classes ({cls}) only group types: perception never reports them as an '
+              "object's type, but a find node may ask for one. Use the most specific name "
+              'that means what the user said, and only names from this list.'),
+        *bullet(f'graspable: True for objects the robot can pick up: every {grasp}. False '
+                f'for every {fixed}: these are fixed in place and are places to put things. '
+                f'Of them, only {fixed_pour} can also be poured into.'),
+    ])
+
+
+def actions_text():
+    """Every action with what its arguments must be and its rules, for a prompt."""
+    out = ['Actions']
+    for name, spec in load()['actions'].items():
+        args = ', '.join(spec['arguments'])
+        out.append(f'- {name}(name, {args}): {spec["description"]}.')
+        for arg, kind in spec['arguments'].items():
+            out.append(f'    {arg}: {kind}')
+        for pre in spec['preconditions']:
+            out.append('    refused with: ' + pre['refusal'].replace('{', '').replace('}', ''))
+    caps = load()['capabilities']
+    out.append('Capabilities:')
+    for cap, spec in caps.items():
+        out.append(f'- {cap} ({", ".join(types_with(cap))}): {spec["description"]}')
+    return '\n'.join(out)
+
+
+if __name__ == '__main__':
+    # python -m modules.ontology           print the generated prompt text
+    # python -m modules.ontology --write   write it to prompts/shared/object_types.txt
+    load()
+    if '--write' in sys.argv:
+        OBJECT_TYPES_PROMPT.write_text(perception_type_text() + '\n', encoding='utf-8')
+        print(f'wrote {OBJECT_TYPES_PROMPT}')
+    else:
+        print(perception_type_text())
