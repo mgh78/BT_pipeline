@@ -42,7 +42,7 @@ SCENES = ['scene1', 'scene2_1', 'scene2_2', 'scene3', 'scene4',
 
 # Normalized object names that hold or support other objects. These are never
 # graspable and are only ever valid as a Place location or a Pour target. They come from
-# ontology/ontology.json: every type without the capability graspable.
+# ontology/ontology.json: every type without the disposition graspable.
 SUPPORT_OBJECTS = frozenset(t for t in _ontology.concrete_types()
                             if not _ontology.is_graspable(t))
 

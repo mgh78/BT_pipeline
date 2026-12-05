@@ -174,7 +174,7 @@ pipeline/
 │   ├── graph.py             TreeGraphStage: lays the tree out, the PNG, DOT and JSON
 │   ├── bt_nodes.py          the 8 leaf node classes, REGISTRY and registry(world)
 │   ├── world.py             the world interface: WorldObject, Outcome, World
-│   ├── ontology.py          loads and checks ontology/ontology.json; is_a, capabilities, the prompt text
+│   ├── ontology.py          loads and checks ontology/ontology.json; is_a, dispositions, the prompt text
 │   ├── world_rules.py       what both worlds share: building objects, finding, ordering, the rules
 │   ├── mock_world.py        MockWorld: a scene in Python, with the physical rules
 │   ├── unity_client.py      UnityClient: the TCP connection to Unity, one request at a time
@@ -680,7 +680,7 @@ pour_container: measuring cylinder, bottle, cup, bowl, mortar
 | Section | What it holds |
 |---|---|
 | `taxonomy` | A tree from the root `object`. A node with `kind: "type"` is a concrete type that perception reports: the object's name in the scene file without the word `marked`. A node with `kind: "class"` only groups types; perception never reports it, but a find node may ask for it. |
-| `capabilities` | What an object can do: `graspable`, `pour_container` (can pour and be poured into), `closable`. A capability on a class holds for every type below it. A type without `graspable` is fixed. |
+| `dispositions` | What an object can do: `graspable`, `pour_container` (can pour and be poured into), `closable`. A disposition on a class holds for every type below it. A type without `graspable` is fixed. |
 | `properties` | The perception properties (`type`, `color`, `liquid_color`, `graspable`, `holds_liquid`, `closed`, `in_use`, `marked`), each marked static or dynamic, with what changes it. |
 | `relations` | `fits` (a static fact: a test tube cap closes a test tube), and the state relations the worlds keep: `on` and `closed_by`. |
 | `actions` | Place, Pour, Shake and Close: what each argument must be, the preconditions in the order and with the refusal sentences of `world_rules.RULES`, and the effects. |
@@ -707,7 +707,7 @@ and Unity find the same objects.
 
 **Adding an object type:**
 
-1. Add it under its class in `ontology/ontology.json`, with a capability if it needs one
+1. Add it under its class in `ontology/ontology.json`, with a disposition if it needs one
    (for example `pour_container`, or `closable` and a `fits` fact).
 2. Run `python -m modules.ontology --write` to regenerate `object_types.txt`.
 3. Run `python -m pytest tests -q`.
@@ -1504,7 +1504,7 @@ Each step of the work is on its own branch, each one built on the one before:
 | `execution-tab` | the Execution tab, the legend's notation, braces on read keys, `action_happened`, done/refused |
 | `three-modes` | enrichment removed; the three modes, each with its prompt folder, README and run folder |
 | `simulation` | the Unity world, the shared world rules, the World and Mode selectors, `compare_worlds.py`, `in_use` |
-| `Ontology` | `ontology/ontology.json`: the types, their classes, capabilities and action rules; find nodes may ask for a class |
+| `Ontology` | `ontology/ontology.json`: the types, their classes, dispositions and action rules; find nodes may ask for a class |
 
 ---
 

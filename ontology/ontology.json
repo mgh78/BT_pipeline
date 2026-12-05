@@ -1,9 +1,9 @@
 {
-  "_about": "Ontology of the behavior-tree pipeline. One file, read by the prompts, the syntax check, the mock world, the Unity world and the rule checker. Sections: taxonomy (what each object is), capabilities (what it can do), properties (what perception reports about one object), relations (links between objects or types), actions (what each action needs and changes). It follows the simulation branch: modules/world_rules.py, modules/world.py, config.py and prompts/shared/. The location layer (areas of the table) is not part of it yet.",
+  "_about": "Ontology of the behavior-tree pipeline. One file, read by the prompts, the syntax check, the mock world, the Unity world and the rule checker. Sections: taxonomy (what each object is), dispositions (what it can do), properties (what perception reports about one object), relations (links between objects or types), actions (what each action needs and changes). It follows the simulation branch: modules/world_rules.py, modules/world.py, config.py and prompts/shared/. The location layer (areas of the table) is not part of it yet.",
   "version": 3,
 
   "taxonomy": {
-    "_about": "Each node is a kind of its parent (is_a), and says only what an object is. kind=class: a generic group a tree may ask for; perception never reports it. kind=type: a concrete type perception reports, equal to the object's name in the scene file without the word 'marked'. capabilities: what the node can do, inherited by every node below; a type without graspable is fixed.",
+    "_about": "Each node is a kind of its parent (is_a), and says only what an object is. kind=class: a generic group a tree may ask for; perception never reports it. kind=type: a concrete type perception reports, equal to the object's name in the scene file without the word 'marked'. dispositions: what the node can do, inherited by every node below; a type without graspable is fixed.",
     "_name": "object",
     "kind": "class",
     "description": "anything on the table",
@@ -12,7 +12,7 @@
         "_name": "block",
         "kind": "class",
         "description": "solid pieces with no opening",
-        "capabilities": ["graspable"],
+        "dispositions": ["graspable"],
         "children": [
           {"_name": "cube", "kind": "type", "description": "a block with equal sides", "children": []},
           {"_name": "cuboid", "kind": "type", "description": "any other rectangular block", "children": []}
@@ -22,26 +22,26 @@
         "_name": "package",
         "kind": "type",
         "description": "a closed parcel that is moved as a whole; some carry a marker",
-        "capabilities": ["graspable"],
+        "dispositions": ["graspable"],
         "children": []
       },
       {
         "_name": "liquid_vessel",
         "kind": "class",
         "description": "containers that can hold liquid",
-        "capabilities": ["graspable"],
+        "dispositions": ["graspable"],
         "children": [
-          {"_name": "test tube", "kind": "type", "capabilities": ["closable"], "children": []},
-          {"_name": "measuring cylinder", "kind": "type", "capabilities": ["pour_container"], "children": []},
-          {"_name": "bottle", "kind": "type", "capabilities": ["pour_container"], "children": []},
-          {"_name": "cup", "kind": "type", "capabilities": ["pour_container"], "children": []}
+          {"_name": "test tube", "kind": "type", "dispositions": ["closable"], "children": []},
+          {"_name": "measuring cylinder", "kind": "type", "dispositions": ["pour_container"], "children": []},
+          {"_name": "bottle", "kind": "type", "dispositions": ["pour_container"], "children": []},
+          {"_name": "cup", "kind": "type", "dispositions": ["pour_container"], "children": []}
         ]
       },
       {
         "_name": "closure",
         "kind": "class",
         "description": "caps and lids that close a container",
-        "capabilities": ["graspable"],
+        "dispositions": ["graspable"],
         "children": [
           {"_name": "test tube cap", "kind": "type", "children": []}
         ]
@@ -54,8 +54,8 @@
           {"_name": "box", "kind": "type", "children": []},
           {"_name": "crate", "kind": "type", "children": []},
           {"_name": "container", "kind": "type", "children": []},
-          {"_name": "bowl", "kind": "type", "capabilities": ["pour_container"], "children": []},
-          {"_name": "mortar", "kind": "type", "capabilities": ["pour_container"], "children": []}
+          {"_name": "bowl", "kind": "type", "dispositions": ["pour_container"], "children": []},
+          {"_name": "mortar", "kind": "type", "dispositions": ["pour_container"], "children": []}
         ]
       },
       {
@@ -78,7 +78,7 @@
     ]
   },
 
-  "capabilities": {
+  "dispositions": {
     "_about": "What an object can do. Given to taxonomy nodes and inherited by every node below.",
     "graspable": {
       "description": "the robot can pick it up and move it; an object without it is fixed and is only used as a place to put things or to pour into",
@@ -117,7 +117,7 @@
     "graspable": {
       "values": "True or False",
       "change": "static",
-      "derived_from": "capability graspable: True when the object's type has it, False otherwise",
+      "derived_from": "disposition graspable: True when the object's type has it, False otherwise",
       "description": "whether the robot can pick the object up"
     },
     "holds_liquid": {
@@ -183,8 +183,8 @@
       "description": "puts obj at location",
       "arguments": {"obj": "graspable", "location": "not graspable"},
       "preconditions": [
-        {"capability": {"arg": "obj", "name": "graspable"}, "refusal": "{obj} is fixed and cannot be grasped"},
-        {"lacks_capability": {"arg": "location", "name": "graspable"}, "refusal": "{location} is not a place to put things"},
+        {"disposition": {"arg": "obj", "name": "graspable"}, "refusal": "{obj} is fixed and cannot be grasped"},
+        {"lacks_disposition": {"arg": "location", "name": "graspable"}, "refusal": "{location} is not a place to put things"},
         {"different": ["obj", "location"], "refusal": "{obj} cannot be placed on itself"},
         {"property": {"arg": "obj", "name": "in_use", "equals": false}, "refusal": "{obj} closes a container and cannot be moved on its own"}
       ],
@@ -197,12 +197,12 @@
       "description": "pours the liquid in source into target",
       "arguments": {"source": "graspable pour_container", "target": "pour_container"},
       "preconditions": [
-        {"capability": {"arg": "source", "name": "graspable"}, "refusal": "{source} is fixed and cannot be grasped"},
+        {"disposition": {"arg": "source", "name": "graspable"}, "refusal": "{source} is fixed and cannot be grasped"},
         {"property": {"arg": "source", "name": "holds_liquid", "equals": true}, "refusal": "{source} holds no liquid"},
         {"property": {"arg": "source", "name": "closed", "equals": false}, "refusal": "{source} is closed and cannot be poured from"},
         {"different": ["source", "target"], "refusal": "{source} cannot be poured into itself"},
-        {"capability": {"arg": "source", "name": "pour_container"}, "refusal": "{source} cannot pour"},
-        {"capability": {"arg": "target", "name": "pour_container"}, "refusal": "{target} cannot be poured into"},
+        {"disposition": {"arg": "source", "name": "pour_container"}, "refusal": "{source} cannot pour"},
+        {"disposition": {"arg": "target", "name": "pour_container"}, "refusal": "{target} cannot be poured into"},
         {"property": {"arg": "target", "name": "closed", "equals": false}, "refusal": "{target} is closed; nothing can be poured into a closed container"}
       ],
       "effects": [
@@ -216,7 +216,7 @@
       "description": "shakes obj the given number of times",
       "arguments": {"obj": "graspable", "times": "whole number of 1 or more"},
       "preconditions": [
-        {"capability": {"arg": "obj", "name": "graspable"}, "refusal": "{obj} is fixed and cannot be grasped"},
+        {"disposition": {"arg": "obj", "name": "graspable"}, "refusal": "{obj} is fixed and cannot be grasped"},
         {"whole_number_at_least": {"arg": "times", "min": 1}, "refusal": "{obj} cannot be shaken {times} times; times must be a whole number of 1 or more"}
       ],
       "effects": [
@@ -228,7 +228,7 @@
       "arguments": {"obj": "closable", "closing_obj": "closure"},
       "preconditions": [
         {"fits": {"closure": "closing_obj", "container": "obj"}, "refusal": "{closing_obj} is not a cap or lid that fits {obj}"},
-        {"capability": {"arg": "closing_obj", "name": "graspable"}, "refusal": "{closing_obj} is fixed and cannot be grasped"},
+        {"disposition": {"arg": "closing_obj", "name": "graspable"}, "refusal": "{closing_obj} is fixed and cannot be grasped"},
         {"property": {"arg": "obj", "name": "closed", "equals": false}, "refusal": "{obj} is already closed"},
         {"property": {"arg": "closing_obj", "name": "in_use", "equals": false}, "refusal": "{closing_obj} already closes another container; one cap closes one container"}
       ],

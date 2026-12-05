@@ -44,7 +44,7 @@ def test_classes_and_types():
     assert ontology.is_graspable('test tube') and not ontology.is_graspable('bowl')
 
 
-def test_capabilities_are_the_facts_of_the_unity_simulation():
+def test_dispositions_are_the_facts_of_the_unity_simulation():
     # Containers with a pouring spout in Unity; only test tubes take a cap.
     assert set(ontology.types_with('pour_container')) == {
         'measuring cylinder', 'bowl', 'bottle', 'cup', 'mortar'}
@@ -69,9 +69,9 @@ def _block(data):
     ('a type twice',
      lambda d: _block(d)['children'].append({'_name': 'cube', 'kind': 'type', 'children': []}),
      'appears twice'),
-    ('an unknown capability',
-     lambda d: _block(d)['children'][0].update(capabilities=['flies']),
-     'unknown capability'),
+    ('an unknown disposition',
+     lambda d: _block(d)['children'][0].update(dispositions=['flies']),
+     'unknown disposition'),
     ('a class with no type',
      lambda d: d['taxonomy']['children'].append({'_name': 'tool', 'kind': 'class', 'children': []}),
      'has no type below it'),
@@ -126,18 +126,18 @@ def _random_state(objects, rnd):
     """Fill and empty containers, close some tubes with caps, close some pour containers."""
     objects = copy.deepcopy(objects)
     for obj in objects:
-        if ontology.is_a(obj.type, 'liquid_vessel') or ontology.has_capability(obj.type, 'pour_container'):
+        if ontology.is_a(obj.type, 'liquid_vessel') or ontology.has_disposition(obj.type, 'pour_container'):
             obj.holds_liquid = rnd.random() < 0.5
             obj.liquid_color = 'red' if obj.holds_liquid else ''
     caps = [o for o in objects if ontology.is_a(o.type, 'closure')]
-    tubes = [o for o in objects if ontology.has_capability(o.type, 'closable')]
+    tubes = [o for o in objects if ontology.has_disposition(o.type, 'closable')]
     rnd.shuffle(caps)
     rnd.shuffle(tubes)
     for cap, tube in zip(caps, tubes):
         if rnd.random() < 0.5:
             tube.closed, tube.closed_by = True, cap.id
     for obj in objects:
-        if ontology.has_capability(obj.type, 'pour_container') and rnd.random() < 0.2:
+        if ontology.has_disposition(obj.type, 'pour_container') and rnd.random() < 0.2:
             obj.closed = True
     apply_in_use(objects)
     return objects

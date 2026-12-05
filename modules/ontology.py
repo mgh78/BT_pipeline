@@ -6,8 +6,8 @@ needs goes through this module:
 
     is_a(t, x)                  does an object of type t match a request for x?
     concrete_types()            every type perception may report
-    is_graspable(t)             the capability graspable; without it a type is fixed
-    has_capability(t, name)     graspable, pour_container, closable (inherited down)
+    is_graspable(t)             the disposition graspable; without it a type is fixed
+    has_disposition(t, name)    graspable, pour_container, closable (inherited down)
     fits(closure_t, container_t)
     refusal(action, **args)     the first precondition the action breaks, or None
     perception_type_text()      prompts/shared/object_types.txt (python -m modules.ontology --write)
@@ -24,7 +24,7 @@ ONTOLOGY_FILE = REPO / 'ontology' / 'ontology.json'
 OBJECT_TYPES_PROMPT = REPO / 'prompts' / 'shared' / 'object_types.txt'
 WIDTH = 88                                   # the line width of the other prompt files
 ROOT = 'object'
-CHECKS = ('is_a', 'different', 'property', 'capability', 'lacks_capability', 'fits',
+CHECKS = ('is_a', 'different', 'property', 'disposition', 'lacks_disposition', 'fits',
           'whole_number_at_least')
 
 
@@ -37,7 +37,7 @@ class OntologyError(ValueError):
 @lru_cache(maxsize=None)
 def load(path=ONTOLOGY_FILE):
     data = json.loads(Path(path).read_text(encoding='utf-8'))
-    nodes = {}                                   # name -> {parent, kind, description, capabilities}
+    nodes = {}                                   # name -> {parent, kind, description, dispositions}
 
     def walk(node, parent):
         name = node['_name']
@@ -47,7 +47,7 @@ def load(path=ONTOLOGY_FILE):
             raise OntologyError(f'{name!r}: kind must be "class" or "type"')
         nodes[name] = {'parent': parent, 'kind': node['kind'],
                        'description': node.get('description', ''),
-                       'capabilities': list(node.get('capabilities', []))}
+                       'dispositions': list(node.get('dispositions', []))}
         for child in node.get('children', []):
             walk(child, name)
 
@@ -55,11 +55,11 @@ def load(path=ONTOLOGY_FILE):
     if data['taxonomy']['_name'] != ROOT:
         raise OntologyError(f'the taxonomy must start at {ROOT!r}')
 
-    capabilities = {k: v for k, v in data['capabilities'].items() if not k.startswith('_')}
+    dispositions = {k: v for k, v in data['dispositions'].items() if not k.startswith('_')}
     properties = {k: v for k, v in data['properties'].items() if not k.startswith('_')}
     relations = {k: v for k, v in data['relations'].items() if not k.startswith('_')}
     actions = {k: v for k, v in data['actions'].items() if not k.startswith('_')}
-    onto = {'nodes': nodes, 'capabilities': capabilities, 'properties': properties,
+    onto = {'nodes': nodes, 'dispositions': dispositions, 'properties': properties,
             'relations': relations, 'actions': actions}
     _validate(onto)
     return onto
@@ -72,11 +72,11 @@ def _ancestors(nodes, name):
 
 
 def _validate(onto):
-    nodes, caps = onto['nodes'], onto['capabilities']
+    nodes, caps = onto['nodes'], onto['dispositions']
     for name, node in nodes.items():
-        for cap in node['capabilities']:
+        for cap in node['dispositions']:
             if cap not in caps:
-                raise OntologyError(f'{name!r}: unknown capability {cap!r}')
+                raise OntologyError(f'{name!r}: unknown disposition {cap!r}')
         if node['kind'] == 'class' and not any(nodes[c]['kind'] == 'type' for c in nodes
                      if name in _ancestors(nodes, c)):
             raise OntologyError(f'class {name!r} has no type below it')
@@ -101,8 +101,8 @@ def _validate(onto):
                 raise OntologyError(f'{action}: unknown class {body["class"]!r}')
             if check[0] == 'property' and body['name'] not in onto['properties']:
                 raise OntologyError(f'{action}: unknown property {body["name"]!r}')
-            if check[0] in ('capability', 'lacks_capability') and body['name'] not in caps:
-                raise OntologyError(f'{action}: unknown capability {body["name"]!r}')
+            if check[0] in ('disposition', 'lacks_disposition') and body['name'] not in caps:
+                raise OntologyError(f'{action}: unknown disposition {body["name"]!r}')
 
 
 def _is_a(nodes, t, x):
@@ -110,7 +110,7 @@ def _is_a(nodes, t, x):
 
 
 def _caps(nodes, t):
-    return {c for a in _ancestors(nodes, t) for c in nodes[a]['capabilities']}
+    return {c for a in _ancestors(nodes, t) for c in nodes[a]['dispositions']}
 
 
 # --- Questions about types ------------------------------------------------------------
@@ -137,19 +137,19 @@ def children(name):
 
 
 def is_graspable(t):
-    return has_capability(t, 'graspable')
+    return has_disposition(t, 'graspable')
 
 
-def capabilities(t):
+def dispositions(t):
     return _caps(load()['nodes'], t) if known(t) else set()
 
 
-def has_capability(t, name):
-    return name in capabilities(t)
+def has_disposition(t, name):
+    return name in dispositions(t)
 
 
-def types_with(capability):
-    return [t for t in concrete_types() if has_capability(t, capability)]
+def types_with(disposition):
+    return [t for t in concrete_types() if has_disposition(t, disposition)]
 
 
 def fits(closure_type, container_type):
@@ -183,12 +183,12 @@ def _holds(pre, args):
     if 'property' in pre:
         b = pre['property']
         return _value(args[b['arg']], b['name']) == b['equals']
-    if 'capability' in pre:
-        b = pre['capability']
-        return has_capability(_value(args[b['arg']], 'type'), b['name'])
-    if 'lacks_capability' in pre:
-        b = pre['lacks_capability']
-        return not has_capability(_value(args[b['arg']], 'type'), b['name'])
+    if 'disposition' in pre:
+        b = pre['disposition']
+        return has_disposition(_value(args[b['arg']], 'type'), b['name'])
+    if 'lacks_disposition' in pre:
+        b = pre['lacks_disposition']
+        return not has_disposition(_value(args[b['arg']], 'type'), b['name'])
     if 'fits' in pre:
         b = pre['fits']
         return fits(_value(args[b['closure']], 'type'), _value(args[b['container']], 'type'))
@@ -249,8 +249,8 @@ def perception_type_text():
     for top in children(ROOT):
         walk(top, 2)
     cls = _names(c for c in classes() if c != ROOT)
-    grasp = _names(n for n in children(ROOT) if 'graspable' in nodes[n]['capabilities'])
-    fixed = _names(n for n in children(ROOT) if 'graspable' not in capabilities(n))
+    grasp = _names(n for n in children(ROOT) if 'graspable' in nodes[n]['dispositions'])
+    fixed = _names(n for n in children(ROOT) if 'graspable' not in dispositions(n))
     fixed_pour = _names(t for t in types_with('pour_container') if not is_graspable(t))
     return '\n'.join([
         *bullet('type: what the object is. Types form a hierarchy: each type belongs to every '
@@ -276,8 +276,8 @@ def actions_text():
             out.append(f'    {arg}: {kind}')
         for pre in spec['preconditions']:
             out.append('    refused with: ' + pre['refusal'].replace('{', '').replace('}', ''))
-    caps = load()['capabilities']
-    out.append('Capabilities:')
+    caps = load()['dispositions']
+    out.append('Dispositions:')
     for cap, spec in caps.items():
         out.append(f'- {cap} ({", ".join(types_with(cap))}): {spec["description"]}')
     return '\n'.join(out)
