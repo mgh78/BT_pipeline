@@ -49,18 +49,19 @@ every file it produced.
 14. [What the judge sees on a later attempt](#what-the-judge-sees-on-a-later-attempt)
 15. [What the generator is told when a tree comes back](#what-the-generator-is-told-when-a-tree-comes-back)
 16. [What the syntax check checks](#what-the-syntax-check-checks)
-17. [Running a tree on a world](#running-a-tree-on-a-world): the mock world, [Unity](#running-a-tree-in-unity), [comparing the two](#compare_worldspy)
-18. [What a run leaves behind](#what-a-run-leaves-behind)
-19. [The graph](#the-graph)
-20. [The prompts](#the-prompts)
-21. [The scenes](#the-scenes)
-22. [The scene photo is not sent to the model](#the-scene-photo-is-not-sent-to-the-model)
-23. [Settings](#settings)
-24. [Logging](#logging)
-25. [Tests](#tests)
-26. [Requirements](#requirements)
-27. [Branches](#branches)
-28. [Known gaps](#known-gaps)
+17. [The ontology](#the-ontology)
+18. [Running a tree on a world](#running-a-tree-on-a-world): the mock world, [Unity](#running-a-tree-in-unity), [comparing the two](#compare_worldspy)
+19. [What a run leaves behind](#what-a-run-leaves-behind)
+20. [The graph](#the-graph)
+21. [The prompts](#the-prompts)
+22. [The scenes](#the-scenes)
+23. [The scene photo is not sent to the model](#the-scene-photo-is-not-sent-to-the-model)
+24. [Settings](#settings)
+25. [Logging](#logging)
+26. [Tests](#tests)
+27. [Requirements](#requirements)
+28. [Branches](#branches)
+29. [Known gaps](#known-gaps)
 
 ---
 
@@ -173,6 +174,7 @@ pipeline/
 │   ├── graph.py             TreeGraphStage: lays the tree out, the PNG, DOT and JSON
 │   ├── bt_nodes.py          the 8 leaf node classes, REGISTRY and registry(world)
 │   ├── world.py             the world interface: WorldObject, Outcome, World
+│   ├── ontology.py          loads and checks ontology/ontology.json; is_a, capabilities, the prompt text
 │   ├── world_rules.py       what both worlds share: building objects, finding, ordering, the rules
 │   ├── mock_world.py        MockWorld: a scene in Python, with the physical rules
 │   ├── unity_client.py      UnityClient: the TCP connection to Unity, one request at a time
@@ -191,8 +193,11 @@ pipeline/
 │   ├── static_creator/
 │   ├── static_creator_dynamic_judge/
 │   └── dynamic_creator/
+├── ontology/
+│   └── ontology.json        what each object is, what it can do, what each action needs
 ├── prompts/
-│   ├── shared/              the prompt parts more than one mode includes
+│   ├── shared/              the prompt parts more than one mode includes; object_types.txt
+│   │                        is generated from the ontology
 │   └── actions.txt          the older actions with object ids; not used
 ├── tests/                   the test suite
 │   └── world_trees/         one test tree per scene, for compare_worlds.py --suite
@@ -321,11 +326,11 @@ it needs by what the robot perceives, finds them while it runs, and the rest of 
 refers to them through the blackboard.
 
 **Perception properties** ([prompts/shared/perception.txt](prompts/shared/perception.txt), and the same
-lists in [config.py](config.py)):
+lists in [config.py](config.py); the types come from [the ontology](#the-ontology)):
 
 | Property | Values | Setting |
 |---|---|---|
-| `type` | cube, cuboid, package, test tube, test tube cap, test tube holder, foam test tube holder, measuring cylinder, bottle, cup, bowl, box, crate, palette, container, mortar | `PERCEPTION_TYPES` |
+| `type` | cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, container, bowl, mortar, palette, test tube holder, foam test tube holder; a find node may also ask for a class: block, liquid_vessel, closure, receptacle, carrier, tube_holder | `PERCEPTION_TYPES` (from the ontology) |
 | `color` | a lowercase colour name; glass is `transparent` | `PERCEPTION_COLOR_PROPERTIES` |
 | `liquid_color` | the liquid's colour, `""` when it holds none | `PERCEPTION_COLOR_PROPERTIES` |
 | `graspable` | `True` for objects the robot can pick up; `False` for boxes, crates, bowls, palettes, containers, mortars and holders | `PERCEPTION_BOOLEAN_PROPERTIES` |
@@ -648,6 +653,76 @@ Checks tab.
 There are **no physical rules here**. "A container holding liquid is closed before it is
 shaken" is the judge's to make (or, in the Dynamic creator mode, the creator's), so a
 `Shake` without a `Close` passes this stage.
+
+---
+
+## The ontology
+
+[ontology/ontology.json](ontology/ontology.json) says in one file what each object is, what
+it can do, and what each action needs. [modules/ontology.py](modules/ontology.py) loads it,
+checks it, and answers questions about it (standard library only; it never imports
+`config`, which reads from it).
+
+```
+object
+├── block           [graspable]   cube, cuboid
+├── package         [graspable]
+├── liquid_vessel   [graspable]   test tube [closable], measuring cylinder, bottle, cup
+├── closure         [graspable]   test tube cap
+├── receptacle                    box, crate, container, bowl, mortar
+└── carrier                       palette
+    └── tube_holder               test tube holder, foam test tube holder
+pour_container: measuring cylinder, bottle, cup, bowl, mortar
+```
+
+**The five sections:**
+
+| Section | What it holds |
+|---|---|
+| `taxonomy` | A tree from the root `object`. A node with `kind: "type"` is a concrete type that perception reports: the object's name in the scene file without the word `marked`. A node with `kind: "class"` only groups types; perception never reports it, but a find node may ask for it. |
+| `capabilities` | What an object can do: `graspable`, `pour_container` (can pour and be poured into), `closable`. A capability on a class holds for every type below it. A type without `graspable` is fixed. |
+| `properties` | The perception properties (`type`, `color`, `liquid_color`, `graspable`, `holds_liquid`, `closed`, `in_use`, `marked`), each marked static or dynamic, with what changes it. |
+| `relations` | `fits` (a static fact: a test tube cap closes a test tube), and the state relations the worlds keep: `on` and `closed_by`. |
+| `actions` | Place, Pour, Shake and Close: what each argument must be, the preconditions in the order and with the refusal sentences of `world_rules.RULES`, and the effects. |
+
+**Who reads it:**
+
+- [config.py](config.py): `PERCEPTION_TYPES` (the concrete types, in the ontology's order)
+  and `SUPPORT_OBJECTS` (every type without `graspable`).
+- [modules/world_rules.py](modules/world_rules.py): `POUR_CONTAINERS` (the types with
+  `pour_container`) and `CAPS_FIT` (the relation `fits`).
+- `world_rules.matches()`: an object matches `type=X` when `ontology.is_a(obj.type, X)`.
+- The syntax check ([modules/xml_tree.py](modules/xml_tree.py)): a `type` value must be a
+  type or a class, not the root `object`.
+- The prompt part [prompts/shared/object_types.txt](prompts/shared/object_types.txt): the
+  type hierarchy and the graspable line, generated by `python -m modules.ontology --write`
+  and included by `perception.txt`. `python -m modules.ontology` prints it without writing.
+
+**Asking for a class.** A find node or `HasProperty` may use a class as the type, and then
+finds every object whose type lies below it. `type="block"` finds every cube and cuboid;
+`type="receptacle"` finds boxes, crates, containers, bowls and mortars but not a palette;
+`type="tube_holder"` finds both kinds of holder, while `type="test tube holder"` still
+finds only that type. Both worlds use the same `world_rules.matches()`, so the mock world
+and Unity find the same objects.
+
+**Adding an object type:**
+
+1. Add it under its class in `ontology/ontology.json`, with a capability if it needs one
+   (for example `pour_container`, or `closable` and a `fits` fact).
+2. Run `python -m modules.ontology --write` to regenerate `object_types.txt`.
+3. Run `python -m pytest tests -q`.
+
+The type's name must equal the object's name in the scene files (without `marked`), and
+Unity must know the object.
+
+**Not in it yet:**
+
+- Areas of the table (the location layer).
+- The worlds still carry their own rule code (`world_rules.RULES`). `tests/test_ontology.py`
+  keeps it equal to the ontology's action rules: on every scene and 40 random states per
+  scene, both refuse exactly the same actions with the same sentences. The one allowed
+  difference: for a cap that closes a tube, `world_rules` names the tube and the ontology
+  says "a container".
 
 ---
 
@@ -1223,7 +1298,9 @@ modes/
 prompts/
 ├── shared/
 │   ├── robot_and_workspace.txt     the robot and the axes
-│   ├── perception.txt              what the robot perceives
+│   ├── perception.txt              what the robot perceives; includes object_types.txt
+│   ├── object_types.txt            the types, the classes and the graspable line,
+│   │                               generated from ontology/ontology.json
 │   ├── generic_actions.txt         the four actions with {key} references
 │   └── physical_facts.txt          the facts a tree must respect (the judge and the
 │                                   Dynamic creator)
@@ -1309,13 +1386,14 @@ efforts per run.
 | `API_KEY_FILE` | `contextual-asr/…/API_KEY.txt` | the key, when `OPENAI_API_KEY` is not set |
 | `RUNS_DIR`, `LOG_DIR` | `data/runs`, `data/logs` | where runs (in `<mode id>/<run id>/`) and logs are written |
 | `SCENES` | the nine scenes | the scene menu |
-| `SUPPORT_OBJECTS` | box, crate, bowl, palette, container, mortar, test tube holder, foam test tube holder | objects that hold or support others: never graspable |
+| `SUPPORT_OBJECTS` | box, crate, bowl, palette, container, mortar, test tube holder, foam test tube holder | objects that hold or support others: never graspable. Read from the ontology: every type without `graspable` |
 | `BT_GENERATION_MODEL`, `JUDGE_MODEL` | `gpt-4o` | the two models |
 | `BT_GENERATION_TEMPERATURE`, `JUDGE_TEMPERATURE` | 0 | dropped automatically for a model that refuses it |
 | `BT_GENERATION_SEND_SCENE_IMAGE`, `JUDGE_SEND_SCENE_IMAGE` | `False` | send the photo with the request |
 | `JUDGE_USE_STRUCTURED_OUTPUT` | `True` | ask the judge for the JSON schema |
 | `GRAMMAR_DECORATORS` | ForEach, Inverter, Retry, Repeat, Timeout, FailureIsSuccess | the decorators the prompt allows and the check accepts |
-| `PERCEPTION_TYPES`, `PERCEPTION_COLOR_PROPERTIES`, `PERCEPTION_BOOLEAN_PROPERTIES` | see [the perception properties](#generic-trees-find-and-check-nodes) | must match `prompts/shared/perception.txt` |
+| `PERCEPTION_TYPES` | the concrete types of the ontology, in its order | read from `ontology/ontology.json` |
+| `PERCEPTION_COLOR_PROPERTIES`, `PERCEPTION_BOOLEAN_PROPERTIES` | see [the perception properties](#generic-trees-find-and-check-nodes) | must match `prompts/shared/perception.txt` |
 | `FIND_POSITIONS` | leftmost, rightmost, nearest, farthest | the `position` values |
 | `HAS_COUNT_COMPARISONS` | exactly, at least, at most | the `comparison` values |
 | `AVAILABLE_MODELS` | gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini, gpt-5, gpt-6-luna | the model menus |
@@ -1365,7 +1443,7 @@ python -m pytest tests -q
 
 No test calls a model: the loop is driven with scripted replies. No test needs Unity:
 the Unity world is tested against a fake Unity server in the tests, which answers the
-protocol the same way. 392 tests:
+protocol the same way. 432 tests:
 
 | File | Tests | What it covers |
 |---|---|---|
@@ -1374,6 +1452,8 @@ protocol the same way. 392 tests:
 | [tests/test_run_context.py](tests/test_run_context.py) | 6 | runs in their mode folder, old flat runs listed with their mode, finding a run by id or folder, `run_tree.py --run` on a mode folder |
 | [tests/test_xml_tree.py](tests/test_xml_tree.py) | 59 | reading, checking and building XML trees: every check group, line numbers, the grammar, generic trees, `in_use` accepted and unknown properties refused |
 | [tests/test_graph.py](tests/test_graph.py) | 23 | node kinds, the layout, the legend and its notation lines, braces on read keys, the PNG, DOT and JSON |
+| [tests/test_ontology.py](tests/test_ontology.py) | 28 | the ontology loads and refuses a broken file; every scene object's type is in it with the right graspable; its action rules refuse exactly what `world_rules` refuses, on every scene and 40 random states each; `object_types.txt` is up to date |
+| [tests/test_ontology_trees.py](tests/test_ontology_trees.py) | 12 | find nodes and `HasProperty` with a class on the real scenes, the syntax check for classes, a whole tree that puts every block into a box |
 | [tests/test_prompt_files.py](tests/test_prompt_files.py) | 14 | includes, that the two Static creator prompts are identical, and that the prompts and `config.py` agree |
 | [tests/test_llm_responses.py](tests/test_llm_responses.py) | 7 | the Responses API path: efforts, no temperature |
 | [tests/test_world.py](tests/test_world.py) | 5 | the world interface, `in_use` and `apply_in_use()` |
@@ -1423,7 +1503,8 @@ Each step of the work is on its own branch, each one built on the one before:
 | `executor` | the nodes act on a world, the executor, `run_tree.py` |
 | `execution-tab` | the Execution tab, the legend's notation, braces on read keys, `action_happened`, done/refused |
 | `three-modes` | enrichment removed; the three modes, each with its prompt folder, README and run folder |
-| `simulation` | the Unity world, the shared world rules, the World and Mode selectors, `compare_worlds.py` |
+| `simulation` | the Unity world, the shared world rules, the World and Mode selectors, `compare_worlds.py`, `in_use` |
+| `Ontology` | `ontology/ontology.json`: the types, their classes, capabilities and action rules; find nodes may ask for a class |
 
 ---
 
