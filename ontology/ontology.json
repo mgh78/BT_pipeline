@@ -1,5 +1,5 @@
 {
-  "_about": "Ontology of the behavior-tree pipeline. One file, read by the prompts, the syntax check, the mock world, the Unity world and the rule checker. Sections: taxonomy (what each object is), dispositions (what it can do), properties (what perception reports about one object), relations (links between objects or types), actions (what each action needs and changes). It follows the simulation branch: modules/world_rules.py, modules/world.py, config.py and prompts/shared/. The location layer (areas of the table) is not part of it yet.",
+  "_about": "Ontology of the behavior-tree pipeline. Sections: taxonomy (what each object is), dispositions (what it can do), properties (what perception reports about one object, and which objects each property applies to), relations (links between objects or types), actions (what each action needs and changes). Read by config (the type lists), modules/world_rules.py (its tables and type matching), the syntax check and the prompt part prompts/shared/object_types.txt. The worlds still have their own rule code; tests/test_ontology.py keeps it equal to the action rules here. The location layer (areas of the table) is not part of it yet.",
   "version": 3,
 
   "taxonomy": {
@@ -21,14 +21,14 @@
       {
         "_name": "package",
         "kind": "type",
-        "description": "a closed parcel that is moved as a whole; some carry a marker",
+        "description": "a parcel that is moved as a whole; some carry a marker",
         "dispositions": ["graspable"],
         "children": []
       },
       {
         "_name": "liquid_vessel",
         "kind": "class",
-        "description": "containers that can hold liquid",
+        "description": "containers the robot can pick up that hold liquid",
         "dispositions": ["graspable"],
         "children": [
           {"_name": "test tube", "kind": "type", "dispositions": ["closable"], "children": []},

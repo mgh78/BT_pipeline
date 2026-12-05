@@ -3,9 +3,9 @@
   below it.
     block (solid pieces with no opening): cube (a block with equal sides), cuboid (any
         other rectangular block)
-    package (a closed parcel that is moved as a whole; some carry a marker)
-    liquid_vessel (containers that can hold liquid): test tube, measuring cylinder,
-        bottle, cup
+    package (a parcel that is moved as a whole; some carry a marker)
+    liquid_vessel (containers the robot can pick up that hold liquid): test tube,
+        measuring cylinder, bottle, cup
     closure (caps and lids that close a container): test tube cap
     receptacle (open containers that stay in place; things are put into them): box,
         crate, container, bowl, mortar
