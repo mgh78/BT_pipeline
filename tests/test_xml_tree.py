@@ -274,7 +274,7 @@ def test_names_are_letters_and_digits(name):
 # --- Objects -----------------------------------------------------------------------
 
 @pytest.mark.parametrize('arguments, message', [
-    ('type="bolt"', 'not a type the robot perceives'),
+    ('type="bolt"', 'not a type or class the robot knows'),
     ('color="Blue"', 'lowercase colour name'),
     ('graspable="yes"', 'must be True or False'),
     ('type="box" position="middle"', 'position='),

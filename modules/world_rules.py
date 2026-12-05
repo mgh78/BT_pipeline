@@ -127,13 +127,17 @@ def colour_matches(wanted, actual):
 
 
 def matches(obj, properties):
-    """Colours match loosely (see colour_matches); everything else must be equal."""
+    """Colours match loosely (see colour_matches); a type matches its own name and every
+    class above it in the ontology (ontology.is_a); everything else must be equal."""
     for name, value in properties.items():
         actual = getattr(obj, name, _MISSING)
         if actual is _MISSING:
             return False
         if name in config.PERCEPTION_COLOR_PROPERTIES:
             if not colour_matches(value, actual):
+                return False
+        elif name == 'type':
+            if not ontology.is_a(actual, value):
                 return False
         elif actual != value:
             return False

@@ -36,6 +36,7 @@ from pathlib import Path
 
 import config
 from core.pipeline import Check
+from modules import ontology
 
 MAIN_TREE_ID = 'MainTree'
 
@@ -521,9 +522,12 @@ def _check_properties(elements):
 def _property_problem(where, prop, value, attribute=None):
     shown = f'{where}: {attribute or prop}="{value}"'
     if prop == 'type':
-        if value not in config.PERCEPTION_TYPES:
-            return [f'{shown} is not a type the robot perceives '
-                    f'({", ".join(config.PERCEPTION_TYPES)})']
+        # A concrete type, or a class of the ontology that groups types; not the root.
+        classes = [c for c in ontology.classes() if c != ontology.ROOT]
+        if value not in config.PERCEPTION_TYPES and value not in classes:
+            return [f'{shown} is not a type or class the robot knows '
+                    f'(types: {", ".join(config.PERCEPTION_TYPES)}; '
+                    f'classes: {", ".join(classes)})']
     elif prop in config.PERCEPTION_COLOR_PROPERTIES:
         if value != value.lower() or '{' in value:
             return [f'{shown} must be a lowercase colour name']
