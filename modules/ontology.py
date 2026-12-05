@@ -8,6 +8,8 @@ needs goes through this module:
     concrete_types()            every type perception may report
     is_graspable(t)             the disposition graspable; without it a type is fixed
     has_disposition(t, name)    graspable, pour_container, closable (inherited down)
+    applies(property, t)        does the property apply to type t? (applies_to)
+    types_where(property)       the types a property applies to
     fits(closure_t, container_t)
     refusal(action, **args)     the first precondition the action breaks, or None
     perception_type_text()      prompts/shared/object_types.txt (python -m modules.ontology --write)
@@ -80,6 +82,20 @@ def _validate(onto):
         if node['kind'] == 'class' and not any(nodes[c]['kind'] == 'type' for c in nodes
                      if name in _ancestors(nodes, c)):
             raise OntologyError(f'class {name!r} has no type below it')
+    types = [n for n, v in nodes.items() if v['kind'] == 'type']
+    for prop, spec in onto['properties'].items():
+        if 'applies_to' not in spec:
+            raise OntologyError(f'property {prop!r} has no applies_to')
+        for entry in spec['applies_to']:
+            if entry in nodes and entry in caps:
+                raise OntologyError(f'{prop!r}: applies_to {entry!r} is both a taxonomy node '
+                                    f'and a disposition')
+            if entry not in nodes and entry not in caps:
+                raise OntologyError(f'{prop!r}: applies_to {entry!r} is neither a taxonomy '
+                                    f'node nor a disposition')
+        if 'default' not in spec and not all(_applies(nodes, spec, t) for t in types):
+            raise OntologyError(f'property {prop!r} does not apply to every type and has '
+                                f'no default')
     for fact in onto['relations']['fits']['facts']:
         c, t = fact['closure'], fact['container']
         if nodes.get(c, {}).get('kind') != 'type' or not _is_a(nodes, c, 'closure'):
@@ -111,6 +127,10 @@ def _is_a(nodes, t, x):
 
 def _caps(nodes, t):
     return {c for a in _ancestors(nodes, t) for c in nodes[a]['dispositions']}
+
+
+def _applies(nodes, spec, t):
+    return any(_is_a(nodes, t, e) or e in _caps(nodes, t) for e in spec['applies_to'])
 
 
 # --- Questions about types ------------------------------------------------------------
@@ -150,6 +170,18 @@ def has_disposition(t, name):
 
 def types_with(disposition):
     return [t for t in concrete_types() if has_disposition(t, disposition)]
+
+
+def applies(prop, t):
+    """True when property prop applies to type t: t is_a one of its applies_to nodes or
+    has one of its applies_to dispositions. Elsewhere it always has its default."""
+    onto = load()
+    return known(t) and _applies(onto['nodes'], onto['properties'][prop], t)
+
+
+def types_where(prop):
+    """The concrete types property prop applies to, in taxonomy order."""
+    return [t for t in concrete_types() if applies(prop, t)]
 
 
 def fits(closure_type, container_type):
@@ -219,7 +251,8 @@ def _names(items):
 
 
 def perception_type_text():
-    """The type and graspable lines of the perception prompt, generated from the taxonomy.
+    """The type and graspable lines of the perception prompt, generated from the taxonomy,
+    and which objects the other properties apply to.
 
     This is the text of prompts/shared/object_types.txt, which perception.txt includes.
     """
@@ -252,6 +285,18 @@ def perception_type_text():
     grasp = _names(n for n in children(ROOT) if 'graspable' in nodes[n]['dispositions'])
     fixed = _names(n for n in children(ROOT) if 'graspable' not in dispositions(n))
     fixed_pour = _names(t for t in types_with('pour_container') if not is_graspable(t))
+
+    groups = {}                              # the covered types -> the properties
+    for prop in load()['properties']:
+        covered = tuple(types_where(prop))
+        if covered != tuple(concrete_types()):
+            groups.setdefault(covered, []).append(prop)
+    some, order = [], concrete_types()
+    for covered, props in sorted(groups.items(), key=lambda g: order.index(g[0][0])):
+        defaults = ', '.join(_shown_value(load()['properties'][p]['default']) for p in props)
+        some.extend(textwrap.wrap(f'{", ".join(props)}: only {_names(covered)} '
+                                  f'(default {defaults})', WIDTH,
+                                  initial_indent='    ', subsequent_indent='        '))
     return '\n'.join([
         *bullet('type: what the object is. Types form a hierarchy: each type belongs to every '
                 'class above it, and a find node with a type finds objects of that type and '
@@ -263,7 +308,15 @@ def perception_type_text():
         *bullet(f'graspable: True for objects the robot can pick up: every {grasp}. False '
                 f'for every {fixed}: these are fixed in place and are places to put things. '
                 f'Of them, only {fixed_pour} can also be poured into.'),
+        *bullet('Some properties only apply to some objects. For every other object they '
+                'are always their default:'),
+        *some,
     ])
+
+
+def _shown_value(value):
+    """A default as the prompt writes values: True/False, and "" for an empty text."""
+    return str(value) if isinstance(value, bool) else json.dumps(value)
 
 
 def actions_text():

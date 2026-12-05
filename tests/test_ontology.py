@@ -21,6 +21,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import config  # noqa: E402
 from modules import ontology, world_rules  # noqa: E402
+from modules.executor import execute  # noqa: E402
+from modules.mock_world import MockWorld  # noqa: E402
 from modules.scene import load_scene  # noqa: E402
 from modules.world import WorldObject, apply_in_use  # noqa: E402
 
@@ -49,6 +51,15 @@ def test_container_is_not_a_name_of_the_ontology():
     assert not ontology.known('container')
     assert 'container' not in config.PERCEPTION_TYPES
     assert 'container' not in config.SUPPORT_OBJECTS
+
+
+def test_which_properties_apply_to_which_types():
+    assert ontology.applies('closed', 'test tube')
+    assert not ontology.applies('closed', 'package')
+    assert ontology.applies('holds_liquid', 'bowl')
+    assert not ontology.applies('holds_liquid', 'box')
+    assert ontology.types_where('marked') == ['package']
+    assert ontology.types_where('color') == ontology.concrete_types()
 
 
 def test_dispositions_are_the_facts_of_the_unity_simulation():
@@ -89,6 +100,18 @@ def _block(data):
      lambda d: d['actions']['Shake']['preconditions'].append(
          {'property': {'arg': 'obj', 'name': 'hot', 'equals': False}, 'refusal': 'x'}),
      'unknown property'),
+    ('a property without applies_to',
+     lambda d: d['properties']['marked'].pop('applies_to'),
+     'has no applies_to'),
+    ('an applies_to that is no node and no disposition',
+     lambda d: d['properties']['marked'].update(applies_to=['spoon']),
+     'neither a taxonomy node nor a disposition'),
+    ('a name that is both a node and a disposition',
+     lambda d: d['dispositions'].update(package={'description': 'x'}),
+     'both a taxonomy node and a disposition'),
+    ('a property that does not apply to everything and has no default',
+     lambda d: d['properties']['closed'].pop('default'),
+     'does not apply to every type and has no default'),
 ])
 def test_a_broken_ontology_is_refused(tmp_path, name, change, message):
     with pytest.raises(ontology.OntologyError, match=message):
@@ -106,6 +129,29 @@ def test_every_scene_object_is_in_the_ontology(scene_number):
     for obj in _scene_objects(scene_number):
         assert obj.type in ontology.concrete_types(), obj.id
         assert ontology.is_graspable(obj.type) == obj.graspable, obj.id
+
+
+def _off_defaults(objects):
+    """Each property that does not apply to an object's type but is not its default."""
+    get = lambda o, k: o[k] if isinstance(o, dict) else getattr(o, k)  # noqa: E731
+    return [(get(o, 'id'), prop, get(o, prop))
+            for o in objects for prop, spec in ontology.load()['properties'].items()
+            if not ontology.applies(prop, get(o, 'type')) and get(o, prop) != spec['default']]
+
+
+@pytest.mark.parametrize('scene_number', config.SCENES)
+def test_a_property_that_does_not_apply_has_its_default_in_every_scene(scene_number):
+    assert _off_defaults(MockWorld.from_scene(load_scene(scene_number)).objects) == []
+
+
+WORLD_TREES = sorted((Path(__file__).parent / 'world_trees').glob('*.xml'))
+
+
+@pytest.mark.parametrize('path', WORLD_TREES, ids=lambda p: p.stem)
+def test_a_property_that_does_not_apply_has_its_default_after_the_world_trees(path):
+    result = execute(path.read_text(), MockWorld.from_scene(load_scene(path.stem)))
+    assert result['status'] == 'SUCCESS'
+    assert _off_defaults(result['final_table']['objects']) == []
 
 
 # --- 3. The action rules agree with world_rules ----------------------------------------
@@ -194,3 +240,13 @@ def test_the_object_types_prompt_is_generated_from_the_ontology():
     """Run `python -m modules.ontology --write` after changing ontology/ontology.json."""
     written = ontology.OBJECT_TYPES_PROMPT.read_text(encoding='utf-8')
     assert written == ontology.perception_type_text() + '\n'
+
+
+def test_the_prompt_part_says_which_objects_a_property_applies_to():
+    text = ontology.perception_type_text()
+    assert '- Some properties only apply to some objects.' in text
+    assert '    marked: only package (default False)' in text
+    assert '    closed: only test tube (default False)' in text
+    assert '    in_use: only test tube cap (default False)' in text
+    assert 'liquid_color, holds_liquid: only test tube, measuring cylinder, bottle, cup, bowl\n' \
+           '        and mortar (default "", False)' in text

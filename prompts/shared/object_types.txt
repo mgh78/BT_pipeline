@@ -20,3 +20,10 @@
 - graspable: True for objects the robot can pick up: every block, package, liquid_vessel
   and closure. False for every receptacle and carrier: these are fixed in place and are
   places to put things. Of them, only bowl and mortar can also be poured into.
+- Some properties only apply to some objects. For every other object they are always
+  their default:
+    marked: only package (default False)
+    liquid_color, holds_liquid: only test tube, measuring cylinder, bottle, cup, bowl
+        and mortar (default "", False)
+    closed: only test tube (default False)
+    in_use: only test tube cap (default False)

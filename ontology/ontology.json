@@ -94,19 +94,23 @@
   },
 
   "properties": {
-    "_about": "What perception reports about each object. Trees may use these names in find nodes and HasProperty. static: never changes while a tree runs. dynamic: an action can change it.",
+    "_about": "What perception reports about each object. Trees may use these names in find nodes and HasProperty. static: never changes while a tree runs. dynamic: an action can change it. applies_to: the taxonomy nodes and dispositions whose objects the property applies to; a type is covered when it is_a one of the nodes or has one of the dispositions. default: the value the property always has on an object it does not apply to.",
     "type": {
+      "applies_to": ["object"],
       "values": "a concrete type of the taxonomy",
       "change": "static",
       "description": "what the object is; a find node with a class finds every type below it"
     },
     "color": {
+      "applies_to": ["object"],
       "values": "a lowercase colour name, e.g. red, blue, green, dark green, yellow, white, grey, brown, transparent",
       "change": "static",
       "matching": "loose: 'green' also matches 'dark green' (world_rules.colour_matches)",
       "description": "the object's colour; glass objects are transparent"
     },
     "liquid_color": {
+      "applies_to": ["liquid_vessel", "pour_container"],
+      "default": "",
       "values": "a lowercase colour name, 'mixed' once two different liquids reached it, or '' when it holds none; in the scenes: black, dark green, red, transparent red",
       "change": "dynamic",
       "changed_by": ["Pour"],
@@ -114,24 +118,31 @@
       "description": "the colour of the liquid in the object"
     },
     "graspable": {
+      "applies_to": ["object"],
       "values": "True or False",
       "change": "static",
       "derived_from": "disposition graspable: True when the object's type has it, False otherwise",
       "description": "whether the robot can pick the object up"
     },
     "holds_liquid": {
+      "applies_to": ["liquid_vessel", "pour_container"],
+      "default": false,
       "values": "True or False",
       "change": "dynamic",
       "changed_by": ["Pour"],
       "description": "whether the object contains liquid"
     },
     "closed": {
+      "applies_to": ["closable"],
+      "default": false,
       "values": "True or False",
       "change": "dynamic",
       "changed_by": ["Close"],
       "description": "whether the object is closed with a cap or lid"
     },
     "in_use": {
+      "applies_to": ["closure"],
+      "default": false,
       "values": "True or False",
       "change": "dynamic",
       "changed_by": ["Close"],
@@ -139,6 +150,8 @@
       "description": "whether a cap or lid already closes a container"
     },
     "marked": {
+      "applies_to": ["package"],
+      "default": false,
       "values": "True or False",
       "change": "static",
       "derived_from": "the word 'marked' in the object's name in the scene file",
