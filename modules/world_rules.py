@@ -8,6 +8,7 @@ prompts/shared/physical_facts.txt, and where Unity is stricter, the Unity simula
 """
 
 import config
+from modules import ontology
 from modules.world import Outcome, WorldObject
 
 _MISSING = object()   # a property no object has never matches
@@ -15,11 +16,15 @@ _MISSING = object()   # a property no object has never matches
 # --- Rule tables ----------------------------------------------------------------
 
 # Containers that can pour and can be poured into. Test tubes can do neither in the
-# Unity simulation.
-POUR_CONTAINERS = ('measuring cylinder', 'bowl', 'bottle', 'cup', 'mortar')
+# Unity simulation. From ontology/ontology.json: the types with the capability
+# pour_container.
+POUR_CONTAINERS = tuple(ontology.types_with('pour_container'))
 
-# Which cap or lid type closes which object types.
-CAPS_FIT = {'test tube cap': ('test tube',)}
+# Which cap or lid type closes which object types. From ontology/ontology.json: the
+# relation fits.
+CAPS_FIT = {}                         # closure type -> the container types it closes
+for fact in ontology.load()['relations']['fits']['facts']:
+    CAPS_FIT[fact['closure']] = CAPS_FIT.get(fact['closure'], ()) + (fact['container'],)
 
 # How each position orders the objects. The second key makes a tie always the same.
 ORDERS = {

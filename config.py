@@ -6,6 +6,8 @@ started from any working directory.
 
 from pathlib import Path
 
+from modules import ontology as _ontology
+
 # --- Locations ---------------------------------------------------------------
 
 PIPELINE_ROOT = Path(__file__).resolve().parent
@@ -39,11 +41,10 @@ SCENES = ['scene1', 'scene2_1', 'scene2_2', 'scene3', 'scene4',
           'scene5', 'scene6', 'scene7', 'scene8']
 
 # Normalized object names that hold or support other objects. These are never
-# graspable and are only ever valid as a Place location or a Pour target.
-SUPPORT_OBJECTS = {
-    'box', 'crate', 'bowl', 'palette', 'container', 'mortar',
-    'test tube holder', 'foam test tube holder',
-}
+# graspable and are only ever valid as a Place location or a Pour target. They come from
+# ontology/ontology.json: every type without the capability graspable.
+SUPPORT_OBJECTS = frozenset(t for t in _ontology.concrete_types()
+                            if not _ontology.is_graspable(t))
 
 # --- Language models ---------------------------------------------------------
 
@@ -85,12 +86,10 @@ GRAMMAR_DECORATORS = ('ForEach', 'Inverter', 'Retry', 'Repeat', 'Timeout',
                       'FailureIsSuccess')
 
 # What the robot perceives (prompts/perception.txt): the properties a find node describes
-# an object with. The type is a closed list; colours are lowercase names; the rest are
-# True/False. When perception.txt changes, change these too.
-PERCEPTION_TYPES = ('cube', 'cuboid', 'package', 'test tube', 'test tube cap',
-                    'test tube holder', 'foam test tube holder', 'measuring cylinder',
-                    'bottle', 'cup', 'bowl', 'box', 'crate', 'palette', 'container',
-                    'mortar')
+# an object with. The types are the concrete types of ontology/ontology.json, in its order;
+# colours are lowercase names; the rest are True/False. When perception.txt changes,
+# change the property lists too.
+PERCEPTION_TYPES = tuple(_ontology.concrete_types())
 PERCEPTION_COLOR_PROPERTIES = ('color', 'liquid_color')
 PERCEPTION_BOOLEAN_PROPERTIES = ('graspable', 'holds_liquid', 'closed', 'in_use', 'marked')
 # Where FindOne and FindAll start counting.
