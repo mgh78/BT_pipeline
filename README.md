@@ -686,7 +686,7 @@ pour_container: measuring cylinder, bottle, cup, bowl, mortar
 | `dispositions` | What an object can do: `graspable`, `pour_container` (can pour and be poured into), `closable`. A disposition on a class holds for every type below it. A type without `graspable` is fixed. |
 | `properties` | The perception properties (`type`, `color`, `liquid_color`, `graspable`, `holds_liquid`, `closed`, `in_use`, `marked`, `pour_container`, `closable`), each marked static or dynamic, with what changes it. A property with a `disposition` field is derived from that disposition of the object's type: nothing is perceived or stored. `applies_to` names the taxonomy nodes and dispositions a property applies to: `closed` only to `closable` types (test tube), `in_use` only to `closure`, `marked` only to `package`, `holds_liquid` and `liquid_color` only to `liquid_vessel` and `pour_container`. `default` is the value it always has on every other object (`False`, or `""` for `liquid_color`). |
 | `relations` | `fits` (a static fact: a test tube cap closes a test tube), and the state relations the worlds keep: `on` and `closed_by`. |
-| `actions` | Place, Pour, Shake and Close: what each argument must be, the preconditions in the order and with the refusal sentences of `world_rules.RULES`, and the effects. Each action has a `prompt` sentence for `generic_actions.txt`, `_intro` is that file's opening, and four rules carry a `fact` sentence for `physical_facts.txt`. |
+| `actions` | Place, Pour, Shake and Close: what each argument must be, the preconditions in the order and with the refusal sentences of `world_rules.RULES`, and the effects. Each action has a `prompt` sentence for `generic_actions.txt`, `_intro` is that file's opening, and three rules carry a `fact` sentence for `physical_facts.txt`. A rule may carry a `note` instead of a `fact`: Pour's "target is not closed" keeps its check and refusal (world_rules has the same rule) but never fails with the current types, because no closable type is a `pour_container`; it gets a fact again when one exists. |
 
 **Who reads it:**
 
@@ -706,8 +706,10 @@ pour_container: measuring cylinder, bottle, cup, bowl, mortar
   change `ontology.json` and write them again; `tests/test_ontology.py` fails while one is
   out of date.
   - [prompts/shared/object_types.txt](prompts/shared/object_types.txt): the type
-    hierarchy, the graspable, pour_container and closable lines, and which objects each
-    property applies to; included by `perception.txt`.
+    hierarchy, the graspable, pour_container and closable lines, the sentence that tells
+    the creator to search by disposition (from `dispositions._use`), and which objects
+    each property applies to; included by `perception.txt`, so every mode and the judge
+    get it.
   - [prompts/shared/generic_actions.txt](prompts/shared/generic_actions.txt): the actions'
     `_intro` and `prompt` sentences; every mode includes it.
   - [prompts/shared/physical_facts.txt](prompts/shared/physical_facts.txt): the `fact`
@@ -719,7 +721,10 @@ placeholder: `[[any: X]]` becomes the concrete types that match `X`, in taxonomy
 joined with "or", and `[[all: X]]` the same joined with "and". `X` is terms joined with
 `and` and `or`; a term is a taxonomy node or a disposition, optionally after `not`, so
 `[[any: graspable and pour_container]]` becomes "measuring cylinder, bottle or cup". The
-loader refuses a placeholder with an unknown name or one that matches no type.
+loader refuses a placeholder with an unknown name or one that matches no type. There are
+no brackets, so the loader also refuses names that would make a placeholder ambiguous: a
+taxonomy node or disposition whose name holds the word "and" or "or" or starts with "not",
+and a name that is both a taxonomy node and a disposition.
 
 **Asking for a class.** A find node or `HasProperty` may use a class as the type, and then
 finds every object whose type lies below it. `type="block"` finds every cube and cuboid;
@@ -733,6 +738,13 @@ and Unity find the same objects.
 the ontology answers from the object's type. "Every vessel that holds liquid and can pour"
 is one find node:
 `<FindAll … type="liquid_vessel" holds_liquid="True" pour_container="True"/>`.
+The generated perception part tells the creators to do this: after the disposition lines
+comes the sentence in `dispositions._use` ("When the command or an action needs objects
+that can do something, ask for it in the find node with one of these properties, not with
+one find node per type"), with `{names}` filled in. Its example is on purpose the pour
+*target* (`type="receptacle" pour_container="True"`), not the pour source. The loader
+checks it: it must say `{names}`, every `type="…"` in it must be a taxonomy node, and every
+`…="True"` a disposition property.
 
 **Adding an object type:**
 
@@ -973,10 +985,14 @@ the syntax check's builds register nothing. Every node leaves a `feedback_messag
 sentence about what it did (`placed white_package_1 in blue_box`, `found only 0 object(s)
 with type='cup'`), which the trace shows.
 
-`ForEach` is py_trees' own decorator (`py_trees/decorators.py` in the installed library):
-when it starts it reads the list at `source_key`; it writes one item to `target_key`, runs
-its child, and moves to the next item on the next tick (returning RUNNING); it succeeds
-after the last item and fails as soon as its child fails.
+`ForEach` is our own decorator (`bt_nodes.ForEach`, in `REGISTRY`, so the parser takes it
+before py_trees' built-in one): when it starts it reads the list at `source_key`; it
+writes one item to `target_key`, runs its child, and moves to the next item on the next
+tick (returning RUNNING); it succeeds after the last item and fails as soon as its child
+fails. For an **empty list** it succeeds at once and never ticks its child. py_trees' own
+`ForEach` ticks its child once even then, because every py_trees decorator ticks its child
+before its own `update()`: a loop over nothing stopped with `NoDataAvailable`, or did its
+action once.
 
 ### The executor
 
@@ -1362,10 +1378,9 @@ explains how to read the tree outline: how find nodes order objects, `FindOne`'s
 
 **The physical facts** ([prompts/shared/physical_facts.txt](prompts/shared/physical_facts.txt),
 generated from the `fact` sentences of the ontology): every fixed type holds or supports
-other objects and cannot be grasped or moved; nothing can be poured into a closed
-container, so a container is filled before it is closed; a container that holds liquid
-spills when shaken while open, so it must be closed first; one cap closes one container. The
-mock world applies the same facts: the first as the `spill` fault, the others as refusals.
+other objects and cannot be grasped or moved; a container that holds liquid spills when
+shaken while open, so it must be closed first; one cap closes one container. The mock world
+applies the same facts: the spill as the `spill` fault, the others as refusals.
 
 ---
 
@@ -1478,7 +1493,7 @@ python -m pytest tests -q
 
 No test calls a model: the loop is driven with scripted replies. No test needs Unity:
 the Unity world is tested against a fake Unity server in the tests, which answers the
-protocol the same way. 480 tests:
+protocol the same way. 502 tests:
 
 | File | Tests | What it covers |
 |---|---|---|
@@ -1487,7 +1502,7 @@ protocol the same way. 480 tests:
 | [tests/test_run_context.py](tests/test_run_context.py) | 6 | runs in their mode folder, old flat runs listed with their mode, finding a run by id or folder, `run_tree.py --run` on a mode folder |
 | [tests/test_xml_tree.py](tests/test_xml_tree.py) | 59 | reading, checking and building XML trees: every check group, line numbers, the grammar, generic trees, `in_use` accepted and unknown properties refused |
 | [tests/test_graph.py](tests/test_graph.py) | 23 | node kinds, the layout, the legend and its notation lines, braces on read keys, the PNG, DOT and JSON |
-| [tests/test_ontology.py](tests/test_ontology.py) | 65 | the ontology loads and refuses a broken file; every scene object's type is in it with the right graspable; a property that does not apply to an object has its default, in every scene and after every world tree; its action rules refuse exactly what `world_rules` refuses, on every scene and 40 random states each; the placeholders; the three generated prompt parts are up to date |
+| [tests/test_ontology.py](tests/test_ontology.py) | 78 | the ontology loads and refuses a broken file; every scene object's type is in it with the right graspable; a property that does not apply to an object has its default, in every scene and after every world tree; its action rules refuse exactly what `world_rules` refuses, on every scene and 40 random states each; the placeholders and the names they forbid; the disposition sentence and its example; the three generated prompt parts are up to date |
 | [tests/test_ontology_trees.py](tests/test_ontology_trees.py) | 21 | find nodes and `HasProperty` with a class or a disposition (`pour_container`, `closable`) on the real scenes, the syntax check for both, a tree that puts every block into a box, a tree that pours every vessel that can pour into the bowl |
 | [tests/test_prompt_files.py](tests/test_prompt_files.py) | 15 | includes, that the two Static creator prompts are identical, that the prompts and `config.py` agree, and that the judge and the Dynamic creator share the rule for types not on the table |
 | [tests/test_llm_responses.py](tests/test_llm_responses.py) | 7 | the Responses API path: efforts, no temperature |
@@ -1499,6 +1514,7 @@ protocol the same way. 480 tests:
 | [tests/test_nodes_run.py](tests/test_nodes_run.py) | 38 | every node acting on a world, the registry trap, the spill setting |
 | [tests/test_executor.py](tests/test_executor.py) | 29 | whole runs on the real scenes, the trace, stopping, invalid trees, the text output |
 | [tests/test_execution_view.py](tests/test_execution_view.py) | 13 | the Execution tab's text, and the world it ran on |
+| [tests/test_foreach.py](tests/test_foreach.py) | 9 | our `ForEach`: once per item, nothing for an empty list, a failing child ends the loop, nested loops, every built tree uses it, the three-FindAll pour tree on scene2_2 |
 
 ---
 
@@ -1545,10 +1561,6 @@ Each step of the work is on its own branch, each one built on the one before:
 
 ## Known gaps
 
-- **`ForEach` over an empty list runs its child once.** py_trees ticks the child before it
-  checks whether any item is left. If the child reads the loop's target, the run stops with
-  `ERROR` (`NoDataAvailable`); if it does not, the child really acts. Fixing it means our own
-  `ForEach` class in [modules/bt_nodes.py](modules/bt_nodes.py).
 - **No "matching property" relation**, so "the box of the matching colour" gives very large
   trees (see [generic trees](#generic-trees-find-and-check-nodes)).
 - **A spilled container keeps its liquid** in the mock world.
