@@ -83,6 +83,9 @@ The system prompt is `modes/static_creator_dynamic_judge/judge_prompt.txt`, fill
 - It does not see the XML. It sees an outline of the built tree
   (`modules/loop.py: outline_for_judge()`), with every node's type and arguments.
 - No scene photo (`config.JUDGE_SEND_SCENE_IMAGE = False`).
+- The judge has the same rule as the Dynamic creator for types that are not on the
+  table: when the command names a type no object on the table has ("cuboids" on a table
+  of cubes), it rejects a tree that asks for that type and names the type the table has.
 - The answer is a JSON form, `analysis`, `verdict`, `errors`, `reason`, requested as
   structured output (`config.JUDGE_USE_STRUCTURED_OUTPUT`) and always validated by
   `loop.parse_judgement()`.

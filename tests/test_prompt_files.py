@@ -94,6 +94,27 @@ def test_the_generation_prompt_has_no_physical_facts():
     assert 'Physical facts' not in generation
 
 
+def _one_line(text):
+    return ' '.join(text.split())
+
+
+def test_the_judge_and_the_dynamic_creator_share_the_rule_for_types_not_on_the_table():
+    judge = _one_line(load_prompt(JUDGE))
+    assert ('There is one exception, described under "How to judge": when the command '
+            'names a type that no object on this table has, the tree must use the type '
+            'the table has.') in judge
+    assert ('- When the command names a type that no object on today\'s table has, but '
+            'the table has objects that are clearly what the user meant, for example '
+            '"cuboids" when the table has only cubes, the tree must describe them with the '
+            'type of the objects on the table.') in judge
+    assert 'Do this only when no object on the table has the type the user named' in judge
+    creator = _one_line(load_prompt(DYNAMIC_CREATOR))
+    assert ('- When the command names a type that no object on today\'s table has, but '
+            'the table has objects that are clearly what the user meant, for example '
+            '"cubes" when the table has only cuboids, describe them with the type of the '
+            'objects on the table.') in creator
+
+
 def test_the_perception_vocabulary_in_the_config_is_in_the_prompt_file():
     text = load_prompt(SHARED / 'perception.txt')
     flat = ' '.join(text.split())

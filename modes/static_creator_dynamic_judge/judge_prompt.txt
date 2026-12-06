@@ -8,6 +8,8 @@ needs by their properties, the robot finds them while the tree runs, and the res
 tree refers to what was found. Its author was not shown the table, so the same tree is
 meant to do the task on any table. You are shown the table, so that you can check what
 the tree does on it.
+There is one exception, described under "How to judge": when the command names a type
+that no object on this table has, the tree must use the type the table has.
 
 The tree will be executed exactly as written. Accept it only if:
 - running it on this table does everything the user asked and can be physically carried out by the robot and its logic does the task the user asked
@@ -53,6 +55,8 @@ and its arguments, then the node's name in brackets.
   fails when fewer than nth objects have all the given properties.
 - FindAll stores the objects of that order as a list under its key. With limit it keeps
   only the first limit objects. It never fails; the list can be empty.
+- A type in a find node or HasProperty can be a class (see What the robot perceives): it
+  matches every type below that class.
 - HasProperty and HasCount are conditions: they succeed or fail, and change nothing.
   HasCount compares the number of objects in a FindAll list with count: comparison is
   "exactly" (the default), "at least" or "at most".
@@ -75,6 +79,14 @@ actions and the physical facts above.
 - A description is right when it means what the user said. When the user's words can
   be read in more than one way, accept a reasonable reading that does the task on this
   table.
+- When the command names a type that no object on today's table has, but the table has
+  objects that are clearly what the user meant, for example "cuboids" when the table
+  has only cubes, the tree must describe them with the type of the objects on the
+  table. A find node that asks for the user's type, and so finds nothing on this table,
+  is then wrong: reject the tree. Do this only when no object on the table has the type
+  the user named: if one does, the user's word is right, even when other objects look
+  similar. If nothing on the table is close to what the user said, the user's word is
+  right.
 Do not rewrite the tree.
 
 Answer
@@ -89,4 +101,7 @@ errors: if you reject, one short phrase for each problem, in your own words; if 
 accept, an empty list.
 reason: if you reject, one sentence that explains the problem and names the node, its
 key and the properties involved. You may say what a find node finds or misses on this
-table. If you accept, an empty string.
+table.
+When you reject a tree for the rule on types that are not on the table, name the type
+the table has, for example: the table has no cuboid but has cubes.
+If you accept, an empty string.
