@@ -88,6 +88,13 @@ def _ancestors(nodes, name):
 
 def _validate(onto):
     nodes, caps = onto['nodes'], onto['dispositions']
+    for name in (*nodes, *caps):
+        words = name.split()
+        if 'and' in words or 'or' in words or words[0] == 'not':
+            raise OntologyError(f'{name!r}: a name may not hold the words "and" or "or" or '
+                                f'start with "not", because placeholders use them')
+    for name in set(nodes) & set(caps):
+        raise OntologyError(f'{name!r} is both a taxonomy node and a disposition')
     for name, node in nodes.items():
         for cap in node['dispositions']:
             if cap not in caps:
@@ -139,9 +146,13 @@ def _validate(onto):
         if not spec.get('prompt'):
             raise OntologyError(f'{action}: no prompt sentence')
     for where, text in _texts(onto):
-        for _, expr in PLACEHOLDER.findall(text):
-            if not _select(nodes, caps, expr):
-                raise OntologyError(f'{where}: [[{expr}]] matches no type')
+        for word, expr in PLACEHOLDER.findall(text):
+            try:
+                selected = _select(nodes, caps, expr)
+            except OntologyError as error:
+                raise OntologyError(f'{where}: [[{word}: {expr}]]: {error}') from None
+            if not selected:
+                raise OntologyError(f'{where}: [[{word}: {expr}]] matches no type')
 
 
 def _texts(onto):
@@ -170,8 +181,7 @@ def _select(nodes, caps, expr):
         negate = words[0] == 'not'
         name = ' '.join(words[1:] if negate else words)
         if name not in nodes and name not in caps:
-            raise OntologyError(f'[[{expr}]]: {name!r} is neither a taxonomy node nor a '
-                                f'disposition')
+            raise OntologyError(f'{name!r} is neither a taxonomy node nor a disposition')
         holds = _is_a(nodes, t, name) if name in nodes else name in _caps(nodes, t)
         return holds != negate
 
@@ -360,7 +370,6 @@ def perception_type_text():
     cls = _names(c for c in classes() if c != ROOT)
     grasp = _names(n for n in children(ROOT) if 'graspable' in nodes[n]['dispositions'])
     fixed = _names(n for n in children(ROOT) if 'graspable' not in dispositions(n))
-    fixed_pour = _names(t for t in types_with('pour_container') if not is_graspable(t))
 
     groups = {}                              # the covered types -> the properties
     for prop in load()['properties']:
@@ -382,8 +391,7 @@ def perception_type_text():
               "object's type, but a find node may ask for one. Use the most specific name "
               'that means what the user said, and only names from this list.'),
         *bullet(f'graspable: True for objects the robot can pick up: every {grasp}. False '
-                f'for every {fixed}: these are fixed in place and are places to put things. '
-                f'Of them, only {fixed_pour} can also be poured into.'),
+                f'for every {fixed}: these are fixed in place and are places to put things.'),
         *[line for prop in disposition_properties()
           for line in bullet(f'{prop}: {expand(load()["properties"][prop]["prompt"])}')],
         *bullet('Some properties only apply to some objects. For every other object they '
@@ -421,14 +429,14 @@ def physical_facts_text():
     return '\n'.join(lines)
 
 
-GENERATED = {OBJECT_TYPES_PROMPT: 'perception_type_text',
-             GENERIC_ACTIONS_PROMPT: 'generic_actions_text',
-             PHYSICAL_FACTS_PROMPT: 'physical_facts_text'}
+GENERATED = {OBJECT_TYPES_PROMPT: perception_type_text,
+             GENERIC_ACTIONS_PROMPT: generic_actions_text,
+             PHYSICAL_FACTS_PROMPT: physical_facts_text}
 
 
 def generated_text(path):
     """The text a generated prompt file must hold."""
-    return globals()[GENERATED[path]]() + '\n'
+    return GENERATED[path]() + '\n'
 
 
 def actions_text():

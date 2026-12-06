@@ -19,7 +19,7 @@
   from this list.
 - graspable: True for objects the robot can pick up: every block, package, liquid_vessel
   and closure. False for every receptacle and carrier: these are fixed in place and are
-  places to put things. Of them, only bowl and mortar can also be poured into.
+  places to put things.
 - pour_container: True for objects that can pour and can be poured into: measuring
   cylinder, bottle, cup, bowl and mortar. Pouring from one also needs it to be
   graspable, so bowl and mortar can only be poured into.

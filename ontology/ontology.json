@@ -238,7 +238,7 @@
         {"disposition": {"arg": "source", "name": "pour_container"}, "refusal": "{source} cannot pour"},
         {"disposition": {"arg": "target", "name": "pour_container"}, "refusal": "{target} cannot be poured into"},
         {"property": {"arg": "target", "name": "closed", "equals": false}, "refusal": "{target} is closed; nothing can be poured into a closed container",
-         "fact": "Nothing can be poured into a closed container, so a container must be filled before it is closed."}
+         "note": "never fails with the current types: only closable types can be closed, and none of them is a pour_container. Kept because world_rules has the same rule; give it a fact again when a closable pour_container exists."}
       ],
       "effects": [
         {"set": "target.holds_liquid", "to": true},
@@ -262,7 +262,7 @@
     },
     "Close": {
       "description": "closes obj with closing_obj",
-      "prompt": "closes obj with closing_obj. obj is a container that can be closed, such as a [[any: closable]]; closing_obj is a cap or lid, such as a [[any: closure]].",
+      "prompt": "closes obj with closing_obj. obj is an object that can be closed, such as a [[any: closable]]; closing_obj is a cap or lid, such as a [[any: closure]].",
       "arguments": {"obj": "closable", "closing_obj": "closure"},
       "preconditions": [
         {"fits": {"closure": "closing_obj", "container": "obj"}, "refusal": "{closing_obj} is not a cap or lid that fits {obj}"},

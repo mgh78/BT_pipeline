@@ -130,6 +130,38 @@ def test_a_broken_ontology_is_refused(tmp_path, name, change, message):
         ontology.load(_broken(tmp_path, change))
 
 
+def _rename_cap(name):
+    def change(d):
+        closure = next(n for n in d['taxonomy']['children'] if n['_name'] == 'closure')
+        closure['children'][0]['_name'] = name
+    return change
+
+
+def _add_to_close_prompt(text):
+    return lambda d: d['actions']['Close'].update(prompt=d['actions']['Close']['prompt'] + text)
+
+
+NAME_WORDS = ('a name may not hold the words "and" or "or" or start with "not", because '
+              'placeholders use them')
+
+
+@pytest.mark.parametrize('change, message', [
+    (_rename_cap('cap and lid'), NAME_WORDS),
+    (_rename_cap('not a cap'), NAME_WORDS),
+    (_rename_cap('salt or pepper'), NAME_WORDS),
+    (lambda d: d['dispositions'].update(bowl={'description': 'x'}),
+     "'bowl' is both a taxonomy node and a disposition"),
+    (_add_to_close_prompt(' [[all: nothing_here]]'),
+     "Close.prompt: [[all: nothing_here]]: 'nothing_here' is neither a taxonomy node nor a "
+     "disposition"),
+    (_add_to_close_prompt(' [[any: closable and receptacle]]'),
+     'Close.prompt: [[any: closable and receptacle]] matches no type'),
+], ids=['and', 'not', 'or', 'node and disposition', 'unknown name', 'no type'])
+def test_names_and_placeholders_the_loader_refuses(tmp_path, change, message):
+    with pytest.raises(ontology.OntologyError, match=re.escape(message)):
+        ontology.load(_broken(tmp_path, change))
+
+
 # --- 2. The scenes ---------------------------------------------------------------------
 
 def _scene_objects(scene_number):
@@ -277,6 +309,13 @@ def test_physical_facts_has_one_bullet_per_fact():
              for rule in (*spec['preconditions'], *spec.get('effects', [])) if 'fact' in rule]
     lines = ontology.PHYSICAL_FACTS_PROMPT.read_text(encoding='utf-8').splitlines()
     assert len([line for line in lines if line.startswith('- ')]) == len(facts) > 0
+
+
+def test_physical_facts_has_three_facts():
+    # "Nothing can be poured into a closed container" left: its rule never fails with the
+    # current types, so it carries a note instead of a fact.
+    lines = ontology.PHYSICAL_FACTS_PROMPT.read_text(encoding='utf-8').splitlines()
+    assert len([line for line in lines if line.startswith('- ')]) == 3
 
 
 def test_the_prompt_part_says_which_objects_a_property_applies_to():
