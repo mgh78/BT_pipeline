@@ -37,8 +37,8 @@ them all). In order:
 | What the robot perceives | `prompts/shared/perception.txt`, which includes `prompts/shared/object_types.txt` (the types and classes, and the graspable line), generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
 | **Added:** Scene, the object list of this scene (`{scene_objects}`), "Use this list only to check what your tree does on this table. Never write these ids in the tree" | `creator_prompt.txt` + `modules/scene.py: Scene.objects_block()` |
 | Writing a tree in XML · The blackboard · Finding and checking objects | `creator_prompt.txt` (as the Static creator) |
-| Actions | `prompts/shared/generic_actions.txt` |
-| **Added:** Physical facts | `prompts/shared/physical_facts.txt` |
+| Actions | `prompts/shared/generic_actions.txt`, generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
+| **Added:** Physical facts | `prompts/shared/physical_facts.txt`, generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
 | Decorators | `creator_prompt.txt` (as the Static creator) |
 | Describing the objects the command needs: **changed** first rule, "add only the properties the physical facts make necessary, such as graspable="True" for objects that will be picked up" | `creator_prompt.txt` |
 | Where to find objects · Building the tree · Choices, fallbacks and failures · XML format | `creator_prompt.txt` (as the Static creator) |

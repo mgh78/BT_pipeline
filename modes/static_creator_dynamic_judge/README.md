@@ -42,7 +42,7 @@ prompts are identical). Its parts, in order:
 | Robot and workspace | `prompts/shared/robot_and_workspace.txt` |
 | What the robot perceives | `prompts/shared/perception.txt`, which includes `prompts/shared/object_types.txt` (the types and classes, and the graspable line), generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
 | Writing a tree in XML · The blackboard · Finding and checking objects | `modes/static_creator/creator_prompt.txt` |
-| Actions | `prompts/shared/generic_actions.txt` |
+| Actions | `prompts/shared/generic_actions.txt`, generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
 | Decorators · Describing the objects the command needs · Where to find objects · Building the tree · Choices, fallbacks and failures · XML format · Follow-up messages · Output | `modes/static_creator/creator_prompt.txt` |
 
 - **The scene object list: no.**
@@ -63,8 +63,8 @@ The system prompt is `modes/static_creator_dynamic_judge/judge_prompt.txt`, fill
 | Robot and workspace | `prompts/shared/robot_and_workspace.txt` |
 | What the robot perceives | `prompts/shared/perception.txt`, which includes `prompts/shared/object_types.txt` (the types and classes, and the graspable line), generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
 | Scene: the object list of this scene, one line per object (`{scene_objects}`) | `judge_prompt.txt` + `modules/scene.py: Scene.objects_block()` |
-| Actions | `prompts/shared/generic_actions.txt` |
-| Physical facts | `prompts/shared/physical_facts.txt` |
+| Actions | `prompts/shared/generic_actions.txt`, generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
+| Physical facts | `prompts/shared/physical_facts.txt`, generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
 | How to read the tree · How to judge · Answer (the form) | `judge_prompt.txt` |
 
 - **The scene object list: yes.** For scene8:

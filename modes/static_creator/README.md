@@ -27,7 +27,7 @@ file). In order:
 | Robot and workspace | `prompts/shared/robot_and_workspace.txt` |
 | What the robot perceives (types, colours, the True/False properties) | `prompts/shared/perception.txt`, which includes `prompts/shared/object_types.txt` (the types and classes, and the graspable line), generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
 | Writing a tree in XML · The blackboard · Finding and checking objects | `creator_prompt.txt` |
-| Actions (Place, Pour, Shake, Close with `{key}` arguments) | `prompts/shared/generic_actions.txt` |
+| Actions (Place, Pour, Shake, Close with `{key}` arguments) | `prompts/shared/generic_actions.txt`, generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
 | Decorators · Describing the objects the command needs · Where to find objects · Building the tree · Choices, fallbacks and failures · XML format · Follow-up messages · Output | `creator_prompt.txt` |
 
 - **The scene object list: no.** The prompt has no `{scene_objects}` placeholder, and

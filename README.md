@@ -196,8 +196,9 @@ pipeline/
 ├── ontology/
 │   └── ontology.json        what each object is, what it can do, what each action needs
 ├── prompts/
-│   ├── shared/              the prompt parts more than one mode includes; object_types.txt
-│   │                        is generated from the ontology
+│   ├── shared/              the prompt parts more than one mode includes; object_types.txt,
+│   │                        generic_actions.txt and physical_facts.txt are generated from
+│   │                        the ontology
 │   └── actions.txt          the older actions with object ids; not used
 ├── tests/                   the test suite
 │   └── world_trees/         one test tree per scene, for compare_worlds.py --suite
@@ -338,6 +339,8 @@ lists in [config.py](config.py); the types come from [the ontology](#the-ontolog
 | `closed` | `True` when it is closed with a cap | `PERCEPTION_BOOLEAN_PROPERTIES` |
 | `in_use` | `True` when it is a cap or lid that already closes a container; `False` for every object at the start and for everything that is not a cap | `PERCEPTION_BOOLEAN_PROPERTIES` |
 | `marked` | `True` when it carries a marker, such as a marked package | `PERCEPTION_BOOLEAN_PROPERTIES` |
+| `pour_container` | `True` for objects that can pour and be poured into (measuring cylinder, bottle, cup, bowl, mortar); derived from the type through the ontology, never stored | `PERCEPTION_BOOLEAN_PROPERTIES` (from the ontology) |
+| `closable` | `True` for objects a cap or lid closes (test tube); derived from the type, never stored | `PERCEPTION_BOOLEAN_PROPERTIES` (from the ontology) |
 
 **The four find and check nodes:**
 
@@ -681,23 +684,42 @@ pour_container: measuring cylinder, bottle, cup, bowl, mortar
 |---|---|
 | `taxonomy` | A tree from the root `object`. A node with `kind: "type"` is a concrete type that perception reports: the object's name in the scene file without the word `marked`. A node with `kind: "class"` only groups types; perception never reports it, but a find node may ask for it. |
 | `dispositions` | What an object can do: `graspable`, `pour_container` (can pour and be poured into), `closable`. A disposition on a class holds for every type below it. A type without `graspable` is fixed. |
-| `properties` | The perception properties (`type`, `color`, `liquid_color`, `graspable`, `holds_liquid`, `closed`, `in_use`, `marked`), each marked static or dynamic, with what changes it. `applies_to` names the taxonomy nodes and dispositions a property applies to: `closed` only to `closable` types (test tube), `in_use` only to `closure`, `marked` only to `package`, `holds_liquid` and `liquid_color` only to `liquid_vessel` and `pour_container`. `default` is the value it always has on every other object (`False`, or `""` for `liquid_color`). |
+| `properties` | The perception properties (`type`, `color`, `liquid_color`, `graspable`, `holds_liquid`, `closed`, `in_use`, `marked`, `pour_container`, `closable`), each marked static or dynamic, with what changes it. A property with a `disposition` field is derived from that disposition of the object's type: nothing is perceived or stored. `applies_to` names the taxonomy nodes and dispositions a property applies to: `closed` only to `closable` types (test tube), `in_use` only to `closure`, `marked` only to `package`, `holds_liquid` and `liquid_color` only to `liquid_vessel` and `pour_container`. `default` is the value it always has on every other object (`False`, or `""` for `liquid_color`). |
 | `relations` | `fits` (a static fact: a test tube cap closes a test tube), and the state relations the worlds keep: `on` and `closed_by`. |
-| `actions` | Place, Pour, Shake and Close: what each argument must be, the preconditions in the order and with the refusal sentences of `world_rules.RULES`, and the effects. |
+| `actions` | Place, Pour, Shake and Close: what each argument must be, the preconditions in the order and with the refusal sentences of `world_rules.RULES`, and the effects. Each action has a `prompt` sentence for `generic_actions.txt`, `_intro` is that file's opening, and four rules carry a `fact` sentence for `physical_facts.txt`. |
 
 **Who reads it:**
 
-- [config.py](config.py): `PERCEPTION_TYPES` (the concrete types, in the ontology's order)
-  and `SUPPORT_OBJECTS` (every type without `graspable`).
+- [config.py](config.py): `PERCEPTION_TYPES` (the concrete types, in the ontology's order),
+  `SUPPORT_OBJECTS` (every type without `graspable`), and the derived properties at the end
+  of `PERCEPTION_BOOLEAN_PROPERTIES`.
+- [modules/world.py](modules/world.py): `WorldObject` answers `pour_container` and
+  `closable` from its type through the ontology (`__getattr__`); they are no fields, so
+  `as_dict()` and the snapshots do not hold them.
 - [modules/world_rules.py](modules/world_rules.py): `POUR_CONTAINERS` (the types with
   `pour_container`) and `CAPS_FIT` (the relation `fits`).
 - `world_rules.matches()`: an object matches `type=X` when `ontology.is_a(obj.type, X)`.
 - The syntax check ([modules/xml_tree.py](modules/xml_tree.py)): a `type` value must be a
   type or a class, not the root `object`.
-- The prompt part [prompts/shared/object_types.txt](prompts/shared/object_types.txt): the
-  type hierarchy, the graspable line and which objects each property applies to, generated
-  by `python -m modules.ontology --write` and included by `perception.txt`.
-  `python -m modules.ontology` prints it without writing.
+- Three generated prompt parts, written by `python -m modules.ontology --write`
+  (`python -m modules.ontology` prints them without writing). **Never edit them by hand**:
+  change `ontology.json` and write them again; `tests/test_ontology.py` fails while one is
+  out of date.
+  - [prompts/shared/object_types.txt](prompts/shared/object_types.txt): the type
+    hierarchy, the graspable, pour_container and closable lines, and which objects each
+    property applies to; included by `perception.txt`.
+  - [prompts/shared/generic_actions.txt](prompts/shared/generic_actions.txt): the actions'
+    `_intro` and `prompt` sentences; every mode includes it.
+  - [prompts/shared/physical_facts.txt](prompts/shared/physical_facts.txt): the `fact`
+    sentences, in the order of the actions; only the Dynamic creator and the judge include
+    it.
+
+**Type lists in the texts.** A sentence in `ontology.json` names types through a
+placeholder: `[[any: X]]` becomes the concrete types that match `X`, in taxonomy order and
+joined with "or", and `[[all: X]]` the same joined with "and". `X` is terms joined with
+`and` and `or`; a term is a taxonomy node or a disposition, optionally after `not`, so
+`[[any: graspable and pour_container]]` becomes "measuring cylinder, bottle or cup". The
+loader refuses a placeholder with an unknown name or one that matches no type.
 
 **Asking for a class.** A find node or `HasProperty` may use a class as the type, and then
 finds every object whose type lies below it. `type="block"` finds every cube and cuboid;
@@ -706,6 +728,12 @@ finds every object whose type lies below it. `type="block"` finds every cube and
 finds only that type. Both worlds use the same `world_rules.matches()`, so the mock world
 and Unity find the same objects.
 
+**Asking for a disposition.** A find node or `HasProperty` may also use
+`pour_container="True"` or `closable="True"`, like `graspable`. Nothing new is perceived:
+the ontology answers from the object's type. "Every vessel that holds liquid and can pour"
+is one find node:
+`<FindAll … type="liquid_vessel" holds_liquid="True" pour_container="True"/>`.
+
 **Adding an object type:**
 
 1. Add it under its class in `ontology/ontology.json`, with a disposition if it needs one
@@ -713,7 +741,8 @@ and Unity find the same objects.
 2. Check it against each property's `applies_to`: should `closed`, `marked` or
    `holds_liquid` apply to it? If so, the type must lie below a node or have a disposition
    that the property names.
-3. Run `python -m modules.ontology --write` to regenerate `object_types.txt`.
+3. Run `python -m modules.ontology --write`. It regenerates all three prompt parts, and
+   the action and fact sentences then name the new type by themselves.
 4. Run `python -m pytest tests -q`.
 
 The type's name must equal the object's name in the scene files (without `marked`), and
@@ -1303,11 +1332,12 @@ prompts/
 ├── shared/
 │   ├── robot_and_workspace.txt     the robot and the axes
 │   ├── perception.txt              what the robot perceives; includes object_types.txt
-│   ├── object_types.txt            the types, the classes and the graspable line,
-│   │                               generated from ontology/ontology.json
-│   ├── generic_actions.txt         the four actions with {key} references
+│   ├── object_types.txt            the types, the classes, the graspable,
+│   │                               pour_container and closable lines; generated
+│   ├── generic_actions.txt         the four actions with {key} references; generated
 │   └── physical_facts.txt          the facts a tree must respect (the judge and the
-│                                   Dynamic creator)
+│                                   Dynamic creator); generated
+│   (generated: written from ontology/ontology.json by python -m modules.ontology --write)
 └── actions.txt                     the four actions with object ids (from the older,
                                     non-generic trees; not used now)
 ```
@@ -1330,10 +1360,11 @@ describing objects (add the properties the physical facts make necessary, such a
 explains how to read the tree outline: how find nodes order objects, `FindOne`'s `nth`,
 `FindAll`'s `limit`, `HasCount`'s `comparison`, and what each decorator does.
 
-**The physical facts** ([prompts/shared/physical_facts.txt](prompts/shared/physical_facts.txt)):
-a container that holds liquid spills when shaken while open, so it must be closed first;
-nothing can be poured into a closed container, so a container is filled before it is
-closed; objects that hold or support others are fixed; one cap closes one container. The
+**The physical facts** ([prompts/shared/physical_facts.txt](prompts/shared/physical_facts.txt),
+generated from the `fact` sentences of the ontology): every fixed type holds or supports
+other objects and cannot be grasped or moved; nothing can be poured into a closed
+container, so a container is filled before it is closed; a container that holds liquid
+spills when shaken while open, so it must be closed first; one cap closes one container. The
 mock world applies the same facts: the first as the `spill` fault, the others as refusals.
 
 ---
@@ -1447,7 +1478,7 @@ python -m pytest tests -q
 
 No test calls a model: the loop is driven with scripted replies. No test needs Unity:
 the Unity world is tested against a fake Unity server in the tests, which answers the
-protocol the same way. 457 tests:
+protocol the same way. 480 tests:
 
 | File | Tests | What it covers |
 |---|---|---|
@@ -1456,13 +1487,13 @@ protocol the same way. 457 tests:
 | [tests/test_run_context.py](tests/test_run_context.py) | 6 | runs in their mode folder, old flat runs listed with their mode, finding a run by id or folder, `run_tree.py --run` on a mode folder |
 | [tests/test_xml_tree.py](tests/test_xml_tree.py) | 59 | reading, checking and building XML trees: every check group, line numbers, the grammar, generic trees, `in_use` accepted and unknown properties refused |
 | [tests/test_graph.py](tests/test_graph.py) | 23 | node kinds, the layout, the legend and its notation lines, braces on read keys, the PNG, DOT and JSON |
-| [tests/test_ontology.py](tests/test_ontology.py) | 53 | the ontology loads and refuses a broken file; every scene object's type is in it with the right graspable; a property that does not apply to an object has its default, in every scene and after every world tree; its action rules refuse exactly what `world_rules` refuses, on every scene and 40 random states each; `object_types.txt` is up to date |
-| [tests/test_ontology_trees.py](tests/test_ontology_trees.py) | 12 | find nodes and `HasProperty` with a class on the real scenes, the syntax check for classes, a whole tree that puts every block into a box |
-| [tests/test_prompt_files.py](tests/test_prompt_files.py) | 14 | includes, that the two Static creator prompts are identical, and that the prompts and `config.py` agree |
+| [tests/test_ontology.py](tests/test_ontology.py) | 65 | the ontology loads and refuses a broken file; every scene object's type is in it with the right graspable; a property that does not apply to an object has its default, in every scene and after every world tree; its action rules refuse exactly what `world_rules` refuses, on every scene and 40 random states each; the placeholders; the three generated prompt parts are up to date |
+| [tests/test_ontology_trees.py](tests/test_ontology_trees.py) | 21 | find nodes and `HasProperty` with a class or a disposition (`pour_container`, `closable`) on the real scenes, the syntax check for both, a tree that puts every block into a box, a tree that pours every vessel that can pour into the bowl |
+| [tests/test_prompt_files.py](tests/test_prompt_files.py) | 15 | includes, that the two Static creator prompts are identical, that the prompts and `config.py` agree, and that the judge and the Dynamic creator share the rule for types not on the table |
 | [tests/test_llm_responses.py](tests/test_llm_responses.py) | 7 | the Responses API path: efforts, no temperature |
 | [tests/test_world.py](tests/test_world.py) | 5 | the world interface, `in_use` and `apply_in_use()` |
 | [tests/test_mock_world.py](tests/test_mock_world.py) | 76 | finding, loose colours, ordering and ties, every action rule, faults, events, every real scene, caps in both worlds, `in_use` after a Close |
-| [tests/test_unity_world.py](tests/test_unity_world.py) | 42 | the client's framing and errors, the checks when the world is built, the state mapping, actions sent and refused, faults, every error message; against the fake Unity |
+| [tests/test_unity_world.py](tests/test_unity_world.py) | 43 | the client's framing and errors, the checks when the world is built, the state mapping, actions sent and refused, faults, every error message; against the fake Unity |
 | [tests/test_worlds.py](tests/test_worlds.py) | 7 | the settings and `build_world()` for both worlds |
 | [tests/test_world_trees.py](tests/test_world_trees.py) | 22 | the trees in `tests/world_trees/` on the mock world and the fake Unity, and `compare_worlds.py` |
 | [tests/test_nodes_run.py](tests/test_nodes_run.py) | 38 | every node acting on a world, the registry trap, the spill setting |
