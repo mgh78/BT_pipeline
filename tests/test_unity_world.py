@@ -297,6 +297,14 @@ def test_perceive_agrees_with_the_mock_world(fake, scene_number, position):
             [o.id for o in mock.perceive(properties, position)]
 
 
+def test_pour_container_agrees_with_the_mock_world(fake):
+    world = unity(fake('scene2_2'))
+    mock = MockWorld.from_scene(load_scene('scene2_2'))
+    found = [o.id for o in world.perceive({'pour_container': True})]
+    assert found == [o.id for o in mock.perceive({'pour_container': True})]
+    assert len(found) == 4
+
+
 def test_perceive_reads_unitys_state_each_time(fake):
     server = fake('scene1')
     world = unity(server)

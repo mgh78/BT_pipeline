@@ -112,6 +112,18 @@ def _block(data):
     ('a property that does not apply to everything and has no default',
      lambda d: d['properties']['closed'].pop('default'),
      'does not apply to every type and has no default'),
+    ('a placeholder with an unknown name',
+     lambda d: d['actions']['Shake'].update(prompt='shakes a [[any: spoon]].'),
+     "'spoon' is neither a taxonomy node nor a disposition"),
+    ('a placeholder that matches no type',
+     lambda d: d['actions']['Shake'].update(prompt='shakes a [[any: block and pour_container]].'),
+     'matches no type'),
+    ('a property with an unknown disposition',
+     lambda d: d['properties']['closable'].update(disposition='flies'),
+     "unknown disposition 'flies'"),
+    ('an action without prompt',
+     lambda d: d['actions']['Shake'].pop('prompt'),
+     'Shake: no prompt sentence'),
 ])
 def test_a_broken_ontology_is_refused(tmp_path, name, change, message):
     with pytest.raises(ontology.OntologyError, match=message):
@@ -236,10 +248,35 @@ def test_the_ontology_refuses_exactly_what_world_rules_refuses(table):
 
 # --- 4. The generated prompt part ------------------------------------------------------
 
-def test_the_object_types_prompt_is_generated_from_the_ontology():
-    """Run `python -m modules.ontology --write` after changing ontology/ontology.json."""
-    written = ontology.OBJECT_TYPES_PROMPT.read_text(encoding='utf-8')
-    assert written == ontology.perception_type_text() + '\n'
+@pytest.mark.parametrize('path', list(ontology.GENERATED), ids=lambda p: p.name)
+def test_the_generated_prompt_parts_are_up_to_date(path):
+    written = path.read_text(encoding='utf-8')
+    assert written == ontology.generated_text(path), \
+        f'{path.name} is out of date: run python -m modules.ontology --write'
+
+
+@pytest.mark.parametrize('text, expected', [
+    ('[[any: graspable and pour_container]]', 'measuring cylinder, bottle or cup'),
+    ('[[any: liquid_vessel and not pour_container]]', 'test tube'),
+    ('[[all: pour_container and not graspable]]', 'bowl and mortar'),
+    ('[[any: not graspable]]',
+     'box, crate, bowl, mortar, palette, test tube holder or foam test tube holder'),
+])
+def test_expand_fills_a_placeholder_with_the_matching_types(text, expected):
+    assert ontology.expand(text) == expected
+
+
+def test_generic_actions_names_every_type_that_can_pour():
+    text = ' '.join(ontology.GENERIC_ACTIONS_PROMPT.read_text(encoding='utf-8').split())
+    for t in ontology.types_with('pour_container'):
+        assert t in text, t
+
+
+def test_physical_facts_has_one_bullet_per_fact():
+    facts = [rule['fact'] for spec in ontology.load()['actions'].values()
+             for rule in (*spec['preconditions'], *spec.get('effects', [])) if 'fact' in rule]
+    lines = ontology.PHYSICAL_FACTS_PROMPT.read_text(encoding='utf-8').splitlines()
+    assert len([line for line in lines if line.startswith('- ')]) == len(facts) > 0
 
 
 def test_the_prompt_part_says_which_objects_a_property_applies_to():

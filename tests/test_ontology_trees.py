@@ -14,6 +14,7 @@ from modules import xml_tree  # noqa: E402
 from modules.executor import execute  # noqa: E402
 from modules.mock_world import MockWorld  # noqa: E402
 from modules.scene import load_scene  # noqa: E402
+from modules.world import WorldObject  # noqa: E402
 
 
 def world(scene_number):
@@ -115,3 +116,72 @@ def test_every_block_goes_into_the_box(scene_number, colour, box, count):
     blocks = [o for o in result['final_table']['objects'] if o['type'] in ('cube', 'cuboid')]
     assert len(blocks) == count
     assert all(o['on'] == box for o in blocks)
+
+
+# --- The properties derived from a disposition ---------------------------------------------
+
+CYLINDERS = ['transparent_measuring_cylinder_1', 'transparent_measuring_cylinder_2',
+             'transparent_measuring_cylinder_3']
+
+
+def test_pour_container_finds_the_cylinders_and_the_bowl():
+    assert ids(world('scene2_2').perceive({'pour_container': True})) == [*CYLINDERS,
+                                                                        'yellow_bowl']
+
+
+def test_test_tubes_cannot_pour():
+    assert world('scene8').perceive({'pour_container': True}) == []
+
+
+def test_closable_finds_the_test_tubes():
+    assert ids(world('scene8').perceive({'closable': True})) == [
+        'transparent_test_tube_1', 'transparent_test_tube_2', 'transparent_test_tube_3']
+
+
+@pytest.mark.parametrize('scene_number, type_name, status', [
+    ('scene2_2', 'measuring cylinder', 'SUCCESS'),
+    ('scene8', 'test tube', 'FAILURE'),
+])
+def test_has_property_asks_for_a_disposition(scene_number, type_name, status):
+    result = execute(document(
+        f'<FindOne name="FindVessel" key="vessel" type="{type_name}"/>',
+        '<HasProperty name="VesselCanPour" obj="{vessel}" property="pour_container" '
+        'value="True"/>'), world(scene_number))
+    assert result['status'] == status
+
+
+def test_the_derived_properties_are_not_stored():
+    snapshot = WorldObject(id='red_cube', type='cube', color='red').as_dict()
+    assert 'pour_container' not in snapshot and 'closable' not in snapshot
+
+
+def test_the_check_accepts_a_disposition():
+    assert blocking(document(
+        '<FindAll name="FindVessels" key="vessels" pour_container="True"/>')) == []
+
+
+def test_the_check_refuses_a_disposition_that_is_not_true_or_false():
+    problems = blocking(document(
+        '<FindAll name="FindVessels" key="vessels" pour_container="maybe"/>'))
+    assert 'must be True or False' in ' '.join(problem.message for problem in problems)
+
+
+POUR_EVERY_VESSEL = '''<root main_tree_to_execute="MainTree"><BehaviorTree ID="MainTree"><Sequence name="Root" memory="true">
+  <FindAll name="FindVessels" key="vessels" type="liquid_vessel" holds_liquid="True" pour_container="True"/>
+  <ForEach name="ForEachVessel" source_key="vessels" target_key="vessel">
+    <Sequence name="PourVessel" memory="true">
+      <FindOne name="FindBowl" key="bowl" type="bowl"/>
+      <Pour name="PourIntoBowl" source="{vessel}" target="{bowl}"/>
+    </Sequence>
+  </ForEach>
+</Sequence></BehaviorTree></root>
+'''
+
+
+def test_every_vessel_that_can_pour_is_poured_into_the_bowl():
+    result = execute(POUR_EVERY_VESSEL, world('scene2_2'))
+    assert result['status'] == 'SUCCESS'
+    objects = {o['id']: o for o in result['final_table']['objects']}
+    assert all(not objects[c]['holds_liquid'] for c in CYLINDERS)
+    assert objects['yellow_bowl']['holds_liquid']
+    assert objects['yellow_bowl']['liquid_color'] == 'mixed'
