@@ -13,13 +13,20 @@ import pytest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import config  # noqa: E402
+from modules import ontology  # noqa: E402
 from modules.world import World, WorldObject, apply_in_use  # noqa: E402
 
 
 def test_field_names_are_the_perception_properties():
+    # The properties derived from a disposition are no fields on purpose: the ontology
+    # answers them from the type, and nothing is stored.
     fields = {f.name for f in dataclasses.fields(WorldObject)}
+    derived = set(ontology.disposition_properties())
     wanted = {'type', *config.PERCEPTION_COLOR_PROPERTIES, *config.PERCEPTION_BOOLEAN_PROPERTIES}
-    assert wanted <= fields
+    assert wanted - derived <= fields
+    obj = WorldObject(id='red_cube', type='cube', color='red')
+    for name in derived:
+        assert getattr(obj, name) is False
 
 
 def test_world_cannot_be_instantiated():

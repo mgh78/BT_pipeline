@@ -8,6 +8,8 @@ touching the nodes.
 import abc
 from dataclasses import asdict, dataclass, field
 
+from modules import ontology
+
 
 @dataclass(repr=False)
 class WorldObject:
@@ -33,6 +35,13 @@ class WorldObject:
 
     def __repr__(self):
         return self.id
+
+    def __getattr__(self, name):
+        """The properties derived from a disposition of the type (pour_container, closable):
+        nothing is stored, the ontology answers. Only called for names that are no field."""
+        if name in ontology.disposition_properties():
+            return ontology.has_disposition(self.__dict__.get('type', ''), name)
+        raise AttributeError(f'{type(self).__name__!s} has no attribute {name!r}')
 
     def as_dict(self):
         """Every field as plain JSON-ready data."""

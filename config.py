@@ -91,7 +91,8 @@ GRAMMAR_DECORATORS = ('ForEach', 'Inverter', 'Retry', 'Repeat', 'Timeout',
 # change the property lists too.
 PERCEPTION_TYPES = tuple(_ontology.concrete_types())
 PERCEPTION_COLOR_PROPERTIES = ('color', 'liquid_color')
-PERCEPTION_BOOLEAN_PROPERTIES = ('graspable', 'holds_liquid', 'closed', 'in_use', 'marked')
+PERCEPTION_BOOLEAN_PROPERTIES = ('graspable', 'holds_liquid', 'closed', 'in_use', 'marked',
+                                 *_ontology.disposition_properties())
 # Where FindOne and FindAll start counting.
 FIND_POSITIONS = ('leftmost', 'rightmost', 'nearest', 'farthest')
 # How HasCount compares the length of a list with its count. Must match the prompt.

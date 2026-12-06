@@ -130,7 +130,8 @@ class _Find(_Perception, register=False):
                  color: str | None = None, liquid_color: str | None = None,
                  graspable: bool | None = None, holds_liquid: bool | None = None,
                  closed: bool | None = None, in_use: bool | None = None,
-                 marked: bool | None = None, position: str | None = None, **kwargs):
+                 marked: bool | None = None, pour_container: bool | None = None,
+                 closable: bool | None = None, position: str | None = None, **kwargs):
         # Every property is a named parameter, because py_trees reads the parameters' types
         # to turn "True" into True. Which of them are properties comes from config.
         given = locals()

@@ -12,10 +12,19 @@ needs goes through this module:
     types_where(property)       the types a property applies to
     fits(closure_t, container_t)
     refusal(action, **args)     the first precondition the action breaks, or None
-    perception_type_text()      prompts/shared/object_types.txt (python -m modules.ontology --write)
-    actions_text()              every action with its rules as text (not used by a prompt yet)
+    disposition_properties()    the properties a tree may use that are derived from a disposition
+    expand(text)                fill [[any: …]] / [[all: …]] with the matching types
+    perception_type_text()      prompts/shared/object_types.txt
+    generic_actions_text()      prompts/shared/generic_actions.txt
+    physical_facts_text()       prompts/shared/physical_facts.txt
+    actions_text()              every action with its rules as text (not used by a prompt)
+
+The three prompt parts are generated files: after changing ontology.json run
+    python -m modules.ontology --write
+tests/test_ontology.py fails while one of them is out of date.
 """
 import json
+import re
 import sys
 import textwrap
 from functools import lru_cache
@@ -24,6 +33,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 ONTOLOGY_FILE = REPO / 'ontology' / 'ontology.json'
 OBJECT_TYPES_PROMPT = REPO / 'prompts' / 'shared' / 'object_types.txt'
+GENERIC_ACTIONS_PROMPT = REPO / 'prompts' / 'shared' / 'generic_actions.txt'
+PHYSICAL_FACTS_PROMPT = REPO / 'prompts' / 'shared' / 'physical_facts.txt'
+PLACEHOLDER = re.compile(r'\[\[(any|all):\s*([^\]]+?)\s*\]\]')
 WIDTH = 88                                   # the line width of the other prompt files
 ROOT = 'object'
 CHECKS = ('is_a', 'different', 'property', 'disposition', 'lacks_disposition', 'fits',
@@ -62,7 +74,8 @@ def load(path=ONTOLOGY_FILE):
     relations = {k: v for k, v in data['relations'].items() if not k.startswith('_')}
     actions = {k: v for k, v in data['actions'].items() if not k.startswith('_')}
     onto = {'nodes': nodes, 'dispositions': dispositions, 'properties': properties,
-            'relations': relations, 'actions': actions}
+            'relations': relations, 'actions': actions,
+            'actions_intro': data['actions'].get('_intro', '')}
     _validate(onto)
     return onto
 
@@ -119,6 +132,52 @@ def _validate(onto):
                 raise OntologyError(f'{action}: unknown property {body["name"]!r}')
             if check[0] in ('disposition', 'lacks_disposition') and body['name'] not in caps:
                 raise OntologyError(f'{action}: unknown disposition {body["name"]!r}')
+    for prop, spec in onto['properties'].items():
+        if 'disposition' in spec and spec['disposition'] not in caps:
+            raise OntologyError(f'property {prop!r}: unknown disposition {spec["disposition"]!r}')
+    for action, spec in onto['actions'].items():
+        if not spec.get('prompt'):
+            raise OntologyError(f'{action}: no prompt sentence')
+    for where, text in _texts(onto):
+        for _, expr in PLACEHOLDER.findall(text):
+            if not _select(nodes, caps, expr):
+                raise OntologyError(f'{where}: [[{expr}]] matches no type')
+
+
+def _texts(onto):
+    """Every text that may hold a placeholder, with where it is (for error messages)."""
+    yield 'actions._intro', onto['actions_intro']
+    for prop, spec in onto['properties'].items():
+        if 'prompt' in spec:
+            yield f'property {prop}', spec['prompt']
+    for action, spec in onto['actions'].items():
+        yield f'{action}.prompt', spec.get('prompt', '')
+        for rule in (*spec['preconditions'], *spec.get('effects', [])):
+            if 'fact' in rule:
+                yield f'{action} fact', rule['fact']
+
+
+def _select(nodes, caps, expr):
+    """The concrete types, in taxonomy order, that match a placeholder expression.
+
+    expr: conditions joined with ' or '; a condition: terms joined with ' and '; a term:
+    a taxonomy node or a disposition, optionally after 'not'. Refuses unknown names.
+    """
+    types = [n for n, v in nodes.items() if v['kind'] == 'type']
+
+    def term_holds(t, term):
+        words = term.split()
+        negate = words[0] == 'not'
+        name = ' '.join(words[1:] if negate else words)
+        if name not in nodes and name not in caps:
+            raise OntologyError(f'[[{expr}]]: {name!r} is neither a taxonomy node nor a '
+                                f'disposition')
+        holds = _is_a(nodes, t, name) if name in nodes else name in _caps(nodes, t)
+        return holds != negate
+
+    conditions = [[term.strip() for term in cond.split(' and ')] for cond in expr.split(' or ')]
+    return [t for t in types if any(all(term_holds(t, term) for term in cond)
+                                    for cond in conditions)]
 
 
 def _is_a(nodes, t, x):
@@ -184,6 +243,23 @@ def types_where(prop):
     return [t for t in concrete_types() if applies(prop, t)]
 
 
+def disposition_properties():
+    """The properties a tree may use that are derived from a disposition (pour_container,
+    closable). graspable is not among them: perception reports it for every object."""
+    return [p for p, spec in load()['properties'].items() if 'disposition' in spec]
+
+
+def expand(text):
+    """Replace every [[any: X]] / [[all: X]] with the types that match X."""
+    onto = load()
+
+    def fill(match):
+        word = 'or' if match.group(1) == 'any' else 'and'
+        return _names(_select(onto['nodes'], onto['dispositions'], match.group(2)), word)
+
+    return PLACEHOLDER.sub(fill, text)
+
+
 def fits(closure_type, container_type):
     return any(is_a(closure_type, f['closure']) and is_a(container_type, f['container'])
                for f in load()['relations']['fits']['facts'])
@@ -245,9 +321,9 @@ def refusal(action, **args):
 
 # --- Prompt text ----------------------------------------------------------------------
 
-def _names(items):
+def _names(items, word='and'):
     items = list(items)
-    return items[0] if len(items) == 1 else ', '.join(items[:-1]) + ' and ' + items[-1]
+    return items[0] if len(items) == 1 else ', '.join(items[:-1]) + f' {word} ' + items[-1]
 
 
 def perception_type_text():
@@ -308,6 +384,8 @@ def perception_type_text():
         *bullet(f'graspable: True for objects the robot can pick up: every {grasp}. False '
                 f'for every {fixed}: these are fixed in place and are places to put things. '
                 f'Of them, only {fixed_pour} can also be poured into.'),
+        *[line for prop in disposition_properties()
+          for line in bullet(f'{prop}: {expand(load()["properties"][prop]["prompt"])}')],
         *bullet('Some properties only apply to some objects. For every other object they '
                 'are always their default:'),
         *some,
@@ -317,6 +395,40 @@ def perception_type_text():
 def _shown_value(value):
     """A default as the prompt writes values: True/False, and "" for an empty text."""
     return str(value) if isinstance(value, bool) else json.dumps(value)
+
+
+def _wrap_bullet(text):
+    return textwrap.wrap(text, WIDTH, initial_indent='- ', subsequent_indent='  ')
+
+
+def generic_actions_text():
+    """prompts/shared/generic_actions.txt: what each action does and takes."""
+    onto = load()
+    lines = ['Actions', *textwrap.wrap(expand(onto['actions_intro']), WIDTH)]
+    for name, spec in onto['actions'].items():
+        args = ', '.join(('name', *spec['arguments']))
+        lines.extend(_wrap_bullet(f'{name}({args}): {expand(spec["prompt"])}'))
+    return '\n'.join(lines)
+
+
+def physical_facts_text():
+    """prompts/shared/physical_facts.txt: the facts of the action rules, in action order."""
+    lines = ['Physical facts']
+    for spec in load()['actions'].values():
+        for rule in (*spec['preconditions'], *spec.get('effects', [])):
+            if 'fact' in rule:
+                lines.extend(_wrap_bullet(expand(rule['fact'])))
+    return '\n'.join(lines)
+
+
+GENERATED = {OBJECT_TYPES_PROMPT: 'perception_type_text',
+             GENERIC_ACTIONS_PROMPT: 'generic_actions_text',
+             PHYSICAL_FACTS_PROMPT: 'physical_facts_text'}
+
+
+def generated_text(path):
+    """The text a generated prompt file must hold."""
+    return globals()[GENERATED[path]]() + '\n'
 
 
 def actions_text():
@@ -337,11 +449,13 @@ def actions_text():
 
 
 if __name__ == '__main__':
-    # python -m modules.ontology           print the generated prompt text
-    # python -m modules.ontology --write   write it to prompts/shared/object_types.txt
+    # python -m modules.ontology           print the three generated prompt parts
+    # python -m modules.ontology --write   write them to prompts/shared/
     load()
-    if '--write' in sys.argv:
-        OBJECT_TYPES_PROMPT.write_text(perception_type_text() + '\n', encoding='utf-8')
-        print(f'wrote {OBJECT_TYPES_PROMPT}')
-    else:
-        print(perception_type_text())
+    for path in GENERATED:
+        if '--write' in sys.argv:
+            path.write_text(generated_text(path), encoding='utf-8')
+            print(f'wrote {path.relative_to(REPO)}')
+        else:
+            print(f'===== {path.relative_to(REPO)}')
+            print(generated_text(path))

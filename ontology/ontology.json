@@ -1,6 +1,6 @@
 {
-  "_about": "Ontology of the behavior-tree pipeline. Sections: taxonomy (what each object is), dispositions (what it can do), properties (what perception reports about one object, and which objects each property applies to), relations (links between objects or types), actions (what each action needs and changes). Read by config (the type lists), modules/world_rules.py (its tables and type matching), the syntax check and the prompt part prompts/shared/object_types.txt. The worlds still have their own rule code; tests/test_ontology.py keeps it equal to the action rules here. The location layer (areas of the table) is not part of it yet.",
-  "version": 3,
+  "_about": "Ontology of the behavior-tree pipeline. Sections: taxonomy (what each object is), dispositions (what it can do), properties (what perception reports about one object, and which objects each property applies to), relations (links between objects or types), actions (what each action needs and changes). Read by config (the type lists and the property names), modules/world_rules.py (its tables and type matching), modules/world.py (the properties derived from dispositions), the syntax check, and the three generated prompt parts prompts/shared/object_types.txt, generic_actions.txt and physical_facts.txt (python -m modules.ontology --write). The worlds still have their own rule code; tests/test_ontology.py keeps it equal to the action rules here. The location layer (areas of the table) is not part of it yet.",
+  "version": 4,
 
   "taxonomy": {
     "_about": "Each node is a kind of its parent (is_a), and says only what an object is. kind=class: a generic group a tree may ask for; perception never reports it. kind=type: a concrete type perception reports, equal to the object's name in the scene file without the word 'marked'. dispositions: what the node can do, inherited by every node below; a type without graspable is fixed.",
@@ -94,7 +94,7 @@
   },
 
   "properties": {
-    "_about": "What perception reports about each object. Trees may use these names in find nodes and HasProperty. static: never changes while a tree runs. dynamic: an action can change it. applies_to: the taxonomy nodes and dispositions whose objects the property applies to; a type is covered when it is_a one of the nodes or has one of the dispositions. default: the value the property always has on an object it does not apply to.",
+    "_about": "What perception reports about each object. Trees may use these names in find nodes and HasProperty. static: never changes while a tree runs. dynamic: an action can change it. applies_to: the taxonomy nodes and dispositions whose objects the property applies to; a type is covered when it is_a one of the nodes or has one of the dispositions. default: the value the property always has on an object it does not apply to. disposition: the property is derived from that disposition of the object's type, so a tree can ask for it; nothing is perceived. prompt: its text in the generated perception part; it may hold [[any: …]] or [[all: …]] (see actions._about).",
     "type": {
       "applies_to": ["object"],
       "values": "a concrete type of the taxonomy",
@@ -156,6 +156,24 @@
       "change": "static",
       "derived_from": "the word 'marked' in the object's name in the scene file",
       "description": "whether the object carries a marker, such as a marked package"
+    },
+    "pour_container": {
+      "applies_to": ["object"],
+      "disposition": "pour_container",
+      "values": "True or False",
+      "change": "static",
+      "derived_from": "disposition pour_container: True when the object's type has it",
+      "description": "whether the object can pour and be poured into",
+      "prompt": "True for objects that can pour and can be poured into: [[all: pour_container]]. Pouring from one also needs it to be graspable, so [[all: pour_container and not graspable]] can only be poured into."
+    },
+    "closable": {
+      "applies_to": ["object"],
+      "disposition": "closable",
+      "values": "True or False",
+      "change": "static",
+      "derived_from": "disposition closable: True when the object's type has it",
+      "description": "whether the object can be closed with a cap or lid that fits it",
+      "prompt": "True for objects that can be closed with a cap or lid that fits them: [[all: closable]]."
     }
   },
 
@@ -190,12 +208,15 @@
   },
 
   "actions": {
-    "_about": "The four actions. arguments: what each argument must be. preconditions: checked in this order; the first one that fails refuses the action with its sentence and changes nothing (world_rules.RULES). effects: what changes when the action happens.",
+    "_about": "The four actions. arguments: what each argument must be. preconditions: checked in this order; the first one that fails refuses the action with its sentence and changes nothing (world_rules.RULES). effects: what changes when the action happens. prompt: the action's sentence in prompts/shared/generic_actions.txt. fact: a rule's sentence in prompts/shared/physical_facts.txt (only some rules have one). In every text, [[any: X]] is replaced by the concrete types that match X joined with 'or', and [[all: X]] the same joined with 'and'. X is one or more conditions joined with 'or'; a condition is one or more terms joined with 'and'; a term is a taxonomy node (the type is_a it) or a disposition (the type has it), optionally with 'not' before it.",
+    "_intro": "These four are the only actions. Every argument except name and times is a {key} reference to an object that a find node or a ForEach stored earlier.",
     "Place": {
       "description": "puts obj at location",
+      "prompt": "puts obj at location. obj is graspable; location is an object that is not graspable, such as a [[any: not graspable]].",
       "arguments": {"obj": "graspable", "location": "not graspable"},
       "preconditions": [
-        {"disposition": {"arg": "obj", "name": "graspable"}, "refusal": "{obj} is fixed and cannot be grasped"},
+        {"disposition": {"arg": "obj", "name": "graspable"}, "refusal": "{obj} is fixed and cannot be grasped",
+         "fact": "Every [[any: not graspable]] holds or supports other objects and is fixed: it cannot be grasped or moved."},
         {"lacks_disposition": {"arg": "location", "name": "graspable"}, "refusal": "{location} is not a place to put things"},
         {"different": ["obj", "location"], "refusal": "{obj} cannot be placed on itself"},
         {"property": {"arg": "obj", "name": "in_use", "equals": false}, "refusal": "{obj} closes a container and cannot be moved on its own"}
@@ -207,6 +228,7 @@
     },
     "Pour": {
       "description": "pours the liquid in source into target",
+      "prompt": "pours the liquid in source into target. source is a graspable container that holds a liquid: a [[any: graspable and pour_container]]. A [[any: liquid_vessel and not pour_container]] cannot be poured from. target is a [[any: pour_container]]. A [[any: liquid_vessel and not pour_container or not graspable and not pour_container]] cannot be poured into.",
       "arguments": {"source": "graspable pour_container", "target": "pour_container"},
       "preconditions": [
         {"disposition": {"arg": "source", "name": "graspable"}, "refusal": "{source} is fixed and cannot be grasped"},
@@ -215,7 +237,8 @@
         {"different": ["source", "target"], "refusal": "{source} cannot be poured into itself"},
         {"disposition": {"arg": "source", "name": "pour_container"}, "refusal": "{source} cannot pour"},
         {"disposition": {"arg": "target", "name": "pour_container"}, "refusal": "{target} cannot be poured into"},
-        {"property": {"arg": "target", "name": "closed", "equals": false}, "refusal": "{target} is closed; nothing can be poured into a closed container"}
+        {"property": {"arg": "target", "name": "closed", "equals": false}, "refusal": "{target} is closed; nothing can be poured into a closed container",
+         "fact": "Nothing can be poured into a closed container, so a container must be filled before it is closed."}
       ],
       "effects": [
         {"set": "target.holds_liquid", "to": true},
@@ -226,23 +249,27 @@
     },
     "Shake": {
       "description": "shakes obj the given number of times",
+      "prompt": "shakes obj the given number of times. obj is graspable; times is a positive integer.",
       "arguments": {"obj": "graspable", "times": "whole number of 1 or more"},
       "preconditions": [
         {"disposition": {"arg": "obj", "name": "graspable"}, "refusal": "{obj} is fixed and cannot be grasped"},
         {"whole_number_at_least": {"arg": "times", "min": 1}, "refusal": "{obj} cannot be shaken {times} times; times must be a whole number of 1 or more"}
       ],
       "effects": [
-        {"when": "obj.holds_liquid and not obj.closed", "set": "obj.spilled", "to": true, "fault": "spill", "note": "the action still happens; the liquid spills"}
+        {"when": "obj.holds_liquid and not obj.closed", "set": "obj.spilled", "to": true, "fault": "spill", "note": "the action still happens; the liquid spills",
+         "fact": "A container that holds liquid spills when it is shaken while open, so it must be closed before it is shaken."}
       ]
     },
     "Close": {
       "description": "closes obj with closing_obj",
+      "prompt": "closes obj with closing_obj. obj is a container that can be closed, such as a [[any: closable]]; closing_obj is a cap or lid, such as a [[any: closure]].",
       "arguments": {"obj": "closable", "closing_obj": "closure"},
       "preconditions": [
         {"fits": {"closure": "closing_obj", "container": "obj"}, "refusal": "{closing_obj} is not a cap or lid that fits {obj}"},
         {"disposition": {"arg": "closing_obj", "name": "graspable"}, "refusal": "{closing_obj} is fixed and cannot be grasped"},
         {"property": {"arg": "obj", "name": "closed", "equals": false}, "refusal": "{obj} is already closed"},
-        {"property": {"arg": "closing_obj", "name": "in_use", "equals": false}, "refusal": "{closing_obj} already closes another container; one cap closes one container"}
+        {"property": {"arg": "closing_obj", "name": "in_use", "equals": false}, "refusal": "{closing_obj} already closes another container; one cap closes one container",
+         "fact": "One cap closes one container."}
       ],
       "effects": [
         {"set": "obj.closed", "to": true},
