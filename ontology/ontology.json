@@ -78,7 +78,8 @@
   },
 
   "dispositions": {
-    "_about": "What an object can do. Given to taxonomy nodes and inherited by every node below.",
+    "_about": "What an object can do. Given to taxonomy nodes and inherited by every node below. _use: the sentence after the disposition properties in the generated perception part; it tells the creator to ask for a disposition in the find node. {names} is filled in with the disposition properties; it may hold [[any: …]] or [[all: …]] (see actions._about), and every type=\"…\" and every …=\"True\" in it must name a taxonomy node and a disposition property.",
+    "_use": "{names} come from the object's type. When the command or an action needs objects that can do something, ask for it in the find node with one of these properties, not with one find node per type. For example, every receptacle that can be poured into is one FindAll with type=\"receptacle\" pour_container=\"True\".",
     "graspable": {
       "description": "the robot can pick it up and move it; an object without it is fixed and is only used as a place to put things or to pour into",
       "source": "config.SUPPORT_OBJECTS lists the fixed types"

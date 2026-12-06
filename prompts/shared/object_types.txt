@@ -25,6 +25,10 @@
   graspable, so bowl and mortar can only be poured into.
 - closable: True for objects that can be closed with a cap or lid that fits them: test
   tube.
+  pour_container and closable come from the object's type. When the command or an action
+  needs objects that can do something, ask for it in the find node with one of these
+  properties, not with one find node per type. For example, every receptacle that can be
+  poured into is one FindAll with type="receptacle" pour_container="True".
 - Some properties only apply to some objects. For every other object they are always
   their default:
     marked: only package (default False)

@@ -75,7 +75,8 @@ def load(path=ONTOLOGY_FILE):
     actions = {k: v for k, v in data['actions'].items() if not k.startswith('_')}
     onto = {'nodes': nodes, 'dispositions': dispositions, 'properties': properties,
             'relations': relations, 'actions': actions,
-            'actions_intro': data['actions'].get('_intro', '')}
+            'actions_intro': data['actions'].get('_intro', ''),
+            'dispositions_use': data['dispositions'].get('_use', '')}
     _validate(onto)
     return onto
 
@@ -145,6 +146,16 @@ def _validate(onto):
     for action, spec in onto['actions'].items():
         if not spec.get('prompt'):
             raise OntologyError(f'{action}: no prompt sentence')
+    derived = [p for p, spec in onto['properties'].items() if 'disposition' in spec]
+    use = onto['dispositions_use']
+    if derived and '{names}' not in use:
+        raise OntologyError('dispositions._use must say {names}')
+    for name in re.findall(r'type="([^"]+)"', use):
+        if name not in nodes:
+            raise OntologyError(f'dispositions._use: unknown type {name!r}')
+    for prop in re.findall(r'(\w+)="True"', use):
+        if prop not in derived:
+            raise OntologyError(f'dispositions._use: {prop!r} is not a disposition property')
     for where, text in _texts(onto):
         for word, expr in PLACEHOLDER.findall(text):
             try:
@@ -158,6 +169,7 @@ def _validate(onto):
 def _texts(onto):
     """Every text that may hold a placeholder, with where it is (for error messages)."""
     yield 'actions._intro', onto['actions_intro']
+    yield 'dispositions._use', onto['dispositions_use']
     for prop, spec in onto['properties'].items():
         if 'prompt' in spec:
             yield f'property {prop}', spec['prompt']
@@ -394,6 +406,8 @@ def perception_type_text():
                 f'for every {fixed}: these are fixed in place and are places to put things.'),
         *[line for prop in disposition_properties()
           for line in bullet(f'{prop}: {expand(load()["properties"][prop]["prompt"])}')],
+        *para(expand(load()['dispositions_use'].replace(
+            '{names}', _names(disposition_properties())).strip())),
         *bullet('Some properties only apply to some objects. For every other object they '
                 'are always their default:'),
         *some,

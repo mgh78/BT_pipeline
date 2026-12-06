@@ -311,6 +311,35 @@ def test_physical_facts_has_one_bullet_per_fact():
     assert len([line for line in lines if line.startswith('- ')]) == len(facts) > 0
 
 
+USE = ("{names} come from the object's type. Ask for it in the find node with one of "
+       "these properties.")
+
+
+@pytest.mark.parametrize('change, message', [
+    (lambda d: d['dispositions'].pop('_use'), 'dispositions._use must say {names}'),
+    (lambda d: d['dispositions'].update(_use='Ask for it in the find node.'),
+     'dispositions._use must say {names}'),
+    (lambda d: d['dispositions'].update(_use=USE + ' For example type="vessel".'),
+     "dispositions._use: unknown type 'vessel'"),
+    (lambda d: d['dispositions'].update(_use=USE + ' For example holds_liquid="True".'),
+     "dispositions._use: 'holds_liquid' is not a disposition property"),
+    (lambda d: d['dispositions'].update(_use=USE + ' For example every [[any: nothing_here]].'),
+     "dispositions._use: [[any: nothing_here]]: 'nothing_here' is neither a taxonomy node "
+     "nor a disposition"),
+], ids=['missing', 'no names', 'unknown type', 'not a disposition', 'placeholder'])
+def test_a_broken_disposition_sentence_is_refused(tmp_path, change, message):
+    with pytest.raises(ontology.OntologyError, match=re.escape(message)):
+        ontology.load(_broken(tmp_path, change))
+
+
+def test_the_example_of_the_disposition_sentence_works_on_scene2_2():
+    use = ontology.load()['dispositions_use']
+    assert 'type="receptacle" pour_container="True"' in use
+    found = MockWorld.from_scene(load_scene('scene2_2')).perceive(
+        {'type': 'receptacle', 'pour_container': True})
+    assert [o.id for o in found] == ['yellow_bowl']
+
+
 def test_physical_facts_has_three_facts():
     # "Nothing can be poured into a closed container" left: its rule never fails with the
     # current types, so it carries a note instead of a fact.
