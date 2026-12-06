@@ -5,8 +5,9 @@ Goes to ``modules/bt_nodes.py``.
 The py_trees XML parser (``py_trees.parsers.behaviour_tree_xml``) only builds leaves that
 are ``PortsMixin`` classes, so the four actions and the four find/check nodes are defined
 here that way. The composites (``Sequence``, ``Selector``) and the decorators
-(``ForEach``, ``Inverter``, ``Retry``, ...) stay the built-in py_trees classes: the parser
-builds those from their tag names itself.
+(``Inverter``, ``Retry``, ...) stay the built-in py_trees classes: the parser builds those
+from their tag names itself. ``ForEach`` is our own (see the class), so that an empty list
+does nothing; the parser takes it from the registry before its built-in one.
 
 How an XML attribute reaches a node:
 - An object argument (``obj="{cube}"``) is an input port. The parser wires it to the
@@ -21,7 +22,7 @@ against them.
 """
 
 import py_trees
-from py_trees.ports import BehaviourWithPorts, PortInformation
+from py_trees.ports import BehaviourWithPorts, PortInformation, PortsMixin
 
 import config
 
@@ -219,10 +220,73 @@ class HasCount(_Perception):
                                f'wanted {self.comparison} {self.count}')
 
 
+class ForEach(PortsMixin, py_trees.decorators.Decorator, register=False):
+    """Runs its child once for every item of a list on the blackboard.
+
+    Replaces py_trees.decorators.ForEach, which ticks its child once even when the list is
+    empty: every py_trees decorator ticks its child before its own update(). This one
+    checks the list first, and succeeds at once, without ticking the child, when it is empty.
+    """
+
+    INPUT_PORTS = {}
+    OUTPUT_PORTS = {}
+
+    def __init__(self, name: str, child, source_key: str, target_key: str, **kwargs):
+        super().__init__(name=name, child=child, **kwargs)
+        self.source_key = source_key
+        self.target_key = target_key
+        self._items = py_trees.blackboard.Client(name=name)
+        self._items.register_key(key=source_key, access=py_trees.common.Access.READ)
+        self._items.register_key(key=target_key, access=py_trees.common.Access.WRITE)
+        self._iterator = None
+        self._has_item = False
+
+    def initialise(self):
+        self._iterator = iter(self._items.get(self.source_key) or [])
+        self._next()
+
+    def _next(self):
+        """Put the next item under target_key; remember whether there was one."""
+        try:
+            item = next(self._iterator)
+        except StopIteration:
+            self._has_item = False
+            return
+        self._has_item = True
+        self._items.set(self.target_key, item)
+
+    def tick(self):
+        if self.status != py_trees.common.Status.RUNNING:
+            self.initialise()
+            if not self._has_item:          # empty list: succeed, never tick the child
+                self.stop(py_trees.common.Status.SUCCESS)
+                self.status = py_trees.common.Status.SUCCESS
+                yield self
+                return
+        yield from self.decorated.tick()
+        status = self.update()
+        if status != py_trees.common.Status.RUNNING:
+            self.stop(status)
+        self.status = status
+        yield self
+
+    def update(self):
+        child = self.decorated.status
+        if child == py_trees.common.Status.SUCCESS:
+            self._next()
+            return (py_trees.common.Status.RUNNING if self._has_item
+                    else py_trees.common.Status.SUCCESS)
+        return child                        # RUNNING, or FAILURE: the loop fails
+
+    def terminate(self, new_status):
+        self._iterator = None
+        self._has_item = False
+
+
 # The only leaf tags the parser may build. Passing this dict to the parser, instead of
 # its default "auto" registry, keeps it from building any other ports class.
 REGISTRY = {cls.__name__: cls for cls in (Place, Pour, Shake, Close,
-                                          FindOne, FindAll, HasProperty, HasCount)}
+                                          FindOne, FindAll, HasProperty, HasCount, ForEach)}
 
 
 def registry(world):

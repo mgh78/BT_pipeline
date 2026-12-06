@@ -347,7 +347,7 @@ def test_the_node_classes_take_the_properties_the_config_lists():
 
 
 def test_the_registry_holds_exactly_the_leaves_of_the_grammar():
-    assert set(bt_nodes.REGISTRY) == set(xml_tree.LEAVES)
+    assert set(bt_nodes.REGISTRY) == set(xml_tree.LEAVES) | {'ForEach'}
 
 
 def test_a_tree_the_check_built_has_no_world_and_cannot_be_ticked():

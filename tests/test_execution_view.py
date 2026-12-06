@@ -114,10 +114,12 @@ def test_the_final_table_shows_caps_liquids_and_faults():
 
 
 def test_an_error_is_the_last_failure():
-    tree = document('<FindAll name="FindCups" key="cups" type="cup"/>',
+    # scene6 has no cup: the FindOne fails, FailureIsSuccess carries on, and the Place reads
+    # a key nothing stored. (Our ForEach no longer errs on an empty list.)
+    tree = document('<FailureIsSuccess name="MaybeFindCup">'
+                    '<FindOne name="FindCup" key="cup" type="cup"/></FailureIsSuccess>',
                     '<FindOne name="FindBox" key="box" type="box"/>',
-                    '<ForEach name="ForEachCup" source_key="cups" target_key="cup">'
-                    '<Place name="PlaceCup" obj="{cup}" location="{box}"/></ForEach>')
+                    '<Place name="PlaceCup" obj="{cup}" location="{box}"/>')
     _, lines = lines_of(tree)
     assert lines[0] == ('Attempt 1: ERROR', 'header_ERROR')
     assert lines[2][0].startswith('Last failure: NoDataAvailable')
