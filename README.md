@@ -341,12 +341,13 @@ lists in [config.py](config.py); the types come from [the ontology](#the-ontolog
 | `marked` | `True` when it carries a marker, such as a marked package | `PERCEPTION_BOOLEAN_PROPERTIES` |
 | `pour_container` | `True` for objects that can pour and be poured into (measuring cylinder, bottle, cup, bowl, mortar); derived from the type through the ontology, never stored | `PERCEPTION_BOOLEAN_PROPERTIES` (from the ontology) |
 | `closable` | `True` for objects a cap or lid closes (test tube); derived from the type, never stored | `PERCEPTION_BOOLEAN_PROPERTIES` (from the ontology) |
+| `area` | where it stands on the table: one of the 9 cells or 4 groups of [the location layer](#the-location-layer); worked out from the position, never stored | `PERCEPTION_LOCATION_PROPERTIES` |
 
 **The four find and check nodes:**
 
 - `FindOne(name, key, <properties>, position, nth)` stores the nth object (default 1) that
   has all the properties under `key`. It **fails** when fewer than `nth` objects match.
-  `position` (`leftmost`, `rightmost`, `nearest`, `farthest`; `FIND_POSITIONS`) and `nth`
+  `position` (`leftmost`, `rightmost`, `backmost`, `frontmost`; `FIND_POSITIONS`) and `nth`
   pick among several: "the second box from the left" is `position="leftmost" nth="2"`.
 - `FindAll(name, key, <properties>, position, limit)` stores the list of all matching
   objects, or only the first `limit`. It **never fails**; the list can be empty. A
@@ -359,9 +360,9 @@ lists in [config.py](config.py); the types come from [the ontology](#the-ontolog
   `FindOne` key or a `ForEach` target.
 
 **The order objects are found in.** Without `position`, scan order: left to right (lowest
-`y` first), and among objects with the same `y`, near to far (lowest `x` first). With
-`position`: `leftmost` is lowest `y` first, `rightmost` highest `y` first, `nearest` lowest
-`x` first, `farthest` highest `x` first. Ties are broken by the other axis (see
+`y` first), and among objects with the same `y`, back to front (lowest `x` first). With
+`position`: `leftmost` is lowest `y` first, `rightmost` highest `y` first, `backmost` lowest
+`x` first, `frontmost` highest `x` first. Ties are broken by the other axis (see
 [Finding objects](#finding-objects)).
 
 **Choices.** `Inverter` means "not" and may only wrap `HasProperty` or `HasCount`. A
@@ -701,7 +702,7 @@ pour_container: measuring cylinder, bottle, cup, bowl, mortar
 - `world_rules.matches()`: an object matches `type=X` when `ontology.is_a(obj.type, X)`.
 - The syntax check ([modules/xml_tree.py](modules/xml_tree.py)): a `type` value must be a
   type or a class, not the root `object`.
-- Three generated prompt parts, written by `python -m modules.ontology --write`
+- Four generated prompt parts, written by `python -m modules.ontology --write`
   (`python -m modules.ontology` prints them without writing). **Never edit them by hand**:
   change `ontology.json` and write them again; `tests/test_ontology.py` fails while one is
   out of date.
@@ -710,6 +711,10 @@ pour_container: measuring cylinder, bottle, cup, bowl, mortar
     the creator to search by disposition (from `dispositions._use`), and which objects
     each property applies to; included by `perception.txt`, so every mode and the judge
     get it.
+  - [prompts/shared/locations.txt](prompts/shared/locations.txt): the `area` property,
+    the view, the nine areas and four groups, when to use `area` and when `position`, and
+    the lines in metres; generated from the `locations` section (`locations_text()`) and
+    included by `perception.txt` after `object_types.txt`.
   - [prompts/shared/generic_actions.txt](prompts/shared/generic_actions.txt): the actions'
     `_intro` and `prompt` sentences; every mode includes it.
   - [prompts/shared/physical_facts.txt](prompts/shared/physical_facts.txt): the `fact`
@@ -746,6 +751,50 @@ one find node per type"), with `{names}` filled in. Its example is on purpose th
 checks it: it must say `{names}`, every `type="…"` in it must be a taxonomy node, and every
 `…="True"` a disposition property.
 
+### The location layer
+
+The `locations` section says where an object stands, the second half of the ontology: a
+find node names a general location (an **area**), each object has a specific location (its
+position), and an object matches when it has the right type and lies in the area
+(`is_a ∧ is_in`).
+
+```xml
+<FindAll name="FindFrontPackages" key="packages" type="package" area="front"/>
+```
+
+- **The view.** All directions are as seen in the scene image. The camera looks from the
+  front edge of the table toward the robot: left is smaller `y`, right is larger `y`; back
+  is smaller `x` (the robot's side), front is larger `x` (the camera's side).
+- **The thirds.** The table is cut into thirds each way. Columns: `y = -0.20` and `+0.20`
+  (thirds of the table's `y` range, -0.60 to 0.60). Rows: `x = 0.283` and `0.567` (thirds
+  of the table in front of the robot, `x` 0 to 0.85). A position exactly on a line belongs
+  to the middle or center third. The table's size comes from Unity's `FrankaTable`
+  collider and is the same in every scene.
+
+  |  | left (`y < -0.2`) | center | right (`y > 0.2`) |
+  |---|---|---|---|
+  | **back** (`x < 0.283`) | back left | back center | back right |
+  | **middle** | middle left | center | middle right |
+  | **front** (`x > 0.567`) | front left | front center | front right |
+
+- **9 cells and 4 groups.** `left`, `right`, `back` and `front` each hold the three cells
+  along their side: `area="left"` finds back left, middle left and front left. There is no
+  group for a whole middle row or center column; `center` is the single middle cell. The
+  root `table` holds everything and is not a value a tree may use.
+- **Nothing is stored.** `WorldObject.area` is `ontology.area_of(position)`, worked out
+  whenever it is asked for, so it changes when `Place` moves the object. `as_dict()` and
+  the snapshots have no `area`. `world_rules.matches()` checks `ontology.is_in(obj.area,
+  value)`, so the mock world and Unity find the same objects; nothing changed in Unity.
+- **Area or position.** `area` names a part of the table ("every cube on the left side" is
+  `area="left"`); `position` compares objects with each other ("the cube on the left" is
+  `position="leftmost"`). The creator prompts say so, and `locations.txt` repeats it.
+- **The orders were renamed to the same view:** `nearest` is now `backmost` (lowest `x`
+  first) and `farthest` is `frontmost` (highest `x` first). The old names are refused.
+- The syntax check refuses an `area` that is not in `ontology.areas()`, such as `table`,
+  `middle` or `left side`. The loader refuses a `locations` section with a missing cell, a
+  group that does not hold exactly its row or column, an `is_in` to an unknown area, an
+  area named like a taxonomy node or disposition, or lines not in increasing order.
+
 **Adding an object type:**
 
 1. Add it under its class in `ontology/ontology.json`, with a disposition if it needs one
@@ -762,7 +811,6 @@ Unity must know the object.
 
 **Not in it yet:**
 
-- Areas of the table (the location layer).
 - The worlds still carry their own rule code (`world_rules.RULES`). `tests/test_ontology.py`
   keeps it equal to the ontology's action rules: on every scene and 40 random states per
   scene, both refuse exactly the same actions with the same sentences. The one allowed
@@ -865,8 +913,8 @@ the same order and refuse the same actions with the same sentences.
 | none (scan order) | `y`, then `x` |
 | `leftmost` | `y`, then `x` |
 | `rightmost` | `-y`, then `x` |
-| `nearest` | `x`, then `y` |
-| `farthest` | `-x`, then `y` |
+| `backmost` | `x`, then `y` |
+| `frontmost` | `-x`, then `y` |
 
 #### Three results of an action
 
@@ -1348,6 +1396,9 @@ prompts/
 ├── shared/
 │   ├── robot_and_workspace.txt     the robot and the axes
 │   ├── perception.txt              what the robot perceives; includes object_types.txt
+│   │                               and locations.txt
+│   ├── locations.txt               the area property and the areas of the table;
+│   │                               generated
 │   ├── object_types.txt            the types, the classes, the graspable,
 │   │                               pour_container and closable lines; generated
 │   ├── generic_actions.txt         the four actions with {key} references; generated
@@ -1444,7 +1495,8 @@ efforts per run.
 | `GRAMMAR_DECORATORS` | ForEach, Inverter, Retry, Repeat, Timeout, FailureIsSuccess | the decorators the prompt allows and the check accepts |
 | `PERCEPTION_TYPES` | the concrete types of the ontology, in its order | read from `ontology/ontology.json` |
 | `PERCEPTION_COLOR_PROPERTIES`, `PERCEPTION_BOOLEAN_PROPERTIES` | see [the perception properties](#generic-trees-find-and-check-nodes) | must match `prompts/shared/perception.txt` |
-| `FIND_POSITIONS` | leftmost, rightmost, nearest, farthest | the `position` values |
+| `FIND_POSITIONS` | leftmost, rightmost, backmost, frontmost | the `position` values |
+| `PERCEPTION_LOCATION_PROPERTIES` | area | the location property; its values are the areas of the ontology |
 | `HAS_COUNT_COMPARISONS` | exactly, at least, at most | the `comparison` values |
 | `AVAILABLE_MODELS` | gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini, gpt-5, gpt-6-luna | the model menus |
 | `RESPONSES_API_MODELS` | `{'gpt-6-luna'}` | models called through the Responses API, with a reasoning effort and no temperature |
@@ -1493,7 +1545,7 @@ python -m pytest tests -q
 
 No test calls a model: the loop is driven with scripted replies. No test needs Unity:
 the Unity world is tested against a fake Unity server in the tests, which answers the
-protocol the same way. 502 tests:
+protocol the same way. 548 tests:
 
 | File | Tests | What it covers |
 |---|---|---|
@@ -1502,19 +1554,20 @@ protocol the same way. 502 tests:
 | [tests/test_run_context.py](tests/test_run_context.py) | 6 | runs in their mode folder, old flat runs listed with their mode, finding a run by id or folder, `run_tree.py --run` on a mode folder |
 | [tests/test_xml_tree.py](tests/test_xml_tree.py) | 59 | reading, checking and building XML trees: every check group, line numbers, the grammar, generic trees, `in_use` accepted and unknown properties refused |
 | [tests/test_graph.py](tests/test_graph.py) | 23 | node kinds, the layout, the legend and its notation lines, braces on read keys, the PNG, DOT and JSON |
-| [tests/test_ontology.py](tests/test_ontology.py) | 78 | the ontology loads and refuses a broken file; every scene object's type is in it with the right graspable; a property that does not apply to an object has its default, in every scene and after every world tree; its action rules refuse exactly what `world_rules` refuses, on every scene and 40 random states each; the placeholders and the names they forbid; the disposition sentence and its example; the three generated prompt parts are up to date |
+| [tests/test_ontology.py](tests/test_ontology.py) | 101 | the ontology loads and refuses a broken file; every scene object's type is in it with the right graspable; a property that does not apply to an object has its default, in every scene and after every world tree; its action rules refuse exactly what `world_rules` refuses, on every scene and 40 random states each; the placeholders and the names they forbid; the disposition sentence and its example; the generated prompt parts are up to date; the areas, `area_of`, `is_in`, the area of every scene object, and a broken `locations` section |
 | [tests/test_ontology_trees.py](tests/test_ontology_trees.py) | 21 | find nodes and `HasProperty` with a class or a disposition (`pour_container`, `closable`) on the real scenes, the syntax check for both, a tree that puts every block into a box, a tree that pours every vessel that can pour into the bowl |
 | [tests/test_prompt_files.py](tests/test_prompt_files.py) | 15 | includes, that the two Static creator prompts are identical, that the prompts and `config.py` agree, and that the judge and the Dynamic creator share the rule for types not on the table |
 | [tests/test_llm_responses.py](tests/test_llm_responses.py) | 7 | the Responses API path: efforts, no temperature |
 | [tests/test_world.py](tests/test_world.py) | 5 | the world interface, `in_use` and `apply_in_use()` |
 | [tests/test_mock_world.py](tests/test_mock_world.py) | 76 | finding, loose colours, ordering and ties, every action rule, faults, events, every real scene, caps in both worlds, `in_use` after a Close |
-| [tests/test_unity_world.py](tests/test_unity_world.py) | 43 | the client's framing and errors, the checks when the world is built, the state mapping, actions sent and refused, faults, every error message; against the fake Unity |
+| [tests/test_unity_world.py](tests/test_unity_world.py) | 55 | the client's framing and errors, the checks when the world is built, the state mapping, actions sent and refused, faults, every error message; against the fake Unity |
 | [tests/test_worlds.py](tests/test_worlds.py) | 7 | the settings and `build_world()` for both worlds |
 | [tests/test_world_trees.py](tests/test_world_trees.py) | 22 | the trees in `tests/world_trees/` on the mock world and the fake Unity, and `compare_worlds.py` |
 | [tests/test_nodes_run.py](tests/test_nodes_run.py) | 38 | every node acting on a world, the registry trap, the spill setting |
 | [tests/test_executor.py](tests/test_executor.py) | 29 | whole runs on the real scenes, the trace, stopping, invalid trees, the text output |
 | [tests/test_execution_view.py](tests/test_execution_view.py) | 13 | the Execution tab's text, and the world it ran on |
 | [tests/test_foreach.py](tests/test_foreach.py) | 9 | our `ForEach`: once per item, nothing for an empty list, a failing child ends the loop, nested loops, every built tree uses it, the three-FindAll pour tree on scene2_2 |
+| [tests/test_location_layer.py](tests/test_location_layer.py) | 11 | `area` in find nodes and `HasProperty` on the mock world, the area after `Place`, no stored area, the front-blocks tree on scene7, the syntax check for areas and the renamed orders |
 
 ---
 
