@@ -83,8 +83,8 @@ def test_scan_order_and_positions():
     assert found('leftmost')[-1] == 'package_c'
     assert found('leftmost')[:2] == ['package_a', 'package_b']
     assert found('rightmost')[0] == 'package_c'
-    assert found('nearest') == ['package_c', 'package_a', 'package_b']
-    assert found('farthest') == ['package_b', 'package_a', 'package_c']
+    assert found('backmost') == ['package_c', 'package_a', 'package_b']
+    assert found('frontmost') == ['package_b', 'package_a', 'package_c']
 
 
 def test_marked_splits_the_objects():
@@ -327,10 +327,10 @@ def test_loose_colours_on_the_real_scenes():
 
 def test_ties_on_the_real_scenes():
     cubes = MockWorld.from_scene(load_scene('scene3'))
-    assert cubes.perceive({'type': 'cube'}, 'nearest')[0].id == 'green_cube_1'
+    assert cubes.perceive({'type': 'cube'}, 'backmost')[0].id == 'green_cube_1'
     assert cubes.perceive({'type': 'cube'}, 'leftmost')[0].id == 'green_cube_1'
     cylinders = MockWorld.from_scene(load_scene('scene5'))
-    assert ids(cylinders.perceive({'type': 'measuring cylinder'}, 'nearest')) == [
+    assert ids(cylinders.perceive({'type': 'measuring cylinder'}, 'backmost')) == [
         f'transparent_measuring_cylinder_{n}' for n in (1, 2, 3)]
 
 
@@ -338,8 +338,8 @@ def test_ties_on_the_real_scenes():
     (None, ['d', 'b', 'a', 'c']),
     ('leftmost', ['d', 'b', 'a', 'c']),
     ('rightmost', ['a', 'c', 'd', 'b']),
-    ('nearest', ['d', 'a', 'b', 'c']),
-    ('farthest', ['b', 'c', 'd', 'a']),
+    ('backmost', ['d', 'a', 'b', 'c']),
+    ('frontmost', ['b', 'c', 'd', 'a']),
 ])
 def test_every_order_has_a_second_key(position, expected):
     world = MockWorld([thing('c', 'cube', 0.5, 0.5), thing('a', 'cube', 0.1, 0.5),

@@ -29,7 +29,7 @@ from modules.unity_world import UnityWorld  # noqa: E402
 from test_executor import SCENE6_GRASPABLE, SCENE6_TREE  # noqa: E402
 
 HEADER = struct.Struct('>I')
-POSITIONS = [None, 'leftmost', 'rightmost', 'nearest', 'farthest']
+POSITIONS = [None, 'leftmost', 'rightmost', 'backmost', 'frontmost']
 
 
 class FakeUnity:
@@ -295,6 +295,15 @@ def test_perceive_agrees_with_the_mock_world(fake, scene_number, position):
     for properties in ({}, {'graspable': True}, {'color': 'blue'}):
         assert [o.id for o in world.perceive(properties, position)] == \
             [o.id for o in mock.perceive(properties, position)]
+
+
+@pytest.mark.parametrize('scene_number', ['scene1', 'scene3', 'scene6', 'scene7'])
+@pytest.mark.parametrize('area', ['front', 'left', 'center'])
+def test_an_area_agrees_with_the_mock_world(fake, scene_number, area):
+    world = unity(fake(scene_number))
+    mock = MockWorld.from_scene(load_scene(scene_number))
+    assert [o.id for o in world.perceive({'area': area})] == \
+        [o.id for o in mock.perceive({'area': area})]
 
 
 def test_pour_container_agrees_with_the_mock_world(fake):

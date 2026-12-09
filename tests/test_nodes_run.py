@@ -101,7 +101,7 @@ def test_the_registry_keeps_the_tags_and_the_classes():
     ('', 'left_cube'),
     ('nth="2"', 'middle_cube'),
     ('position="rightmost"', 'right_cube'),
-    ('position="nearest" nth="2"', 'left_cube'),
+    ('position="backmost" nth="2"', 'left_cube'),
 ])
 def test_find_one_stores_the_right_object(attributes, expected):
     root, _ = run(table(), f'<FindOne name="Find" key="found" type="cube" {attributes}/>')

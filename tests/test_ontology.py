@@ -355,3 +355,87 @@ def test_the_prompt_part_says_which_objects_a_property_applies_to():
     assert '    in_use: only test tube cap (default False)' in text
     assert 'liquid_color, holds_liquid: only test tube, measuring cylinder, bottle, cup, bowl\n' \
            '        and mortar (default "", False)' in text
+
+
+# --- 5. The location layer -------------------------------------------------------------
+
+def test_areas_are_the_nine_cells_and_four_groups_without_the_root():
+    assert len(ontology.areas()) == 13
+    assert 'table' not in ontology.areas()
+
+
+@pytest.mark.parametrize('position, area', [
+    ({'x': 0.669, 'y': -0.366}, 'front left'),
+    ({'x': 0.283, 'y': -0.20}, 'center'),           # on both lines: the middle thirds
+    ({'x': 0.284, 'y': 0.201}, 'middle right'),
+    ({}, None),
+    (None, None),
+])
+def test_area_of_a_position(position, area):
+    assert ontology.area_of(position) == area
+
+
+def test_is_in():
+    assert all(ontology.is_in('front left', a) for a in ('front', 'left', 'table'))
+    assert not ontology.is_in('middle left', 'front')
+    around_center = [a for a in (*ontology.areas(), 'table')
+                     if a != 'center' and ontology.is_in('center', a)]
+    assert around_center == ['table']
+    assert not ontology.is_in('spoon', 'table')
+    assert not ontology.is_in('front left', 'spoon')
+
+
+# Each scene object's area (update/SCENES.md): the objects named, and the area of all others.
+SCENE_AREAS = {
+    'scene1': ({'blue_box': 'middle right', 'red_box': 'back right',
+                'blue_cube': 'front center', 'red_cube': 'front center'}, None),
+    'scene2_1': ({'yellow_bowl': 'front center'}, 'middle right'),
+    'scene2_2': ({'yellow_bowl': 'front center'}, 'middle right'),
+    'scene3': ({'red_box': 'center', 'blue_cube_2': 'front right',
+                'red_cube_2': 'front right'}, 'middle right'),
+    'scene4': ({'red_cuboid_3': 'front right', 'red_cuboid_4': 'front right'},
+               'middle right'),
+    'scene5': ({}, 'front center'),
+    'scene6': ({'blue_box': 'back right', 'white_marked_package_1': 'front left',
+                'white_package_3': 'front left', 'brown_palette': 'middle right'},
+               'middle left'),
+    'scene7': ({'red_box': 'back left', 'dark_green_crate': 'middle right',
+                'blue_cube_1': 'center', 'blue_cube_2': 'center', 'red_cuboid_1': 'center',
+                'red_cuboid_4': 'center', 'brown_palette': 'center'}, 'front center'),
+    'scene8': ({'white_foam_test_tube_holder': 'front center',
+                'yellow_test_tube_cap_3': 'front right'}, 'middle right'),
+}
+
+
+def test_scene_areas_cover_every_scene():
+    assert sorted(SCENE_AREAS) == sorted(config.SCENES)
+
+
+@pytest.mark.parametrize('scene_number', config.SCENES)
+def test_the_area_of_every_scene_object(scene_number):
+    named, others = SCENE_AREAS[scene_number]
+    objects = MockWorld.from_scene(load_scene(scene_number)).objects
+    assert set(named) <= {o.id for o in objects}
+    for obj in objects:
+        assert obj.area == named.get(obj.id, others), obj.id
+
+
+def _areas(d):
+    return d['locations']['areas']
+
+
+@pytest.mark.parametrize('change, message', [
+    (lambda d: _areas(d).pop('center'), 'every row and column must make exactly one cell'),
+    (lambda d: _areas(d)['front left'].update(is_in=['front']),
+     "area 'left' must hold exactly the cells with column 'left'"),
+    (lambda d: _areas(d)['front'].update(is_in=['table', 'kitchen']),
+     "area 'front': is_in unknown area 'kitchen'"),
+    (lambda d: _areas(d).update(box={'row': 'back', 'is_in': ['table']}),
+     "area 'box' is also a taxonomy node or a disposition"),
+    (lambda d: d['locations']['rows'].update(lines=[0.567, 0.283]),
+     'locations.rows: needs three names and two lines in increasing order'),
+], ids=['missing cell', 'group without its cell', 'unknown is_in', 'named like a type',
+        'lines not increasing'])
+def test_a_broken_locations_section_is_refused(tmp_path, change, message):
+    with pytest.raises(ontology.OntologyError, match=re.escape(message)):
+        ontology.load(_broken(tmp_path, change))
