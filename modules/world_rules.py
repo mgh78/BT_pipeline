@@ -31,8 +31,8 @@ ORDERS = {
     None: lambda o: (o.position['y'], o.position['x']),
     'leftmost': lambda o: (o.position['y'], o.position['x']),
     'rightmost': lambda o: (-o.position['y'], o.position['x']),
-    'nearest': lambda o: (o.position['x'], o.position['y']),
-    'farthest': lambda o: (-o.position['x'], o.position['y']),
+    'backmost': lambda o: (o.position['x'], o.position['y']),
+    'frontmost': lambda o: (-o.position['x'], o.position['y']),
 }
 
 # Each action's rules, checked in order: (test, reason when the test fails). A test gets
@@ -128,7 +128,8 @@ def colour_matches(wanted, actual):
 
 def matches(obj, properties):
     """Colours match loosely (see colour_matches); a type matches its own name and every
-    class above it in the ontology (ontology.is_a); everything else must be equal."""
+    class above it in the ontology (ontology.is_a); an area matches the object's cell and
+    every area that cell lies in (ontology.is_in); everything else must be equal."""
     for name, value in properties.items():
         actual = getattr(obj, name, _MISSING)
         if actual is _MISSING:
@@ -138,6 +139,9 @@ def matches(obj, properties):
                 return False
         elif name == 'type':
             if not ontology.is_a(actual, value):
+                return False
+        elif name == 'area':
+            if not ontology.is_in(actual, value):
                 return False
         elif actual != value:
             return False

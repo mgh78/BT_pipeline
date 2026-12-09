@@ -37,10 +37,13 @@ class WorldObject:
         return self.id
 
     def __getattr__(self, name):
-        """The properties derived from a disposition of the type (pour_container, closable):
-        nothing is stored, the ontology answers. Only called for names that are no field."""
+        """The properties derived from a disposition of the type (pour_container, closable),
+        and area, derived from the position: nothing is stored, the ontology answers. Only
+        called for names that are no field."""
         if name in ontology.disposition_properties():
             return ontology.has_disposition(self.__dict__.get('type', ''), name)
+        if name == 'area':                    # worked out from the position, never stored
+            return ontology.area_of(self.__dict__.get('position'))
         raise AttributeError(f'{type(self).__name__!s} has no attribute {name!r}')
 
     def as_dict(self):
@@ -87,8 +90,8 @@ class World(abc.ABC):
         - without position: scan order, lowest y first, then lowest x;
         - "leftmost": lowest y first, then lowest x;
         - "rightmost": highest y first, then lowest x;
-        - "nearest": lowest x first, then lowest y;
-        - "farthest": highest x first, then lowest y.
+        - "backmost": lowest x first, then lowest y (back is the robot's side);
+        - "frontmost": highest x first, then lowest y.
         """
 
     @abc.abstractmethod

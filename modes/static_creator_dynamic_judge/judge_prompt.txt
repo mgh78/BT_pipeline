@@ -48,9 +48,11 @@ and its arguments, then the node's name in brackets.
   child.
 - Find nodes order the objects that have all the given properties. Without position the
   order is scan order: left to right (lowest y first), and among objects with the same y,
-  near to far (lowest x first). With position the order starts from one end:
-  "leftmost" is lowest y first, "rightmost" highest y first, "nearest" lowest x first
-  and "farthest" highest x first.
+  back to front (lowest x first). With position the order starts from one end:
+  "leftmost" is lowest y first, "rightmost" highest y first, "backmost" lowest x first
+  and "frontmost" highest x first.
+- area="…" in a find node or HasProperty matches an object whose position lies in that
+  area, or in an area inside it (see What the robot perceives).
 - FindOne stores the nth object of that order under its key; nth defaults to 1. It
   fails when fewer than nth objects have all the given properties.
 - FindAll stores the objects of that order as a list under its key. With limit it keeps

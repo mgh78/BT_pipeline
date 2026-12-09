@@ -145,7 +145,8 @@ MEMORY = 'memory'
 
 def perception_properties():
     """The property names a find node may describe an object with: ``config.PERCEPTION_*``."""
-    return ('type', *config.PERCEPTION_COLOR_PROPERTIES, *config.PERCEPTION_BOOLEAN_PROPERTIES)
+    return ('type', *config.PERCEPTION_COLOR_PROPERTIES, *config.PERCEPTION_BOOLEAN_PROPERTIES,
+            *config.PERCEPTION_LOCATION_PROPERTIES)
 
 
 def _find(counted):
@@ -531,6 +532,10 @@ def _property_problem(where, prop, value, attribute=None):
     elif prop in config.PERCEPTION_COLOR_PROPERTIES:
         if value != value.lower() or '{' in value:
             return [f'{shown} must be a lowercase colour name']
+    elif prop in config.PERCEPTION_LOCATION_PROPERTIES:
+        if value not in ontology.areas():
+            return [f'{shown} is not an area of the table '
+                    f'(areas: {", ".join(ontology.areas())})']
     elif _boolean(value) is None:
         return [f'{shown} must be True or False']
     return []

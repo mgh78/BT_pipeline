@@ -1,0 +1,12 @@
+- area: where the object stands on the table. All directions are as seen in the scene
+  image. The camera looks from the front edge of the table toward the robot, so back is
+  the robot's side and front is the camera's side. The table is split into thirds each
+  way, which gives nine areas: back left, back center, back right, middle left, center,
+  middle right, front left, front center, front right. left, right, back and front are
+  areas too: each holds the three areas along that side, so area="left" finds objects in
+  back left, middle left and front left. An object's area changes when it is moved. Use
+  area for a part of the table ("on the left side", "in the front of the table"), and
+  position to compare objects with each other ("the cube on the left", "the leftmost
+  cube"). In the robot's coordinates (metres): left is y < -0.2, right is y > 0.2, back
+  is x < 0.283 and front is x > 0.567; an object exactly on a line is in the middle or
+  center third.

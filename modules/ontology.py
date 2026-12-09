@@ -14,12 +14,16 @@ needs goes through this module:
     refusal(action, **args)     the first precondition the action breaks, or None
     disposition_properties()    the properties a tree may use that are derived from a disposition
     expand(text)                fill [[any: …]] / [[all: …]] with the matching types
+    areas()                     the area names a tree may use (locations, without the root)
+    area_of(position)           the cell a position {'x', 'y'} lies in
+    is_in(area, other)          does area lie in other? (directly or through other areas)
     perception_type_text()      prompts/shared/object_types.txt
+    locations_text()            prompts/shared/locations.txt
     generic_actions_text()      prompts/shared/generic_actions.txt
     physical_facts_text()       prompts/shared/physical_facts.txt
     actions_text()              every action with its rules as text (not used by a prompt)
 
-The three prompt parts are generated files: after changing ontology.json run
+The four prompt parts are generated files: after changing ontology.json run
     python -m modules.ontology --write
 tests/test_ontology.py fails while one of them is out of date.
 """
@@ -33,11 +37,13 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 ONTOLOGY_FILE = REPO / 'ontology' / 'ontology.json'
 OBJECT_TYPES_PROMPT = REPO / 'prompts' / 'shared' / 'object_types.txt'
+LOCATIONS_PROMPT = REPO / 'prompts' / 'shared' / 'locations.txt'
 GENERIC_ACTIONS_PROMPT = REPO / 'prompts' / 'shared' / 'generic_actions.txt'
 PHYSICAL_FACTS_PROMPT = REPO / 'prompts' / 'shared' / 'physical_facts.txt'
 PLACEHOLDER = re.compile(r'\[\[(any|all):\s*([^\]]+?)\s*\]\]')
 WIDTH = 88                                   # the line width of the other prompt files
 ROOT = 'object'
+AREA_ROOT = 'table'
 CHECKS = ('is_a', 'different', 'property', 'disposition', 'lacks_disposition', 'fits',
           'whole_number_at_least')
 
@@ -76,7 +82,8 @@ def load(path=ONTOLOGY_FILE):
     onto = {'nodes': nodes, 'dispositions': dispositions, 'properties': properties,
             'relations': relations, 'actions': actions,
             'actions_intro': data['actions'].get('_intro', ''),
-            'dispositions_use': data['dispositions'].get('_use', '')}
+            'dispositions_use': data['dispositions'].get('_use', ''),
+            'locations': {k: v for k, v in data['locations'].items() if not k.startswith('_')}}
     _validate(onto)
     return onto
 
@@ -96,6 +103,7 @@ def _validate(onto):
                                 f'start with "not", because placeholders use them')
     for name in set(nodes) & set(caps):
         raise OntologyError(f'{name!r} is both a taxonomy node and a disposition')
+    _validate_locations(onto['locations'], set(nodes) | set(caps))
     for name, node in nodes.items():
         for cap in node['dispositions']:
             if cap not in caps:
@@ -164,6 +172,61 @@ def _validate(onto):
                 raise OntologyError(f'{where}: [[{word}: {expr}]]: {error}') from None
             if not selected:
                 raise OntologyError(f'{where}: [[{word}: {expr}]] matches no type')
+
+
+def _validate_locations(loc, taken):
+    """The location layer: three names per direction, sorted lines, every cell once, and
+    every group holding exactly the cells of its row or column."""
+    areas = loc['areas']
+    for direction in ('rows', 'columns'):
+        spec = loc[direction]
+        if len(spec['names']) != 3 or len(spec['lines']) != 2 or \
+                not spec['lines'][0] < spec['lines'][1]:
+            raise OntologyError(f'locations.{direction}: needs three names and two lines in '
+                                f'increasing order')
+    rows, cols = loc['rows']['names'], loc['columns']['names']
+    if AREA_ROOT not in areas or areas[AREA_ROOT]['is_in']:
+        raise OntologyError(f'locations: the root {AREA_ROOT!r} must exist and lie in nothing')
+    cells = {}
+    for name, spec in areas.items():
+        if name in taken:
+            raise OntologyError(f'area {name!r} is also a taxonomy node or a disposition')
+        for parent in spec['is_in']:
+            if parent not in areas:
+                raise OntologyError(f'area {name!r}: is_in unknown area {parent!r}')
+        if name != AREA_ROOT and not spec['is_in']:
+            raise OntologyError(f'area {name!r} lies in no area')
+        if spec.get('row') not in (None, *rows) or spec.get('column') not in (None, *cols):
+            raise OntologyError(f'area {name!r}: unknown row or column')
+        if 'row' in spec and 'column' in spec:
+            cells[(spec['row'], spec['column'])] = name
+        elif name != AREA_ROOT and 'row' not in spec and 'column' not in spec:
+            raise OntologyError(f'area {name!r} has neither a row nor a column')
+    if len(cells) != 9 or sum(1 for s in areas.values() if 'row' in s and 'column' in s) != 9:
+        raise OntologyError('locations: every row and column must make exactly one cell')
+    for name, spec in areas.items():
+        if ('row' in spec) == ('column' in spec):
+            continue                                   # a cell, or the root
+        key, value = ('row', spec['row']) if 'row' in spec else ('column', spec['column'])
+        for cell_spec_name, cell_spec in areas.items():
+            if 'row' in cell_spec and 'column' in cell_spec:
+                inside = _area_in(areas, cell_spec_name, name)
+                if inside != (cell_spec[key] == value):
+                    raise OntologyError(f'area {name!r} must hold exactly the cells with '
+                                        f'{key} {value!r}; check {cell_spec_name!r}')
+
+
+def _area_in(areas, area, other):
+    """True when area is other or lies in it through is_in."""
+    todo, seen = [area], set()
+    while todo:
+        a = todo.pop()
+        if a == other:
+            return True
+        if a not in seen:
+            seen.add(a)
+            todo.extend(areas[a]['is_in'])
+    return False
 
 
 def _texts(onto):
@@ -269,6 +332,36 @@ def disposition_properties():
     """The properties a tree may use that are derived from a disposition (pour_container,
     closable). graspable is not among them: perception reports it for every object."""
     return [p for p, spec in load()['properties'].items() if 'disposition' in spec]
+
+
+def areas():
+    """The area names a tree may use: every area of locations except the root."""
+    return [a for a in load()['locations']['areas'] if a != AREA_ROOT]
+
+
+def _third(value, spec):
+    """The row or column name of a value; a value exactly on a line is the middle name."""
+    low, high = spec['lines']
+    first, middle, last = spec['names']
+    return first if value < low else last if value > high else middle
+
+
+def area_of(position):
+    """The cell a position lies in, e.g. 'front left'; None without a position."""
+    if not position or 'x' not in position or 'y' not in position:
+        return None
+    loc = load()['locations']
+    row = _third(position[loc['rows']['axis']], loc['rows'])
+    col = _third(position[loc['columns']['axis']], loc['columns'])
+    return next(name for name, spec in loc['areas'].items()
+                if spec.get('row') == row and spec.get('column') == col)
+
+
+def is_in(area, other):
+    """True when area is other or lies in it, directly or through other areas.
+    Unknown names are never a match."""
+    found = load()['locations']['areas']
+    return area in found and other in found and _area_in(found, area, other)
 
 
 def expand(text):
@@ -414,6 +507,37 @@ def perception_type_text():
     ])
 
 
+def locations_text():
+    """prompts/shared/locations.txt: the area property, generated from locations.
+    perception.txt includes it."""
+    loc = load()['locations']
+    found = loc['areas']
+    cells = [a for a, s in found.items() if 'row' in s and 'column' in s]
+    groups = [a for a, s in found.items() if a != AREA_ROOT and ('row' in s) != ('column' in s)]
+    example = groups[0]
+    inside = [c for c in cells if _area_in(found, c, example)]
+    rows, cols = loc['rows'], loc['columns']
+
+    def line(spec, i):
+        return f'{spec["axis"]} {"<" if i == 0 else ">"} {spec["lines"][0 if i == 0 else 1]:g}'
+
+    return '\n'.join(textwrap.wrap(
+        f'- area: where the object stands on the table. {loc["view"]} The table is split '
+        f'into thirds each way, which gives nine areas: {", ".join(cells)}. '
+        f'{_names(groups)} are areas too: each holds '
+        f'the three areas along that side, so area="{example}" finds objects in '
+        f'{_names(inside)}. An object\'s area changes when it is moved. Use area for a '
+        f'part of the table ("on the {cols["names"][0]} side", "in the {rows["names"][2]} '
+        f'of the table"), and position to compare objects with each other ("the cube on '
+        f'the {cols["names"][0]}", "the {cols["names"][0]}most cube"). In the robot\'s '
+        f'coordinates (metres): '
+        f'{cols["names"][0]} is {line(cols, 0)}, {cols["names"][2]} is {line(cols, 2)}, '
+        f'{rows["names"][0]} is {line(rows, 0)} and {rows["names"][2]} is {line(rows, 2)}; '
+        f'an object exactly on a line is in the {rows["names"][1]} or {cols["names"][1]} '
+        f'third.',
+        WIDTH, initial_indent='', subsequent_indent='  '))
+
+
 def _shown_value(value):
     """A default as the prompt writes values: True/False, and "" for an empty text."""
     return str(value) if isinstance(value, bool) else json.dumps(value)
@@ -444,6 +568,7 @@ def physical_facts_text():
 
 
 GENERATED = {OBJECT_TYPES_PROMPT: perception_type_text,
+             LOCATIONS_PROMPT: locations_text,
              GENERIC_ACTIONS_PROMPT: generic_actions_text,
              PHYSICAL_FACTS_PROMPT: physical_facts_text}
 
@@ -471,7 +596,7 @@ def actions_text():
 
 
 if __name__ == '__main__':
-    # python -m modules.ontology           print the three generated prompt parts
+    # python -m modules.ontology           print the four generated prompt parts
     # python -m modules.ontology --write   write them to prompts/shared/
     load()
     for path in GENERATED:

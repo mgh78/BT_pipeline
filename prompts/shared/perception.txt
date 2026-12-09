@@ -2,6 +2,7 @@ What the robot perceives
 When the tree runs, the robot sees every object on the table and knows these properties
 of each one. Describe objects only with these names and values.
 {{include: object_types.txt}}
+{{include: locations.txt}}
 - color: the object's colour as a lowercase name, for example red, blue, green,
   dark green, yellow, white, grey, brown or transparent. Glass objects are transparent:
   describe them with color="transparent".

@@ -93,8 +93,12 @@ PERCEPTION_TYPES = tuple(_ontology.concrete_types())
 PERCEPTION_COLOR_PROPERTIES = ('color', 'liquid_color')
 PERCEPTION_BOOLEAN_PROPERTIES = ('graspable', 'holds_liquid', 'closed', 'in_use', 'marked',
                                  *_ontology.disposition_properties())
-# Where FindOne and FindAll start counting.
-FIND_POSITIONS = ('leftmost', 'rightmost', 'nearest', 'farthest')
+# Where an object stands on the table (prompts/shared/locations.txt). Its values are the
+# areas of ontology/ontology.json; it is worked out from the object's position.
+PERCEPTION_LOCATION_PROPERTIES = ('area',)
+# Where FindOne and FindAll start counting, as seen in the scene image: back is the robot's
+# side, front the camera's.
+FIND_POSITIONS = ('leftmost', 'rightmost', 'backmost', 'frontmost')
 # How HasCount compares the length of a list with its count. Must match the prompt.
 HAS_COUNT_COMPARISONS = ('exactly', 'at least', 'at most')
 

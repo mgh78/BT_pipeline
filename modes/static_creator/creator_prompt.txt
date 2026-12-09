@@ -48,8 +48,8 @@ what it found under a key, and later nodes use it.
 Finding and checking objects
 - FindOne(name, key, <properties>, position, nth): finds one object that has all the
   given properties and stores it under key. It fails when no object has them. Candidates
-  are ordered in scan order (left to right, then near to far), or from one end when
-  position is given: "leftmost", "rightmost", "nearest" or "farthest". It takes the nth
+  are ordered in scan order (left to right, then back to front), or from one end when
+  position is given: "leftmost", "rightmost", "backmost" or "frontmost". It takes the nth
   one in that order; nth is optional and defaults to 1. "The second box from the left"
   is position="leftmost" nth="2". It fails when fewer than nth objects have the
   properties.
@@ -101,8 +101,11 @@ Describing the objects the command needs
   colour or liquid colour, or whether it is marked.
 - Use only the property names and values from What the robot perceives. The user's
   words may differ from them.use the listed value that means what the user said.
-- "Left", "right", "near" and "far" pick objects among several: use position, with nth
-  for "the second from the left" or limit for "the two nearest".
+- Words that pick objects by comparing them with each other ("the left cube", "the cube
+  on the left", "the second from the left", "the two frontmost") are a position, with
+  nth or limit. Words that name a part of the table ("on the left side", "in the front of
+  the table", "in the back right corner") are an area: "every cube on the left side" is
+  area="left".
 - One object ("the", "a") is a FindOne. Several objects ("every", "all", "both", a
   plural, a number above one) are a FindAll, with limit for a number. When the same
   steps are done to each of them, a ForEach loops over the list.

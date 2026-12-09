@@ -1,6 +1,6 @@
 {
-  "_about": "Ontology of the behavior-tree pipeline. Sections: taxonomy (what each object is), dispositions (what it can do), properties (what perception reports about one object, and which objects each property applies to), relations (links between objects or types), actions (what each action needs and changes). Read by config (the type lists and the property names), modules/world_rules.py (its tables and type matching), modules/world.py (the properties derived from dispositions), the syntax check, and the three generated prompt parts prompts/shared/object_types.txt, generic_actions.txt and physical_facts.txt (python -m modules.ontology --write). The worlds still have their own rule code; tests/test_ontology.py keeps it equal to the action rules here. The location layer (areas of the table) is not part of it yet.",
-  "version": 4,
+  "_about": "Ontology of the behavior-tree pipeline. Sections: taxonomy (what each object is), dispositions (what it can do), properties (what perception reports about one object, and which objects each property applies to), relations (links between objects or types), locations (where an object stands on the table), actions (what each action needs and changes). Read by config (the type lists and the property names), modules/world_rules.py (its tables and type matching), modules/world.py (the properties derived from dispositions), the syntax check, and the four generated prompt parts prompts/shared/object_types.txt, locations.txt, generic_actions.txt and physical_facts.txt (python -m modules.ontology --write). The worlds still have their own rule code; tests/test_ontology.py keeps it equal to the action rules here.",
+  "version": 5,
 
   "taxonomy": {
     "_about": "Each node is a kind of its parent (is_a), and says only what an object is. kind=class: a generic group a tree may ask for; perception never reports it. kind=type: a concrete type perception reports, equal to the object's name in the scene file without the word 'marked'. dispositions: what the node can do, inherited by every node below; a type without graspable is fixed.",
@@ -175,6 +175,42 @@
       "derived_from": "disposition closable: True when the object's type has it",
       "description": "whether the object can be closed with a cap or lid that fits it",
       "prompt": "True for objects that can be closed with a cap or lid that fits them: [[all: closable]]."
+    },
+    "area": {
+      "applies_to": ["object"],
+      "values": "an area of the section locations, except its root table",
+      "change": "dynamic",
+      "changed_by": ["Place"],
+      "derived_from": "the object's position (see locations); nothing is stored",
+      "matching": "is_in: area=\"left\" also finds objects in back left, middle left and front left",
+      "description": "where the object stands on the table, as seen in the scene image"
+    }
+  },
+
+  "locations": {
+    "_about": "Where an object stands on the table: the location layer. Like the taxonomy, it goes from general to specific: a find node names an area, an object's position lies in exactly one cell, and the object matches when its cell is_in that area (directly or through other areas). view: whose left and front the names mean. table: the table top, in the frame of the scene positions (metres; the robot base is at 0, 0). rows and columns: the lines that cut the table into thirds; a position exactly on a line belongs to the middle name. areas: a cell has a row and a column; a group has only a row or only a column and holds every cell with it; is_in: the areas it lies in.",
+    "view": "All directions are as seen in the scene image. The camera looks from the front edge of the table toward the robot, so back is the robot's side and front is the camera's side.",
+    "table": {"x": [-0.20, 0.85], "y": [-0.60, 0.60],
+              "source": "Unity, FrankaTable.prefab collider; the same in every scene"},
+    "rows": {"axis": "x", "lines": [0.283, 0.567], "names": ["back", "middle", "front"],
+             "source": "thirds of the table in front of the robot, x 0 to 0.85; smaller x is back"},
+    "columns": {"axis": "y", "lines": [-0.20, 0.20], "names": ["left", "center", "right"],
+                "source": "thirds of the table, y -0.60 to 0.60; smaller y is left in the scene image"},
+    "areas": {
+      "table":        {"is_in": []},
+      "left":         {"column": "left", "is_in": ["table"]},
+      "right":        {"column": "right", "is_in": ["table"]},
+      "back":         {"row": "back", "is_in": ["table"]},
+      "front":        {"row": "front", "is_in": ["table"]},
+      "back left":    {"row": "back", "column": "left", "is_in": ["back", "left"]},
+      "back center":  {"row": "back", "column": "center", "is_in": ["back"]},
+      "back right":   {"row": "back", "column": "right", "is_in": ["back", "right"]},
+      "middle left":  {"row": "middle", "column": "left", "is_in": ["left"]},
+      "center":       {"row": "middle", "column": "center", "is_in": ["table"]},
+      "middle right": {"row": "middle", "column": "right", "is_in": ["right"]},
+      "front left":   {"row": "front", "column": "left", "is_in": ["front", "left"]},
+      "front center": {"row": "front", "column": "center", "is_in": ["front"]},
+      "front right":  {"row": "front", "column": "right", "is_in": ["front", "right"]}
     }
   },
 
