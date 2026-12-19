@@ -26,6 +26,9 @@ COLOR_NORMALIZED_FILE = WORKSPACE_KNOWLEDGE_DIR / 'color_normalized.csv'
 # prompts/shared/.
 MODES_DIR = PIPELINE_ROOT / 'modes'
 SHARED_PROMPTS_DIR = PIPELINE_ROOT / 'prompts' / 'shared'
+# A run without the ontology takes a shared prompt file from here instead, when one with
+# the same name exists; an empty one drops its include line (modules/prompt_files.py).
+WITHOUT_ONTOLOGY_PROMPTS_DIR = PIPELINE_ROOT / 'prompts' / 'without_ontology'
 
 # The .env file with the API key (OPENAI_API_KEY=...). It is not in git. An
 # OPENAI_API_KEY set in the shell takes precedence.

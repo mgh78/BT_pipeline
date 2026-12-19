@@ -1,0 +1,3 @@
+- "Left", "right", "back" and "front" pick objects among several: use position, with nth
+  for "the second from the left" or limit for "the two frontmost". Directions are as seen
+  in the scene image: back is the robot's side of the table, front is the camera's side.

@@ -183,6 +183,8 @@ class Pipeline:
             summary = {
                 'run_id': context.run_id,
                 'mode': getattr(context, 'mode', None),
+                # False for a run without the ontology; old runs have no entry.
+                'ontology': payload.get('ontology', True) is not False,
                 'scene': payload.get('scene'),
                 'command': payload.get('command'),
                 'created_at': context.created_at.isoformat(timespec='seconds'),

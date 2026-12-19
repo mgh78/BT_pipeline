@@ -143,10 +143,21 @@ PROPERTY_VALUE = 'property_value'
 MEMORY = 'memory'
 
 
-def perception_properties():
-    """The property names a find node may describe an object with: ``config.PERCEPTION_*``."""
-    return ('type', *config.PERCEPTION_COLOR_PROPERTIES, *config.PERCEPTION_BOOLEAN_PROPERTIES,
-            *config.PERCEPTION_LOCATION_PROPERTIES)
+# The properties only the ontology gives: its dispositions and the area of the location
+# layer. A run without the ontology refuses them, as it refuses the classes.
+ONTOLOGY_PROPERTIES = ('pour_container', 'closable', *config.PERCEPTION_LOCATION_PROPERTIES)
+
+
+def perception_properties(use_ontology=True):
+    """The property names a find node may describe an object with: ``config.PERCEPTION_*``.
+
+    Without the ontology, the names of ``ONTOLOGY_PROPERTIES`` are left out.
+    """
+    names = ('type', *config.PERCEPTION_COLOR_PROPERTIES, *config.PERCEPTION_BOOLEAN_PROPERTIES,
+             *config.PERCEPTION_LOCATION_PROPERTIES)
+    if use_ontology:
+        return names
+    return tuple(name for name in names if name not in ONTOLOGY_PROPERTIES)
 
 
 def _find(counted):
@@ -248,12 +259,16 @@ def arguments_of(element):
 
 # --- The checks --------------------------------------------------------------------
 
-def check_xml(text):
+def check_xml(text, use_ontology=True):
     """Run every check against one XML tree.
 
     Returns ``(checks, built_tree_or_None, root_element_or_None)``. The built tree is a
     real py_trees tree whose nodes carry their XML ``name`` and an ``arguments`` dict,
     so the graph and ``loop.outline_for_judge`` read it as before.
+
+    With ``use_ontology=False`` (a run without the ontology) the classes of the ontology
+    and the properties of ``ONTOLOGY_PROPERTIES`` are refused, and the messages, which go
+    back to the creator, do not list them as allowed.
     """
     checks = []
     try:
@@ -285,8 +300,8 @@ def check_xml(text):
 
     elements = list(root.walk())
     checks.extend(_check_structure(root, elements))
-    checks.extend(_check_arguments(elements))
-    checks.extend(_check_properties(elements))
+    checks.extend(_check_arguments(elements, use_ontology))
+    checks.extend(_check_properties(elements, use_ontology))
     checks.extend(_check_references(elements))
 
     built = None
@@ -433,7 +448,7 @@ def _check_structure(root, elements):
     return checks
 
 
-def _check_arguments(elements):
+def _check_arguments(elements, use_ontology=True):
     table = grammar()
     problems, bad_counts, bad_names = [], [], []
     with_arguments = 0
@@ -447,12 +462,15 @@ def _check_arguments(elements):
         _, required, optional = table[element.tag]
         given = set(element.attrib) - {'name'}
         missing = sorted(set(required) - given)
-        unexpected = sorted(given - set(required) - set(optional))
+        unexpected = set(given - set(required) - set(optional))
+        if not use_ontology and table[element.tag][0] == 'find':
+            unexpected |= given & set(ONTOLOGY_PROPERTIES)
+        unexpected = sorted(unexpected)
         if missing:
             problems.append(f'{element.tag} on line {element.line} is missing '
                             f'{", ".join(missing)}')
         if unexpected:
-            hint = (f' (properties: {", ".join(perception_properties())})'
+            hint = (f' (properties: {", ".join(perception_properties(use_ontology))})'
                     if table[element.tag][0] == 'find' else '')
             problems.append(f'{element.tag} on line {element.line} does not take '
                             f'{", ".join(unexpected)}{hint}')
@@ -482,15 +500,17 @@ def _check_arguments(elements):
     ]
 
 
-def _check_properties(elements):
+def _check_properties(elements, use_ontology=True):
     """Every property and value a find or check node uses must be one the robot has."""
+    allowed = perception_properties(use_ontology)
     problems = []
     for element, _ in elements:
         attrib, where = element.attrib, f'line {element.line}'
         if element.tag in ('FindOne', 'FindAll'):
-            for prop in perception_properties():
+            for prop in allowed:
                 if prop in attrib:
-                    problems.extend(_property_problem(where, prop, attrib[prop]))
+                    problems.extend(_property_problem(where, prop, attrib[prop],
+                                                      use_ontology=use_ontology))
             if 'position' in attrib and attrib['position'] not in config.FIND_POSITIONS:
                 problems.append(f'{where}: position="{attrib["position"]}" is not one of '
                                 f'{", ".join(config.FIND_POSITIONS)}')
@@ -508,11 +528,12 @@ def _check_properties(elements):
                                 f'{", ".join(config.HAS_COUNT_COMPARISONS)}')
         elif element.tag == 'HasProperty' and 'property' in attrib:
             prop = attrib['property']
-            if prop not in perception_properties():
+            if prop not in allowed:
                 problems.append(f'{where}: property="{prop}" is not one of '
-                                f'{", ".join(perception_properties())}')
+                                f'{", ".join(allowed)}')
             elif 'value' in attrib:
-                problems.extend(_property_problem(where, prop, attrib['value'], 'value'))
+                problems.extend(_property_problem(where, prop, attrib['value'], 'value',
+                                                  use_ontology))
     return [Check(
         'objects.properties', 'Objects are described with properties the robot has',
         not problems,
@@ -520,10 +541,16 @@ def _check_properties(elements):
         else '; '.join(problems), line=_first_line(problems), group='Objects')]
 
 
-def _property_problem(where, prop, value, attribute=None):
+def _property_problem(where, prop, value, attribute=None, use_ontology=True):
     shown = f'{where}: {attribute or prop}="{value}"'
     if prop == 'type':
         # A concrete type, or a class of the ontology that groups types; not the root.
+        # Without the ontology only the concrete types.
+        if not use_ontology:
+            if value not in config.PERCEPTION_TYPES:
+                return [f'{shown} is not a type the robot knows '
+                        f'(types: {", ".join(config.PERCEPTION_TYPES)})']
+            return []
         classes = [c for c in ontology.classes() if c != ontology.ROOT]
         if value not in config.PERCEPTION_TYPES and value not in classes:
             return [f'{shown} is not a type or class the robot knows '

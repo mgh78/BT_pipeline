@@ -28,8 +28,10 @@ class BTGenerator:
     name = 'generator'
     title = 'Behavior tree'
 
-    def __init__(self, mode, model=None, temperature=None, reasoning_effort=None):
+    def __init__(self, mode, model=None, temperature=None, reasoning_effort=None,
+                 use_ontology=True):
         self.mode = mode
+        self.use_ontology = use_ontology
         self.model = model or config.BT_GENERATION_MODEL
         self.reasoning_effort = reasoning_effort or config.BT_GENERATION_REASONING_EFFORT
         self.temperature = (config.BT_GENERATION_TEMPERATURE if temperature is None
@@ -47,7 +49,7 @@ class BTGenerator:
         so ``str.format`` would break it.
         """
         path = self.mode.creator_prompt
-        prompt = load_prompt(path)
+        prompt = load_prompt(path, use_ontology=self.use_ontology)
         has_scene = '{scene_objects}' in prompt
         if self.mode.creator_sees_scene and not has_scene:
             raise StageError(f'{modes.relative(path)} has no {{scene_objects}} placeholder, '
@@ -89,6 +91,7 @@ class BTGenerator:
                 'temperature': llm.temperature_for(self.model, self.temperature),
                 'reasoning_effort': llm.reasoning_effort_for(
                     self.model, self.reasoning_effort),
+                'ontology': self.use_ontology,
                 'scene_image': config.BT_GENERATION_SEND_SCENE_IMAGE}
 
 

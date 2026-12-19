@@ -52,6 +52,7 @@ class StoredRun:
     directory: Path
     mode: str           # a mode id
     old: bool           # True for a run made before there were modes
+    ontology: bool | None = None   # made with the ontology; None when not recorded
 
     @property
     def mode_title(self):
@@ -59,8 +60,16 @@ class StoredRun:
         return f'{title} (old run)' if self.old else title
 
     @property
+    def ontology_title(self):
+        """'with ontology', 'without ontology', or '' for a run that did not record it."""
+        if self.ontology is None:
+            return ''
+        return 'with ontology' if self.ontology else 'without ontology'
+
+    @property
     def label(self):
-        return f'{self.run_id} · {self.mode_title}'
+        label = f'{self.run_id} · {self.mode_title}'
+        return f'{label} · {self.ontology_title}' if self.ontology_title else label
 
 
 def _read_summary(directory):
@@ -70,11 +79,18 @@ def _read_summary(directory):
         return {}
 
 
+def ontology_of_summary(summary):
+    """True or False as a stored run recorded it; None for a run from before the setting."""
+    recorded = summary.get('ontology')
+    return recorded if isinstance(recorded, bool) else None
+
+
 def _stored(directory, old):
     """A run in a mode folder has that folder's mode; an old run, its summary's."""
-    mode = (directory.parent.name if not old
-            else mode_of_summary(_read_summary(directory)))
-    return StoredRun(run_id=directory.name, directory=directory, mode=mode, old=old)
+    summary = _read_summary(directory)
+    mode = directory.parent.name if not old else mode_of_summary(summary)
+    return StoredRun(run_id=directory.name, directory=directory, mode=mode, old=old,
+                     ontology=ontology_of_summary(summary))
 
 
 @dataclass

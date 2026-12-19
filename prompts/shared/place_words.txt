@@ -1,0 +1,5 @@
+- Words that pick objects by comparing them with each other ("the left cube", "the cube
+  on the left", "the second from the left", "the two frontmost") are a position, with
+  nth or limit. Words that name a part of the table ("on the left side", "in the front of
+  the table", "in the back right corner") are an area: "every cube on the left side" is
+  area="left".

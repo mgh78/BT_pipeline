@@ -1,0 +1,2 @@
+- A type in a find node or HasProperty can be a class (see What the robot perceives): it
+  matches every type below that class.

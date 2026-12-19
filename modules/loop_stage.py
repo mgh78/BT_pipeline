@@ -53,18 +53,25 @@ class GenerationLoopStage(Stage):
         mode = modes.get(payload.get('mode') or config.DEFAULT_MODE)
         payload['mode'], payload['mode_title'] = mode.id, mode.title
         self.log.info('mode: %s', mode.title)
+        # Without the ontology the prompts leave out its classes, dispositions and areas,
+        # and the syntax check refuses them.
+        use_ontology = payload.get('ontology', True) is not False
+        payload['ontology'] = use_ontology
+        self.log.info('ontology: %s', 'with' if use_ontology else 'without')
 
         generator = BTGenerator(
             mode,
             model=payload.get('generation_model'),
-            reasoning_effort=payload.get('generation_reasoning_effort'))
+            reasoning_effort=payload.get('generation_reasoning_effort'),
+            use_ontology=use_ontology)
         tester = SyntaxTestStage()
         artifacts = {}
 
         # In a mode without a judge a syntax failure is still sent back to the generator,
         # but nothing judges the tree that finally runs.
         judge = (SemanticJudge(mode, model=payload.get('judge_model'),
-                               reasoning_effort=payload.get('judge_reasoning_effort'))
+                               reasoning_effort=payload.get('judge_reasoning_effort'),
+                               use_ontology=use_ontology)
                  if mode.uses_judge else None)
         if judge is None:
             self.log.info('no judge in this mode')
@@ -81,7 +88,7 @@ class GenerationLoopStage(Stage):
 
         def syntax_check(tree_xml, attempt):
             folder = attempt_folder(attempt)
-            checks, tree, _ = tester.check(tree_xml)
+            checks, tree, _ = tester.check(tree_xml, use_ontology=use_ontology)
             passed = tester.passed(checks)
             # Kept for the window, which lets you look at any attempt, not only the
             # accepted one.
@@ -181,6 +188,7 @@ class GenerationLoopStage(Stage):
 
         detail = {
             'mode': payload['mode_title'],
+            'ontology': 'with' if payload.get('ontology', True) else 'without',
             'creator prompt': payload['generator']['prompt'],
             'status': status,
             'attempts': len(attempts),
@@ -235,6 +243,7 @@ def loop_summary(record, payload):
         'status': record['status'],
         'counts': record['counts'],
         'mode': {'id': payload.get('mode'), 'title': payload.get('mode_title')},
+        'ontology': payload.get('ontology', True),
         'models': {'generator': payload.get('generator'), 'judge': payload.get('judge')},
         'caps': {
             'syntax_failure_limit': config.SYNTAX_FAILURE_LIMIT,

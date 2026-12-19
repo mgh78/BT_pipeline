@@ -123,11 +123,7 @@ Describing the objects the command needs
   when no object on the table has the type the user named: if one does, use the user's
   word, even when other objects look similar. If nothing on the table is close to what
   the user said, keep the user's word.
-- Words that pick objects by comparing them with each other ("the left cube", "the cube
-  on the left", "the second from the left", "the two frontmost") are a position, with
-  nth or limit. Words that name a part of the table ("on the left side", "in the front of
-  the table", "in the back right corner") are an area: "every cube on the left side" is
-  area="left".
+{{include: ../../prompts/shared/place_words.txt}}
 - One object ("the", "a") is a FindOne. Several objects ("every", "all", "both", a
   plural, a number above one) are a FindAll, with limit for a number. When the same
   steps are done to each of them, a ForEach loops over the list.

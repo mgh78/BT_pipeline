@@ -37,14 +37,14 @@ class SyntaxTestStage(Stage):
     title = 'Syntax check'
     description = 'Read and check the generated XML tree. Nothing is executed on the robot.'
 
-    def check(self, tree_xml):
+    def check(self, tree_xml, use_ontology=True):
         """Run every check against one XML tree.
 
         Returns ``(checks, built_tree_or_None, root_element_or_None)``. This is what the
         generation loop calls for each attempt; :meth:`execute` wraps it so the stage
         still works on its own.
         """
-        return xml_tree.check_xml(tree_xml)
+        return xml_tree.check_xml(tree_xml, use_ontology=use_ontology)
 
     @staticmethod
     def passed(checks):

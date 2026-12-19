@@ -101,11 +101,7 @@ Describing the objects the command needs
   colour or liquid colour, or whether it is marked.
 - Use only the property names and values from What the robot perceives. The user's
   words may differ from them.use the listed value that means what the user said.
-- Words that pick objects by comparing them with each other ("the left cube", "the cube
-  on the left", "the second from the left", "the two frontmost") are a position, with
-  nth or limit. Words that name a part of the table ("on the left side", "in the front of
-  the table", "in the back right corner") are an area: "every cube on the left side" is
-  area="left".
+{{include: ../../prompts/shared/place_words.txt}}
 - One object ("the", "a") is a FindOne. Several objects ("every", "all", "both", a
   plural, a number above one) are a FindAll, with limit for a number. When the same
   steps are done to each of them, a ForEach loops over the list.

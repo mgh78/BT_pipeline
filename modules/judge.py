@@ -29,10 +29,11 @@ class SemanticJudge:
     title = 'Semantic judge'
 
     def __init__(self, mode, model=None, temperature=None, use_structured_output=None,
-                 reasoning_effort=None):
+                 reasoning_effort=None, use_ontology=True):
         if not mode.uses_judge:
             raise ValueError(f'The {mode.title} mode has no judge.')
         self.mode = mode
+        self.use_ontology = use_ontology
         self.model = model or config.JUDGE_MODEL
         self.reasoning_effort = reasoning_effort or config.JUDGE_REASONING_EFFORT
         self.temperature = (config.JUDGE_TEMPERATURE if temperature is None
@@ -48,7 +49,7 @@ class SemanticJudge:
         judgement form, so ``str.format`` would break it.
         """
         path = self.mode.judge_prompt
-        prompt = load_prompt(path)
+        prompt = load_prompt(path, use_ontology=self.use_ontology)
         if '{scene_objects}' not in prompt:
             self.log.warning('%s has no {scene_objects} placeholder — the judge will '
                              'not be told which objects are in the scene', path.name)
@@ -83,6 +84,7 @@ class SemanticJudge:
                 'reasoning_effort': llm.reasoning_effort_for(
                     self.model, self.reasoning_effort),
                 'structured_output': self.structured,
+                'ontology': self.use_ontology,
                 'scene_image': config.JUDGE_SEND_SCENE_IMAGE}
 
 
