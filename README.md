@@ -49,7 +49,7 @@ every file it produced.
 14. [What the judge sees on a later attempt](#what-the-judge-sees-on-a-later-attempt)
 15. [What the generator is told when a tree comes back](#what-the-generator-is-told-when-a-tree-comes-back)
 16. [What the syntax check checks](#what-the-syntax-check-checks)
-17. [The ontology](#the-ontology)
+17. [The ontology](#the-ontology), and [runs without it](#runs-without-the-ontology)
 18. [Running a tree on a world](#running-a-tree-on-a-world): the mock world, [Unity](#running-a-tree-in-unity), [comparing the two](#compare_worldspy)
 19. [What a run leaves behind](#what-a-run-leaves-behind)
 20. [The graph](#the-graph)
@@ -94,7 +94,8 @@ system `python3` does not have py_trees, and macOS has no plain `python` command
 | install the requirements | `pip install -r requirements.txt` |
 
 In the window: pick one of the nine scenes, type a command, choose a mode, press **Run
-pipeline**.
+with ontology** or **Run without ontology** (one pipeline run each; see
+[the window](#the-window)).
 
 The API key goes in `.env` in the `pipeline` folder, as the line
 `OPENAI_API_KEY=<your key>`. The file is not in git. An `OPENAI_API_KEY` set in the shell
@@ -106,7 +107,7 @@ takes precedence over the file.
 
 | Word | Meaning |
 |---|---|
-| **run** | One press of **Run pipeline**: one scene, one command, one mode, every attempt, in one folder `data/runs/<mode id>/<run id>/`. |
+| **run** | One press of **Run with ontology** or **Run without ontology**: one scene, one command, one mode, with or without the ontology, every attempt, in one folder `data/runs/<mode id>/<run id>/`. |
 | **attempt** | One tree the generator wrote during a run. A run has 1 to 5 attempts (at most 2 syntax failures plus 3 judged trees; at most 3 in a mode without a judge); each keeps its own folder `attempts/NN/`. |
 | **behavior tree** | A tree of nodes the robot runs from the top. Inner nodes decide the order; leaves act or check. |
 | **node** | One element of the tree, one XML tag: `Sequence`, `FindOne`, `Place`, … |
@@ -183,10 +184,11 @@ pipeline/
 │   ├── worlds.py            build_world(): the one place that chooses mock or Unity
 │   └── executor.py          execute(): run a tree on a world, the trace, the text output
 ├── gui/
-│   ├── app.py               the window and its controller
+│   ├── app.py               the window and its controller: the settings, the two panes
+│   ├── run_pane.py          one pane: a run's header, its attempts and the five tabs
 │   ├── stage_panel.py       one panel per pipeline module; the Checks table
 │   ├── graph_view.py        the Tree graph tab's canvas
-│   ├── log_view.py          the log pane along the bottom
+│   ├── log_view.py          the Log tab along the bottom
 │   ├── execution_view.py    the Execution tab
 │   └── execution_text.py    the Execution tab's text (testable without the window)
 ├── modes/                   one folder per mode: its prompts and a README of what each model sees
@@ -200,6 +202,8 @@ pipeline/
 │   ├── shared/              the prompt parts more than one mode includes; object_types.txt,
 │   │                        generic_actions.txt and physical_facts.txt are generated from
 │   │                        the ontology
+│   ├── without_ontology/    what a run without the ontology uses instead of some shared
+│   │                        files (see Runs without the ontology)
 │   └── actions.txt          the older actions with object ids; not used
 ├── tests/                   the test suite
 │   └── world_trees/         one test tree per scene, for compare_worlds.py --suite
@@ -214,19 +218,38 @@ pipeline/
 
 Open it with `python main.py`.
 
+```
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│ status line …                                          [past runs ▾] [Run folder] │
+├───────────────────┬──────────────────────────────┬───────────────────────────────┤
+│ Scene [scene7 ▾]  │▌WITH ONTOLOGY                │▌WITHOUT ONTOLOGY              │
+│ [scene photo]     │          [Run with ontology] │       [Run without ontology]  │
+│                   │ scene7 · Static creator      │ scene7 · Static creator       │
+│ Command           │ "Put all blocks into …"      │ "Put all blocks into …"       │
+│ [               ] │ ● Built · 1 attempt · 8 s    │ ● Built · 2 attempts · 15 s   │
+│                   │ Attempt [▾]                  │ Attempt [▾]                   │
+│ mode   [▾]        │ Graph XML Checks Judge Exec. │ Graph XML Checks Judge Exec.  │
+│ tree   [model ▾]  │ ┌──────────────────────────┐ │ ┌───────────────────────────┐ │
+│ judge  [model ▾]  │ │          tree            │ │ │           tree            │ │
+│ world  [Mock|…]   │ └──────────────────────────┘ │ └───────────────────────────┘ │
+├───────────────────┴──────────────────────────────┴───────────────────────────────┤
+│ [Log | Pipeline modules | Objects]                                        [Hide] │
+└──────────────────────────────────────────────────────────────────────────────────┘
+```
+
 | Part | What it is |
 |---|---|
-| **Left column: Scene** | The scene menu, the scene photo, and the object list with ids, colours, roles and positions. The judge and the Dynamic creator are shown this list; the Static creator is not. |
-| **Middle column: the command** | The command box; the mode selector (**Static creator**, **Static creator & Dynamic judge**, **Dynamic creator**; the default is `DEFAULT_MODE`), and choosing one puts in the status line what a run in that mode will do; the tree and judge model menus and their reasoning-effort menus (the judge's are enabled only in Static creator & Dynamic judge); the **World** selector (**Mock**, **Unity**) and the Unity **Mode** selector (**Object**, **Arm**; enabled only for Unity), which decide where the Execution tab runs a tree; **Run pipeline**. |
-| **Middle column: Pipeline modules** | One panel per stage (Scene, Command, Generation loop, Tree graph): a coloured dot, what it did, how long it took. The Generation loop panel starts with the mode's title, and its details give the mode and the creator's prompt file. Open a panel to see its details and a button for every file it wrote. |
-| **Top right: run menu** | Reopens any past run: every run of the three mode folders and every old run, each shown as `<run id> · <mode title>` (old runs with "(old run)"). **Run folder** opens the run's folder. |
-| **Right column: Attempt menu** | Picks which attempt of the run the tabs below show: `1 · judge rejected`, `2 · judge accepted`, `1 · not judged` (a mode without a judge), `1 · syntax failed`, `1 · no code in the reply`. |
-| **Tree graph tab** | The attempt's tree on a canvas: zoom with −, + or the mouse wheel, **Fit**, drag to pan, click a node to see its arguments. **Open image** opens `bt_graph.png`. |
+| **Left column: the settings** | Everything a run is made with, for both panes: the scene menu and photo; the command box; the **mode** menu (**Static creator**, **Static creator & Dynamic judge**, **Dynamic creator**; the default is `DEFAULT_MODE`), and choosing one puts in the status line what a run in that mode will do; the tree and judge model menus and their reasoning-effort menus (the judge's are enabled only in Static creator & Dynamic judge); the **world** selector (**Mock**, **Unity**) and the **unity** selector (**Object**, **Arm**; enabled only for Unity), which decide where the Execution tabs run a tree. |
+| **Middle and right: the two panes** | The run made **with** the ontology (teal, left) and the run made **without** it (amber, right; see [Runs without the ontology](#runs-without-the-ontology)). They are always equally wide. Each pane is the same class, [gui/run_pane.py](gui/run_pane.py), and keeps its own run. |
+| **Pane header** | **Run with ontology** / **Run without ontology** starts a pipeline run with the settings on the left; only `payload['ontology']` differs. A run changes only its own pane, and the other one stays usable. One run goes at a time, so both buttons are off while a run is going. Under the title: the scene, mode, command, result, number of attempts and time **of the run in the pane**, since the settings may have changed since. An empty pane says "No run yet. Press Run with ontology." (or without). |
+| **Top right: past runs** | Reopens any past run in the pane it belongs to: every run of the three mode folders and every old run, each shown as `<run id> · <mode title> · with ontology` (or `without ontology`; old runs with "(old run)"). Opening one of each compares them. A run made before the setting has no `ontology` entry: it goes into the left pane, and its header says "ontology not recorded". **Run folder** opens the folder of the latest run started or opened. |
+| **Bottom tabs** | **Log**: every module's log as it happens; filter by module and level; **Log folder** opens `data/logs/`. **Pipeline modules**: one panel per stage (Scene, Command, Generation loop, Tree graph) of the latest run: a coloured dot, what it did, how long it took; open a panel for its details and a button for every file it wrote. **Objects**: the scene's object list with ids, colours, roles and positions (the judge and the Dynamic creator are shown this list; the Static creator is not). **Hide** puts the tabs away to give the trees the height; **Show** brings them back. |
+| **Attempt menu** (in each pane) | Picks which attempt of the run the tabs below show: `1 · judge rejected`, `2 · judge accepted`, `1 · not judged` (a mode without a judge), `1 · syntax failed`, `1 · no code in the reply`. |
+| **Tree graph tab** | The attempt's tree on a canvas: zoom with −, + or the mouse wheel, drag to pan, click a node to see its arguments. The tree fits its pane whenever the window changes size, until you zoom or drag it; **Fit** fits it and turns that on again. **Open image** opens `bt_graph.png`. |
 | **XML tab** | The attempt's XML, with **Copy**. |
 | **Checks tab** | Every syntax check with its result and line number. |
 | **Judge tab** | The analysis, the verdict, the errors and the reason, and the tree outline the judge was shown. In a mode without a judge: "This mode has no judge." |
-| **Execution tab** | **Run tree** runs the chosen attempt's tree on a fresh world of the run's scene (the mock world, or Unity after a reset, as the World selector says) and shows the whole execution (see [The Execution tab](#the-execution-tab)). |
-| **Bottom: Log** | Every module's log as it happens. Filter by module and level; **Log folder** opens `data/logs/`. |
+| **Execution tab** | **Run tree** runs the chosen attempt's tree on a fresh world of the run's scene (the mock world, or Unity after a reset, as the world selector says) and shows the whole execution (see [The Execution tab](#the-execution-tab)). |
 
 ---
 
@@ -457,7 +480,7 @@ the same knowledge, given to the creator instead.
 
 ## The three modes
 
-Every run is made in one mode, chosen with the selector under the command (the default is
+Every run is made in one mode, chosen with the mode menu in the window's left column (the default is
 `DEFAULT_MODE` in [config.py](config.py)). The code is shared: one generator, one judge,
 one loop, one syntax check. A mode decides only which creator prompt is loaded and
 whether the judge is called ([modules/modes.py](modules/modes.py)). Each mode has its own
@@ -817,6 +840,43 @@ Unity must know the object.
   scene, both refuse exactly the same actions with the same sentences. The one allowed
   difference: for a cap that closes a tube, `world_rules` names the tube and the ontology
   says "a container".
+
+### Runs without the ontology
+
+To see what the ontology changes, a run can be made without it: the window's right pane
+(**Run without ontology**), or `payload['ontology'] = False`. It works in all three modes.
+`True` (the default) is exactly the run described above. `False` changes two things, and
+nothing else: the modes, the loop, the worlds and the executor are the same.
+
+**The prompts.** The ontology's sentences that stood in the mode prompts are in
+`prompts/shared/` now, each pulled in by an include line: `place_words.txt` (area versus
+position, in both creator prompts), `judge_area.txt` and `judge_class.txt` (the judge's
+reading of `area` and of a class). A run without the ontology takes a shared file from
+[prompts/without_ontology/](prompts/without_ontology) instead, when one of the same name is
+there (`load_prompt(path, use_ontology=False)` in
+[modules/prompt_files.py](modules/prompt_files.py)); an empty file there removes its include
+line completely. Every other shared file is the same in both.
+
+| `prompts/without_ontology/` | Instead of the shared file it |
+|---|---|
+| `object_types.txt` | lists the 15 types, with no classes, no dispositions and no `applies_to` lines, and says in plain words which objects are fixed and which can be poured into |
+| `place_words.txt` | says only that left, right, back and front pick objects among several, with `position`, `nth` and `limit` |
+| `locations.txt`, `judge_area.txt`, `judge_class.txt` | are empty: no `area`, and the judge is told nothing about areas or classes |
+
+The prompts with the ontology are identical to the ones before the files were split.
+
+**The syntax check.** `check_xml(text, use_ontology=False)` refuses the classes (`block`,
+`liquid_vessel`, `closure`, `receptacle`, `carrier`, `tube_holder`) and the properties
+`pour_container`, `closable` and `area` (`xml_tree.ONTOLOGY_PROPERTIES`), in find nodes and
+in `HasProperty`. Its messages go back to the creator, so they never list these words as
+allowed. The generation loop passes the setting on.
+
+**The record.** `summary.json` has `ontology: true` or `false` (and the generator, the judge
+and the loop record it too); the run menu shows `with ontology` or `without ontology` after
+the mode. A run made before the setting has no `ontology` entry.
+
+A tree made without the ontology runs on both worlds like any other: it only uses what the
+worlds already understand.
 
 ---
 
@@ -1274,7 +1334,8 @@ data/runs/static_creator_dynamic_judge/2026-11-14_12-17-47_ddb0/
 ├── run.log                  every module together, in order
 ├── events.jsonl             the same records as JSON, one per line
 ├── logs/<module>.log        each module on its own
-├── summary.json             scene, command, mode, models and their prompt files, efforts,
+├── summary.json             scene, command, mode, ontology (true/false), models and their
+│                            prompt files, efforts,
 │                            the loop's status, counters, every attempt with its judgement
 │                            form, the caps, the times
 ├── scene.jpg                the scene photo (shown in the window, not sent to the model)
@@ -1380,6 +1441,7 @@ modes/
 │   └── creator_prompt.txt          {{include: ../../prompts/shared/robot_and_workspace.txt}}
 │                                   {{include: ../../prompts/shared/perception.txt}}
 │                                   {{include: ../../prompts/shared/generic_actions.txt}}
+│                                   {{include: ../../prompts/shared/place_words.txt}}
 ├── static_creator_dynamic_judge/
 │   ├── creator_prompt.txt          {{include: ../static_creator/creator_prompt.txt}}
 │   └── judge_prompt.txt            {{include: …/robot_and_workspace.txt}}
@@ -1387,12 +1449,15 @@ modes/
 │                                   {scene_objects}
 │                                   {{include: …/generic_actions.txt}}
 │                                   {{include: …/physical_facts.txt}}
+│                                   {{include: …/judge_area.txt}}
+│                                   {{include: …/judge_class.txt}}
 └── dynamic_creator/
     └── creator_prompt.txt          {{include: …/robot_and_workspace.txt}}
                                     {{include: …/perception.txt}}
                                     {scene_objects}
                                     {{include: …/generic_actions.txt}}
                                     {{include: …/physical_facts.txt}}
+                                    {{include: …/place_words.txt}}
 prompts/
 ├── shared/
 │   ├── robot_and_workspace.txt     the robot and the axes
@@ -1403,9 +1468,15 @@ prompts/
 │   ├── object_types.txt            the types, the classes, the graspable,
 │   │                               pour_container and closable lines; generated
 │   ├── generic_actions.txt         the four actions with {key} references; generated
-│   └── physical_facts.txt          the facts a tree must respect (the judge and the
-│                                   Dynamic creator); generated
+│   ├── physical_facts.txt          the facts a tree must respect (the judge and the
+│   │                               Dynamic creator); generated
+│   ├── place_words.txt             area versus position (both creator prompts)
+│   ├── judge_area.txt              how the judge reads area="…"
+│   └── judge_class.txt             how the judge reads a class as a type
 │   (generated: written from ontology/ontology.json by python -m modules.ontology --write)
+├── without_ontology/               used instead of the shared file of the same name in a
+│                                   run without the ontology; an empty one drops its
+│                                   include line
 └── actions.txt                     the four actions with object ids (from the older,
                                     non-generic trees; not used now)
 ```
@@ -1484,6 +1555,7 @@ efforts per run.
 | `CONTEXTUAL_ASR_DIR` and the paths under it | `../contextual-asr/contextual-asr` | where the scenes and the CSVs are read from |
 | `MODES_DIR` | `modes` | one folder per mode, with its prompts (see [modules/modes.py](modules/modes.py)) |
 | `SHARED_PROMPTS_DIR` | `prompts/shared` | the prompt parts more than one mode includes |
+| `WITHOUT_ONTOLOGY_PROMPTS_DIR` | `prompts/without_ontology` | what a run without the ontology uses instead of a shared file of the same name ([Runs without the ontology](#runs-without-the-ontology)) |
 | `DEFAULT_MODE` | `static_creator_dynamic_judge` | the mode when the window or the payload does not choose one |
 | `ENV_FILE` | `.env` | the file with `OPENAI_API_KEY=…`, read when the shell does not set it |
 | `RUNS_DIR`, `LOG_DIR` | `data/runs`, `data/logs` | where runs (in `<mode id>/<run id>/`) and logs are written |
@@ -1546,7 +1618,7 @@ python -m pytest tests -q
 
 No test calls a model: the loop is driven with scripted replies. No test needs Unity:
 the Unity world is tested against a fake Unity server in the tests, which answers the
-protocol the same way. 548 tests:
+protocol the same way. 550 tests:
 
 | File | Tests | What it covers |
 |---|---|---|
@@ -1569,6 +1641,7 @@ protocol the same way. 548 tests:
 | [tests/test_execution_view.py](tests/test_execution_view.py) | 13 | the Execution tab's text, and the world it ran on |
 | [tests/test_foreach.py](tests/test_foreach.py) | 9 | our `ForEach`: once per item, nothing for an empty list, a failing child ends the loop, nested loops, every built tree uses it, the three-FindAll pour tree on scene2_2 |
 | [tests/test_location_layer.py](tests/test_location_layer.py) | 11 | `area` in find nodes and `HasProperty` on the mock world, the area after `Place`, no stored area, the front-blocks tree on scene7, the syntax check for areas and the renamed orders |
+| [tests/test_without_ontology.py](tests/test_without_ontology.py) | 2 | the prompts without the ontology name none of its words, and the syntax check refuses a class and an area only without it |
 
 ---
 
@@ -1610,6 +1683,7 @@ Each step of the work is on its own branch, each one built on the one before:
 | `three-modes` | enrichment removed; the three modes, each with its prompt folder, README and run folder |
 | `simulation` | the Unity world, the shared world rules, the World and Mode selectors, `compare_worlds.py`, `in_use` |
 | `Ontology` | `ontology/ontology.json`: the types, their classes, dispositions and action rules; find nodes may ask for a class |
+| `compare-ontology` | runs without the ontology; the window with the two panes, with and without it |
 
 ---
 
