@@ -17,17 +17,41 @@ from core.pipeline import StageError
 log = logging_setup.get_logger('generator')
 
 
+def read_env_file(path):
+    """Return the NAME=value lines of a .env file as a dict.
+
+    Blank lines and lines starting with # are skipped, an optional leading `export ` is
+    allowed, and quotes around a value are removed. A missing file gives {}.
+    """
+    values = {}
+    if not os.path.exists(path):
+        return values
+    with open(path, 'r', encoding='utf-8') as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith('#') or '=' not in line:
+                continue
+            name, value = line.split('=', 1)
+            name = name.strip()
+            if name.startswith('export '):
+                name = name[len('export '):].strip()
+            value = value.strip()
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in '"\'':
+                value = value[1:-1]
+            values[name] = value
+    return values
+
+
 def load_api_key():
-    """Return the API key from the environment, or from config.API_KEY_FILE."""
+    """Return OPENAI_API_KEY from the shell, or else from the .env file (config.ENV_FILE)."""
     key = os.environ.get('OPENAI_API_KEY', '').strip()
     if key:
         return key
-    if os.path.exists(config.API_KEY_FILE):
-        key = open(config.API_KEY_FILE, 'r', encoding='utf-8').read().strip()
+    key = read_env_file(config.ENV_FILE).get('OPENAI_API_KEY', '').strip()
     if not key:
         raise StageError(
-            f'No OpenAI API key. Put it in {config.API_KEY_FILE} (the file must contain '
-            f'only the key) or set the OPENAI_API_KEY environment variable.')
+            f'No OpenAI API key. Add the line OPENAI_API_KEY=<your key> to '
+            f'{config.ENV_FILE}.')
     return key
 
 
@@ -89,8 +113,8 @@ def readable_error(error):
         return ('The OpenAI account has no credits left — add credits at '
                 'platform.openai.com/settings/organization/billing, then run again.')
     if code == 'invalid_api_key' or 'Incorrect API key' in text:
-        return (f'The API key was rejected. Check {config.API_KEY_FILE} holds only the '
-                f'key, or set OPENAI_API_KEY.')
+        return (f'The API key was rejected. Check the OPENAI_API_KEY line in '
+                f'{config.ENV_FILE}.')
     if code == 'model_not_found' or 'does not exist' in text:
         return 'This account cannot use that model — choose another one and run again.'
     if code == 'rate_limit_exceeded':

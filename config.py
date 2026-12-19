@@ -27,8 +27,9 @@ COLOR_NORMALIZED_FILE = WORKSPACE_KNOWLEDGE_DIR / 'color_normalized.csv'
 MODES_DIR = PIPELINE_ROOT / 'modes'
 SHARED_PROMPTS_DIR = PIPELINE_ROOT / 'prompts' / 'shared'
 
-# The API key file. The OPENAI_API_KEY environment variable takes precedence.
-API_KEY_FILE = CONTEXTUAL_ASR_DIR / 'API_KEY.txt'
+# The .env file with the API key (OPENAI_API_KEY=...). It is not in git. An
+# OPENAI_API_KEY set in the shell takes precedence.
+ENV_FILE = PIPELINE_ROOT / '.env'
 
 DATA_DIR = PIPELINE_ROOT / 'data'
 RUNS_DIR = DATA_DIR / 'runs'

@@ -96,8 +96,9 @@ system `python3` does not have py_trees, and macOS has no plain `python` command
 In the window: pick one of the nine scenes, type a command, choose a mode, press **Run
 pipeline**.
 
-The API key is read from the `OPENAI_API_KEY` environment variable, or from
-`contextual-asr/contextual-asr/API_KEY.txt` (the file must contain only the key).
+The API key goes in `.env` in the `pipeline` folder, as the line
+`OPENAI_API_KEY=<your key>`. The file is not in git. An `OPENAI_API_KEY` set in the shell
+takes precedence over the file.
 
 ---
 
@@ -1484,7 +1485,7 @@ efforts per run.
 | `MODES_DIR` | `modes` | one folder per mode, with its prompts (see [modules/modes.py](modules/modes.py)) |
 | `SHARED_PROMPTS_DIR` | `prompts/shared` | the prompt parts more than one mode includes |
 | `DEFAULT_MODE` | `static_creator_dynamic_judge` | the mode when the window or the payload does not choose one |
-| `API_KEY_FILE` | `contextual-asr/…/API_KEY.txt` | the key, when `OPENAI_API_KEY` is not set |
+| `ENV_FILE` | `.env` | the file with `OPENAI_API_KEY=…`, read when the shell does not set it |
 | `RUNS_DIR`, `LOG_DIR` | `data/runs`, `data/logs` | where runs (in `<mode id>/<run id>/`) and logs are written |
 | `SCENES` | the nine scenes | the scene menu |
 | `SUPPORT_OBJECTS` | box, crate, bowl, palette, mortar, test tube holder, foam test tube holder | objects that hold or support others: never graspable. Read from the ontology: every type without `graspable` |
