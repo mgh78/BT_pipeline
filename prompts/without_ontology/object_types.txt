@@ -1,7 +1,0 @@
-- type: what the object is. One of: cube, cuboid, package, test tube, measuring cylinder,
-  bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam
-  test tube holder. A cube has equal sides; a cuboid is any other rectangular block.
-- graspable: True for objects the robot can pick up. False for objects that hold or
-  support other objects (boxes, crates, bowls, mortars, palettes and test tube holders):
-  these are fixed in place and are places to put things. Of them, only bowls and mortars
-  can also be poured into.

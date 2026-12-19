@@ -1,2 +1,0 @@
-- area="…" in a find node or HasProperty matches an object whose position lies in that
-  area, or in an area inside it (see What the robot perceives).

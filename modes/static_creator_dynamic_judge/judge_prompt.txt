@@ -51,12 +51,10 @@ and its arguments, then the node's name in brackets.
   back to front (lowest x first). With position the order starts from one end:
   "leftmost" is lowest y first, "rightmost" highest y first, "backmost" lowest x first
   and "frontmost" highest x first.
-{{include: ../../prompts/shared/judge_area.txt}}
 - FindOne stores the nth object of that order under its key; nth defaults to 1. It
   fails when fewer than nth objects have all the given properties.
 - FindAll stores the objects of that order as a list under its key. With limit it keeps
   only the first limit objects. It never fails; the list can be empty.
-{{include: ../../prompts/shared/judge_class.txt}}
 - HasProperty and HasCount are conditions: they succeed or fail, and change nothing.
   HasCount compares the number of objects in a FindAll list with count: comparison is
   "exactly" (the default), "at least" or "at most".

@@ -202,8 +202,8 @@ pipeline/
 │   ├── shared/              the prompt parts more than one mode includes; object_types.txt,
 │   │                        generic_actions.txt and physical_facts.txt are generated from
 │   │                        the ontology
-│   ├── without_ontology/    what a run without the ontology uses instead of some shared
-│   │                        files (see Runs without the ontology)
+│   ├── without_ontology/    perception.txt: what a run without the ontology uses instead
+│   │                        of the shared one (see Runs without the ontology)
 │   └── actions.txt          the older actions with object ids; not used
 ├── tests/                   the test suite
 │   └── world_trees/         one test tree per scene, for compare_worlds.py --suite
@@ -811,7 +811,8 @@ position), and an object matches when it has the right type and lies in the area
   value)`, so the mock world and Unity find the same objects; nothing changed in Unity.
 - **Area or position.** `area` names a part of the table ("every cube on the left side" is
   `area="left"`); `position` compares objects with each other ("the cube on the left" is
-  `position="leftmost"`). The creator prompts say so, and `locations.txt` repeats it.
+  `position="leftmost"`). `locations.txt` says so; the creator prompts give only the
+  position half.
 - **The orders were renamed to the same view:** `nearest` is now `backmost` (lowest `x`
   first) and `farthest` is `frontmost` (highest `x` first). The old names are refused.
 - The syntax check refuses an `area` that is not in `ontology.areas()`, such as `table`,
@@ -848,22 +849,17 @@ To see what the ontology changes, a run can be made without it: the window's rig
 `True` (the default) is exactly the run described above. `False` changes two things, and
 nothing else: the modes, the loop, the worlds and the executor are the same.
 
-**The prompts.** The ontology's sentences that stood in the mode prompts are in
-`prompts/shared/` now, each pulled in by an include line: `place_words.txt` (area versus
-position, in both creator prompts), `judge_area.txt` and `judge_class.txt` (the judge's
-reading of `area` and of a class). A run without the ontology takes a shared file from
+**The prompts.** A run without the ontology takes a shared prompt file from
 [prompts/without_ontology/](prompts/without_ontology) instead, when one of the same name is
 there (`load_prompt(path, use_ontology=False)` in
-[modules/prompt_files.py](modules/prompt_files.py)); an empty file there removes its include
-line completely. Every other shared file is the same in both.
-
-| `prompts/without_ontology/` | Instead of the shared file it |
-|---|---|
-| `object_types.txt` | lists the 15 types, with no classes, no dispositions and no `applies_to` lines, and says in plain words which objects are fixed and which can be poured into |
-| `place_words.txt` | says only that left, right, back and front pick objects among several, with `position`, `nth` and `limit` |
-| `locations.txt`, `judge_area.txt`, `judge_class.txt` | are empty: no `area`, and the judge is told nothing about areas or classes |
-
-The prompts with the ontology are identical to the ones before the files were split.
+[modules/prompt_files.py](modules/prompt_files.py)). There is one:
+[perception.txt](prompts/without_ontology/perception.txt). It is the shared
+`perception.txt` with its two include lines (`object_types.txt` and `locations.txt`)
+replaced by a plain list: the 15 types with no classes, no dispositions and no `applies_to`
+lines, and in plain words which objects are fixed and which can be poured into. It ends with
+one sentence on directions (as seen in the scene image; back is the robot's side, front the
+camera's). So there is no `area`, no class and no disposition in it. Every other shared file
+is the same in both kinds of run, and the mode prompts are the same file either way.
 
 **The syntax check.** `check_xml(text, use_ontology=False)` refuses the classes (`block`,
 `liquid_vessel`, `closure`, `receptacle`, `carrier`, `tube_holder`) and the properties
@@ -1441,7 +1437,6 @@ modes/
 │   └── creator_prompt.txt          {{include: ../../prompts/shared/robot_and_workspace.txt}}
 │                                   {{include: ../../prompts/shared/perception.txt}}
 │                                   {{include: ../../prompts/shared/generic_actions.txt}}
-│                                   {{include: ../../prompts/shared/place_words.txt}}
 ├── static_creator_dynamic_judge/
 │   ├── creator_prompt.txt          {{include: ../static_creator/creator_prompt.txt}}
 │   └── judge_prompt.txt            {{include: …/robot_and_workspace.txt}}
@@ -1449,15 +1444,12 @@ modes/
 │                                   {scene_objects}
 │                                   {{include: …/generic_actions.txt}}
 │                                   {{include: …/physical_facts.txt}}
-│                                   {{include: …/judge_area.txt}}
-│                                   {{include: …/judge_class.txt}}
 └── dynamic_creator/
     └── creator_prompt.txt          {{include: …/robot_and_workspace.txt}}
                                     {{include: …/perception.txt}}
                                     {scene_objects}
                                     {{include: …/generic_actions.txt}}
                                     {{include: …/physical_facts.txt}}
-                                    {{include: …/place_words.txt}}
 prompts/
 ├── shared/
 │   ├── robot_and_workspace.txt     the robot and the axes
@@ -1468,15 +1460,12 @@ prompts/
 │   ├── object_types.txt            the types, the classes, the graspable,
 │   │                               pour_container and closable lines; generated
 │   ├── generic_actions.txt         the four actions with {key} references; generated
-│   ├── physical_facts.txt          the facts a tree must respect (the judge and the
-│   │                               Dynamic creator); generated
-│   ├── place_words.txt             area versus position (both creator prompts)
-│   ├── judge_area.txt              how the judge reads area="…"
-│   └── judge_class.txt             how the judge reads a class as a type
+│   └── physical_facts.txt          the facts a tree must respect (the judge and the
+│                                   Dynamic creator); generated
 │   (generated: written from ontology/ontology.json by python -m modules.ontology --write)
-├── without_ontology/               used instead of the shared file of the same name in a
-│                                   run without the ontology; an empty one drops its
-│                                   include line
+├── without_ontology/
+│   └── perception.txt              used instead of shared/perception.txt in a run without
+│                                   the ontology: the types in plain words, no areas
 └── actions.txt                     the four actions with object ids (from the older,
                                     non-generic trees; not used now)
 ```

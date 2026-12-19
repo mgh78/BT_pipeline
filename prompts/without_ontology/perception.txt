@@ -1,0 +1,21 @@
+What the robot perceives
+When the tree runs, the robot sees every object on the table and knows these properties
+of each one. Describe objects only with these names and values.
+- type: what the object is. One of: cube, cuboid, package, test tube, measuring cylinder,
+  bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam
+  test tube holder. A cube has equal sides; a cuboid is any other rectangular block.
+- graspable: True for objects the robot can pick up. False for objects that hold or
+  support other objects (boxes, crates, bowls, mortars, palettes and test tube holders):
+  these are fixed in place and are places to put things. Of them, only bowls and mortars
+  can also be poured into.
+- color: the object's colour as a lowercase name, for example red, blue, green,
+  dark green, yellow, white, grey, brown or transparent. Glass objects are transparent:
+  describe them with color="transparent".
+- liquid_color: the colour of the liquid in the object, for example red, dark green,
+  black or transparent red; "" when it holds none.
+- holds_liquid: True when the object contains liquid.
+- closed: True when the object is closed with a cap or lid.
+- in_use: True when the object is a cap or lid that already closes a container.
+- marked: True when the object carries a marker, such as a marked package.
+Directions are as seen in the scene image: left and right, back is the robot's side of the
+table, front is the camera's side.
