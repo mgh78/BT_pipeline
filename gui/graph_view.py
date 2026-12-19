@@ -2,6 +2,9 @@
 
 It draws the same :class:`~modules.graph.GraphLayout` that the PNG export uses, so
 what you see here and what is saved to the run directory are the same picture.
+
+A new tree is fitted to the canvas, and keeps being fitted when the canvas changes size,
+until the user zooms or drags it. Fit turns that on again.
 """
 
 import tkinter
@@ -22,6 +25,7 @@ class GraphView(customtkinter.CTkFrame):
         super().__init__(master, **kwargs)
         self.layout = None
         self.scale = 1.0
+        self.auto_fit = True    # refit on every resize, until the user zooms or drags
         self.image_path = None
         self._items = {}        # canvas item id -> GraphNode
         self._drag_origin = None
@@ -34,7 +38,7 @@ class GraphView(customtkinter.CTkFrame):
 
         for text, command in (('−', lambda: self.zoom(0.8)),
                               ('+', lambda: self.zoom(1.25)),
-                              ('Fit', self.fit)):
+                              ('Fit', self.fit_again)):
             customtkinter.CTkButton(toolbar, text=text, width=38, height=26,
                                     font=('Arial', 12), command=command).pack(side='left',
                                                                               padx=(0, 4))
@@ -62,7 +66,7 @@ class GraphView(customtkinter.CTkFrame):
         self.canvas.bind('<B1-Motion>', self._on_drag)
         self.canvas.bind('<ButtonRelease-1>', lambda _event: setattr(self, '_drag_origin', None))
         self.canvas.bind('<MouseWheel>', self._on_wheel)
-        self.canvas.bind('<Configure>', lambda _event: self._redraw())
+        self.canvas.bind('<Configure>', self._on_resize)
 
     # --- Public ---------------------------------------------------------
 
@@ -77,7 +81,7 @@ class GraphView(customtkinter.CTkFrame):
                  f'depth {counts["depth"]}')
         self.selection_label.configure(text='Click a node to see its arguments.',
                                        text_color='gray60')
-        self.fit()
+        self.fit_again()
 
     def show_from_json(self, payload, image_path=None):
         """Draw a tree stored in bt_graph.json, for a run that has already finished."""
@@ -99,8 +103,20 @@ class GraphView(customtkinter.CTkFrame):
     def zoom(self, factor):
         if not self.layout:
             return
+        self.auto_fit = False
         self.scale = max(0.25, min(3.0, self.scale * factor))
         self._redraw()
+
+    def fit_again(self):
+        """Fit the tree now, and again whenever the canvas changes size."""
+        self.auto_fit = True
+        self.fit()
+
+    def _on_resize(self, _event):
+        if self.auto_fit and self.layout:
+            self.fit()
+        else:
+            self._redraw()
 
     def fit(self):
         if not self.layout:
@@ -133,6 +149,7 @@ class GraphView(customtkinter.CTkFrame):
 
     def _on_drag(self, event):
         if self._drag_origin:
+            self.auto_fit = False
             self.canvas.scan_dragto(event.x, event.y, gain=1)
 
     def _select(self, node):

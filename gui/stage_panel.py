@@ -27,6 +27,23 @@ STATUS_STYLE = {
 }
 
 
+def wrap_to_width(container, label, margin=4, minimum=100):
+    """Wrap ``label``'s text to the width of ``container`` whenever that width changes.
+
+    Bound to the container, not the label: a label resized by its own wrap length would
+    fire its own resize again, and Tk would never settle.
+    """
+    last = {'width': None}
+
+    def resize(event):
+        width = max(event.width - margin, minimum)
+        if last['width'] is None or abs(width - last['width']) > 2:
+            last['width'] = width
+            label.configure(wraplength=width)
+
+    container.bind('<Configure>', resize, add='+')
+
+
 def open_path(path):
     """Open a file or folder in the desktop's own viewer."""
     path = str(path)

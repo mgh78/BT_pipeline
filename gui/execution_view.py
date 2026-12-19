@@ -12,6 +12,7 @@ import os
 import customtkinter
 
 from gui.execution_text import execution_lines
+from gui.stage_panel import wrap_to_width
 from modules.executor import execute
 from modules.worlds import UnityError, build_world, describe, release
 
@@ -70,6 +71,9 @@ class ExecutionView(customtkinter.CTkFrame):
             bar, text='No attempt to run.', anchor='w', text_color='gray60',
             font=('Arial', 11))
         self.reason_label.grid(row=0, column=1, sticky='ew', padx=10)
+        # Wrap rather than be cut off: the window shows two of these side by side.
+        wrap_to_width(bar, self.reason_label, margin=110 + 30, minimum=120)
+        self.reason_label.configure(justify='left')
 
         self.textbox = customtkinter.CTkTextbox(self, wrap='none', font=MONOSPACE)
         self.textbox.grid(row=1, column=0, sticky='nsew', padx=8, pady=(4, 8))
