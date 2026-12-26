@@ -176,7 +176,7 @@ pipeline/
 │   ├── graph.py             TreeGraphStage: lays the tree out, the PNG, DOT and JSON
 │   ├── bt_nodes.py          the 8 leaf node classes, REGISTRY and registry(world)
 │   ├── world.py             the world interface: WorldObject, Outcome, World
-│   ├── ontology.py          loads and checks ontology/ontology.json; is_a, dispositions, the prompt text
+│   ├── ontology.py          loads and checks ontology/ontology.json; is_a, affordances, the prompt text
 │   ├── world_rules.py       what both worlds share: building objects, finding, ordering, the rules
 │   ├── mock_world.py        MockWorld: a scene in Python, with the physical rules
 │   ├── unity_client.py      UnityClient: the TCP connection to Unity, one request at a time
@@ -708,8 +708,8 @@ pour_container: measuring cylinder, bottle, cup, bowl, mortar
 | Section | What it holds |
 |---|---|
 | `taxonomy` | A tree from the root `object`. A node with `kind: "type"` is a concrete type that perception reports: the object's name in the scene file without the word `marked`. A node with `kind: "class"` only groups types; perception never reports it, but a find node may ask for it. |
-| `dispositions` | What an object can do: `graspable`, `pour_container` (can pour and be poured into), `closable`. A disposition on a class holds for every type below it. A type without `graspable` is fixed. |
-| `properties` | The perception properties (`type`, `color`, `liquid_color`, `graspable`, `holds_liquid`, `closed`, `in_use`, `marked`, `pour_container`, `closable`), each marked static or dynamic, with what changes it. A property with a `disposition` field is derived from that disposition of the object's type: nothing is perceived or stored. `applies_to` names the taxonomy nodes and dispositions a property applies to: `closed` only to `closable` types (test tube), `in_use` only to `closure`, `marked` only to `package`, `holds_liquid` and `liquid_color` only to `liquid_vessel` and `pour_container`. `default` is the value it always has on every other object (`False`, or `""` for `liquid_color`). |
+| `affordances` | What an object can do: `graspable`, `pour_container` (can pour and be poured into), `closable`. An affordance on a class holds for every type below it. A type without `graspable` is fixed. |
+| `properties` | The perception properties (`type`, `color`, `liquid_color`, `graspable`, `holds_liquid`, `closed`, `in_use`, `marked`, `pour_container`, `closable`), each marked static or dynamic, with what changes it. A property with a `affordance` field is derived from that affordance of the object's type: nothing is perceived or stored. `applies_to` names the taxonomy nodes and affordances a property applies to: `closed` only to `closable` types (test tube), `in_use` only to `closure`, `marked` only to `package`, `holds_liquid` and `liquid_color` only to `liquid_vessel` and `pour_container`. `default` is the value it always has on every other object (`False`, or `""` for `liquid_color`). |
 | `relations` | `fits` (a static fact: a test tube cap closes a test tube), and the state relations the worlds keep: `on` and `closed_by`. |
 | `actions` | Place, Pour, Shake and Close: what each argument must be, the preconditions in the order and with the refusal sentences of `world_rules.RULES`, and the effects. Each action has a `prompt` sentence for `generic_actions.txt`, `_intro` is that file's opening, and three rules carry a `fact` sentence for `physical_facts.txt`. A rule may carry a `note` instead of a `fact`: Pour's "target is not closed" keeps its check and refusal (world_rules has the same rule) but never fails with the current types, because no closable type is a `pour_container`; it gets a fact again when one exists. |
 
@@ -732,7 +732,7 @@ pour_container: measuring cylinder, bottle, cup, bowl, mortar
   out of date.
   - [prompts/shared/object_types.txt](prompts/shared/object_types.txt): the type
     hierarchy, the graspable, pour_container and closable lines, the sentence that tells
-    the creator to search by disposition (from `dispositions._use`), and which objects
+    the creator to search by affordance (from `affordances._use`), and which objects
     each property applies to; included by `perception.txt`, so every mode and the judge
     get it.
   - [prompts/shared/locations.txt](prompts/shared/locations.txt): the `area` property,
@@ -748,12 +748,12 @@ pour_container: measuring cylinder, bottle, cup, bowl, mortar
 **Type lists in the texts.** A sentence in `ontology.json` names types through a
 placeholder: `[[any: X]]` becomes the concrete types that match `X`, in taxonomy order and
 joined with "or", and `[[all: X]]` the same joined with "and". `X` is terms joined with
-`and` and `or`; a term is a taxonomy node or a disposition, optionally after `not`, so
+`and` and `or`; a term is a taxonomy node or an affordance, optionally after `not`, so
 `[[any: graspable and pour_container]]` becomes "measuring cylinder, bottle or cup". The
 loader refuses a placeholder with an unknown name or one that matches no type. There are
 no brackets, so the loader also refuses names that would make a placeholder ambiguous: a
-taxonomy node or disposition whose name holds the word "and" or "or" or starts with "not",
-and a name that is both a taxonomy node and a disposition.
+taxonomy node or affordance whose name holds the word "and" or "or" or starts with "not",
+and a name that is both a taxonomy node and an affordance.
 
 **Asking for a class.** A find node or `HasProperty` may use a class as the type, and then
 finds every object whose type lies below it. `type="block"` finds every cube and cuboid;
@@ -762,18 +762,18 @@ finds every object whose type lies below it. `type="block"` finds every cube and
 finds only that type. Both worlds use the same `world_rules.matches()`, so the mock world
 and Unity find the same objects.
 
-**Asking for a disposition.** A find node or `HasProperty` may also use
+**Asking for an affordance.** A find node or `HasProperty` may also use
 `pour_container="True"` or `closable="True"`, like `graspable`. Nothing new is perceived:
 the ontology answers from the object's type. "Every vessel that holds liquid and can pour"
 is one find node:
 `<FindAll … type="liquid_vessel" holds_liquid="True" pour_container="True"/>`.
-The generated perception part tells the creators to do this: after the disposition lines
-comes the sentence in `dispositions._use` ("When the command or an action needs objects
+The generated perception part tells the creators to do this: after the affordance lines
+comes the sentence in `affordances._use` ("When the command or an action needs objects
 that can do something, ask for it in the find node with one of these properties, not with
 one find node per type"), with `{names}` filled in. Its example is on purpose the pour
 *target* (`type="receptacle" pour_container="True"`), not the pour source. The loader
 checks it: it must say `{names}`, every `type="…"` in it must be a taxonomy node, and every
-`…="True"` a disposition property.
+`…="True"` an affordance property.
 
 ### The location layer
 
@@ -818,14 +818,14 @@ position), and an object matches when it has the right type and lies in the area
 - The syntax check refuses an `area` that is not in `ontology.areas()`, such as `table`,
   `middle` or `left side`. The loader refuses a `locations` section with a missing cell, a
   group that does not hold exactly its row or column, an `is_in` to an unknown area, an
-  area named like a taxonomy node or disposition, or lines not in increasing order.
+  area named like a taxonomy node or affordance, or lines not in increasing order.
 
 **Adding an object type:**
 
-1. Add it under its class in `ontology/ontology.json`, with a disposition if it needs one
+1. Add it under its class in `ontology/ontology.json`, with an affordance if it needs one
    (for example `pour_container`, or `closable` and a `fits` fact).
 2. Check it against each property's `applies_to`: should `closed`, `marked` or
-   `holds_liquid` apply to it? If so, the type must lie below a node or have a disposition
+   `holds_liquid` apply to it? If so, the type must lie below a node or have an affordance
    that the property names.
 3. Run `python -m modules.ontology --write`. It regenerates all three prompt parts, and
    the action and fact sentences then name the new type by themselves.
@@ -855,10 +855,10 @@ there (`load_prompt(path, use_ontology=False)` in
 [modules/prompt_files.py](modules/prompt_files.py)). There is one:
 [perception.txt](prompts/without_ontology/perception.txt). It is the shared
 `perception.txt` with its two include lines (`object_types.txt` and `locations.txt`)
-replaced by a plain list: the 15 types with no classes, no dispositions and no `applies_to`
+replaced by a plain list: the 15 types with no classes, no affordances and no `applies_to`
 lines, and in plain words which objects are fixed and which can be poured into. It ends with
 one sentence on directions (as seen in the scene image; back is the robot's side, front the
-camera's). So there is no `area`, no class and no disposition in it. Every other shared file
+camera's). So there is no `area`, no class and no affordance in it. Every other shared file
 is the same in both kinds of run, and the mode prompts are the same file either way.
 
 **The syntax check.** `check_xml(text, use_ontology=False)` refuses the classes (`block`,
@@ -1616,8 +1616,8 @@ protocol the same way. 550 tests:
 | [tests/test_run_context.py](tests/test_run_context.py) | 6 | runs in their mode folder, old flat runs listed with their mode, finding a run by id or folder, `run_tree.py --run` on a mode folder |
 | [tests/test_xml_tree.py](tests/test_xml_tree.py) | 59 | reading, checking and building XML trees: every check group, line numbers, the grammar, generic trees, `in_use` accepted and unknown properties refused |
 | [tests/test_graph.py](tests/test_graph.py) | 23 | node kinds, the layout, the legend and its notation lines, braces on read keys, the PNG, DOT and JSON |
-| [tests/test_ontology.py](tests/test_ontology.py) | 101 | the ontology loads and refuses a broken file; every scene object's type is in it with the right graspable; a property that does not apply to an object has its default, in every scene and after every world tree; its action rules refuse exactly what `world_rules` refuses, on every scene and 40 random states each; the placeholders and the names they forbid; the disposition sentence and its example; the generated prompt parts are up to date; the areas, `area_of`, `is_in`, the area of every scene object, and a broken `locations` section |
-| [tests/test_ontology_trees.py](tests/test_ontology_trees.py) | 21 | find nodes and `HasProperty` with a class or a disposition (`pour_container`, `closable`) on the real scenes, the syntax check for both, a tree that puts every block into a box, a tree that pours every vessel that can pour into the bowl |
+| [tests/test_ontology.py](tests/test_ontology.py) | 101 | the ontology loads and refuses a broken file; every scene object's type is in it with the right graspable; a property that does not apply to an object has its default, in every scene and after every world tree; its action rules refuse exactly what `world_rules` refuses, on every scene and 40 random states each; the placeholders and the names they forbid; the affordance sentence and its example; the generated prompt parts are up to date; the areas, `area_of`, `is_in`, the area of every scene object, and a broken `locations` section |
+| [tests/test_ontology_trees.py](tests/test_ontology_trees.py) | 21 | find nodes and `HasProperty` with a class or an affordance (`pour_container`, `closable`) on the real scenes, the syntax check for both, a tree that puts every block into a box, a tree that pours every vessel that can pour into the bowl |
 | [tests/test_prompt_files.py](tests/test_prompt_files.py) | 15 | includes, that the two Static creator prompts are identical, that the prompts and `config.py` agree, and that the judge and the Dynamic creator share the rule for types not on the table |
 | [tests/test_llm_responses.py](tests/test_llm_responses.py) | 7 | the Responses API path: efforts, no temperature |
 | [tests/test_world.py](tests/test_world.py) | 5 | the world interface, `in_use` and `apply_in_use()` |
@@ -1671,7 +1671,7 @@ Each step of the work is on its own branch, each one built on the one before:
 | `execution-tab` | the Execution tab, the legend's notation, braces on read keys, `action_happened`, done/refused |
 | `three-modes` | enrichment removed; the three modes, each with its prompt folder, README and run folder |
 | `simulation` | the Unity world, the shared world rules, the World and Mode selectors, `compare_worlds.py`, `in_use` |
-| `Ontology` | `ontology/ontology.json`: the types, their classes, dispositions and action rules; find nodes may ask for a class |
+| `Ontology` | `ontology/ontology.json`: the types, their classes, affordances and action rules; find nodes may ask for a class |
 | `compare-ontology` | runs without the ontology; the window with the two panes, with and without it |
 
 ---

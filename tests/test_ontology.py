@@ -62,7 +62,7 @@ def test_which_properties_apply_to_which_types():
     assert ontology.types_where('color') == ontology.concrete_types()
 
 
-def test_dispositions_are_the_facts_of_the_unity_simulation():
+def test_affordances_are_the_facts_of_the_unity_simulation():
     # Containers with a pouring spout in Unity; only test tubes take a cap.
     assert set(ontology.types_with('pour_container')) == {
         'measuring cylinder', 'bowl', 'bottle', 'cup', 'mortar'}
@@ -87,9 +87,9 @@ def _block(data):
     ('a type twice',
      lambda d: _block(d)['children'].append({'_name': 'cube', 'kind': 'type', 'children': []}),
      'appears twice'),
-    ('an unknown disposition',
-     lambda d: _block(d)['children'][0].update(dispositions=['flies']),
-     'unknown disposition'),
+    ('an unknown affordance',
+     lambda d: _block(d)['children'][0].update(affordances=['flies']),
+     'unknown affordance'),
     ('a class with no type',
      lambda d: d['taxonomy']['children'].append({'_name': 'tool', 'kind': 'class', 'children': []}),
      'has no type below it'),
@@ -103,24 +103,24 @@ def _block(data):
     ('a property without applies_to',
      lambda d: d['properties']['marked'].pop('applies_to'),
      'has no applies_to'),
-    ('an applies_to that is no node and no disposition',
+    ('an applies_to that is no node and no affordance',
      lambda d: d['properties']['marked'].update(applies_to=['spoon']),
-     'neither a taxonomy node nor a disposition'),
-    ('a name that is both a node and a disposition',
-     lambda d: d['dispositions'].update(package={'description': 'x'}),
-     'both a taxonomy node and a disposition'),
+     'neither a taxonomy node nor an affordance'),
+    ('a name that is both a node and an affordance',
+     lambda d: d['affordances'].update(package={'description': 'x'}),
+     'both a taxonomy node and an affordance'),
     ('a property that does not apply to everything and has no default',
      lambda d: d['properties']['closed'].pop('default'),
      'does not apply to every type and has no default'),
     ('a placeholder with an unknown name',
      lambda d: d['actions']['Shake'].update(prompt='shakes a [[any: spoon]].'),
-     "'spoon' is neither a taxonomy node nor a disposition"),
+     "'spoon' is neither a taxonomy node nor an affordance"),
     ('a placeholder that matches no type',
      lambda d: d['actions']['Shake'].update(prompt='shakes a [[any: block and pour_container]].'),
      'matches no type'),
-    ('a property with an unknown disposition',
-     lambda d: d['properties']['closable'].update(disposition='flies'),
-     "unknown disposition 'flies'"),
+    ('a property with an unknown affordance',
+     lambda d: d['properties']['closable'].update(affordance='flies'),
+     "unknown affordance 'flies'"),
     ('an action without prompt',
      lambda d: d['actions']['Shake'].pop('prompt'),
      'Shake: no prompt sentence'),
@@ -149,14 +149,14 @@ NAME_WORDS = ('a name may not hold the words "and" or "or" or start with "not", 
     (_rename_cap('cap and lid'), NAME_WORDS),
     (_rename_cap('not a cap'), NAME_WORDS),
     (_rename_cap('salt or pepper'), NAME_WORDS),
-    (lambda d: d['dispositions'].update(bowl={'description': 'x'}),
-     "'bowl' is both a taxonomy node and a disposition"),
+    (lambda d: d['affordances'].update(bowl={'description': 'x'}),
+     "'bowl' is both a taxonomy node and an affordance"),
     (_add_to_close_prompt(' [[all: nothing_here]]'),
-     "Close.prompt: [[all: nothing_here]]: 'nothing_here' is neither a taxonomy node nor a "
-     "disposition"),
+     "Close.prompt: [[all: nothing_here]]: 'nothing_here' is neither a taxonomy node nor an "
+     "affordance"),
     (_add_to_close_prompt(' [[any: closable and receptacle]]'),
      'Close.prompt: [[any: closable and receptacle]] matches no type'),
-], ids=['and', 'not', 'or', 'node and disposition', 'unknown name', 'no type'])
+], ids=['and', 'not', 'or', 'node and affordance', 'unknown name', 'no type'])
 def test_names_and_placeholders_the_loader_refuses(tmp_path, change, message):
     with pytest.raises(ontology.OntologyError, match=re.escape(message)):
         ontology.load(_broken(tmp_path, change))
@@ -223,18 +223,18 @@ def _random_state(objects, rnd):
     """Fill and empty containers, close some tubes with caps, close some pour containers."""
     objects = copy.deepcopy(objects)
     for obj in objects:
-        if ontology.is_a(obj.type, 'liquid_vessel') or ontology.has_disposition(obj.type, 'pour_container'):
+        if ontology.is_a(obj.type, 'liquid_vessel') or ontology.has_affordance(obj.type, 'pour_container'):
             obj.holds_liquid = rnd.random() < 0.5
             obj.liquid_color = 'red' if obj.holds_liquid else ''
     caps = [o for o in objects if ontology.is_a(o.type, 'closure')]
-    tubes = [o for o in objects if ontology.has_disposition(o.type, 'closable')]
+    tubes = [o for o in objects if ontology.has_affordance(o.type, 'closable')]
     rnd.shuffle(caps)
     rnd.shuffle(tubes)
     for cap, tube in zip(caps, tubes):
         if rnd.random() < 0.5:
             tube.closed, tube.closed_by = True, cap.id
     for obj in objects:
-        if ontology.has_disposition(obj.type, 'pour_container') and rnd.random() < 0.2:
+        if ontology.has_affordance(obj.type, 'pour_container') and rnd.random() < 0.2:
             obj.closed = True
     apply_in_use(objects)
     return objects
@@ -316,24 +316,24 @@ USE = ("{names} come from the object's type. Ask for it in the find node with on
 
 
 @pytest.mark.parametrize('change, message', [
-    (lambda d: d['dispositions'].pop('_use'), 'dispositions._use must say {names}'),
-    (lambda d: d['dispositions'].update(_use='Ask for it in the find node.'),
-     'dispositions._use must say {names}'),
-    (lambda d: d['dispositions'].update(_use=USE + ' For example type="vessel".'),
-     "dispositions._use: unknown type 'vessel'"),
-    (lambda d: d['dispositions'].update(_use=USE + ' For example holds_liquid="True".'),
-     "dispositions._use: 'holds_liquid' is not a disposition property"),
-    (lambda d: d['dispositions'].update(_use=USE + ' For example every [[any: nothing_here]].'),
-     "dispositions._use: [[any: nothing_here]]: 'nothing_here' is neither a taxonomy node "
-     "nor a disposition"),
-], ids=['missing', 'no names', 'unknown type', 'not a disposition', 'placeholder'])
-def test_a_broken_disposition_sentence_is_refused(tmp_path, change, message):
+    (lambda d: d['affordances'].pop('_use'), 'affordances._use must say {names}'),
+    (lambda d: d['affordances'].update(_use='Ask for it in the find node.'),
+     'affordances._use must say {names}'),
+    (lambda d: d['affordances'].update(_use=USE + ' For example type="vessel".'),
+     "affordances._use: unknown type 'vessel'"),
+    (lambda d: d['affordances'].update(_use=USE + ' For example holds_liquid="True".'),
+     "affordances._use: 'holds_liquid' is not an affordance property"),
+    (lambda d: d['affordances'].update(_use=USE + ' For example every [[any: nothing_here]].'),
+     "affordances._use: [[any: nothing_here]]: 'nothing_here' is neither a taxonomy node "
+     "nor an affordance"),
+], ids=['missing', 'no names', 'unknown type', 'not an affordance', 'placeholder'])
+def test_a_broken_affordance_sentence_is_refused(tmp_path, change, message):
     with pytest.raises(ontology.OntologyError, match=re.escape(message)):
         ontology.load(_broken(tmp_path, change))
 
 
-def test_the_example_of_the_disposition_sentence_works_on_scene2_2():
-    use = ontology.load()['dispositions_use']
+def test_the_example_of_the_affordance_sentence_works_on_scene2_2():
+    use = ontology.load()['affordances_use']
     assert 'type="receptacle" pour_container="True"' in use
     found = MockWorld.from_scene(load_scene('scene2_2')).perceive(
         {'type': 'receptacle', 'pour_container': True})
@@ -431,7 +431,7 @@ def _areas(d):
     (lambda d: _areas(d)['front'].update(is_in=['table', 'kitchen']),
      "area 'front': is_in unknown area 'kitchen'"),
     (lambda d: _areas(d).update(box={'row': 'back', 'is_in': ['table']}),
-     "area 'box' is also a taxonomy node or a disposition"),
+     "area 'box' is also a taxonomy node or an affordance"),
     (lambda d: d['locations']['rows'].update(lines=[0.567, 0.283]),
      'locations.rows: needs three names and two lines in increasing order'),
 ], ids=['missing cell', 'group without its cell', 'unknown is_in', 'named like a type',

@@ -6,13 +6,13 @@ needs goes through this module:
 
     is_a(t, x)                  does an object of type t match a request for x?
     concrete_types()            every type perception may report
-    is_graspable(t)             the disposition graspable; without it a type is fixed
-    has_disposition(t, name)    graspable, pour_container, closable (inherited down)
+    is_graspable(t)             the affordance graspable; without it a type is fixed
+    has_affordance(t, name)    graspable, pour_container, closable (inherited down)
     applies(property, t)        does the property apply to type t? (applies_to)
     types_where(property)       the types a property applies to
     fits(closure_t, container_t)
     refusal(action, **args)     the first precondition the action breaks, or None
-    disposition_properties()    the properties a tree may use that are derived from a disposition
+    affordance_properties()    the properties a tree may use that are derived from an affordance
     expand(text)                fill [[any: …]] / [[all: …]] with the matching types
     areas()                     the area names a tree may use (locations, without the root)
     area_of(position)           the cell a position {'x', 'y'} lies in
@@ -44,7 +44,7 @@ PLACEHOLDER = re.compile(r'\[\[(any|all):\s*([^\]]+?)\s*\]\]')
 WIDTH = 88                                   # the line width of the other prompt files
 ROOT = 'object'
 AREA_ROOT = 'table'
-CHECKS = ('is_a', 'different', 'property', 'disposition', 'lacks_disposition', 'fits',
+CHECKS = ('is_a', 'different', 'property', 'affordance', 'lacks_affordance', 'fits',
           'whole_number_at_least')
 
 
@@ -57,7 +57,7 @@ class OntologyError(ValueError):
 @lru_cache(maxsize=None)
 def load(path=ONTOLOGY_FILE):
     data = json.loads(Path(path).read_text(encoding='utf-8'))
-    nodes = {}                                   # name -> {parent, kind, description, dispositions}
+    nodes = {}                                   # name -> {parent, kind, description, affordances}
 
     def walk(node, parent):
         name = node['_name']
@@ -67,7 +67,7 @@ def load(path=ONTOLOGY_FILE):
             raise OntologyError(f'{name!r}: kind must be "class" or "type"')
         nodes[name] = {'parent': parent, 'kind': node['kind'],
                        'description': node.get('description', ''),
-                       'dispositions': list(node.get('dispositions', []))}
+                       'affordances': list(node.get('affordances', []))}
         for child in node.get('children', []):
             walk(child, name)
 
@@ -75,14 +75,14 @@ def load(path=ONTOLOGY_FILE):
     if data['taxonomy']['_name'] != ROOT:
         raise OntologyError(f'the taxonomy must start at {ROOT!r}')
 
-    dispositions = {k: v for k, v in data['dispositions'].items() if not k.startswith('_')}
+    affordances = {k: v for k, v in data['affordances'].items() if not k.startswith('_')}
     properties = {k: v for k, v in data['properties'].items() if not k.startswith('_')}
     relations = {k: v for k, v in data['relations'].items() if not k.startswith('_')}
     actions = {k: v for k, v in data['actions'].items() if not k.startswith('_')}
-    onto = {'nodes': nodes, 'dispositions': dispositions, 'properties': properties,
+    onto = {'nodes': nodes, 'affordances': affordances, 'properties': properties,
             'relations': relations, 'actions': actions,
             'actions_intro': data['actions'].get('_intro', ''),
-            'dispositions_use': data['dispositions'].get('_use', ''),
+            'affordances_use': data['affordances'].get('_use', ''),
             'locations': {k: v for k, v in data['locations'].items() if not k.startswith('_')}}
     _validate(onto)
     return onto
@@ -95,19 +95,19 @@ def _ancestors(nodes, name):
 
 
 def _validate(onto):
-    nodes, caps = onto['nodes'], onto['dispositions']
+    nodes, caps = onto['nodes'], onto['affordances']
     for name in (*nodes, *caps):
         words = name.split()
         if 'and' in words or 'or' in words or words[0] == 'not':
             raise OntologyError(f'{name!r}: a name may not hold the words "and" or "or" or '
                                 f'start with "not", because placeholders use them')
     for name in set(nodes) & set(caps):
-        raise OntologyError(f'{name!r} is both a taxonomy node and a disposition')
+        raise OntologyError(f'{name!r} is both a taxonomy node and an affordance')
     _validate_locations(onto['locations'], set(nodes) | set(caps))
     for name, node in nodes.items():
-        for cap in node['dispositions']:
+        for cap in node['affordances']:
             if cap not in caps:
-                raise OntologyError(f'{name!r}: unknown disposition {cap!r}')
+                raise OntologyError(f'{name!r}: unknown affordance {cap!r}')
         if node['kind'] == 'class' and not any(nodes[c]['kind'] == 'type' for c in nodes
                      if name in _ancestors(nodes, c)):
             raise OntologyError(f'class {name!r} has no type below it')
@@ -118,10 +118,10 @@ def _validate(onto):
         for entry in spec['applies_to']:
             if entry in nodes and entry in caps:
                 raise OntologyError(f'{prop!r}: applies_to {entry!r} is both a taxonomy node '
-                                    f'and a disposition')
+                                    f'and an affordance')
             if entry not in nodes and entry not in caps:
                 raise OntologyError(f'{prop!r}: applies_to {entry!r} is neither a taxonomy '
-                                    f'node nor a disposition')
+                                    f'node nor an affordance')
         if 'default' not in spec and not all(_applies(nodes, spec, t) for t in types):
             raise OntologyError(f'property {prop!r} does not apply to every type and has '
                                 f'no default')
@@ -146,24 +146,24 @@ def _validate(onto):
                 raise OntologyError(f'{action}: unknown class {body["class"]!r}')
             if check[0] == 'property' and body['name'] not in onto['properties']:
                 raise OntologyError(f'{action}: unknown property {body["name"]!r}')
-            if check[0] in ('disposition', 'lacks_disposition') and body['name'] not in caps:
-                raise OntologyError(f'{action}: unknown disposition {body["name"]!r}')
+            if check[0] in ('affordance', 'lacks_affordance') and body['name'] not in caps:
+                raise OntologyError(f'{action}: unknown affordance {body["name"]!r}')
     for prop, spec in onto['properties'].items():
-        if 'disposition' in spec and spec['disposition'] not in caps:
-            raise OntologyError(f'property {prop!r}: unknown disposition {spec["disposition"]!r}')
+        if 'affordance' in spec and spec['affordance'] not in caps:
+            raise OntologyError(f'property {prop!r}: unknown affordance {spec["affordance"]!r}')
     for action, spec in onto['actions'].items():
         if not spec.get('prompt'):
             raise OntologyError(f'{action}: no prompt sentence')
-    derived = [p for p, spec in onto['properties'].items() if 'disposition' in spec]
-    use = onto['dispositions_use']
+    derived = [p for p, spec in onto['properties'].items() if 'affordance' in spec]
+    use = onto['affordances_use']
     if derived and '{names}' not in use:
-        raise OntologyError('dispositions._use must say {names}')
+        raise OntologyError('affordances._use must say {names}')
     for name in re.findall(r'type="([^"]+)"', use):
         if name not in nodes:
-            raise OntologyError(f'dispositions._use: unknown type {name!r}')
+            raise OntologyError(f'affordances._use: unknown type {name!r}')
     for prop in re.findall(r'(\w+)="True"', use):
         if prop not in derived:
-            raise OntologyError(f'dispositions._use: {prop!r} is not a disposition property')
+            raise OntologyError(f'affordances._use: {prop!r} is not an affordance property')
     for where, text in _texts(onto):
         for word, expr in PLACEHOLDER.findall(text):
             try:
@@ -190,7 +190,7 @@ def _validate_locations(loc, taken):
     cells = {}
     for name, spec in areas.items():
         if name in taken:
-            raise OntologyError(f'area {name!r} is also a taxonomy node or a disposition')
+            raise OntologyError(f'area {name!r} is also a taxonomy node or an affordance')
         for parent in spec['is_in']:
             if parent not in areas:
                 raise OntologyError(f'area {name!r}: is_in unknown area {parent!r}')
@@ -232,7 +232,7 @@ def _area_in(areas, area, other):
 def _texts(onto):
     """Every text that may hold a placeholder, with where it is (for error messages)."""
     yield 'actions._intro', onto['actions_intro']
-    yield 'dispositions._use', onto['dispositions_use']
+    yield 'affordances._use', onto['affordances_use']
     for prop, spec in onto['properties'].items():
         if 'prompt' in spec:
             yield f'property {prop}', spec['prompt']
@@ -247,7 +247,7 @@ def _select(nodes, caps, expr):
     """The concrete types, in taxonomy order, that match a placeholder expression.
 
     expr: conditions joined with ' or '; a condition: terms joined with ' and '; a term:
-    a taxonomy node or a disposition, optionally after 'not'. Refuses unknown names.
+    a taxonomy node or an affordance, optionally after 'not'. Refuses unknown names.
     """
     types = [n for n, v in nodes.items() if v['kind'] == 'type']
 
@@ -256,7 +256,7 @@ def _select(nodes, caps, expr):
         negate = words[0] == 'not'
         name = ' '.join(words[1:] if negate else words)
         if name not in nodes and name not in caps:
-            raise OntologyError(f'{name!r} is neither a taxonomy node nor a disposition')
+            raise OntologyError(f'{name!r} is neither a taxonomy node nor an affordance')
         holds = _is_a(nodes, t, name) if name in nodes else name in _caps(nodes, t)
         return holds != negate
 
@@ -270,7 +270,7 @@ def _is_a(nodes, t, x):
 
 
 def _caps(nodes, t):
-    return {c for a in _ancestors(nodes, t) for c in nodes[a]['dispositions']}
+    return {c for a in _ancestors(nodes, t) for c in nodes[a]['affordances']}
 
 
 def _applies(nodes, spec, t):
@@ -301,24 +301,24 @@ def children(name):
 
 
 def is_graspable(t):
-    return has_disposition(t, 'graspable')
+    return has_affordance(t, 'graspable')
 
 
-def dispositions(t):
+def affordances(t):
     return _caps(load()['nodes'], t) if known(t) else set()
 
 
-def has_disposition(t, name):
-    return name in dispositions(t)
+def has_affordance(t, name):
+    return name in affordances(t)
 
 
-def types_with(disposition):
-    return [t for t in concrete_types() if has_disposition(t, disposition)]
+def types_with(affordance):
+    return [t for t in concrete_types() if has_affordance(t, affordance)]
 
 
 def applies(prop, t):
     """True when property prop applies to type t: t is_a one of its applies_to nodes or
-    has one of its applies_to dispositions. Elsewhere it always has its default."""
+    has one of its applies_to affordances. Elsewhere it always has its default."""
     onto = load()
     return known(t) and _applies(onto['nodes'], onto['properties'][prop], t)
 
@@ -328,10 +328,10 @@ def types_where(prop):
     return [t for t in concrete_types() if applies(prop, t)]
 
 
-def disposition_properties():
-    """The properties a tree may use that are derived from a disposition (pour_container,
+def affordance_properties():
+    """The properties a tree may use that are derived from an affordance (pour_container,
     closable). graspable is not among them: perception reports it for every object."""
-    return [p for p, spec in load()['properties'].items() if 'disposition' in spec]
+    return [p for p, spec in load()['properties'].items() if 'affordance' in spec]
 
 
 def areas():
@@ -370,7 +370,7 @@ def expand(text):
 
     def fill(match):
         word = 'or' if match.group(1) == 'any' else 'and'
-        return _names(_select(onto['nodes'], onto['dispositions'], match.group(2)), word)
+        return _names(_select(onto['nodes'], onto['affordances'], match.group(2)), word)
 
     return PLACEHOLDER.sub(fill, text)
 
@@ -406,12 +406,12 @@ def _holds(pre, args):
     if 'property' in pre:
         b = pre['property']
         return _value(args[b['arg']], b['name']) == b['equals']
-    if 'disposition' in pre:
-        b = pre['disposition']
-        return has_disposition(_value(args[b['arg']], 'type'), b['name'])
-    if 'lacks_disposition' in pre:
-        b = pre['lacks_disposition']
-        return not has_disposition(_value(args[b['arg']], 'type'), b['name'])
+    if 'affordance' in pre:
+        b = pre['affordance']
+        return has_affordance(_value(args[b['arg']], 'type'), b['name'])
+    if 'lacks_affordance' in pre:
+        b = pre['lacks_affordance']
+        return not has_affordance(_value(args[b['arg']], 'type'), b['name'])
     if 'fits' in pre:
         b = pre['fits']
         return fits(_value(args[b['closure']], 'type'), _value(args[b['container']], 'type'))
@@ -473,8 +473,8 @@ def perception_type_text():
     for top in children(ROOT):
         walk(top, 2)
     cls = _names(c for c in classes() if c != ROOT)
-    grasp = _names(n for n in children(ROOT) if 'graspable' in nodes[n]['dispositions'])
-    fixed = _names(n for n in children(ROOT) if 'graspable' not in dispositions(n))
+    grasp = _names(n for n in children(ROOT) if 'graspable' in nodes[n]['affordances'])
+    fixed = _names(n for n in children(ROOT) if 'graspable' not in affordances(n))
 
     groups = {}                              # the covered types -> the properties
     for prop in load()['properties']:
@@ -497,10 +497,10 @@ def perception_type_text():
               'that means what the user said, and only names from this list.'),
         *bullet(f'graspable: True for objects the robot can pick up: every {grasp}. False '
                 f'for every {fixed}: these are fixed in place and are places to put things.'),
-        *[line for prop in disposition_properties()
+        *[line for prop in affordance_properties()
           for line in bullet(f'{prop}: {expand(load()["properties"][prop]["prompt"])}')],
-        *para(expand(load()['dispositions_use'].replace(
-            '{names}', _names(disposition_properties())).strip())),
+        *para(expand(load()['affordances_use'].replace(
+            '{names}', _names(affordance_properties())).strip())),
         *bullet('Some properties only apply to some objects. For every other object they '
                 'are always their default:'),
         *some,
@@ -588,8 +588,8 @@ def actions_text():
             out.append(f'    {arg}: {kind}')
         for pre in spec['preconditions']:
             out.append('    refused with: ' + pre['refusal'].replace('{', '').replace('}', ''))
-    caps = load()['dispositions']
-    out.append('Dispositions:')
+    caps = load()['affordances']
+    out.append('Affordances:')
     for cap, spec in caps.items():
         out.append(f'- {cap} ({", ".join(types_with(cap))}): {spec["description"]}')
     return '\n'.join(out)

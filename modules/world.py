@@ -37,11 +37,11 @@ class WorldObject:
         return self.id
 
     def __getattr__(self, name):
-        """The properties derived from a disposition of the type (pour_container, closable),
+        """The properties derived from an affordance of the type (pour_container, closable),
         and area, derived from the position: nothing is stored, the ontology answers. Only
         called for names that are no field."""
-        if name in ontology.disposition_properties():
-            return ontology.has_disposition(self.__dict__.get('type', ''), name)
+        if name in ontology.affordance_properties():
+            return ontology.has_affordance(self.__dict__.get('type', ''), name)
         if name == 'area':                    # worked out from the position, never stored
             return ontology.area_of(self.__dict__.get('position'))
         raise AttributeError(f'{type(self).__name__!s} has no attribute {name!r}')

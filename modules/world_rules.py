@@ -16,7 +16,7 @@ _MISSING = object()   # a property no object has never matches
 # --- Rule tables ----------------------------------------------------------------
 
 # Containers that can pour and can be poured into. Test tubes can do neither in the
-# Unity simulation. From ontology/ontology.json: the types with the disposition
+# Unity simulation. From ontology/ontology.json: the types with the affordance
 # pour_container.
 POUR_CONTAINERS = tuple(ontology.types_with('pour_container'))
 

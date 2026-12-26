@@ -40,7 +40,7 @@ prompts are identical). Its parts, in order:
 | The tree is generic: "You are not told which objects are on the table" | same |
 | The job: translate the command faithfully, not check it; "A separate reviewer checks every tree…" | same |
 | Robot and workspace | `prompts/shared/robot_and_workspace.txt` |
-| What the robot perceives | `prompts/shared/perception.txt`, which includes `prompts/shared/object_types.txt` (the types and classes, the graspable, pour_container and closable lines, and the sentence on searching by disposition) and `prompts/shared/locations.txt` (the `area` property and the areas of the table), both generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
+| What the robot perceives | `prompts/shared/perception.txt`, which includes `prompts/shared/object_types.txt` (the types and classes, the graspable, pour_container and closable lines, and the sentence on searching by affordance) and `prompts/shared/locations.txt` (the `area` property and the areas of the table), both generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
 | Writing a tree in XML · The blackboard · Finding and checking objects | `modes/static_creator/creator_prompt.txt` |
 | Actions | `prompts/shared/generic_actions.txt`, generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
 | Decorators · Describing the objects the command needs · Where to find objects · Building the tree · Choices, fallbacks and failures · XML format · Follow-up messages · Output | `modes/static_creator/creator_prompt.txt` |
@@ -61,7 +61,7 @@ The system prompt is `modes/static_creator_dynamic_judge/judge_prompt.txt`, fill
 | When to accept, and that the reason goes back to the author | `judge_prompt.txt` |
 | Input: COMMAND, EARLIER JUDGEMENTS (if present), BEHAVIOR TREE | `judge_prompt.txt` |
 | Robot and workspace | `prompts/shared/robot_and_workspace.txt` |
-| What the robot perceives | `prompts/shared/perception.txt`, which includes `prompts/shared/object_types.txt` (the types and classes, the graspable, pour_container and closable lines, and the sentence on searching by disposition) and `prompts/shared/locations.txt` (the `area` property and the areas of the table), both generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
+| What the robot perceives | `prompts/shared/perception.txt`, which includes `prompts/shared/object_types.txt` (the types and classes, the graspable, pour_container and closable lines, and the sentence on searching by affordance) and `prompts/shared/locations.txt` (the `area` property and the areas of the table), both generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
 | Scene: the object list of this scene, one line per object (`{scene_objects}`) | `judge_prompt.txt` + `modules/scene.py: Scene.objects_block()` |
 | Actions | `prompts/shared/generic_actions.txt`, generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
 | Physical facts | `prompts/shared/physical_facts.txt`, generated from `ontology/ontology.json` by `python -m modules.ontology --write` |

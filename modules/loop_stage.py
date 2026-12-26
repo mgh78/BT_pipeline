@@ -53,7 +53,7 @@ class GenerationLoopStage(Stage):
         mode = modes.get(payload.get('mode') or config.DEFAULT_MODE)
         payload['mode'], payload['mode_title'] = mode.id, mode.title
         self.log.info('mode: %s', mode.title)
-        # Without the ontology the prompts leave out its classes, dispositions and areas,
+        # Without the ontology the prompts leave out its classes, affordances and areas,
         # and the syntax check refuses them.
         use_ontology = payload.get('ontology', True) is not False
         payload['ontology'] = use_ontology

@@ -143,7 +143,7 @@ PROPERTY_VALUE = 'property_value'
 MEMORY = 'memory'
 
 
-# The properties only the ontology gives: its dispositions and the area of the location
+# The properties only the ontology gives: its affordances and the area of the location
 # layer. A run without the ontology refuses them, as it refuses the classes.
 ONTOLOGY_PROPERTIES = ('pour_container', 'closable', *config.PERCEPTION_LOCATION_PROPERTIES)
 

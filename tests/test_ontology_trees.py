@@ -118,7 +118,7 @@ def test_every_block_goes_into_the_box(scene_number, colour, box, count):
     assert all(o['on'] == box for o in blocks)
 
 
-# --- The properties derived from a disposition ---------------------------------------------
+# --- The properties derived from an affordance ---------------------------------------------
 
 CYLINDERS = ['transparent_measuring_cylinder_1', 'transparent_measuring_cylinder_2',
              'transparent_measuring_cylinder_3']
@@ -142,7 +142,7 @@ def test_closable_finds_the_test_tubes():
     ('scene2_2', 'measuring cylinder', 'SUCCESS'),
     ('scene8', 'test tube', 'FAILURE'),
 ])
-def test_has_property_asks_for_a_disposition(scene_number, type_name, status):
+def test_has_property_asks_for_a_affordance(scene_number, type_name, status):
     result = execute(document(
         f'<FindOne name="FindVessel" key="vessel" type="{type_name}"/>',
         '<HasProperty name="VesselCanPour" obj="{vessel}" property="pour_container" '
@@ -155,12 +155,12 @@ def test_the_derived_properties_are_not_stored():
     assert 'pour_container' not in snapshot and 'closable' not in snapshot
 
 
-def test_the_check_accepts_a_disposition():
+def test_the_check_accepts_a_affordance():
     assert blocking(document(
         '<FindAll name="FindVessels" key="vessels" pour_container="True"/>')) == []
 
 
-def test_the_check_refuses_a_disposition_that_is_not_true_or_false():
+def test_the_check_refuses_a_affordance_that_is_not_true_or_false():
     problems = blocking(document(
         '<FindAll name="FindVessels" key="vessels" pour_container="maybe"/>'))
     assert 'must be True or False' in ' '.join(problem.message for problem in problems)

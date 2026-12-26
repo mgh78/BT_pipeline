@@ -18,10 +18,10 @@ from modules.world import World, WorldObject, apply_in_use  # noqa: E402
 
 
 def test_field_names_are_the_perception_properties():
-    # The properties derived from a disposition are no fields on purpose: the ontology
+    # The properties derived from an affordance are no fields on purpose: the ontology
     # answers them from the type, and nothing is stored.
     fields = {f.name for f in dataclasses.fields(WorldObject)}
-    derived = set(ontology.disposition_properties())
+    derived = set(ontology.affordance_properties())
     wanted = {'type', *config.PERCEPTION_COLOR_PROPERTIES, *config.PERCEPTION_BOOLEAN_PROPERTIES}
     assert wanted - derived <= fields
     obj = WorldObject(id='red_cube', type='cube', color='red')

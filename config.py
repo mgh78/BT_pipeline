@@ -46,7 +46,7 @@ SCENES = ['scene1', 'scene2_1', 'scene2_2', 'scene3', 'scene4',
 
 # Normalized object names that hold or support other objects. These are never
 # graspable and are only ever valid as a Place location or a Pour target. They come from
-# ontology/ontology.json: every type without the disposition graspable.
+# ontology/ontology.json: every type without the affordance graspable.
 SUPPORT_OBJECTS = frozenset(t for t in _ontology.concrete_types()
                             if not _ontology.is_graspable(t))
 
@@ -96,7 +96,7 @@ GRAMMAR_DECORATORS = ('ForEach', 'Inverter', 'Retry', 'Repeat', 'Timeout',
 PERCEPTION_TYPES = tuple(_ontology.concrete_types())
 PERCEPTION_COLOR_PROPERTIES = ('color', 'liquid_color')
 PERCEPTION_BOOLEAN_PROPERTIES = ('graspable', 'holds_liquid', 'closed', 'in_use', 'marked',
-                                 *_ontology.disposition_properties())
+                                 *_ontology.affordance_properties())
 # Where an object stands on the table (prompts/shared/locations.txt). Its values are the
 # areas of ontology/ontology.json; it is worked out from the object's position.
 PERCEPTION_LOCATION_PROPERTIES = ('area',)
