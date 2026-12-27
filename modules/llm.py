@@ -126,6 +126,44 @@ def readable_error(error):
     return f'The model call failed: {message.group(1) if message else text}'
 
 
+def _number(value, *names):
+    """A nested attribute of the usage object, or None when the API did not report it."""
+    for name in names:
+        value = getattr(value, name, None)
+        if value is None:
+            return None
+    return value
+
+
+def call_record(tag, model, response, use_responses, seconds, started):
+    """One model call as the evaluation counts it: the model asked for and the model the
+    API reported, every token number, the seconds, and the full usage the API sent."""
+    usage = getattr(response, 'usage', None)
+    if use_responses:
+        numbers = {
+            'input_tokens': _number(usage, 'input_tokens'),
+            'cached_input_tokens': _number(usage, 'input_tokens_details', 'cached_tokens'),
+            'output_tokens': _number(usage, 'output_tokens'),
+            'reasoning_tokens': _number(usage, 'output_tokens_details', 'reasoning_tokens'),
+        }
+    else:
+        numbers = {
+            'input_tokens': _number(usage, 'prompt_tokens'),
+            'cached_input_tokens': _number(usage, 'prompt_tokens_details', 'cached_tokens'),
+            'output_tokens': _number(usage, 'completion_tokens'),
+            'reasoning_tokens': _number(usage, 'completion_tokens_details',
+                                        'reasoning_tokens'),
+        }
+    try:
+        full = usage.model_dump() if usage is not None else None
+    except Exception:  # noqa: BLE001 - the full usage is a record, never a reason to fail
+        full = str(usage)
+    return {'tag': tag, 'model': model, 'model_reported': getattr(response, 'model', None),
+            **numbers, 'seconds': round(seconds, 3),
+            'time': time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(started)),
+            'usage': full}
+
+
 def encode_image(path):
     """Return a base64 data url for a scene photo, or None when there is no photo."""
     if not path or not os.path.exists(path):
@@ -145,6 +183,8 @@ def ask(system_prompt, text, model, temperature, logger, context=None,
             called through the Responses API is sent no temperature.
         logger: the calling module's logger, so the call appears in its own log file.
         context: the RunContext, when the prompt and reply should be saved as artifacts.
+            When it has a list ``llm_calls`` (the evaluation's job context), every call
+            is added to it with its tokens (``call_record``).
         image_path: a scene photo to attach to the user message.
         tag: artifact name prefix, for example 'attempts/01/generation' or
             'attempts/01/judge'. It may contain folders, which are created.
@@ -239,6 +279,9 @@ def ask(system_prompt, text, model, temperature, logger, context=None,
 
     if context is not None:
         artifacts[f'{tag} reply'] = context.write_text(f'{tag}/raw_reply.txt', answer)
+    calls = getattr(context, 'llm_calls', None)
+    if isinstance(calls, list):
+        calls.append(call_record(tag, model, response, use_responses, seconds, started))
 
     logging_setup.event(
         logger, 'llm.response',

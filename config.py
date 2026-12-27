@@ -119,6 +119,10 @@ REASONING_EFFORTS = ['low', 'medium', 'high']   # what the GUI offers
 BT_GENERATION_REASONING_EFFORT = 'medium'
 JUDGE_REASONING_EFFORT = 'medium'
 
+# The evaluation's prices (evaluation/summary.py), in dollars for 1 million tokens.
+# December 2026, check on the OpenAI price page.
+EVALUATION_PRICES = {'gpt-6-luna': {'input': 0.10, 'cached_input': 0.01, 'output': 0.50}}
+
 # --- Loop caps ---------------------------------------------------------------
 
 # Generator, syntax check and judge run in a loop until a tree is accepted or one of
