@@ -65,7 +65,7 @@ def _seconds(job_list):
 def metrics(settings, found):
     """Every number of summary.md, as a dict."""
     prices = settings['prices_per_million_tokens'][settings['model']]
-    rounds, commands = settings['rounds'], settings['commands']
+    rounds = settings['rounds']
     rows = [dict(r, round=data['round'], command=data['command'], level=data['level'])
             for _, data in found for r in data['results']]
     final = [r for r in rows if r['is_final']]
@@ -86,9 +86,14 @@ def metrics(settings, found):
             per_pair[(data['round'], data['command'])].append(data)
         waits = [_seconds(pair) for pair in per_pair.values() if len(pair) == needed]
 
-        tens = defaultdict(int)
+        # Right on all 10 versions: of the pairs (round, command) that are finished for
+        # this way, i.e. that have a result on all 10 versions. A run that is not complete
+        # must not count the rounds that were never run.
+        tens, tables = defaultdict(int), defaultdict(int)
         for r in mine:
             tens[(r['round'], r['command'])] += r['outcome'] == 'right'
+            tables[(r['round'], r['command'])] += 1
+        finished = [pair for pair, n in tables.items() if n == jobs.VERSIONS]
         per_round = []
         for n in range(1, rounds + 1):
             in_round = [r for r in mine if r['round'] == n]
@@ -107,8 +112,8 @@ def metrics(settings, found):
             'cost_per_100_right': cost / right * 100 if right else None,
             'cost_per_100_right_with_cache_discount': cost_cached / right * 100 if right else None,
             'waiting_seconds_for_10_tables': sum(waits) / len(waits) if waits else None,
-            'right_on_all_10': _rate(sum(v == jobs.VERSIONS for v in tens.values()),
-                                     len(commands) * rounds),
+            'right_on_all_10': _rate(sum(tens[pair] == jobs.VERSIONS for pair in finished),
+                                     len(finished)),
             'goal_mismatch': _rate(sum(r['outcome'] == 'goal_mismatch' for r in mine), len(mine)),
             'no_tree': _rate(sum(r['outcome'] == 'no_tree' for r in mine), len(mine)),
             'failure': _rate(sum(r['outcome'] == 'failure' for r in mine), len(mine)),
@@ -223,8 +228,8 @@ def markdown(settings, found, m):
               'creator tree costs the jobs of version 1. Cost: all input tokens at the normal '
               'input price. Waiting time: the seconds of all LLM calls for one command (one job '
               'for a kept tree, all 10 jobs for a new tree each time), averaged over the '
-              'commands and rounds. Right on all 10 versions: commands with 10 of 10 right, of '
-              'commands x rounds.', '']
+              'commands and rounds. Right on all 10 versions: commands with 10 of 10 right, of the '
+              'finished pairs of command and round.', '']
 
     lines += ['## Success for each kind of change', '',
               _table(['Way'] + [f'{v}: {VERSION_KINDS[v - 1]}' for v in range(1, jobs.VERSIONS + 1)],

@@ -12,7 +12,7 @@ main,cost_with_cache_discount,static_creator,0.017432720000000002
 main,cost_per_100_right,static_creator,0.008996946778711486
 main,cost_per_100_right_with_cache_discount,static_creator,0.004883114845938376
 main,waiting_seconds_for_10_tables,static_creator,4.5761666666666665
-main,right_on_all_10,static_creator,0.19444444444444445
+main,right_on_all_10,static_creator,0.9722222222222222
 main,goal_mismatch,static_creator,0.008333333333333333
 main,no_tree,static_creator,0.0
 main,failure,static_creator,0.0
@@ -30,7 +30,7 @@ main,cost_with_cache_discount,static_creator_dynamic_judge,0.02744488
 main,cost_per_100_right,static_creator_dynamic_judge,0.014349607843137257
 main,cost_per_100_right_with_cache_discount,static_creator_dynamic_judge,0.007687641456582633
 main,waiting_seconds_for_10_tables,static_creator_dynamic_judge,6.874
-main,right_on_all_10,static_creator_dynamic_judge,0.19444444444444445
+main,right_on_all_10,static_creator_dynamic_judge,0.9722222222222222
 main,goal_mismatch,static_creator_dynamic_judge,0.008333333333333333
 main,no_tree,static_creator_dynamic_judge,0.0
 main,failure,static_creator_dynamic_judge,0.0
@@ -48,7 +48,7 @@ main,cost_with_cache_discount,dynamic_creator,0.20532727
 main,cost_per_100_right,dynamic_creator,0.09452316384180792
 main,cost_per_100_right_with_cache_discount,dynamic_creator,0.05800205367231638
 main,waiting_seconds_for_10_tables,dynamic_creator,45.059472222222226
-main,right_on_all_10,dynamic_creator,0.18888888888888888
+main,right_on_all_10,dynamic_creator,0.9444444444444444
 main,goal_mismatch,dynamic_creator,0.002777777777777778
 main,no_tree,dynamic_creator,0.0
 main,failure,dynamic_creator,0.013888888888888888
@@ -66,7 +66,7 @@ main,cost_with_cache_discount,dynamic_creator_one_tree,0.02043334
 main,cost_per_100_right,dynamic_creator_one_tree,0.00952971346704871
 main,cost_per_100_right_with_cache_discount,dynamic_creator_one_tree,0.005854825214899714
 main,waiting_seconds_for_10_tables,dynamic_creator_one_tree,4.601777777777778
-main,right_on_all_10,dynamic_creator_one_tree,0.18888888888888888
+main,right_on_all_10,dynamic_creator_one_tree,0.9444444444444444
 main,goal_mismatch,dynamic_creator_one_tree,0.002777777777777778
 main,no_tree,dynamic_creator_one_tree,0.0
 main,failure,dynamic_creator_one_tree,0.027777777777777776

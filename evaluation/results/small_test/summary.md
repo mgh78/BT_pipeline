@@ -14,7 +14,7 @@ Set `practice`, 6 commands, 1 round(s), model `gpt-6-luna`. Prices in dollars fo
 | Goal mismatch | 0.0% | 0.0% | 1.7% | 0.0% |
 | Spread over the rounds | needs more than 1 round | needs more than 1 round | needs more than 1 round | needs more than 1 round |
 
-Success rate, goal mismatch: of all results of the way (one per tree and table; for the judge mode only the final tree). Tokens and cost: every call of the way, with every repair, every judge call and every rejected tree; a kept Dynamic creator tree costs the jobs of version 1. Cost: all input tokens at the normal input price. Waiting time: the seconds of all LLM calls for one command (one job for a kept tree, all 10 jobs for a new tree each time), averaged over the commands and rounds. Right on all 10 versions: commands with 10 of 10 right, of commands x rounds.
+Success rate, goal mismatch: of all results of the way (one per tree and table; for the judge mode only the final tree). Tokens and cost: every call of the way, with every repair, every judge call and every rejected tree; a kept Dynamic creator tree costs the jobs of version 1. Cost: all input tokens at the normal input price. Waiting time: the seconds of all LLM calls for one command (one job for a kept tree, all 10 jobs for a new tree each time), averaged over the commands and rounds. Right on all 10 versions: commands with 10 of 10 right, of the finished pairs of command and round.
 
 ## Success for each kind of change
 

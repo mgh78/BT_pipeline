@@ -12,11 +12,11 @@ Set `study`, 36 commands, 5 round(s), model `gpt-6-luna`. Prices in dollars for 
 | Cost per 100 right results | $0.0090 | $0.0143 | $0.0945 | $0.0095 |
 | Cost per 100 right results, with the cache discount | $0.0049 | $0.0077 | $0.0580 | $0.0059 |
 | Waiting time for 10 tables | 4.6 s | 6.9 s | 45.1 s | 4.6 s |
-| Right on all 10 versions | 19.4% | 19.4% | 18.9% | 18.9% |
+| Right on all 10 versions | 97.2% | 97.2% | 94.4% | 94.4% |
 | Goal mismatch | 0.8% | 0.8% | 0.3% | 0.3% |
 | Spread over the rounds | - | - | - | - |
 
-Success rate, goal mismatch: of all results of the way (one per tree and table; for the judge mode only the final tree). Tokens and cost: every call of the way, with every repair, every judge call and every rejected tree; a kept Dynamic creator tree costs the jobs of version 1. Cost: all input tokens at the normal input price. Waiting time: the seconds of all LLM calls for one command (one job for a kept tree, all 10 jobs for a new tree each time), averaged over the commands and rounds. Right on all 10 versions: commands with 10 of 10 right, of commands x rounds.
+Success rate, goal mismatch: of all results of the way (one per tree and table; for the judge mode only the final tree). Tokens and cost: every call of the way, with every repair, every judge call and every rejected tree; a kept Dynamic creator tree costs the jobs of version 1. Cost: all input tokens at the normal input price. Waiting time: the seconds of all LLM calls for one command (one job for a kept tree, all 10 jobs for a new tree each time), averaged over the commands and rounds. Right on all 10 versions: commands with 10 of 10 right, of the finished pairs of command and round.
 
 ## Success for each kind of change
 
