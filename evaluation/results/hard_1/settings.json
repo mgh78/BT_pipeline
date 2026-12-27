@@ -3,7 +3,7 @@
   "started": "2026-12-27T13:21:33",
   "git_commit": "b12e4367e529d5364894adc71792dbca05b8288b",
   "set": "hard",
-  "rounds": 1,
+  "rounds": 2,
   "fake": false,
   "ontology": true,
   "model": "gpt-6-luna",
@@ -65,10 +65,10 @@
     "H35",
     "H36"
   ],
-  "jobs": 432,
+  "jobs": 864,
   "llm_calls_without_repairs": [
-    468,
-    612
+    936,
+    1224
   ],
   "max_calls": 1500,
   "model_reported": [
@@ -101,5 +101,15 @@
     "prompts/shared/robot_and_workspace.txt": "7724ae360fedf117ebdc331b98e8bc20fa34eb0f5fd04a1c07f9e86f0fd967c8",
     "prompts/without_ontology/perception.txt": "5a3293b1a1eec229fa0aa0bd7faf9d4b22552d7db76bf1ffda0aed84600734d9"
   },
-  "resumes": []
+  "resumes": [
+    {
+      "at": "2026-12-27T17:40:48",
+      "git_commit": "2622b07bc527012521bf22936779987cf3a4e862",
+      "max_calls": 2000,
+      "rounds": {
+        "from": 1,
+        "to": 2
+      }
+    }
+  ]
 }

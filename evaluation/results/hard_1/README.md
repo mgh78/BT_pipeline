@@ -2,20 +2,20 @@
 
 The question of the study: should a robot keep **one** tree when the table changes, or ask
 the LLM for a **new** tree every time? This run gives every command of the
-`hard` set to the three modes, 1 round(s), and checks every
+`hard` set to the three modes, 2 round(s), and checks every
 tree on the 10 versions of its table (`evaluation/study_set.py`).
 
 
 
 | | |
 |---|---|
-| State | complete |
+| State | not complete: 432 of 864 jobs |
 | LLM calls | 599 |
 | API errors in `errors.log` | 0 |
 | Started | 2026-12-27T13:21:33 at commit `b12e4367e5` |
 | Model asked for | `gpt-6-luna`, reasoning effort `medium` (creator) and `medium` (judge) |
 | Model the API reported | `gpt-6-luna` |
-| Resumed | 0 time(s) |
+| Resumed | 1 time(s) |
 
 Continue a stopped run with `python -m evaluation.run --name hard_1 --resume`.
 Make the CSV files and the summary again with `python -m evaluation.summary hard_1`.

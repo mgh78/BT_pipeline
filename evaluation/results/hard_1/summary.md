@@ -1,6 +1,8 @@
+Not complete: 432 of 864 jobs
+
 # Summary of `hard_1`
 
-Set `hard`, 36 commands, 1 round(s), model `gpt-6-luna`. Prices in dollars for 1 million tokens: {'input': 0.1, 'cached_input': 0.01, 'output': 0.5}.
+Set `hard`, 36 commands, 2 round(s), model `gpt-6-luna`. Prices in dollars for 1 million tokens: {'input': 0.1, 'cached_input': 0.01, 'output': 0.5}.
 
 | Metric | Static creator | Static creator & Dynamic judge | Dynamic creator, new tree each time | Dynamic creator, one tree kept |
 |---|---|---|---|---|
@@ -12,7 +14,7 @@ Set `hard`, 36 commands, 1 round(s), model `gpt-6-luna`. Prices in dollars for 1
 | Waiting time for 10 tables | 9.8 s | 29.9 s | 122.6 s | 11.5 s |
 | Right on all 10 versions | 22.2% | 25.0% | 25.0% | 25.0% |
 | Goal mismatch | 64.4% | 10.3% | 43.3% | 46.7% |
-| Spread over the rounds | needs more than 1 round | needs more than 1 round | needs more than 1 round | needs more than 1 round |
+| Spread over the rounds | - | - | - | - |
 
 Success rate, goal mismatch: of all results of the way (one per tree and table; for the judge mode only the final tree). Tokens and cost: every call of the way, with every repair, every judge call and every rejected tree; a kept Dynamic creator tree costs the jobs of version 1. Cost: all input tokens at the normal input price. Waiting time: the seconds of all LLM calls for one command (one job for a kept tree, all 10 jobs for a new tree each time), averaged over the commands and rounds. Right on all 10 versions: commands with 10 of 10 right, of the finished pairs of command and round.
 
