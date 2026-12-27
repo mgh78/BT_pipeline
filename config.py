@@ -55,7 +55,7 @@ SUPPORT_OBJECTS = frozenset(t for t in _ontology.concrete_types()
 # The scene photo is NOT sent to the model. A model that is shown the scene works from
 # the scene object list alone - the ids, colours, roles and x/y/z positions. The photo
 # is still shown in the window.
-BT_GENERATION_MODEL = 'gpt-4o'
+BT_GENERATION_MODEL = 'gpt-6-luna'
 BT_GENERATION_TEMPERATURE = 0
 BT_GENERATION_SEND_SCENE_IMAGE = False
 

@@ -1550,7 +1550,7 @@ efforts per run.
 | `RUNS_DIR`, `LOG_DIR` | `data/runs`, `data/logs` | where runs (in `<mode id>/<run id>/`) and logs are written |
 | `SCENES` | the nine scenes | the scene menu |
 | `SUPPORT_OBJECTS` | box, crate, bowl, palette, mortar, test tube holder, foam test tube holder | objects that hold or support others: never graspable. Read from the ontology: every type without `graspable` |
-| `BT_GENERATION_MODEL`, `JUDGE_MODEL` | `gpt-4o` | the two models |
+| `BT_GENERATION_MODEL`, `JUDGE_MODEL` | `gpt-6-luna` | the two models |
 | `BT_GENERATION_TEMPERATURE`, `JUDGE_TEMPERATURE` | 0 | dropped automatically for a model that refuses it |
 | `BT_GENERATION_SEND_SCENE_IMAGE`, `JUDGE_SEND_SCENE_IMAGE` | `False` | send the photo with the request |
 | `JUDGE_USE_STRUCTURED_OUTPUT` | `True` | ask the judge for the JSON schema |
