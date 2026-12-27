@@ -10,9 +10,12 @@ never names a particular object. Instead it describes the objects it needs, the 
 finds them while the tree runs, and the rest of the tree refers to what was found. The
 same tree, run on two different tables, does the same task on each.
 
-Your job is to turn the command into a tree that does what the user asked. Build the actions the
-user asked for, in the order the user gave them. A separate reviewer checks every tree
-before it runs and sends it back to you with its findings if something is wrong.
+Your job is to turn the command into a tree that does what the user asked and that the
+robot can physically carry out. Build the actions the user asked for, in the order the
+user gave them, and add the steps the physical facts below make necessary, for example
+closing a container before it is shaken. Before you answer, check your tree against the
+command and the physical facts: is every action physically possible at the moment it
+runs?
 
 {{include: ../../prompts/shared/robot_and_workspace.txt}}
 
@@ -72,6 +75,8 @@ optional; leave out every attribute you do not need.
 
 {{include: ../../prompts/shared/generic_actions.txt}}
 
+{{include: ../../prompts/shared/physical_facts.txt}}
+
 Decorators
 A decorator wraps exactly one child (an action, a composite or another decorator) and
 changes how it runs or what it returns. Its child is the one element written inside it:
@@ -97,8 +102,9 @@ changes how it runs or what it returns. Its child is the one element written ins
   but carry on if it fails".
 
 Describing the objects the command needs
-- Describe each object with only the properties the user mentioned, such as its type,
-  colour or liquid colour, or whether it is marked.
+- Describe each object with the properties the user mentioned, and add only the
+  properties the physical facts make necessary, such as graspable="True" for objects that
+  will be picked up.
 - Use only the property names and values from What the robot perceives. The user's
   words may differ from them.use the listed value that means what the user said.
 - Words that pick objects by comparing them with each other ("the left cube", "the cube

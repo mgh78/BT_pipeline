@@ -32,12 +32,6 @@ def creator_prompt(mode_id, scene):
     return BTGenerator(modes.get(mode_id)).system_prompt(scene)
 
 
-def facts():
-    """Each physical fact as one sentence, its line breaks joined."""
-    text = ' '.join(PHYSICAL_FACTS.split())
-    return [fact.strip() for fact in text.split('- ')[1:]]
-
-
 # --- the modes themselves ------------------------------------------------------
 
 def test_the_three_modes_in_order():
@@ -64,14 +58,13 @@ def test_an_unknown_mode_is_an_error_naming_the_three(mode_id):
 
 # --- what each creator and judge sees ------------------------------------------
 
-def test_the_static_creator_sees_neither_the_scene_nor_the_physical_facts(scene):
+def test_the_static_creator_sees_the_physical_facts_but_not_the_scene(scene):
     prompt = creator_prompt('static_creator', scene)
-    flat = ' '.join(prompt.split())
     for object_id in scene.ids:
         assert object_id not in prompt, object_id
-    for fact in facts():
-        assert fact not in flat, fact
-    assert 'Physical facts' not in prompt
+    for line in PHYSICAL_FACTS.splitlines():
+        assert line in prompt, line
+    assert '{scene_objects}' not in prompt
 
 
 def test_the_judged_creator_is_the_static_creator_and_the_judge_sees_it_all(scene):
@@ -90,8 +83,28 @@ def test_the_dynamic_creator_sees_the_scene_and_the_physical_facts(scene):
         assert object_id in prompt, object_id
     for line in PHYSICAL_FACTS.splitlines():
         assert line in prompt, line
-    assert 'reviewer' not in prompt.lower()
     assert '{scene_objects}' not in prompt
+
+
+def test_the_two_creator_prompts_differ_only_in_seeing_the_table():
+    """The same rules for both creators: the prompts differ in three places, and each one
+    is about the table the Dynamic creator is shown."""
+    import difflib
+    static = modes.get('static_creator').creator_prompt.read_text().splitlines()
+    dynamic = modes.get('dynamic_creator').creator_prompt.read_text().splitlines()
+    changes = [(static[i1:i2], dynamic[j1:j2]) for tag, i1, i2, j1, j2 in
+               difflib.SequenceMatcher(None, static, dynamic, autojunk=False).get_opcodes()
+               if tag != 'equal']
+    assert len(changes) == 3, changes
+    (generic_s, generic_d), (scene_s, scene_d), (type_s, type_d) = changes
+    assert 'You are not told which objects are on the table' in ' '.join(generic_s)
+    assert 'You are shown the objects on today\'s table' in ' '.join(generic_d)
+    assert not any(scene_s) and 'Scene' in scene_d and '{scene_objects}' in scene_d
+    assert not type_s and 'names a type that no object on today' in ' '.join(type_d)
+    for text in (static, dynamic):
+        flat = ' '.join(' '.join(text).split())
+        assert 'A separate reviewer checks every tree' not in flat
+        assert 'Nobody checks the tree after you' not in flat
 
 
 @pytest.mark.parametrize('mode_id', ['static_creator', 'dynamic_creator'])

@@ -15,10 +15,9 @@ what was found. The same tree, run on two different tables, does the same task o
 Your job is to turn the command into a tree that does what the user asked and that the
 robot can physically carry out. Build the actions the user asked for, in the order the
 user gave them, and add the steps the physical facts below make necessary, for example
-closing a container before it is shaken. Nobody checks the tree after you: it is
-executed exactly as you write it. Before you answer, check your tree against the scene
-and the physical facts: what does each find node find on this table, and is every
-action physically possible at the moment it runs?
+closing a container before it is shaken. Before you answer, check your tree against the
+command and the physical facts: is every action physically possible at the moment it
+runs?
 
 {{include: ../../prompts/shared/robot_and_workspace.txt}}
 
@@ -26,9 +25,9 @@ action physically possible at the moment it runs?
 
 Scene
 Each line gives an object's id followed by its attributes. Use this list only to check
-what your tree does on this table. Never write these ids in the tree, and describe each
-object by the properties the command calls for, so the same tree also does the task on
-a table with other objects.
+what your tree does on this table: what does each find node find here? Never write these
+ids in the tree, and describe each object by the properties the command calls for, so the
+same tree also does the task on a table with other objects.
 {scene_objects}
 
 Writing a tree in XML
@@ -204,9 +203,9 @@ XML format
 
 Follow-up messages
 The user message always starts with COMMAND:. It may continue with:
-- PREVIOUS TREE: a tree you wrote earlier, followed by SYNTAX CHECK ERRORS:. Return a
-  corrected tree that fixes every listed problem, even if that means adding, removing or
-  reordering nodes, and keeps everything else the same.
+- PREVIOUS TREE: a tree you wrote earlier, followed by SYNTAX CHECK ERRORS: or REVIEWER
+  FINDINGS:. Return a corrected tree that fixes every listed problem, even if that means
+  adding, removing or reordering nodes, and keeps everything else the same.
 
 Output
 Always exactly one ```xml code block containing the whole <root> document and nothing

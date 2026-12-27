@@ -87,11 +87,11 @@ def test_both_prompts_include_the_shared_parts():
     assert (folder / 'physical_facts.txt').read_text().rstrip('\n') in judge
 
 
-def test_the_generation_prompt_has_no_physical_facts():
+def test_the_generation_prompt_has_the_physical_facts():
     generation = load_prompt(STATIC_CREATOR)
     assert 'Place(name, obj, location)' in generation
-    # The generator is not given physical rules; they belong to the judge.
-    assert 'Physical facts' not in generation
+    # Every creator is given the same physical rules as the judge.
+    assert (SHARED / 'physical_facts.txt').read_text().rstrip('\n') in generation
 
 
 def _one_line(text):

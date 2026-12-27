@@ -8,20 +8,20 @@ on any table.
 
 | Mode id (code, folders, `summary.json`) | Title (window, README) | Creator sees | Judge |
 |---|---|---|---|
-| `static_creator` | Static creator | the command only | none |
-| `static_creator_dynamic_judge` | Static creator & Dynamic judge | the command only | sees the scene and the physical facts; up to 3 rounds |
-| `dynamic_creator` | Dynamic creator | the command, **the scene object list and the physical facts** | none |
+| `static_creator` | Static creator | the command and the physical facts | none |
+| `static_creator_dynamic_judge` | Static creator & Dynamic judge | the command and the physical facts | sees the scene and the physical facts; up to 3 rounds |
+| `dynamic_creator` | Dynamic creator | the command, the physical facts and **the scene object list** | none |
 
 - **Static creator** ([README](static_creator/README.md)): the creator gets the command
-  and the shared description of the robot, the perception, the XML grammar and the
-  actions. There is no judge.
+  and the shared description of the robot, the perception, the XML grammar, the
+  actions and the physical facts. There is no judge.
 - **Static creator & Dynamic judge**
   ([README](static_creator_dynamic_judge/README.md)): the same creator, the same prompt
   word for word. The judge gets the command, the tree's outline, the scene object list
   and the physical facts, and sends a rejected tree back with its findings.
 - **Dynamic creator** ([README](dynamic_creator/README.md)): the creator gets
-  everything the Static creator gets, plus the scene object list and the physical facts,
-  and is told that nothing checks its tree. There is no judge.
+  everything the Static creator gets, plus the scene object list. Its prompt differs from
+  the Static creator's only where it is about seeing the table. There is no judge.
 
 In every mode a tree that fails the syntax check goes back to the creator, up to
 `config.SYNTAX_FAILURE_LIMIT` (3). The default mode is `config.DEFAULT_MODE`

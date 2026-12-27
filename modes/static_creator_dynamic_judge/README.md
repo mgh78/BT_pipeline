@@ -12,8 +12,9 @@ creator with the judge's findings, up to three rejections. It is compared agains
 
 - **Static creator**: the same creator prompt word for word and the same loop. The
   only difference is that this mode calls the judge;
-- **Dynamic creator**: there the knowledge the judge has here (the scene and the
-  physical facts) is given to the creator instead, and there is no judge. These two
+- **Dynamic creator**: there the scene the judge sees here is given to the creator
+  instead, and there is no judge. Both creators get the same rules, the physical facts
+  among them. These two
   modes differ in two things at once, where the knowledge sits and how many tries there
   are (see `modes/README.md`).
 
@@ -38,15 +39,16 @@ prompts are identical). Its parts, in order:
 |---|---|
 | The role: write a behavior tree in XML from one command, never ask questions | `modes/static_creator/creator_prompt.txt` |
 | The tree is generic: "You are not told which objects are on the table" | same |
-| The job: translate the command faithfully, not check it; "A separate reviewer checks every tree…" | same |
+| The job: a tree that does what the user asked and that the robot can physically carry out; add the steps the physical facts make necessary; check the tree against the command and the physical facts before answering | same |
 | Robot and workspace | `prompts/shared/robot_and_workspace.txt` |
 | What the robot perceives | `prompts/shared/perception.txt`, which includes `prompts/shared/object_types.txt` (the types and classes, the graspable, pour_container and closable lines, and the sentence on searching by affordance) and `prompts/shared/locations.txt` (the `area` property and the areas of the table), both generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
 | Writing a tree in XML · The blackboard · Finding and checking objects | `modes/static_creator/creator_prompt.txt` |
 | Actions | `prompts/shared/generic_actions.txt`, generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
+| Physical facts | `prompts/shared/physical_facts.txt`, generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
 | Decorators · Describing the objects the command needs · Where to find objects · Building the tree · Choices, fallbacks and failures · XML format · Follow-up messages · Output | `modes/static_creator/creator_prompt.txt` |
 
 - **The scene object list: no.**
-- **The physical facts: no.**
+- **The physical facts: yes**, the same lines as the judge gets.
 - No scene photo (`config.BT_GENERATION_SEND_SCENE_IMAGE = False`).
 
 ## 3. What the judge sees

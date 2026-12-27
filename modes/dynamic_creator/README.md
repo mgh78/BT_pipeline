@@ -5,14 +5,13 @@ Mode id `dynamic_creator`. Defined in `modules/modes.py`.
 ## 1. What this mode is
 
 The creator is given what only the judge gets in the Static creator & Dynamic judge
-mode: the scene object list and the physical facts. It is asked to make the tree
-physically possible itself, and nothing judges it. A tree that fails the syntax check is
+mode: the scene object list. The rules, the physical facts among them, are the same as
+the Static creator's. Nothing judges the tree. A tree that fails the syntax check is
 sent back for repair; the first tree that passes it is the result. It is compared
 against:
 
-- **Static creator**: the same loop, and neither has a judge. The only difference is what
-  the creator is given (the scene, the physical facts, and the job of checking its own
-  tree);
+- **Static creator**: the same loop, and neither has a judge. The only difference is that
+  this creator sees the table;
 - **Static creator & Dynamic judge**: there the same knowledge sits with a separate
   judge that can send the tree back up to three times. Here it sits with the creator, who
   gets one try plus syntax repairs (see `modes/README.md`).
@@ -24,31 +23,31 @@ id in the tree, as in every mode.
 ## 2. What the creator sees
 
 The system prompt is `modes/dynamic_creator/creator_prompt.txt`. It is the Static
-creator's prompt with five changes and nothing else (`git diff --no-index
+creator's prompt with three changes, all about seeing the table, and nothing else (`diff
 modes/static_creator/creator_prompt.txt modes/dynamic_creator/creator_prompt.txt` shows
-them all). In order:
+them all; `tests/test_modes.py` checks it). In order:
 
 | Part | From |
 |---|---|
 | The role: write a behavior tree in XML from one command, never ask questions | `creator_prompt.txt` (as the Static creator) |
 | The tree is generic: **changed**, "You are shown the objects on today's table so that you can check what your tree does on it, but the tree never names a particular object, and it must not depend on what happens to be on this table." | `creator_prompt.txt` |
-| The job: **changed**, make a tree the robot can physically carry out, add the steps the physical facts make necessary; "Nobody checks the tree after you"; check the tree against the scene and the physical facts before answering | `creator_prompt.txt` |
+| The job: a tree that does what the user asked and that the robot can physically carry out; add the steps the physical facts make necessary; check the tree against the command and the physical facts before answering | `creator_prompt.txt` (as the Static creator) |
 | Robot and workspace | `prompts/shared/robot_and_workspace.txt` |
 | What the robot perceives | `prompts/shared/perception.txt`, which includes `prompts/shared/object_types.txt` (the types and classes, the graspable, pour_container and closable lines, and the sentence on searching by affordance) and `prompts/shared/locations.txt` (the `area` property and the areas of the table), both generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
-| **Added:** Scene, the object list of this scene (`{scene_objects}`), "Use this list only to check what your tree does on this table. Never write these ids in the tree" | `creator_prompt.txt` + `modules/scene.py: Scene.objects_block()` |
+| **Added:** Scene, the object list of this scene (`{scene_objects}`), "Use this list only to check what your tree does on this table: what does each find node find here? Never write these ids in the tree" | `creator_prompt.txt` + `modules/scene.py: Scene.objects_block()` |
 | Writing a tree in XML · The blackboard · Finding and checking objects | `creator_prompt.txt` (as the Static creator) |
 | Actions | `prompts/shared/generic_actions.txt`, generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
-| **Added:** Physical facts | `prompts/shared/physical_facts.txt`, generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
+| Physical facts | `prompts/shared/physical_facts.txt`, generated from `ontology/ontology.json` by `python -m modules.ontology --write` (as the Static creator) |
 | Decorators | `creator_prompt.txt` (as the Static creator) |
-| Describing the objects the command needs: **changed** first rule, "add only the properties the physical facts make necessary, such as graspable="True" for objects that will be picked up" | `creator_prompt.txt` |
+| Describing the objects the command needs: as the Static creator, plus the **added** rule "When the command names a type that no object on today's table has…" | `creator_prompt.txt` |
 | Where to find objects · Building the tree · Choices, fallbacks and failures · XML format | `creator_prompt.txt` (as the Static creator) |
-| Follow-up messages: **changed**, only `SYNTAX CHECK ERRORS:` can follow a previous tree (no reviewer findings) | `creator_prompt.txt` |
+| Follow-up messages | `creator_prompt.txt` (as the Static creator; `REVIEWER FINDINGS:` never comes in this mode) |
 | Output | `creator_prompt.txt` (as the Static creator) |
 
 - **The scene object list: yes.** The same eight lines for scene8 as the judge gets in
   mode 2 (see `modes/static_creator_dynamic_judge/README.md`, section 3).
-- **The physical facts: yes.** Every line of `prompts/shared/physical_facts.txt`.
-- The word "reviewer" does not appear: there is none.
+- **The physical facts: yes.** Every line of `prompts/shared/physical_facts.txt`, as the
+  Static creator.
 - No judge's judgements are given to it; there is no judge, and no second model call
   that checks the tree.
 - No scene photo (`config.BT_GENERATION_SEND_SCENE_IMAGE = False`).

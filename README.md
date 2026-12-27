@@ -128,8 +128,8 @@ takes precedence over the file.
 | **mode** | Which of the three set-ups a run is made in: which creator prompt is loaded and whether the judge is called ([modes/README.md](modes/README.md), [modules/modes.py](modules/modes.py)). |
 | **Static creator** | The mode `static_creator`: the creator gets only the command; no judge. |
 | **Static creator & Dynamic judge** | The mode `static_creator_dynamic_judge`: the creator gets only the command; the judge sees the scene and the physical facts and sends a rejected tree back, up to three times. The default. |
-| **Dynamic creator** | The mode `dynamic_creator`: the creator gets the command, the scene object list and the physical facts; no judge. |
-| **generator**, **creator** | The model that writes the tree. In the two Static modes it only translates the command and never checks whether it is physically possible; in the Dynamic creator mode it is asked to. |
+| **Dynamic creator** | The mode `dynamic_creator`: the creator gets the command and the scene object list; no judge. All three creators get the same rules, the physical facts among them. |
+| **generator**, **creator** | The model that writes the tree. In every mode it is asked to make the tree physically possible, with the physical facts; only the Dynamic creator also sees the table. |
 | **syntax check** | The static check of the XML: can this tree be built, and does it follow the grammar? No physical rules. |
 | **judge** | The model that decides whether a tree does what the user asked, in a physically possible way. |
 | **world** | Something a tree can act on. It answers "which objects have these properties?" and carries out actions. The mock world or the Unity world. |
@@ -259,7 +259,7 @@ Open it with `python main.py`.
 |---|---|---|
 | Scene | [modules/scene.py](modules/scene.py) | Loads a scene and gives every object a unique id (`transparent_test_tube_1`). Produces the object list the judge and the Dynamic creator see. |
 | Command | [modules/command.py](modules/command.py) | The typed command. Isolated so the ASR can replace it later without touching anything else. |
-| Behavior tree | [modules/generator.py](modules/generator.py) | Asks the model for the tree as an XML document, using the mode's `creator_prompt.txt` ([modes/](modes/README.md)). In the two Static modes it only translates and never checks whether the plan is physically possible; the Dynamic creator is shown the scene and the physical facts and asked to. |
+| Behavior tree | [modules/generator.py](modules/generator.py) | Asks the model for the tree as an XML document, using the mode's `creator_prompt.txt` ([modes/](modes/README.md)). Every creator gets the physical facts and is asked to make the plan physically possible; only the Dynamic creator is also shown the scene. |
 | Syntax check | [modules/xml_tree.py](modules/xml_tree.py), [modules/tester.py](modules/tester.py) | Reads the XML with its line numbers, checks it, then builds it with the py_trees XML parser. Nothing physical: only whether the tree can be built and follows the grammar. |
 | Semantic judge | [modules/judge.py](modules/judge.py) | Only in Static creator & Dynamic judge. Fills in the judgement form: accept or reject, the problems in its own words, and why. On a rejection that form becomes the generator's feedback. |
 | Generation loop | [modules/loop.py](modules/loop.py), [modules/loop_stage.py](modules/loop_stage.py) | Reads the mode ([modules/modes.py](modules/modes.py)), then runs the three above until a tree is accepted or a cap is reached, and keeps every attempt's files apart. |
@@ -464,7 +464,7 @@ Each part has exactly one job, and they are deliberately kept apart.
 
 | Part | Decides | Does not |
 |---|---|---|
-| Generator | What the command says to do, and in what order. **In the Dynamic creator mode** also whether the plan is physically possible: it adds the steps the physical facts make necessary, since nothing checks its tree. | In the two Static modes: whether the plan is safe, complete or well ordered. |
+| Generator | What the command says to do, and in what order, and the steps the physical facts make necessary. | In the two Static modes: what each find node finds on today's table, which it never sees. |
 | Syntax check | Whether the XML can be built, uses only the grammar, and stores every key before it is used. | What the tree means. No physical rules. |
 | Semantic judge (Static creator & Dynamic judge only) | Whether the tree does what the user asked, in a physically possible way. | Write or repair trees. Judge node names or style. |
 | Mock world | What happens on the table when the tree runs: what is found, what is refused, what goes wrong. | Whether the run was the right thing to do. |
@@ -489,13 +489,13 @@ every model sees in it, with real messages from a run.
 
 | Mode id (code, folders, `summary.json`) | Title (window, README) | Creator sees | Judge |
 |---|---|---|---|
-| `static_creator` | Static creator | the command only | none |
-| `static_creator_dynamic_judge` | Static creator & Dynamic judge | the command only | sees the scene and the physical facts; up to 3 rounds |
-| `dynamic_creator` | Dynamic creator | the command, **the scene object list and the physical facts** | none |
+| `static_creator` | Static creator | the command and the physical facts | none |
+| `static_creator_dynamic_judge` | Static creator & Dynamic judge | the command and the physical facts | sees the scene and the physical facts; up to 3 rounds |
+| `dynamic_creator` | Dynamic creator | the command, the physical facts and **the scene object list** | none |
 
 **Static creator** ([modes/static_creator/README.md](modes/static_creator/README.md)).
 The creator gets the command and the shared description of the robot, the perception,
-the grammar and the actions. A tree that fails the syntax check is sent back; the first
+the grammar, the actions and the physical facts. A tree that fails the syntax check is sent back; the first
 one that passes is the result, final status `no_judge`. It shows what the creator
 produces on its own, including the mistakes a judge would catch. Running its tree in the
 Execution tab shows what those mistakes do on the table.
@@ -508,8 +508,8 @@ sees the scene object list and the physical facts. A rejected tree goes back wit
 judge's errors and reason, up to three rejections.
 
 **Dynamic creator** ([modes/dynamic_creator/README.md](modes/dynamic_creator/README.md)).
-The creator gets the scene object list and the physical facts as well, and is asked to
-make the tree physically possible itself and to check it against the scene. Nothing
+The creator gets the scene object list as well, and is asked to check its tree against
+it. Nothing
 judges it; the loop is the Static creator's. Its trees are still generic: it must not
 name an object, and the syntax check refuses one.
 
@@ -1478,13 +1478,13 @@ contain braces. `BTGenerator.system_prompt()` checks the placeholder against the
 Static creator prompt with `{scene_objects}`, or a Dynamic creator prompt without it, is a
 `StageError`, so a run never quietly gives the wrong creator the scene.
 
-The Static creator has no physical-facts file on purpose: it only translates, and in its
-judged mode the physical rules belong to the judge. The Dynamic creator's prompt is the
-Static creator's with five changes, and nothing else: the generic paragraph (it is shown
-the table to check its tree), the job paragraph (make the tree physically possible;
-nobody checks it after you), the Scene and Physical facts sections, the rule on
-describing objects (add the properties the physical facts make necessary, such as
-`graspable="True"`), and no reviewer findings in the follow-up messages. The judge prompt
+All creators get the same rules: the job paragraph (a tree the robot can physically carry
+out, with the steps the physical facts make necessary, checked before answering), the
+physical facts, and the rule on describing objects (add the properties the physical facts
+make necessary, such as `graspable="True"`). The Dynamic creator's prompt is the Static
+creator's with three changes, all about seeing the table: the generic paragraph (it is
+shown the table to check its tree), the Scene block, and the rule for a type that no
+object on today's table has. `tests/test_modes.py` checks this. The judge prompt
 explains how to read the tree outline: how find nodes order objects, `FindOne`'s `nth`,
 `FindAll`'s `limit`, `HasCount`'s `comparison`, and what each decorator does.
 
@@ -1607,12 +1607,12 @@ python -m pytest tests -q
 
 No test calls a model: the loop is driven with scripted replies. No test needs Unity:
 the Unity world is tested against a fake Unity server in the tests, which answers the
-protocol the same way. 550 tests:
+protocol the same way. 551 tests:
 
 | File | Tests | What it covers |
 |---|---|---|
 | [tests/test_loop.py](tests/test_loop.py) | 36 | the real loop with scripted replies and the real syntax check: acceptance, repair after a rejection or a syntax failure, each cap, a reply with no tree, invalid judgement forms, the modes without a judge, one folder per attempt, the judge's message and earlier judgements, and the form's validation |
-| [tests/test_modes.py](tests/test_modes.py) | 15 | the three modes; what each creator and the judge are shown on scene8; the placeholder check in both directions; the mode in the summary |
+| [tests/test_modes.py](tests/test_modes.py) | 16 | the three modes; what each creator and the judge are shown on scene8; that the two creator prompts differ only in the three places about seeing the table; the placeholder check in both directions; the mode in the summary |
 | [tests/test_run_context.py](tests/test_run_context.py) | 6 | runs in their mode folder, old flat runs listed with their mode, finding a run by id or folder, `run_tree.py --run` on a mode folder |
 | [tests/test_xml_tree.py](tests/test_xml_tree.py) | 59 | reading, checking and building XML trees: every check group, line numbers, the grammar, generic trees, `in_use` accepted and unknown properties refused |
 | [tests/test_graph.py](tests/test_graph.py) | 23 | node kinds, the layout, the legend and its notation lines, braces on read keys, the PNG, DOT and JSON |

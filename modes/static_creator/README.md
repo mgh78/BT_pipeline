@@ -10,8 +10,9 @@ result. This is the starting point the other two modes are compared against:
 
 - against **Static creator & Dynamic judge** it differs only in the judge: the creator
   prompt is the same file, word for word, and so is the loop;
-- against **Dynamic creator** it differs only in what the creator is given: neither has a
-  judge, and both use the same loop.
+- against **Dynamic creator** it differs only in seeing the table: neither has a judge,
+  both use the same loop, and both get the same rules, the physical facts among them. The
+  two prompts differ in three places only (see section 2).
 
 ## 2. What the creator sees
 
@@ -23,21 +24,28 @@ file). In order:
 |---|---|
 | The role: write a behavior tree in XML from one command, never ask questions | `creator_prompt.txt` |
 | The tree is generic: "You are not told which objects are on the table", and it never names an object | `creator_prompt.txt` |
-| The job: translate the command faithfully, not check it; "A separate reviewer checks every tree…" | `creator_prompt.txt` |
+| The job: a tree that does what the user asked and that the robot can physically carry out; add the steps the physical facts make necessary; check the tree against the command and the physical facts before answering | `creator_prompt.txt` |
 | Robot and workspace | `prompts/shared/robot_and_workspace.txt` |
 | What the robot perceives (types, colours, the True/False properties, areas) | `prompts/shared/perception.txt`, which includes `prompts/shared/object_types.txt` (the types and classes, the graspable, pour_container and closable lines, and the sentence on searching by affordance) and `prompts/shared/locations.txt` (the `area` property and the areas of the table), both generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
 | Writing a tree in XML · The blackboard · Finding and checking objects | `creator_prompt.txt` |
 | Actions (Place, Pour, Shake, Close with `{key}` arguments) | `prompts/shared/generic_actions.txt`, generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
+| Physical facts | `prompts/shared/physical_facts.txt`, generated from `ontology/ontology.json` by `python -m modules.ontology --write` |
 | Decorators · Describing the objects the command needs · Where to find objects · Building the tree · Choices, fallbacks and failures · XML format · Follow-up messages · Output | `creator_prompt.txt` |
 
 - **The scene object list: no.** The prompt has no `{scene_objects}` placeholder, and
   `BTGenerator.system_prompt()` raises a `StageError` if it ever had one in this mode.
-- **The physical facts: no.** `prompts/shared/physical_facts.txt` is not included.
+- **The physical facts: yes.** Every line of `prompts/shared/physical_facts.txt`, as the
+  Dynamic creator and the judge get them.
 - The scene photo is not sent (`config.BT_GENERATION_SEND_SCENE_IMAGE = False`).
 
-The prompt still says a separate reviewer checks every tree. That sentence is kept on
-purpose: the prompt is the same file as the Static creator & Dynamic judge's, so that the
-two modes differ only in whether a judge is called.
+The prompt says neither that a reviewer checks the tree nor that nobody does, because
+the same file is the creator prompt of the Static creator & Dynamic judge. The follow-up
+messages name `REVIEWER FINDINGS:`, which only that mode sends.
+
+`diff modes/static_creator/creator_prompt.txt modes/dynamic_creator/creator_prompt.txt`
+shows three places, all about seeing the table: the paragraph "The tree must be generic",
+the block "Scene", and the bullet "When the command names a type that no object on
+today's table has". `tests/test_modes.py` checks this.
 
 ## 3. What the judge sees
 

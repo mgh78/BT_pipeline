@@ -4,13 +4,11 @@ It always returns a tree - an unclear command is read the most reasonable way ra
 than questioned. What it is told comes from the mode (modules/modes.py), which picks
 its prompt file:
 
-- the Static creator (with or without the judge) gets only the command and translates
-  it faithfully. It does not check whether the plan is physically possible: with a judge
-  the judge does that and sends its findings back here; without one nothing does, so a
-  tree that shakes an open test tube because the user never mentioned a cap is intended
-  behaviour, not a bug.
-- the Dynamic creator also gets the scene object list and the physical facts, and is
-  asked to make the tree physically possible itself, since nothing checks it after.
+- every creator gets the command and the physical facts, and is asked to make the tree
+  physically possible: the same rules in every mode.
+- the Static creator (with or without the judge) never sees the table; with a judge the
+  judge sees it and sends its findings back here.
+- the Dynamic creator also gets the scene object list, to check what its tree does on it.
 """
 
 import config

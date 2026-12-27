@@ -4,11 +4,14 @@ A mode decides two things only: which creator prompt is loaded, and whether a ju
 called. The code is shared: there is one generator, one judge, one loop and one syntax
 check. Each mode's prompts and its README are in ``modes/<mode id>/``.
 
-- static_creator: the creator gets only the command; there is no judge.
-- static_creator_dynamic_judge: the creator gets only the command; the judge sees the
-  scene and the physical facts and sends a rejected tree back, up to three times.
-- dynamic_creator: the creator gets the command, the scene and the physical facts;
+- static_creator: the creator gets the command and the physical facts; there is no
+  judge.
+- static_creator_dynamic_judge: the same creator; the judge sees the scene and the
+  physical facts and sends a rejected tree back, up to three times.
+- dynamic_creator: the creator gets the command, the physical facts and the scene;
   there is no judge.
+
+All creators get the same rules; the two creator prompts differ only in seeing the table.
 """
 
 from dataclasses import dataclass
