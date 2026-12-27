@@ -1,0 +1,30 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEveryGraspableTestTube" key="tubes" type="test tube" graspable="True"/>
+      <ForEach name="ForEachTestTube" source_key="tubes" target_key="tube">
+        <Sequence name="PrepareAndShakeTube" memory="true">
+          <Selector name="HandleLiquidBeforeShaking" memory="true">
+            <Sequence name="LiquidTubeBranch" memory="true">
+              <HasProperty name="TubeHoldsLiquid" obj="{tube}" property="holds_liquid" value="True"/>
+              <Selector name="CloseLiquidTubeIfNeeded" memory="true">
+                <Sequence name="AlreadyClosedBranch" memory="true">
+                  <HasProperty name="TubeIsAlreadyClosed" obj="{tube}" property="closed" value="True"/>
+                </Sequence>
+                <Sequence name="CloseOpenTubeBranch" memory="true">
+                  <HasProperty name="TubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                  <FindOne name="FindUnusedTestTubeCap" key="cap" type="test tube cap" graspable="True" in_use="False"/>
+                  <Close name="CloseTestTube" obj="{tube}" closing_obj="{cap}"/>
+                </Sequence>
+              </Selector>
+            </Sequence>
+            <Sequence name="TubeWithoutLiquidBranch" memory="true">
+              <HasProperty name="TubeDoesNotHoldLiquid" obj="{tube}" property="holds_liquid" value="False"/>
+            </Sequence>
+          </Selector>
+          <Shake name="ShakeTestTubeTwice" obj="{tube}" times="2"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,183 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": "P6",
+  "command_text": "Shake every test tube two times.",
+  "scene": "scene8",
+  "level": "hard",
+  "version": 1,
+  "change": "nothing: the original scene",
+  "table_shown": "tables/scene8_version_01.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4715,
+    "cached_input_tokens": 4699,
+    "output_tokens": 1305,
+    "reasoning_tokens": 905
+  },
+  "llm_seconds": 6.272,
+  "wall_seconds": 6.393,
+  "started": "2026-12-27T11:40:19",
+  "finished": "2026-12-27T11:40:26",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4715,
+      "cached_input_tokens": 4699,
+      "output_tokens": 1305,
+      "reasoning_tokens": 905,
+      "seconds": 6.272,
+      "time": "2026-12-27T11:40:19",
+      "usage": {
+        "input_tokens": 4715,
+        "input_tokens_details": {
+          "cache_write_tokens": 13,
+          "cached_tokens": 4699,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 13
+          }
+        },
+        "output_tokens": 1305,
+        "output_tokens_details": {
+          "reasoning_tokens": 905
+        },
+        "total_tokens": 6020
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 1,
+      "change": "nothing: the original scene",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 1,
+      "change": "nothing: the original scene",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 2,
+      "change": "one test tube and one cap are gone",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 3,
+      "change": "one more test tube (blue liquid) and one more cap",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 4,
+      "change": "the test tubes and the caps are at other places",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 5,
+      "change": "the foam holder is at another place",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 6,
+      "change": "other liquids (blue, yellow), and all caps are red",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 7,
+      "change": "a measuring cylinder with black liquid is added",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 8,
+      "change": "a white test tube holder is added",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 9,
+      "change": "no open test tube: all three are closed, no cap is unused",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 10,
+      "change": "the leftmost test tube is already closed",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

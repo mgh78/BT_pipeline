@@ -1,0 +1,13 @@
+COMMAND: Pour the left cylinder into the right cylinder.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftCylinder" key="leftCylinder" type="measuring_cylinder" graspable="True" pour_container="True" holds_liquid="True" position="leftmost"/>
+      <FindOne name="FindRightCylinder" key="rightCylinder" type="measuring_cylinder" pour_container="True" position="rightmost"/>
+      <Pour name="PourLeftCylinderIntoRightCylinder" source="{leftCylinder}" target="{rightCylinder}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Objects are described with properties the robot has: line 4: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 5: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder)

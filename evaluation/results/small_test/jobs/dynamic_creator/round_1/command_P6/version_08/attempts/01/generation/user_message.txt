@@ -1,0 +1,1 @@
+COMMAND: Shake every test tube two times.

@@ -1,0 +1,15 @@
+<!--
+  Scene:    scene1
+  Mode:     Dynamic creator
+  Command:  Put the cube on the left into the red box.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCube" key="cube" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindRedBox" key="box" type="box" color="red"/>
+      <Place name="PlaceCubeInRedBox" obj="{cube}" location="{box}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

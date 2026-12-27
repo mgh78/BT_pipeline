@@ -1,0 +1,4 @@
+Sequence [Root]
+    FindOne(key="cube", type="cube", graspable=true, position="leftmost") [FindLeftmostCube]
+    FindOne(key="box", type="box", color="red") [FindRedBox]
+    Place(obj="{cube}", location="{box}") [PlaceCubeInRedBox]

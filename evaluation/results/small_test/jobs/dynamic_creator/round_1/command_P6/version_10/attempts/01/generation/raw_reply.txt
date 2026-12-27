@@ -1,0 +1,32 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEveryGraspableTestTube" key="tubes" type="test tube" graspable="True"/>
+      <ForEach name="ForEachTestTube" source_key="tubes" target_key="tube">
+        <Selector name="ChooseTubeHandling" memory="true">
+          <Sequence name="HandleLiquidTube" memory="true">
+            <HasProperty name="TubeHoldsLiquid" obj="{tube}" property="holds_liquid" value="True"/>
+            <Selector name="ChooseLiquidTubeHandling" memory="true">
+              <Sequence name="ShakeClosedLiquidTube" memory="true">
+                <HasProperty name="LiquidTubeIsClosed" obj="{tube}" property="closed" value="True"/>
+                <Shake name="ShakeClosedTubeTwice" obj="{tube}" times="2"/>
+              </Sequence>
+              <Sequence name="CloseAndShakeOpenLiquidTube" memory="true">
+                <HasProperty name="LiquidTubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                <FindOne name="FindAvailableTestTubeCap" key="cap" type="closure" graspable="True" in_use="False"/>
+                <Close name="CloseLiquidTube" obj="{tube}" closing_obj="{cap}"/>
+                <Shake name="ShakeClosedTubeTwiceAfterClosing" obj="{tube}" times="2"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <Sequence name="ShakeTubeWithoutLiquid" memory="true">
+            <HasProperty name="TubeDoesNotHoldLiquid" obj="{tube}" property="holds_liquid" value="False"/>
+            <Shake name="ShakeTubeWithoutLiquidTwice" obj="{tube}" times="2"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

@@ -1,0 +1,14 @@
+COMMAND: If at least three cubes are in the front of the table, put them into the red box.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="frontCubes", type="cube", area="front", graspable=true) [FindFrontCubes]
+    Selector [PutCubesIfAtLeastThree]
+        Sequence [AtLeastThreeCubesBranch]
+            HasCount(key="frontCubes", count=3, comparison="at least") [AtLeastThreeFrontCubes]
+            ForEach(source_key="frontCubes", target_key="cube") [ForEachFrontCube]
+                Sequence [PlaceCubeInRedBox]
+                    FindOne(key="redBox", type="box", color="red") [FindRedBox]
+                    Place(obj="{cube}", location="{redBox}") [PlaceCubeInBox]
+        Sequence [FewerThanThreeCubesBranch]
+            Inverter [FewerThanThreeFrontCubes]
+                HasCount(key="frontCubes", count=3, comparison="at least") [AtLeastThreeFrontCubesCheck]

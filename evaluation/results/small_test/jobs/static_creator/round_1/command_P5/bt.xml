@@ -1,0 +1,29 @@
+<!--
+  Scene:    scene8
+  Mode:     Static creator
+  Command:  Close every test tube, then put them onto the foam holder.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEveryTestTube" key="tubes" type="test tube"/>
+      <ForEach name="ForEachTestTube" source_key="tubes" target_key="tube">
+        <Sequence name="CloseAndPlaceTestTube" memory="true">
+          <Selector name="EnsureTestTubeIsClosed" memory="true">
+            <Sequence name="TestTubeAlreadyClosed" memory="true">
+              <HasProperty name="CheckTestTubeClosed" obj="{tube}" property="closed" value="True"/>
+            </Sequence>
+            <Sequence name="CloseOpenTestTube" memory="true">
+              <HasProperty name="CheckTestTubeOpen" obj="{tube}" property="closed" value="False"/>
+              <FindOne name="FindAvailableTestTubeCap" key="cap" type="test tube cap" in_use="False"/>
+              <Close name="CloseTestTube" obj="{tube}" closing_obj="{cap}"/>
+            </Sequence>
+          </Selector>
+          <FindOne name="FindFoamTestTubeHolder" key="holder" type="foam test tube holder"/>
+          <Place name="PlaceTestTubeOnFoamHolder" obj="{tube}" location="{holder}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

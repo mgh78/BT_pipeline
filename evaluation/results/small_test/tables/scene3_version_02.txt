@@ -1,0 +1,5 @@
+- red_box: box, red, valid location, position x=0.350 y=0.002 z=0.082
+- blue_cube: cube, blue, graspable, position x=0.620 y=0.299 z=0.031
+- green_cube: cube, green, graspable, position x=0.292 y=0.299 z=0.031
+- red_cube_1: cube, red, graspable, position x=0.370 y=0.299 z=0.031
+- red_cube_2: cube, red, graspable, position x=0.705 y=0.299 z=0.031

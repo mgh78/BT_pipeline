@@ -1,0 +1,120 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": "P6",
+  "command_text": "Shake every test tube two times.",
+  "scene": "scene8",
+  "level": "hard",
+  "version": 6,
+  "change": "other liquids (blue, yellow), and all caps are red",
+  "table_shown": "tables/scene8_version_06.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 2,
+    "syntax_failures": 1,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Every node name is unique: used more than once: ShakeClosedTestTube",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 2,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 2,
+  "tokens": {
+    "input_tokens": 9854,
+    "cached_input_tokens": 9394,
+    "output_tokens": 2206,
+    "reasoning_tokens": 1383
+  },
+  "llm_seconds": 10.218,
+  "wall_seconds": 10.272,
+  "started": "2026-12-27T11:40:51",
+  "finished": "2026-12-27T11:41:02",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4713,
+      "cached_input_tokens": 4697,
+      "output_tokens": 1498,
+      "reasoning_tokens": 1087,
+      "seconds": 6.868,
+      "time": "2026-12-27T11:40:51",
+      "usage": {
+        "input_tokens": 4713,
+        "input_tokens_details": {
+          "cache_write_tokens": 13,
+          "cached_tokens": 4697,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 13
+          }
+        },
+        "output_tokens": 1498,
+        "output_tokens_details": {
+          "reasoning_tokens": 1087
+        },
+        "total_tokens": 6211
+      }
+    },
+    {
+      "tag": "attempts/02/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5141,
+      "cached_input_tokens": 4697,
+      "output_tokens": 708,
+      "reasoning_tokens": 296,
+      "seconds": 3.35,
+      "time": "2026-12-27T11:40:58",
+      "usage": {
+        "input_tokens": 5141,
+        "input_tokens_details": {
+          "cache_write_tokens": 441,
+          "cached_tokens": 4697,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 441
+          }
+        },
+        "output_tokens": 708,
+        "output_tokens_details": {
+          "reasoning_tokens": 296
+        },
+        "total_tokens": 5849
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 6,
+      "change": "other liquids (blue, yellow), and all caps are red",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

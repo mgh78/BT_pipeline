@@ -1,0 +1,9 @@
+COMMAND: Pour the left cylinder into the right cylinder.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="cylindersForCount", type="measuring cylinder") [FindCylindersForCount]
+    HasCount(key="cylindersForCount", count=2, comparison="at least") [AtLeastTwoCylinders]
+    FindOne(key="leftCylinder", type="measuring cylinder", graspable=true, position="leftmost") [FindLeftCylinder]
+    HasProperty(obj="{leftCylinder}", property="holds_liquid", value=true) [LeftCylinderHoldsLiquid]
+    FindOne(key="rightCylinder", type="measuring cylinder", pour_container=true, position="rightmost") [FindRightCylinder]
+    Pour(source="{leftCylinder}", target="{rightCylinder}") [PourLeftCylinderIntoRightCylinder]

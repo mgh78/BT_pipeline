@@ -1,0 +1,18 @@
+<!--
+  Scene:    scene5
+  Mode:     Static creator
+  Command:  Pour the left cylinder into the right cylinder.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllCylinders" key="cylinders" type="measuring cylinder"/>
+      <HasCount name="CheckAtLeastTwoCylinders" key="cylinders" count="2" comparison="at least"/>
+      <FindOne name="FindLeftCylinder" key="leftCylinder" type="measuring cylinder" position="leftmost"/>
+      <HasProperty name="CheckLeftCylinderHasLiquid" obj="{leftCylinder}" property="holds_liquid" value="True"/>
+      <FindOne name="FindRightCylinder" key="rightCylinder" type="measuring cylinder" position="rightmost"/>
+      <Pour name="PourLeftCylinderIntoRightCylinder" source="{leftCylinder}" target="{rightCylinder}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

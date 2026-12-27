@@ -1,0 +1,6 @@
+Sequence [Root]
+    FindAll(key="blocks", type="block") [FindAllBlocks]
+    ForEach(source_key="blocks", target_key="block") [ForEachBlock]
+        Sequence [PlaceBlockOnCrate]
+            FindOne(key="crate", type="crate") [FindCrate]
+            Place(obj="{block}", location="{crate}") [PlaceBlockOnCrateAction]

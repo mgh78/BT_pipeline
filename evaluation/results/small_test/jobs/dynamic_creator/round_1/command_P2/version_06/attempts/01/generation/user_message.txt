@@ -1,0 +1,1 @@
+COMMAND: If at least three cubes are in the front of the table, put them into the red box.

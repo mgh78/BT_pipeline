@@ -1,0 +1,17 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindFrontCubes" key="front_cubes" type="cube" area="front" graspable="True"/>
+      <Selector name="CheckCubeCount" memory="true">
+        <Sequence name="AtLeastThreeCubesBranch" memory="true">
+          <HasCount name="AtLeastThreeFrontCubes" key="front_cubes" count="3" comparison="at least"/>
+          <FindOne name="FindRedBox" key="red_box" type="box" color="red"/>
+          <ForEach name="ForEachFrontCube" source_key="front_cubes" target_key="cube">
+            <Place name="PlaceCubeInRedBox" obj="{cube}" location="{red_box}"/>
+          </ForEach>
+        </Sequence>
+        <HasCount name="AtMostTwoFrontCubes" key="front_cubes" count="2" comparison="at most"/>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

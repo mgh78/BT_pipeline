@@ -1,0 +1,241 @@
+round,way,command,scene,level,version,change,tree_status,table_right,outcome,job_folder,attempt,is_final
+1,dynamic_creator,P1,scene1,easy,1,nothing: the original scene,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P1/version_01,1,True
+1,dynamic_creator_one_tree,P1,scene1,easy,1,nothing: the original scene,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P1/version_01,1,True
+1,dynamic_creator_one_tree,P1,scene1,easy,2,the blue cube is gone,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P1/version_01,1,True
+1,dynamic_creator_one_tree,P1,scene1,easy,3,one more blue and one more red cube,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P1/version_01,1,True
+1,dynamic_creator_one_tree,P1,scene1,easy,4,the cubes are at other places,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P1/version_01,1,True
+1,dynamic_creator_one_tree,P1,scene1,easy,5,the two boxes are swapped,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P1/version_01,1,True
+1,dynamic_creator_one_tree,P1,scene1,easy,6,the two cubes have swapped colours,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P1/version_01,1,True
+1,dynamic_creator_one_tree,P1,scene1,easy,7,a blue cuboid is added,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P1/version_01,1,True
+1,dynamic_creator_one_tree,P1,scene1,easy,8,a green box is added on the left,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P1/version_01,1,True
+1,dynamic_creator_one_tree,P1,scene1,easy,9,no red cube: both cubes are blue,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P1/version_01,1,True
+1,dynamic_creator_one_tree,P1,scene1,easy,10,the blue cube is already in the blue box,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P1/version_01,1,True
+1,dynamic_creator,P1,scene1,easy,2,the blue cube is gone,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P1/version_02,1,True
+1,dynamic_creator,P1,scene1,easy,3,one more blue and one more red cube,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P1/version_03,1,True
+1,dynamic_creator,P1,scene1,easy,4,the cubes are at other places,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P1/version_04,1,True
+1,dynamic_creator,P1,scene1,easy,5,the two boxes are swapped,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P1/version_05,1,True
+1,dynamic_creator,P1,scene1,easy,6,the two cubes have swapped colours,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P1/version_06,1,True
+1,dynamic_creator,P1,scene1,easy,7,a blue cuboid is added,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P1/version_07,1,True
+1,dynamic_creator,P1,scene1,easy,8,a green box is added on the left,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P1/version_08,1,True
+1,dynamic_creator,P1,scene1,easy,9,no red cube: both cubes are blue,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P1/version_09,1,True
+1,dynamic_creator,P1,scene1,easy,10,the blue cube is already in the blue box,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P1/version_10,1,True
+1,dynamic_creator,P2,scene3,hard,1,nothing: the original scene,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P2/version_01,1,True
+1,dynamic_creator_one_tree,P2,scene3,hard,1,nothing: the original scene,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P2/version_01,1,True
+1,dynamic_creator_one_tree,P2,scene3,hard,2,one blue and one green cube are gone,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P2/version_01,1,True
+1,dynamic_creator_one_tree,P2,scene3,hard,3,"three more cubes (yellow, green, blue)",SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P2/version_01,1,True
+1,dynamic_creator_one_tree,P2,scene3,hard,4,the cubes are at other places,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P2/version_01,1,True
+1,dynamic_creator_one_tree,P2,scene3,hard,5,the red box is at another place,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P2/version_01,1,True
+1,dynamic_creator_one_tree,P2,scene3,hard,6,"three cubes have other colours (yellow, brown, white)",SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P2/version_01,1,True
+1,dynamic_creator_one_tree,P2,scene3,hard,7,a green cuboid is added,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P2/version_01,1,True
+1,dynamic_creator_one_tree,P2,scene3,hard,8,a blue box is added on the left,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P2/version_01,1,True
+1,dynamic_creator_one_tree,P2,scene3,hard,9,no red cubes,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P2/version_01,1,True
+1,dynamic_creator_one_tree,P2,scene3,hard,10,one red cube is already in the red box,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P2/version_01,1,True
+1,dynamic_creator,P2,scene3,hard,2,one blue and one green cube are gone,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P2/version_02,1,True
+1,dynamic_creator,P2,scene3,hard,3,"three more cubes (yellow, green, blue)",SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P2/version_03,1,True
+1,dynamic_creator,P2,scene3,hard,4,the cubes are at other places,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P2/version_04,1,True
+1,dynamic_creator,P2,scene3,hard,5,the red box is at another place,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P2/version_05,1,True
+1,dynamic_creator,P2,scene3,hard,6,"three cubes have other colours (yellow, brown, white)",SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P2/version_06,1,True
+1,dynamic_creator,P2,scene3,hard,7,a green cuboid is added,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P2/version_07,1,True
+1,dynamic_creator,P2,scene3,hard,8,a blue box is added on the left,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P2/version_08,1,True
+1,dynamic_creator,P2,scene3,hard,9,no red cubes,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P2/version_09,1,True
+1,dynamic_creator,P2,scene3,hard,10,one red cube is already in the red box,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P2/version_10,1,True
+1,dynamic_creator,P3,scene5,easy,1,nothing: the original scene,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P3/version_01,1,True
+1,dynamic_creator_one_tree,P3,scene5,easy,1,nothing: the original scene,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P3/version_01,1,True
+1,dynamic_creator_one_tree,P3,scene5,easy,2,the cylinder with the green liquid is gone,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P3/version_01,1,True
+1,dynamic_creator_one_tree,P3,scene5,easy,3,"two more full cylinders (blue, yellow)",SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P3/version_01,1,True
+1,dynamic_creator_one_tree,P3,scene5,easy,4,the cylinders are at other places,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P3/version_01,1,True
+1,dynamic_creator_one_tree,P3,scene5,easy,5,only the cylinder with the red liquid is at another place,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P3/version_01,1,True
+1,dynamic_creator_one_tree,P3,scene5,easy,6,"other liquids: red, black, yellow from left to right",SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P3/version_01,1,True
+1,dynamic_creator_one_tree,P3,scene5,easy,7,an open test tube with blue liquid is added,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P3/version_01,1,True
+1,dynamic_creator_one_tree,P3,scene5,easy,8,an empty cylinder is added on the right,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P3/version_01,1,True
+1,dynamic_creator_one_tree,P3,scene5,easy,9,no green liquid: this cylinder is empty and stands on the far right,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P3/version_01,1,True
+1,dynamic_creator_one_tree,P3,scene5,easy,10,"a fourth cylinder was already poured into the middle one, which is now mixed",SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P3/version_01,1,True
+1,dynamic_creator,P3,scene5,easy,2,the cylinder with the green liquid is gone,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P3/version_02,1,True
+1,dynamic_creator,P3,scene5,easy,3,"two more full cylinders (blue, yellow)",SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P3/version_03,1,True
+1,dynamic_creator,P3,scene5,easy,4,the cylinders are at other places,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P3/version_04,1,True
+1,dynamic_creator,P3,scene5,easy,5,only the cylinder with the red liquid is at another place,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P3/version_05,1,True
+1,dynamic_creator,P3,scene5,easy,6,"other liquids: red, black, yellow from left to right",SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P3/version_06,1,True
+1,dynamic_creator,P3,scene5,easy,7,an open test tube with blue liquid is added,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P3/version_07,2,True
+1,dynamic_creator,P3,scene5,easy,8,an empty cylinder is added on the right,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P3/version_08,1,True
+1,dynamic_creator,P3,scene5,easy,9,no green liquid: this cylinder is empty and stands on the far right,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P3/version_09,1,True
+1,dynamic_creator,P3,scene5,easy,10,"a fourth cylinder was already poured into the middle one, which is now mixed",SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P3/version_10,1,True
+1,dynamic_creator,P4,scene7,medium,1,nothing: the original scene,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P4/version_01,1,True
+1,dynamic_creator_one_tree,P4,scene7,medium,1,nothing: the original scene,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P4/version_01,1,True
+1,dynamic_creator_one_tree,P4,scene7,medium,2,one cube and two cuboids are gone,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P4/version_01,1,True
+1,dynamic_creator_one_tree,P4,scene7,medium,3,"three more blocks (white cube, blue cuboid, white cuboid)",SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P4/version_01,1,True
+1,dynamic_creator_one_tree,P4,scene7,medium,4,the blocks are at other places,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P4/version_01,1,True
+1,dynamic_creator_one_tree,P4,scene7,medium,5,the red box and the crate are swapped,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P4/version_01,1,True
+1,dynamic_creator_one_tree,P4,scene7,medium,6,five blocks have other colours,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P4/version_01,1,True
+1,dynamic_creator_one_tree,P4,scene7,medium,7,a white package is added,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P4/version_01,1,True
+1,dynamic_creator_one_tree,P4,scene7,medium,8,a blue box is added,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P4/version_01,1,True
+1,dynamic_creator_one_tree,P4,scene7,medium,9,no green blocks,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P4/version_01,1,True
+1,dynamic_creator_one_tree,P4,scene7,medium,10,one cube and one cuboid are already in the red box,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P4/version_01,1,True
+1,dynamic_creator,P4,scene7,medium,2,one cube and two cuboids are gone,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P4/version_02,1,True
+1,dynamic_creator,P4,scene7,medium,3,"three more blocks (white cube, blue cuboid, white cuboid)",SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P4/version_03,1,True
+1,dynamic_creator,P4,scene7,medium,4,the blocks are at other places,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P4/version_04,1,True
+1,dynamic_creator,P4,scene7,medium,5,the red box and the crate are swapped,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P4/version_05,1,True
+1,dynamic_creator,P4,scene7,medium,6,five blocks have other colours,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P4/version_06,1,True
+1,dynamic_creator,P4,scene7,medium,7,a white package is added,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P4/version_07,1,True
+1,dynamic_creator,P4,scene7,medium,8,a blue box is added,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P4/version_08,1,True
+1,dynamic_creator,P4,scene7,medium,9,no green blocks,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P4/version_09,1,True
+1,dynamic_creator,P4,scene7,medium,10,one cube and one cuboid are already in the red box,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P4/version_10,1,True
+1,dynamic_creator,P5,scene8,medium,1,nothing: the original scene,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P5/version_01,1,True
+1,dynamic_creator_one_tree,P5,scene8,medium,1,nothing: the original scene,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P5/version_01,1,True
+1,dynamic_creator_one_tree,P5,scene8,medium,2,one test tube and one cap are gone,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P5/version_01,1,True
+1,dynamic_creator_one_tree,P5,scene8,medium,3,one more test tube (blue liquid) and one more cap,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P5/version_01,1,True
+1,dynamic_creator_one_tree,P5,scene8,medium,4,the test tubes and the caps are at other places,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P5/version_01,1,True
+1,dynamic_creator_one_tree,P5,scene8,medium,5,the foam holder is at another place,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P5/version_01,1,True
+1,dynamic_creator_one_tree,P5,scene8,medium,6,"other liquids (blue, yellow), and all caps are red",SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P5/version_01,1,True
+1,dynamic_creator_one_tree,P5,scene8,medium,7,a measuring cylinder with black liquid is added,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P5/version_01,1,True
+1,dynamic_creator_one_tree,P5,scene8,medium,8,a white test tube holder is added,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P5/version_01,1,True
+1,dynamic_creator_one_tree,P5,scene8,medium,9,"no open test tube: all three are closed, no cap is unused",SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P5/version_01,1,True
+1,dynamic_creator_one_tree,P5,scene8,medium,10,the leftmost test tube is already closed,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P5/version_01,1,True
+1,dynamic_creator,P5,scene8,medium,2,one test tube and one cap are gone,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P5/version_02,1,True
+1,dynamic_creator,P5,scene8,medium,3,one more test tube (blue liquid) and one more cap,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P5/version_03,1,True
+1,dynamic_creator,P5,scene8,medium,4,the test tubes and the caps are at other places,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P5/version_04,1,True
+1,dynamic_creator,P5,scene8,medium,5,the foam holder is at another place,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P5/version_05,1,True
+1,dynamic_creator,P5,scene8,medium,6,"other liquids (blue, yellow), and all caps are red",SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P5/version_06,1,True
+1,dynamic_creator,P5,scene8,medium,7,a measuring cylinder with black liquid is added,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P5/version_07,2,True
+1,dynamic_creator,P5,scene8,medium,8,a white test tube holder is added,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P5/version_08,1,True
+1,dynamic_creator,P5,scene8,medium,9,"no open test tube: all three are closed, no cap is unused",SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P5/version_09,1,True
+1,dynamic_creator,P5,scene8,medium,10,the leftmost test tube is already closed,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P5/version_10,1,True
+1,dynamic_creator,P6,scene8,hard,1,nothing: the original scene,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P6/version_01,1,True
+1,dynamic_creator_one_tree,P6,scene8,hard,1,nothing: the original scene,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P6/version_01,1,True
+1,dynamic_creator_one_tree,P6,scene8,hard,2,one test tube and one cap are gone,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P6/version_01,1,True
+1,dynamic_creator_one_tree,P6,scene8,hard,3,one more test tube (blue liquid) and one more cap,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P6/version_01,1,True
+1,dynamic_creator_one_tree,P6,scene8,hard,4,the test tubes and the caps are at other places,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P6/version_01,1,True
+1,dynamic_creator_one_tree,P6,scene8,hard,5,the foam holder is at another place,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P6/version_01,1,True
+1,dynamic_creator_one_tree,P6,scene8,hard,6,"other liquids (blue, yellow), and all caps are red",SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P6/version_01,1,True
+1,dynamic_creator_one_tree,P6,scene8,hard,7,a measuring cylinder with black liquid is added,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P6/version_01,1,True
+1,dynamic_creator_one_tree,P6,scene8,hard,8,a white test tube holder is added,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P6/version_01,1,True
+1,dynamic_creator_one_tree,P6,scene8,hard,9,"no open test tube: all three are closed, no cap is unused",SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P6/version_01,1,True
+1,dynamic_creator_one_tree,P6,scene8,hard,10,the leftmost test tube is already closed,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P6/version_01,1,True
+1,dynamic_creator,P6,scene8,hard,2,one test tube and one cap are gone,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P6/version_02,1,True
+1,dynamic_creator,P6,scene8,hard,3,one more test tube (blue liquid) and one more cap,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P6/version_03,1,True
+1,dynamic_creator,P6,scene8,hard,4,the test tubes and the caps are at other places,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P6/version_04,1,True
+1,dynamic_creator,P6,scene8,hard,5,the foam holder is at another place,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P6/version_05,1,True
+1,dynamic_creator,P6,scene8,hard,6,"other liquids (blue, yellow), and all caps are red",SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P6/version_06,2,True
+1,dynamic_creator,P6,scene8,hard,7,a measuring cylinder with black liquid is added,SUCCESS,False,goal_mismatch,jobs/dynamic_creator/round_1/command_P6/version_07,1,True
+1,dynamic_creator,P6,scene8,hard,8,a white test tube holder is added,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P6/version_08,2,True
+1,dynamic_creator,P6,scene8,hard,9,"no open test tube: all three are closed, no cap is unused",SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P6/version_09,1,True
+1,dynamic_creator,P6,scene8,hard,10,the leftmost test tube is already closed,SUCCESS,True,right,jobs/dynamic_creator/round_1/command_P6/version_10,1,True
+1,static_creator,P1,scene1,easy,1,nothing: the original scene,SUCCESS,True,right,jobs/static_creator/round_1/command_P1,1,True
+1,static_creator,P1,scene1,easy,2,the blue cube is gone,SUCCESS,True,right,jobs/static_creator/round_1/command_P1,1,True
+1,static_creator,P1,scene1,easy,3,one more blue and one more red cube,SUCCESS,True,right,jobs/static_creator/round_1/command_P1,1,True
+1,static_creator,P1,scene1,easy,4,the cubes are at other places,SUCCESS,True,right,jobs/static_creator/round_1/command_P1,1,True
+1,static_creator,P1,scene1,easy,5,the two boxes are swapped,SUCCESS,True,right,jobs/static_creator/round_1/command_P1,1,True
+1,static_creator,P1,scene1,easy,6,the two cubes have swapped colours,SUCCESS,True,right,jobs/static_creator/round_1/command_P1,1,True
+1,static_creator,P1,scene1,easy,7,a blue cuboid is added,SUCCESS,True,right,jobs/static_creator/round_1/command_P1,1,True
+1,static_creator,P1,scene1,easy,8,a green box is added on the left,SUCCESS,True,right,jobs/static_creator/round_1/command_P1,1,True
+1,static_creator,P1,scene1,easy,9,no red cube: both cubes are blue,SUCCESS,True,right,jobs/static_creator/round_1/command_P1,1,True
+1,static_creator,P1,scene1,easy,10,the blue cube is already in the blue box,SUCCESS,True,right,jobs/static_creator/round_1/command_P1,1,True
+1,static_creator,P2,scene3,hard,1,nothing: the original scene,SUCCESS,True,right,jobs/static_creator/round_1/command_P2,1,True
+1,static_creator,P2,scene3,hard,2,one blue and one green cube are gone,SUCCESS,True,right,jobs/static_creator/round_1/command_P2,1,True
+1,static_creator,P2,scene3,hard,3,"three more cubes (yellow, green, blue)",SUCCESS,True,right,jobs/static_creator/round_1/command_P2,1,True
+1,static_creator,P2,scene3,hard,4,the cubes are at other places,SUCCESS,True,right,jobs/static_creator/round_1/command_P2,1,True
+1,static_creator,P2,scene3,hard,5,the red box is at another place,SUCCESS,True,right,jobs/static_creator/round_1/command_P2,1,True
+1,static_creator,P2,scene3,hard,6,"three cubes have other colours (yellow, brown, white)",SUCCESS,True,right,jobs/static_creator/round_1/command_P2,1,True
+1,static_creator,P2,scene3,hard,7,a green cuboid is added,SUCCESS,True,right,jobs/static_creator/round_1/command_P2,1,True
+1,static_creator,P2,scene3,hard,8,a blue box is added on the left,SUCCESS,True,right,jobs/static_creator/round_1/command_P2,1,True
+1,static_creator,P2,scene3,hard,9,no red cubes,SUCCESS,True,right,jobs/static_creator/round_1/command_P2,1,True
+1,static_creator,P2,scene3,hard,10,one red cube is already in the red box,SUCCESS,True,right,jobs/static_creator/round_1/command_P2,1,True
+1,static_creator,P3,scene5,easy,1,nothing: the original scene,SUCCESS,True,right,jobs/static_creator/round_1/command_P3,1,True
+1,static_creator,P3,scene5,easy,2,the cylinder with the green liquid is gone,SUCCESS,True,right,jobs/static_creator/round_1/command_P3,1,True
+1,static_creator,P3,scene5,easy,3,"two more full cylinders (blue, yellow)",SUCCESS,True,right,jobs/static_creator/round_1/command_P3,1,True
+1,static_creator,P3,scene5,easy,4,the cylinders are at other places,SUCCESS,True,right,jobs/static_creator/round_1/command_P3,1,True
+1,static_creator,P3,scene5,easy,5,only the cylinder with the red liquid is at another place,SUCCESS,True,right,jobs/static_creator/round_1/command_P3,1,True
+1,static_creator,P3,scene5,easy,6,"other liquids: red, black, yellow from left to right",SUCCESS,True,right,jobs/static_creator/round_1/command_P3,1,True
+1,static_creator,P3,scene5,easy,7,an open test tube with blue liquid is added,SUCCESS,True,right,jobs/static_creator/round_1/command_P3,1,True
+1,static_creator,P3,scene5,easy,8,an empty cylinder is added on the right,SUCCESS,True,right,jobs/static_creator/round_1/command_P3,1,True
+1,static_creator,P3,scene5,easy,9,no green liquid: this cylinder is empty and stands on the far right,SUCCESS,True,right,jobs/static_creator/round_1/command_P3,1,True
+1,static_creator,P3,scene5,easy,10,"a fourth cylinder was already poured into the middle one, which is now mixed",SUCCESS,True,right,jobs/static_creator/round_1/command_P3,1,True
+1,static_creator,P4,scene7,medium,1,nothing: the original scene,SUCCESS,True,right,jobs/static_creator/round_1/command_P4,1,True
+1,static_creator,P4,scene7,medium,2,one cube and two cuboids are gone,SUCCESS,True,right,jobs/static_creator/round_1/command_P4,1,True
+1,static_creator,P4,scene7,medium,3,"three more blocks (white cube, blue cuboid, white cuboid)",SUCCESS,True,right,jobs/static_creator/round_1/command_P4,1,True
+1,static_creator,P4,scene7,medium,4,the blocks are at other places,SUCCESS,True,right,jobs/static_creator/round_1/command_P4,1,True
+1,static_creator,P4,scene7,medium,5,the red box and the crate are swapped,SUCCESS,True,right,jobs/static_creator/round_1/command_P4,1,True
+1,static_creator,P4,scene7,medium,6,five blocks have other colours,SUCCESS,True,right,jobs/static_creator/round_1/command_P4,1,True
+1,static_creator,P4,scene7,medium,7,a white package is added,SUCCESS,True,right,jobs/static_creator/round_1/command_P4,1,True
+1,static_creator,P4,scene7,medium,8,a blue box is added,SUCCESS,True,right,jobs/static_creator/round_1/command_P4,1,True
+1,static_creator,P4,scene7,medium,9,no green blocks,SUCCESS,True,right,jobs/static_creator/round_1/command_P4,1,True
+1,static_creator,P4,scene7,medium,10,one cube and one cuboid are already in the red box,SUCCESS,True,right,jobs/static_creator/round_1/command_P4,1,True
+1,static_creator,P5,scene8,medium,1,nothing: the original scene,SUCCESS,True,right,jobs/static_creator/round_1/command_P5,1,True
+1,static_creator,P5,scene8,medium,2,one test tube and one cap are gone,SUCCESS,True,right,jobs/static_creator/round_1/command_P5,1,True
+1,static_creator,P5,scene8,medium,3,one more test tube (blue liquid) and one more cap,SUCCESS,True,right,jobs/static_creator/round_1/command_P5,1,True
+1,static_creator,P5,scene8,medium,4,the test tubes and the caps are at other places,SUCCESS,True,right,jobs/static_creator/round_1/command_P5,1,True
+1,static_creator,P5,scene8,medium,5,the foam holder is at another place,SUCCESS,True,right,jobs/static_creator/round_1/command_P5,1,True
+1,static_creator,P5,scene8,medium,6,"other liquids (blue, yellow), and all caps are red",SUCCESS,True,right,jobs/static_creator/round_1/command_P5,1,True
+1,static_creator,P5,scene8,medium,7,a measuring cylinder with black liquid is added,SUCCESS,True,right,jobs/static_creator/round_1/command_P5,1,True
+1,static_creator,P5,scene8,medium,8,a white test tube holder is added,SUCCESS,True,right,jobs/static_creator/round_1/command_P5,1,True
+1,static_creator,P5,scene8,medium,9,"no open test tube: all three are closed, no cap is unused",SUCCESS,True,right,jobs/static_creator/round_1/command_P5,1,True
+1,static_creator,P5,scene8,medium,10,the leftmost test tube is already closed,SUCCESS,True,right,jobs/static_creator/round_1/command_P5,1,True
+1,static_creator,P6,scene8,hard,1,nothing: the original scene,SUCCESS,True,right,jobs/static_creator/round_1/command_P6,1,True
+1,static_creator,P6,scene8,hard,2,one test tube and one cap are gone,SUCCESS,True,right,jobs/static_creator/round_1/command_P6,1,True
+1,static_creator,P6,scene8,hard,3,one more test tube (blue liquid) and one more cap,SUCCESS,True,right,jobs/static_creator/round_1/command_P6,1,True
+1,static_creator,P6,scene8,hard,4,the test tubes and the caps are at other places,SUCCESS,True,right,jobs/static_creator/round_1/command_P6,1,True
+1,static_creator,P6,scene8,hard,5,the foam holder is at another place,SUCCESS,True,right,jobs/static_creator/round_1/command_P6,1,True
+1,static_creator,P6,scene8,hard,6,"other liquids (blue, yellow), and all caps are red",SUCCESS,True,right,jobs/static_creator/round_1/command_P6,1,True
+1,static_creator,P6,scene8,hard,7,a measuring cylinder with black liquid is added,SUCCESS,True,right,jobs/static_creator/round_1/command_P6,1,True
+1,static_creator,P6,scene8,hard,8,a white test tube holder is added,SUCCESS,True,right,jobs/static_creator/round_1/command_P6,1,True
+1,static_creator,P6,scene8,hard,9,"no open test tube: all three are closed, no cap is unused",SUCCESS,True,right,jobs/static_creator/round_1/command_P6,1,True
+1,static_creator,P6,scene8,hard,10,the leftmost test tube is already closed,SUCCESS,True,right,jobs/static_creator/round_1/command_P6,1,True
+1,static_creator_dynamic_judge,P1,scene1,easy,1,nothing: the original scene,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P1,1,True
+1,static_creator_dynamic_judge,P1,scene1,easy,2,the blue cube is gone,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P1,1,True
+1,static_creator_dynamic_judge,P1,scene1,easy,3,one more blue and one more red cube,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P1,1,True
+1,static_creator_dynamic_judge,P1,scene1,easy,4,the cubes are at other places,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P1,1,True
+1,static_creator_dynamic_judge,P1,scene1,easy,5,the two boxes are swapped,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P1,1,True
+1,static_creator_dynamic_judge,P1,scene1,easy,6,the two cubes have swapped colours,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P1,1,True
+1,static_creator_dynamic_judge,P1,scene1,easy,7,a blue cuboid is added,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P1,1,True
+1,static_creator_dynamic_judge,P1,scene1,easy,8,a green box is added on the left,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P1,1,True
+1,static_creator_dynamic_judge,P1,scene1,easy,9,no red cube: both cubes are blue,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P1,1,True
+1,static_creator_dynamic_judge,P1,scene1,easy,10,the blue cube is already in the blue box,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P1,1,True
+1,static_creator_dynamic_judge,P2,scene3,hard,1,nothing: the original scene,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P2,1,True
+1,static_creator_dynamic_judge,P2,scene3,hard,2,one blue and one green cube are gone,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P2,1,True
+1,static_creator_dynamic_judge,P2,scene3,hard,3,"three more cubes (yellow, green, blue)",SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P2,1,True
+1,static_creator_dynamic_judge,P2,scene3,hard,4,the cubes are at other places,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P2,1,True
+1,static_creator_dynamic_judge,P2,scene3,hard,5,the red box is at another place,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P2,1,True
+1,static_creator_dynamic_judge,P2,scene3,hard,6,"three cubes have other colours (yellow, brown, white)",SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P2,1,True
+1,static_creator_dynamic_judge,P2,scene3,hard,7,a green cuboid is added,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P2,1,True
+1,static_creator_dynamic_judge,P2,scene3,hard,8,a blue box is added on the left,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P2,1,True
+1,static_creator_dynamic_judge,P2,scene3,hard,9,no red cubes,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P2,1,True
+1,static_creator_dynamic_judge,P2,scene3,hard,10,one red cube is already in the red box,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P2,1,True
+1,static_creator_dynamic_judge,P3,scene5,easy,1,nothing: the original scene,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P3,1,True
+1,static_creator_dynamic_judge,P3,scene5,easy,2,the cylinder with the green liquid is gone,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P3,1,True
+1,static_creator_dynamic_judge,P3,scene5,easy,3,"two more full cylinders (blue, yellow)",SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P3,1,True
+1,static_creator_dynamic_judge,P3,scene5,easy,4,the cylinders are at other places,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P3,1,True
+1,static_creator_dynamic_judge,P3,scene5,easy,5,only the cylinder with the red liquid is at another place,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P3,1,True
+1,static_creator_dynamic_judge,P3,scene5,easy,6,"other liquids: red, black, yellow from left to right",SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P3,1,True
+1,static_creator_dynamic_judge,P3,scene5,easy,7,an open test tube with blue liquid is added,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P3,1,True
+1,static_creator_dynamic_judge,P3,scene5,easy,8,an empty cylinder is added on the right,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P3,1,True
+1,static_creator_dynamic_judge,P3,scene5,easy,9,no green liquid: this cylinder is empty and stands on the far right,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P3,1,True
+1,static_creator_dynamic_judge,P3,scene5,easy,10,"a fourth cylinder was already poured into the middle one, which is now mixed",SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P3,1,True
+1,static_creator_dynamic_judge,P4,scene7,medium,1,nothing: the original scene,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P4,1,True
+1,static_creator_dynamic_judge,P4,scene7,medium,2,one cube and two cuboids are gone,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P4,1,True
+1,static_creator_dynamic_judge,P4,scene7,medium,3,"three more blocks (white cube, blue cuboid, white cuboid)",SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P4,1,True
+1,static_creator_dynamic_judge,P4,scene7,medium,4,the blocks are at other places,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P4,1,True
+1,static_creator_dynamic_judge,P4,scene7,medium,5,the red box and the crate are swapped,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P4,1,True
+1,static_creator_dynamic_judge,P4,scene7,medium,6,five blocks have other colours,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P4,1,True
+1,static_creator_dynamic_judge,P4,scene7,medium,7,a white package is added,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P4,1,True
+1,static_creator_dynamic_judge,P4,scene7,medium,8,a blue box is added,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P4,1,True
+1,static_creator_dynamic_judge,P4,scene7,medium,9,no green blocks,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P4,1,True
+1,static_creator_dynamic_judge,P4,scene7,medium,10,one cube and one cuboid are already in the red box,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P4,1,True
+1,static_creator_dynamic_judge,P5,scene8,medium,1,nothing: the original scene,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P5,1,True
+1,static_creator_dynamic_judge,P5,scene8,medium,2,one test tube and one cap are gone,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P5,1,True
+1,static_creator_dynamic_judge,P5,scene8,medium,3,one more test tube (blue liquid) and one more cap,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P5,1,True
+1,static_creator_dynamic_judge,P5,scene8,medium,4,the test tubes and the caps are at other places,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P5,1,True
+1,static_creator_dynamic_judge,P5,scene8,medium,5,the foam holder is at another place,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P5,1,True
+1,static_creator_dynamic_judge,P5,scene8,medium,6,"other liquids (blue, yellow), and all caps are red",SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P5,1,True
+1,static_creator_dynamic_judge,P5,scene8,medium,7,a measuring cylinder with black liquid is added,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P5,1,True
+1,static_creator_dynamic_judge,P5,scene8,medium,8,a white test tube holder is added,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P5,1,True
+1,static_creator_dynamic_judge,P5,scene8,medium,9,"no open test tube: all three are closed, no cap is unused",SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P5,1,True
+1,static_creator_dynamic_judge,P5,scene8,medium,10,the leftmost test tube is already closed,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P5,1,True
+1,static_creator_dynamic_judge,P6,scene8,hard,1,nothing: the original scene,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P6,1,True
+1,static_creator_dynamic_judge,P6,scene8,hard,2,one test tube and one cap are gone,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P6,1,True
+1,static_creator_dynamic_judge,P6,scene8,hard,3,one more test tube (blue liquid) and one more cap,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P6,1,True
+1,static_creator_dynamic_judge,P6,scene8,hard,4,the test tubes and the caps are at other places,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P6,1,True
+1,static_creator_dynamic_judge,P6,scene8,hard,5,the foam holder is at another place,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P6,1,True
+1,static_creator_dynamic_judge,P6,scene8,hard,6,"other liquids (blue, yellow), and all caps are red",SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P6,1,True
+1,static_creator_dynamic_judge,P6,scene8,hard,7,a measuring cylinder with black liquid is added,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P6,1,True
+1,static_creator_dynamic_judge,P6,scene8,hard,8,a white test tube holder is added,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P6,1,True
+1,static_creator_dynamic_judge,P6,scene8,hard,9,"no open test tube: all three are closed, no cap is unused",SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P6,1,True
+1,static_creator_dynamic_judge,P6,scene8,hard,10,the leftmost test tube is already closed,SUCCESS,True,right,jobs/static_creator_dynamic_judge/round_1/command_P6,1,True

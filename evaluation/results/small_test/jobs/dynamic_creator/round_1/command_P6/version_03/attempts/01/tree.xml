@@ -1,0 +1,21 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllTestTubes" key="tubes" type="test tube" graspable="True"/>
+      <ForEach name="ForEachTestTube" source_key="tubes" target_key="tube">
+        <Selector name="CloseIfOpenThenShake" memory="true">
+          <Sequence name="CloseOpenTubeAndShake" memory="true">
+            <HasProperty name="TubeIsOpen" obj="{tube}" property="closed" value="False"/>
+            <FindOne name="FindUnusedTubeCap" key="cap" type="test tube cap" graspable="True" in_use="False"/>
+            <Close name="CloseTube" obj="{tube}" closing_obj="{cap}"/>
+            <Shake name="ShakeTube" obj="{tube}" times="2"/>
+          </Sequence>
+          <Sequence name="ShakeClosedTube" memory="true">
+            <HasProperty name="TubeIsClosed" obj="{tube}" property="closed" value="True"/>
+            <Shake name="ShakeTubeTwice" obj="{tube}" times="2"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

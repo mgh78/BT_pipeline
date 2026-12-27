@@ -1,0 +1,14 @@
+COMMAND: Shake every test tube two times.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="tubes", type="test tube", graspable=true) [FindTestTubes]
+    ForEach(source_key="tubes", target_key="tube") [ForEachTestTube]
+        Selector [CloseIfNeededThenShake]
+            Sequence [ShakeClosedTestTube]
+                HasProperty(obj="{tube}", property="closed", value=true) [TestTubeIsClosed]
+                Shake(obj="{tube}", times=2) [ShakeClosedTube]
+            Sequence [CloseOpenTestTubeThenShake]
+                HasProperty(obj="{tube}", property="closed", value=false) [TestTubeIsOpen]
+                FindOne(key="cap", type="closure", graspable=true, in_use=false) [FindAvailableTestTubeCap]
+                Close(obj="{tube}", closing_obj="{cap}") [CloseTestTube]
+                Shake(obj="{tube}", times=2) [ShakeNewlyClosedTube]

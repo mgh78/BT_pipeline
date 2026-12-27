@@ -1,0 +1,83 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": "P2",
+  "command_text": "If at least three cubes are in the front of the table, put them into the red box.",
+  "scene": "scene3",
+  "level": "hard",
+  "version": 10,
+  "change": "one red cube is already in the red box",
+  "table_shown": "tables/scene3_version_10.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4636,
+    "cached_input_tokens": 0,
+    "output_tokens": 639,
+    "reasoning_tokens": 370
+  },
+  "llm_seconds": 3.29,
+  "wall_seconds": 3.328,
+  "started": "2026-12-27T11:37:00",
+  "finished": "2026-12-27T11:37:03",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4636,
+      "cached_input_tokens": 0,
+      "output_tokens": 639,
+      "reasoning_tokens": 370,
+      "seconds": 3.29,
+      "time": "2026-12-27T11:37:00",
+      "usage": {
+        "input_tokens": 4636,
+        "input_tokens_details": {
+          "cache_write_tokens": 4633,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4633
+          }
+        },
+        "output_tokens": 639,
+        "output_tokens_details": {
+          "reasoning_tokens": 370
+        },
+        "total_tokens": 5275
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 10,
+      "change": "one red cube is already in the red box",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

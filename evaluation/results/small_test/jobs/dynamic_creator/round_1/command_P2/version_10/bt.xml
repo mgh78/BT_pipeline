@@ -1,0 +1,25 @@
+<!--
+  Scene:    scene3
+  Mode:     Dynamic creator
+  Command:  If at least three cubes are in the front of the table, put them into the red box.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindFrontCubes" key="front_cubes" type="cube" graspable="True" area="front"/>
+      <Selector name="CheckCubeCount" memory="true">
+        <Sequence name="AtLeastThreeCubes" memory="true">
+          <HasCount name="AtLeastThreeFrontCubes" key="front_cubes" count="3" comparison="at least"/>
+          <FindOne name="FindRedBox" key="red_box" type="box" color="red"/>
+          <ForEach name="PlaceEachFrontCube" source_key="front_cubes" target_key="front_cube">
+            <Place name="PlaceFrontCubeInRedBox" obj="{front_cube}" location="{red_box}"/>
+          </ForEach>
+        </Sequence>
+        <Inverter name="FewerThanThreeFrontCubes">
+          <HasCount name="CheckAtLeastThreeFrontCubes" key="front_cubes" count="3" comparison="at least"/>
+        </Inverter>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

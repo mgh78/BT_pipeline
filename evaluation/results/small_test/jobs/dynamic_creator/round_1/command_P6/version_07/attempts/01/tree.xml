@@ -1,0 +1,10 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllTestTubes" key="testTubes" type="test tube" graspable="True"/>
+      <ForEach name="ForEachTestTube" source_key="testTubes" target_key="testTube">
+        <Shake name="ShakeTestTube" obj="{testTube}" times="2"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

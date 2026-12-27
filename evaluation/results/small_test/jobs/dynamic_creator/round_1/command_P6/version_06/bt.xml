@@ -1,0 +1,33 @@
+<!--
+  Scene:    scene8
+  Mode:     Dynamic creator
+  Command:  Shake every test tube two times.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllGraspableTestTubes" key="test_tubes" type="test tube" graspable="True"/>
+      <ForEach name="ForEachTestTube" source_key="test_tubes" target_key="tube">
+        <Selector name="HandleTestTube" memory="true">
+          <Sequence name="CloseLiquidTestTubeThenShake" memory="true">
+            <HasProperty name="TestTubeIsOpen" obj="{tube}" property="closed" value="False"/>
+            <HasProperty name="TestTubeHoldsLiquid" obj="{tube}" property="holds_liquid" value="True"/>
+            <FindOne name="FindAvailableTestTubeCap" key="cap" type="test tube cap" graspable="True" in_use="False"/>
+            <Close name="CloseTestTube" obj="{tube}" closing_obj="{cap}"/>
+            <Shake name="ShakeClosedTestTube" obj="{tube}" times="2"/>
+          </Sequence>
+          <Sequence name="ShakeOpenEmptyTestTube" memory="true">
+            <HasProperty name="EmptyTestTubeIsOpen" obj="{tube}" property="closed" value="False"/>
+            <HasProperty name="OpenTestTubeIsEmpty" obj="{tube}" property="holds_liquid" value="False"/>
+            <Shake name="ShakeEmptyTestTube" obj="{tube}" times="2"/>
+          </Sequence>
+          <Sequence name="ShakeAlreadyClosedTestTube" memory="true">
+            <HasProperty name="TestTubeIsClosed" obj="{tube}" property="closed" value="True"/>
+            <Shake name="ShakeTestTube" obj="{tube}" times="2"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

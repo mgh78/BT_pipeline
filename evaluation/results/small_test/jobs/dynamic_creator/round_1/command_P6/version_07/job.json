@@ -1,0 +1,83 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": "P6",
+  "command_text": "Shake every test tube two times.",
+  "scene": "scene8",
+  "level": "hard",
+  "version": 7,
+  "change": "a measuring cylinder with black liquid is added",
+  "table_shown": "tables/scene8_version_07.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4755,
+    "cached_input_tokens": 4739,
+    "output_tokens": 177,
+    "reasoning_tokens": 50
+  },
+  "llm_seconds": 1.471,
+  "wall_seconds": 1.488,
+  "started": "2026-12-27T11:40:18",
+  "finished": "2026-12-27T11:40:19",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4755,
+      "cached_input_tokens": 4739,
+      "output_tokens": 177,
+      "reasoning_tokens": 50,
+      "seconds": 1.471,
+      "time": "2026-12-27T11:40:18",
+      "usage": {
+        "input_tokens": 4755,
+        "input_tokens_details": {
+          "cache_write_tokens": 13,
+          "cached_tokens": 4739,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 13
+          }
+        },
+        "output_tokens": 177,
+        "output_tokens_details": {
+          "reasoning_tokens": 50
+        },
+        "total_tokens": 4932
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 7,
+      "change": "a measuring cylinder with black liquid is added",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    }
+  ]
+}

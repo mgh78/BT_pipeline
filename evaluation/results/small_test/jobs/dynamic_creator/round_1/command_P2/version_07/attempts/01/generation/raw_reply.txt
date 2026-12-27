@@ -1,0 +1,21 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindFrontCubes" key="front_cubes" type="cube" area="front" graspable="True"/>
+      <Selector name="CheckFrontCubeCount" memory="true">
+        <Sequence name="AtLeastThreeFrontCubes" memory="true">
+          <HasCount name="HasAtLeastThreeFrontCubes" key="front_cubes" count="3" comparison="at least"/>
+          <FindOne name="FindRedBox" key="red_box" type="box" color="red"/>
+          <ForEach name="ForEachFrontCube" source_key="front_cubes" target_key="cube">
+            <Place name="PlaceFrontCubeInRedBox" obj="{cube}" location="{red_box}"/>
+          </ForEach>
+        </Sequence>
+        <Inverter name="FewerThanThreeFrontCubes">
+          <HasCount name="HasAtLeastThreeFrontCubesOtherwise" key="front_cubes" count="3" comparison="at least"/>
+        </Inverter>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

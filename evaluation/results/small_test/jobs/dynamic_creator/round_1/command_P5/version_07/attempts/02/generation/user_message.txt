@@ -1,0 +1,28 @@
+COMMAND: Close every test tube, then put them onto the foam holder.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindTestTubes" key="tubes" type="test tube" closable="True" graspable="True"/>
+      <ForEach name="ForEachTubeToClose" source_key="tubes" target_key="tube">
+        <Selector name="CloseTubeIfNeeded" memory="true">
+          <Sequence name="CloseOpenTube" memory="true">
+            <HasProperty name="TubeIsOpen" obj="{tube}" property="closed" value="False"/>
+            <FindOne name="FindAvailableCap" key="cap" type="closure" graspable="True" in_use="False"/>
+            <Close name="CloseTube" obj="{tube}" closing_obj="{cap}"/>
+          </Sequence>
+          <Sequence name="LeaveClosedTubeAlone" memory="true">
+            <HasProperty name="TubeIsAlreadyClosed" obj="{tube}" property="closed" value="True"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+      <FindAll name="FindClosedTestTubes" key="closed_tubes" type="test tube" graspable="True" closed="True"/>
+      <ForEach name="ForEachTubeToPlace" source_key="closed_tubes" target_key="tube_to_place">
+        <FindOne name="FindFoamHolder" key="foam_holder" type="foam test tube holder"/>
+        <Place name="PlaceTubeOnFoamHolder" obj="{tube_to_place}" location="{foam_holder}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Every node has the right number of children: ForEach "ForEachTubeToPlace" (line 18) wraps 2 nodes; a decorator wraps exactly one
