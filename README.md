@@ -1551,6 +1551,18 @@ scene (`versions()`), the version as the LLM sees it (`scene_of()`), and the res
 wrong trees for every command, written by hand, used only by the tests and by `--fake`.
 Both files are used as they were given, unchanged.
 
+**The hard set** (`--set hard`). In round 1 of `study_1` all four ways were right on 97 to
+99 % of the tables, too easy to show a difference. [evaluation/hard_set.py](evaluation/hard_set.py)
+has 36 hard commands, `H1` to `H36`, on 9 new tables (`crates`, `colours`, …), with six kinds
+of difficulty in the field `level`: `remember`, `all but`, `in turn`, `numbers`, `relation`
+and `long`. These tables have no scene file and no photo: `hard_set.tables(command)` gives
+the 10 versions, each as the objects for the mock world and the Scene the LLM is shown, and
+`hard_set.is_correct` checks the result. [evaluation/hard_trees.py](evaluation/hard_trees.py)
+has one tree per command that is right on all 10 versions (`RIGHT`, used by `--fake`) and
+wrong trees (`SIMPLE`, `TODAY`); `tests/test_hard_set.py` checks them (about half a minute).
+Both files are used unchanged, and a resume is refused when one of them differs. Everything
+else is as for the other sets: the modes, the jobs, the outcomes, the order and the saving.
+
 **A job** writes one tree with the pipeline's own `GenerationLoopStage`, with the ontology
 on, on `gpt-6-luna` with reasoning effort medium:
 
@@ -1573,6 +1585,7 @@ it again. No credits, an unknown model or a missing key stop the run.
 python -m evaluation.run --set practice --rounds 1 --name small_test --dry-run   # count only
 python -m evaluation.run --set practice --rounds 1 --name small_test             # 72 jobs
 python -m evaluation.run --set study --rounds 5 --name study_1                   # 2,160 jobs
+python -m evaluation.run --set hard --rounds 1 --name hard_1                     # 432 jobs, 468 to 612 calls
 ```
 
 `--dry-run` prints the number of jobs and the lowest and highest number of LLM calls without
@@ -1591,7 +1604,7 @@ sha256 is in `settings.json`). A name that exists is never started again without
 **Where the results are:** `evaluation/results/<name>/`, which is in git. After every
 round the runner rebuilds the tables and commits only this folder ("Results: small_test,
 round 1"); a fake run is not committed. The folder has its own `README.md` saying what
-every file holds: `settings.json`, `summary.md` (the metrics as tables), `summary.csv`,
+every file holds: `settings.json`, `summary.md` (the metrics as tables, with the success for each kind of change, for each level of the set and for each command), `summary.csv`,
 `runs.csv` (one line for every tree on every table), `llm_calls.csv` (one line for every
 call, with input, cached, output and reasoning tokens), `errors.log`, `prompts/` (every exact
 system prompt once), `tables/` (every object list the LLM can see) and `jobs/` (every job:
@@ -1682,7 +1695,7 @@ python -m pytest tests -q
 
 No test calls a model: the loop is driven with scripted replies. No test needs Unity:
 the Unity world is tested against a fake Unity server in the tests, which answers the
-protocol the same way. 604 tests:
+protocol the same way. 679 tests:
 
 | File | Tests | What it covers |
 |---|---|---|
@@ -1705,6 +1718,8 @@ protocol the same way. 604 tests:
 | [tests/test_execution_view.py](tests/test_execution_view.py) | 13 | the Execution tab's text, and the world it ran on |
 | [tests/test_foreach.py](tests/test_foreach.py) | 9 | our `ForEach`: once per item, nothing for an empty list, a failing child ends the loop, nested loops, every built tree uses it, the three-FindAll pour tree on scene2_2 |
 | [tests/test_location_layer.py](tests/test_location_layer.py) | 11 | `area` in find nodes and `HasProperty` on the mock world, the area after `Place`, no stored area, the front-blocks tree on scene7, the syntax check for areas and the renamed orders |
+| [tests/test_hard_set.py](tests/test_hard_set.py) | 74 | the hard set: 36 commands and 10 versions per table, the right tree of every command right on all 10 versions, the wrong trees found, the model sees "closed" and "in use" |
+| [tests/test_evaluation_summary.py](tests/test_evaluation_summary.py) | 1 | a run with one of five rounds: "Right on all 10 versions" counts only the finished pairs of command and round |
 | [tests/test_evaluation.py](tests/test_evaluation.py) | 53 | the study set: 36 + 6 commands and 10 versions per scene, the correct tree of every command right on all 10 versions, the wrong tree "only ten blocks" of P4 wrong on version 3 only (with SUCCESS), version 1 shown as the scene file lists it |
 | [tests/test_without_ontology.py](tests/test_without_ontology.py) | 2 | the prompts without the ontology name none of its words, and the syntax check refuses a class and an area only without it |
 
@@ -1750,6 +1765,7 @@ Each step of the work is on its own branch, each one built on the one before:
 | `Ontology` | `ontology/ontology.json`: the types, their classes, affordances and action rules; find nodes may ask for a class |
 | `compare-ontology` | runs without the ontology; the window with the two panes, with and without it |
 | `evaluation-version-1` | gpt-6-luna for every call; the same rules for all three modes; the evaluation (`evaluation/`) |
+| `evaluation-version-2` | the hard set; the summary counts only finished rounds, and has a table for each command |
 
 ---
 
