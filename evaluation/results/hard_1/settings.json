@@ -3,7 +3,7 @@
   "started": "2026-12-27T13:21:33",
   "git_commit": "b12e4367e529d5364894adc71792dbca05b8288b",
   "set": "hard",
-  "rounds": 2,
+  "rounds": 3,
   "fake": false,
   "ontology": true,
   "model": "gpt-6-luna",
@@ -65,10 +65,10 @@
     "H35",
     "H36"
   ],
-  "jobs": 864,
+  "jobs": 1296,
   "llm_calls_without_repairs": [
-    936,
-    1224
+    1404,
+    1836
   ],
   "max_calls": 1500,
   "model_reported": [
@@ -109,6 +109,15 @@
       "rounds": {
         "from": 1,
         "to": 2
+      }
+    },
+    {
+      "at": "2026-12-27T19:28:21",
+      "git_commit": "d7d059cedf10427d76689564af2670d577c82674",
+      "max_calls": 2600,
+      "rounds": {
+        "from": 2,
+        "to": 3
       }
     }
   ]

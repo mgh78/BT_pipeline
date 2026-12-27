@@ -437,4 +437,4 @@ break_even,seconds_judged_tree,,31.42534722222222
 break_even,seconds_dynamic_tree_per_table,,12.181881944444445
 break_even,seconds_tables,,3
 progress,jobs_complete,,864
-progress,jobs_planned,,864
+progress,jobs_planned,,1296
