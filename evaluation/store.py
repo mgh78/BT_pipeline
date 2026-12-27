@@ -152,14 +152,18 @@ def open_for_resume(results_dir, args):
     if not (results_dir / 'settings.json').is_file():
         raise StoreError(f'There is no run to resume in {results_dir}.')
     settings = read_settings(results_dir)
-    for name, given in (('set', args.set), ('rounds', args.rounds)):
-        if given is not None and given != settings[name]:
-            raise StoreError(f'This run was started with --{name} {settings[name]}, '
-                             f'not {given}.')
+    if args.set is not None and args.set != settings['set']:
+        raise StoreError(f'This run was started with --set {settings["set"]}, not {args.set}.')
+    # The one change a resume allows: more rounds. The rounds already run stay as they are.
+    more_rounds = args.rounds is not None and args.rounds != settings['rounds']
+    if more_rounds and args.rounds < settings['rounds']:
+        raise StoreError(f'This run has --rounds {settings["rounds"]}; a resume can add '
+                         f'rounds, not remove them ({args.rounds}).')
     if args.fake != settings['fake']:
         raise StoreError(f'This run was started {"with" if settings["fake"] else "without"} '
                          f'--fake; resume it the same way.')
     now = compared_settings(settings['set'], settings['rounds'], settings['fake'])
+    # Everything but the number of rounds is checked against the start of the run.
     changed = [key for key in now if now[key] != settings.get(key)]
     files_then, files_now = settings['fingerprint'], fingerprint()
     # A study file that did not exist at the start (the hard set, for a run made before it)
@@ -173,9 +177,16 @@ def open_for_resume(results_dir, args):
     for temporary in (results_dir / 'jobs').rglob('.tmp_*') if (results_dir / 'jobs').exists() else ():
         if temporary.is_dir():
             shutil.rmtree(temporary)
-    settings['resumes'].append({'at': datetime.datetime.now().isoformat(timespec='seconds'),
-                                'git_commit': _git('rev-parse', 'HEAD').strip(),
-                                'max_calls': args.max_calls})
+    resume = {'at': datetime.datetime.now().isoformat(timespec='seconds'),
+              'git_commit': _git('rev-parse', 'HEAD').strip(),
+              'max_calls': args.max_calls}
+    if more_rounds:
+        commands = jobs.SETS[settings['set']]
+        resume['rounds'] = {'from': settings['rounds'], 'to': args.rounds}
+        settings['rounds'] = args.rounds
+        settings['jobs'] = len(commands) * args.rounds * (2 + jobs.VERSIONS)
+        settings['llm_calls_without_repairs'] = list(jobs.calls_range(commands, args.rounds))
+    settings['resumes'].append(resume)
     write_settings(results_dir, settings)
     return settings
 

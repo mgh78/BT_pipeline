@@ -4,7 +4,9 @@
     python -m evaluation.run --set study --rounds 5 --name study_1
     python -m evaluation.run --set hard --rounds 1 --name hard_1
 
-    --resume      continue a stopped run (the same name; set and rounds come from it)
+    --resume      continue a stopped run (the same name; set and rounds come from it).
+                  With --rounds N larger than the run's rounds it adds rounds; the rounds
+                  already run stay as they are. Nothing else may change.
     --dry-run     print the number of jobs and of LLM calls, call nothing
     --fake        no API: the replies are the correct trees (study_trees.py, or
                   hard_trees.RIGHT for the hard set), and the judge always accepts
