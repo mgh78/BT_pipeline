@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: Identify the leftmost cube — passes; green_cube_1 has the lowest y. Select cubes matching its color — passes; the green branch finds green cubes. Use the crate — passes; a crate is present and found. Move every matching cube except the leftmost into the crate — fails; the green branch performs no placement.",
+  "verdict": "reject",
+  "errors": [
+    "The green-cube branch finds the crate but never places the matching cubes into it."
+  ],
+  "reason": "FindAll key=\"green_cubes\" selects cubes with type=\"cube\", color=\"green\" and graspable=true, but GreenCubeCase ends after FindOne key=\"green_crate\" and has no ForEach or Place action, so the other green cubes are not put in the crate."
+}

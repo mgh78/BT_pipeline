@@ -1,0 +1,37 @@
+COMMAND: If at least twice as many measuring cylinders hold liquid as are empty, pour all that hold liquid into the bowl. Otherwise, shake every empty one two times.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidCylinders" key="liquidCylinders" type="measuring cylinder" holds_liquid="True"/>
+      <FindAll name="FindEmptyCylinders" key="emptyCylinders" type="measuring cylinder" holds_liquid="False"/>
+      <Selector name="ChooseCylinderTask" memory="true">
+        <Sequence name="NoEmptyCylindersCase" memory="true">
+          <HasCount name="NoEmptyCylinders" key="emptyCylinders" count="0"/>
+          <FindOne name="FindBowl" key="bowl" type="bowl"/>
+          <ForEach name="PourEachLiquidCylinder" source_key="liquidCylinders" target_key="liquidCylinder">
+            <Pour name="PourCylinderIntoBowl" source="{liquidCylinder}" target="{bowl}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="OneEmptyCylinderRatioCase" memory="true">
+          <HasCount name="OneEmptyCylinder" key="emptyCylinders" count="1"/>
+          <HasCount name="AtLeastTwoLiquidCylinders" key="liquidCylinders" count="2" comparison="at least"/>
+          <FindOne name="FindBowlForOneEmptyCase" key="bowlForOneEmptyCase" type="bowl"/>
+          <ForEach name="PourEachLiquidCylinderForOneEmptyCase" source_key="liquidCylinders" target_key="liquidCylinderForOneEmptyCase">
+            <Pour name="PourCylinderIntoBowlForOneEmptyCase" source="{liquidCylinderForOneEmptyCase}" target="{bowlForOneEmptyCase}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ShakeEmptyCylindersOtherwise" memory="true">
+          <ForEach name="ShakeEachEmptyCylinder" source_key="emptyCylinders" target_key="emptyCylinder">
+            <Repeat name="ShakeEmptyCylinderTwice" num_success="2">
+              <Shake name="ShakeEmptyCylinder" obj="{emptyCylinder}" times="1"/>
+            </Repeat>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The selector misses the 2-empty, 4-liquid case and shakes instead of pouring..
+Reason: FindAll keys "liquidCylinders" and "emptyCylinders" select 4 measuring cylinders with holds_liquid=true and 2 with holds_liquid=false, but ChooseCylinderTask only pours for emptyCylinders counts of 0 or 1, so its fallback shakes the empty cylinders when the command requires pouring.

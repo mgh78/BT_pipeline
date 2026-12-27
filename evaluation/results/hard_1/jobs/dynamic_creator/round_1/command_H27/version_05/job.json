@@ -1,0 +1,83 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": "H27",
+  "command_text": "Close as many open test tubes as possible, beginning on the left.",
+  "scene": "caps",
+  "level": "numbers",
+  "version": 5,
+  "change": "the foam holder and the box are swapped",
+  "table_shown": "tables/caps_version_05.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4979,
+    "cached_input_tokens": 4956,
+    "output_tokens": 1258,
+    "reasoning_tokens": 938
+  },
+  "llm_seconds": 5.592,
+  "wall_seconds": 5.611,
+  "started": "2026-12-27T14:28:29",
+  "finished": "2026-12-27T14:28:34",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4979,
+      "cached_input_tokens": 4956,
+      "output_tokens": 1258,
+      "reasoning_tokens": 938,
+      "seconds": 5.592,
+      "time": "2026-12-27T14:28:29",
+      "usage": {
+        "input_tokens": 4979,
+        "input_tokens_details": {
+          "cache_write_tokens": 20,
+          "cached_tokens": 4956,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 20
+          }
+        },
+        "output_tokens": 1258,
+        "output_tokens_details": {
+          "reasoning_tokens": 938
+        },
+        "total_tokens": 6237
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 5,
+      "change": "the foam holder and the box are swapped",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

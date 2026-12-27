@@ -1,0 +1,6 @@
+{
+  "analysis": "Left-side cube selection: passes; it selects the two cubes initially on the left. Right-side cube selection: passes; it is collected before any cubes move and selects the two cubes initially on the right. Crate selection and placement: passes; the right-side crate and left-side crate are fixed locations for the respective placements. The stored lists do not change as the cubes are moved.",
+  "verdict": "accept",
+  "errors": [],
+  "reason": ""
+}

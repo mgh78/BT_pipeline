@@ -1,0 +1,39 @@
+<!--
+  Scene:    liquids
+  Mode:     Dynamic creator
+  Command:  If at least twice as many measuring cylinders hold liquid as are empty, pour all that hold liquid into the bowl. Otherwise, shake every empty one two times.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidCylinders" key="liquidCylinders" type="measuring cylinder" holds_liquid="True" graspable="True"/>
+      <FindAll name="FindEmptyCylinders" key="emptyCylinders" type="measuring cylinder" holds_liquid="False" graspable="True"/>
+      <Selector name="LiquidToEmptyRatioChoice" memory="true">
+        <Sequence name="RatioConditionAndPour" memory="true">
+          <HasCount name="AtLeastSixLiquidCylinders" key="liquidCylinders" count="6" comparison="at least"/>
+          <HasCount name="AtMostTwoEmptyCylinders" key="emptyCylinders" count="2" comparison="at most"/>
+          <ForEach name="ForEachLiquidCylinder" source_key="liquidCylinders" target_key="liquidCylinder">
+            <Sequence name="FindBowlAndPour" memory="true">
+              <FindOne name="FindBowl" key="bowl" type="bowl"/>
+              <Pour name="PourLiquidCylinderIntoBowl" source="{liquidCylinder}" target="{bowl}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="OtherwiseShakeEmptyCylinders" memory="true">
+          <Selector name="RatioConditionDoesNotHold" memory="true">
+            <Inverter name="FewerThanSixLiquidCylinders">
+              <HasCount name="CheckAtLeastSixLiquidCylinders" key="liquidCylinders" count="6" comparison="at least"/>
+            </Inverter>
+            <Inverter name="MoreThanTwoEmptyCylinders">
+              <HasCount name="CheckAtMostTwoEmptyCylinders" key="emptyCylinders" count="2" comparison="at most"/>
+            </Inverter>
+          </Selector>
+          <ForEach name="ForEachEmptyCylinder" source_key="emptyCylinders" target_key="emptyCylinder">
+            <Shake name="ShakeEmptyCylinderTwice" obj="{emptyCylinder}" times="2"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

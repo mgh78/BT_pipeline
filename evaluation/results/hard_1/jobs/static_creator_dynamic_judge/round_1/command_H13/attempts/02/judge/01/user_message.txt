@@ -1,0 +1,28 @@
+COMMAND: Pour the red liquid into the measuring cylinder with the black liquid. Then pour this mixture into the measuring cylinder with the green liquid, and then pour that cylinder into the bowl.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="redSource", type="liquid_vessel", pour_container=true, graspable=true, holds_liquid=true, liquid_color="red") [FindRedLiquidSource]
+    FindOne(key="blackCylinder", type="measuring cylinder", holds_liquid=true, liquid_color="black") [FindBlackLiquidCylinder]
+    Pour(source="{redSource}", target="{blackCylinder}") [PourRedIntoBlack]
+    FindOne(key="mixtureSource", type="measuring cylinder", pour_container=true, graspable=true, holds_liquid=true) [FindMixtureSource]
+    FindOne(key="greenCylinder", type="measuring cylinder", holds_liquid=true, liquid_color="green") [FindGreenLiquidCylinder]
+    Pour(source="{mixtureSource}", target="{greenCylinder}") [PourMixtureIntoGreen]
+    FindOne(key="filledGreenCylinder", type="measuring cylinder", pour_container=true, graspable=true, holds_liquid=true) [FindFilledGreenCylinder]
+    FindOne(key="bowl", type="bowl") [FindBowl]
+    Pour(source="{filledGreenCylinder}", target="{bowl}") [PourGreenMixtureIntoBowl]
+Verdict: reject
+Errors: The mixture-source search selects the green cylinder, causing a self-pour instead of transferring the red-black mixture.
+Reason: FindMixtureSource stores the leftmost measuring cylinder with holds_liquid=true under mixtureSource, which is the green cylinder, so PourMixtureIntoGreen attempts to pour that cylinder into itself rather than pouring the black cylinder containing the mixture into it.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="redSource", type="liquid_vessel", pour_container=true, graspable=true, holds_liquid=true, liquid_color="red") [FindRedLiquidSource]
+    FindOne(key="blackCylinder", type="measuring cylinder", holds_liquid=true, liquid_color="black") [FindBlackLiquidCylinder]
+    Pour(source="{redSource}", target="{blackCylinder}") [PourRedIntoBlack]
+    FindOne(key="greenCylinder", type="measuring cylinder", holds_liquid=true, liquid_color="green") [FindGreenLiquidCylinder]
+    Pour(source="{blackCylinder}", target="{greenCylinder}") [PourMixtureIntoGreen]
+    FindOne(key="filledGreenCylinder", type="measuring cylinder", pour_container=true, graspable=true, holds_liquid=true) [FindFilledGreenCylinder]
+    FindOne(key="bowl", type="bowl") [FindBowl]
+    Pour(source="{filledGreenCylinder}", target="{bowl}") [PourGreenMixtureIntoBowl]

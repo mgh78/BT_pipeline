@@ -1,0 +1,66 @@
+COMMAND: Tidy up the table: put the cubes into the red box, the cuboids into the crate, the marked packages onto the palette and the other packages into the blue box. But leave everything that is white where it is, and also the leftmost cuboid.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="ChooseCubeAction" memory="true">
+          <Sequence name="LeaveWhiteCube" memory="true">
+            <HasProperty name="CubeIsWhite" obj="{cube}" property="color" value="white"/>
+          </Sequence>
+          <Sequence name="PlaceNonWhiteCube" memory="true">
+            <Inverter name="CubeIsNotWhite">
+              <HasProperty name="CubeIsWhiteForPlacement" obj="{cube}" property="color" value="white"/>
+            </Inverter>
+            <FindOne name="FindRedBoxForCube" key="red_box_for_cube" type="box" color="red"/>
+            <Place name="PlaceCubeInRedBox" obj="{cube}" location="{red_box_for_cube}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+      <FindAll name="FindCuboids" key="cuboids" type="cuboid" graspable="True"/>
+      <ForEach name="ForEachCuboid" source_key="cuboids" target_key="cuboid">
+        <Selector name="ChooseCuboidAction" memory="true">
+          <Sequence name="LeaveWhiteCuboid" memory="true">
+            <HasProperty name="CuboidIsWhite" obj="{cuboid}" property="color" value="white"/>
+          </Sequence>
+          <Sequence name="PlaceNonWhiteCuboid" memory="true">
+            <Inverter name="CuboidIsNotWhite">
+              <HasProperty name="CuboidIsWhiteForPlacement" obj="{cuboid}" property="color" value="white"/>
+            </Inverter>
+            <FindOne name="FindCrateForCuboid" key="crate_for_cuboid" type="crate"/>
+            <Place name="PlaceCuboidInCrate" obj="{cuboid}" location="{crate_for_cuboid}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+      <FindAll name="FindPackages" key="packages" type="package" graspable="True"/>
+      <ForEach name="ForEachPackage" source_key="packages" target_key="package">
+        <Selector name="ChoosePackageAction" memory="true">
+          <Sequence name="LeaveWhitePackage" memory="true">
+            <HasProperty name="PackageIsWhite" obj="{package}" property="color" value="white"/>
+          </Sequence>
+          <Sequence name="HandleNonWhitePackage" memory="true">
+            <Inverter name="PackageIsNotWhite">
+              <HasProperty name="PackageIsWhiteForPlacement" obj="{package}" property="color" value="white"/>
+            </Inverter>
+            <Selector name="ChooseMarkedOrOtherPackage" memory="true">
+              <Sequence name="PlaceMarkedPackage" memory="true">
+                <HasProperty name="PackageIsMarked" obj="{package}" property="marked" value="True"/>
+                <FindOne name="FindPaletteForMarkedPackage" key="palette_for_marked_package" type="palette"/>
+                <Place name="PlaceMarkedPackageOnPalette" obj="{package}" location="{palette_for_marked_package}"/>
+              </Sequence>
+              <Sequence name="PlaceOtherPackage" memory="true">
+                <HasProperty name="PackageIsNotMarked" obj="{package}" property="marked" value="False"/>
+                <FindOne name="FindBlueBoxForOtherPackage" key="blue_box_for_other_package" type="box" color="blue"/>
+                <Place name="PlaceOtherPackageInBlueBox" obj="{package}" location="{blue_box_for_other_package}"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The leftmost cuboid is moved instead of left where it is..
+Reason: ForEachCuboid iterates the cuboids list from FindAll(key="cuboids", type="cuboid", graspable=true), which includes the leftmost cuboid (green_cuboid, lowest y); the tree does not exclude it and places it in the crate.

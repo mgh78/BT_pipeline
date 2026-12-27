@@ -1,0 +1,30 @@
+COMMAND: Pour all measuring cylinders into the bowl. Then shake the one that held the red liquid three times, and put all the others onto the palette.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRedMeasuringCylinder" key="redCylinder" type="measuring_cylinder" graspable="True" holds_liquid="True" liquid_color="red"/>
+      <FindOne name="FindBowl" key="bowl" type="bowl"/>
+      <FindOne name="FindPalette" key="palette" type="palette"/>
+      <FindAll name="FindLiquidMeasuringCylinders" key="cylinders" type="measuring_cylinder" graspable="True" holds_liquid="True"/>
+      <ForEach name="ForEachMeasuringCylinder" source_key="cylinders" target_key="cylinder">
+        <Selector name="PourAndPlaceByLiquidColor" memory="true">
+          <Sequence name="PourRedCylinder" memory="true">
+            <HasProperty name="CylinderContainsRedLiquid" obj="{cylinder}" property="liquid_color" value="red"/>
+            <Pour name="PourRedCylinderIntoBowl" source="{cylinder}" target="{bowl}"/>
+          </Sequence>
+          <Sequence name="PourAndPlaceOtherCylinder" memory="true">
+            <Inverter name="CylinderDoesNotContainRedLiquid">
+              <HasProperty name="CylinderContainsRedLiquidForExclusion" obj="{cylinder}" property="liquid_color" value="red"/>
+            </Inverter>
+            <Pour name="PourOtherCylinderIntoBowl" source="{cylinder}" target="{bowl}"/>
+            <Place name="PlaceOtherCylinderOnPalette" obj="{cylinder}" location="{palette}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+      <Shake name="ShakeRedCylinder" obj="{redCylinder}" times="3"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Objects are described with properties the robot has: line 4: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 7: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder)

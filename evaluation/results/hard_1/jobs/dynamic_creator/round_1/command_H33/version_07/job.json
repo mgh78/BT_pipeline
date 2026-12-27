@@ -1,0 +1,83 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": "H33",
+  "command_text": "Tidy up the table: put the cubes into the red box, the cuboids into the crate, the marked packages onto the palette and the other packages into the blue box. But leave everything that is white where it is, and also the leftmost cuboid.",
+  "scene": "mixed",
+  "level": "long",
+  "version": 7,
+  "change": "a white cuboid, a red package and a cup with red liquid are added",
+  "table_shown": "tables/mixed_version_07.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 5394,
+    "cached_input_tokens": 0,
+    "output_tokens": 3687,
+    "reasoning_tokens": 2879
+  },
+  "llm_seconds": 16.141,
+  "wall_seconds": 16.227,
+  "started": "2026-12-27T14:44:25",
+  "finished": "2026-12-27T14:44:41",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5394,
+      "cached_input_tokens": 0,
+      "output_tokens": 3687,
+      "reasoning_tokens": 2879,
+      "seconds": 16.141,
+      "time": "2026-12-27T14:44:25",
+      "usage": {
+        "input_tokens": 5394,
+        "input_tokens_details": {
+          "cache_write_tokens": 5391,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 5391
+          }
+        },
+        "output_tokens": 3687,
+        "output_tokens_details": {
+          "reasoning_tokens": 2879
+        },
+        "total_tokens": 9081
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 7,
+      "change": "a white cuboid, a red package and a cup with red liquid are added",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<!--
+  Scene:    caps
+  Mode:     Dynamic creator
+  Command:  Keep one unused cap for every open test tube, and put all other unused caps into the box.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubes" key="open_tubes" type="test tube" closed="False"/>
+      <Selector name="HandleUnusedCaps" memory="true">
+        <Sequence name="NoOpenTubes" memory="true">
+          <HasCount name="NoOpenTubesFound" key="open_tubes" count="0"/>
+          <FindAll name="FindUnusedCapsForBox" key="unused_caps" type="test tube cap" graspable="True" in_use="False"/>
+          <FindOne name="FindBoxForCaps" key="box" type="box"/>
+          <ForEach name="ForEachUnusedCapToBox" source_key="unused_caps" target_key="unused_cap">
+            <Place name="PlaceUnusedCapInBox" obj="{unused_cap}" location="{box}"/>
+          </ForEach>
+        </Sequence>
+        <HasCount name="AtLeastOneOpenTube" key="open_tubes" count="1" comparison="at least"/>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

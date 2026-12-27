@@ -1,0 +1,173 @@
+{
+  "round": 1,
+  "mode": "static_creator",
+  "command": "H10",
+  "command_text": "Put the object that stands directly to the right of the red box into the crate.",
+  "scene": "row",
+  "level": "relation",
+  "version": null,
+  "change": null,
+  "table_shown": null,
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4199,
+    "cached_input_tokens": 4196,
+    "output_tokens": 919,
+    "reasoning_tokens": 778
+  },
+  "llm_seconds": 4.567,
+  "wall_seconds": 4.65,
+  "started": "2026-12-27T13:44:10",
+  "finished": "2026-12-27T13:44:15",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4199,
+      "cached_input_tokens": 4196,
+      "output_tokens": 919,
+      "reasoning_tokens": 778,
+      "seconds": 4.567,
+      "time": "2026-12-27T13:44:10",
+      "usage": {
+        "input_tokens": 4199,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 4196,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 919,
+        "output_tokens_details": {
+          "reasoning_tokens": 778
+        },
+        "total_tokens": 5118
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "static_creator",
+      "version": 1,
+      "change": "nothing: the original table",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator",
+      "version": 2,
+      "change": "two cubes are gone",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator",
+      "version": 3,
+      "change": "five more blocks",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator",
+      "version": 4,
+      "change": "the blocks are at other places, no cube is left of the red box",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator",
+      "version": 5,
+      "change": "the red and the blue box are swapped",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 6,
+      "change": "five blocks have other colours",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator",
+      "version": 7,
+      "change": "two packages are added",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator",
+      "version": 8,
+      "change": "a green box stands where the green cuboid was",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator",
+      "version": 9,
+      "change": "nothing stands between the two boxes, and the red one is on the right",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 10,
+      "change": "the green cube is already in the crate",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    }
+  ]
+}

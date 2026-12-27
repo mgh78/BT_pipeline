@@ -1,0 +1,44 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="HandleCube" memory="true">
+          <Sequence name="LeaveWhiteCube" memory="true">
+            <HasProperty name="CubeIsWhite" obj="{cube}" property="color" value="white"/>
+          </Sequence>
+          <Sequence name="PlaceNonWhiteCube" memory="true">
+            <HasProperty name="CubeIsNotWhite" obj="{cube}" property="color" value="white"/>
+            <FindOne name="FindRedBoxForCube" key="red_box" type="box" color="red"/>
+            <Place name="PlaceCubeInRedBox" obj="{cube}" location="{red_box}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+      <FindAll name="FindPackages" key="packages" type="package" graspable="True"/>
+      <ForEach name="ForEachPackage" source_key="packages" target_key="package">
+        <Selector name="HandlePackage" memory="true">
+          <Sequence name="LeaveWhitePackage" memory="true">
+            <HasProperty name="PackageIsWhite" obj="{package}" property="color" value="white"/>
+          </Sequence>
+          <Sequence name="PlaceNonWhitePackage" memory="true">
+            <HasProperty name="PackageIsNotWhite" obj="{package}" property="color" value="white"/>
+            <Selector name="ChoosePackageDestination" memory="true">
+              <Sequence name="PlaceMarkedPackage" memory="true">
+                <HasProperty name="PackageIsMarked" obj="{package}" property="marked" value="True"/>
+                <FindOne name="FindPaletteForPackage" key="palette" type="palette"/>
+                <Place name="PlaceMarkedPackageOnPalette" obj="{package}" location="{palette}"/>
+              </Sequence>
+              <Sequence name="PlaceUnmarkedPackage" memory="true">
+                <HasProperty name="PackageIsUnmarked" obj="{package}" property="marked" value="False"/>
+                <FindOne name="FindBlueBoxForPackage" key="blue_box" type="box" color="blue"/>
+                <Place name="PlaceUnmarkedPackageInBlueBox" obj="{package}" location="{blue_box}"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

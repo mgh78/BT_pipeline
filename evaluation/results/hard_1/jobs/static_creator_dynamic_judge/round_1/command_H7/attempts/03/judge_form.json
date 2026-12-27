@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: FindCrate finds a crate on the table — passes. FindCubes selects the graspable cubes — passes. Leave one cube of each colour on the table — fails, because ForEach places every cube in the crate. Put all remaining cubes in the crate — fails, because the tree does not preserve one cube of each colour.",
+  "verdict": "reject",
+  "errors": [
+    "The tree places every cube in the crate instead of leaving one of each colour on the table."
+  ],
+  "reason": "FindAll key=\"cubes\" with type=\"cube\" and graspable=true finds all cubes, and ForEach then runs Place on every one, so no cube of any colour is left on the table."
+}

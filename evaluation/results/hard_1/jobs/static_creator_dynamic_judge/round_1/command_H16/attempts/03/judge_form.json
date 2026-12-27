@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: first liquid cylinder selection and bowl pour—passes (the green liquid in the leftmost cylinder goes into the bowl). Remaining liquid iteration order—passes (red, blue, then black). Destination for each later pour—fails: choosing the leftmost empty cylinder does not ensure the cylinder immediately left of the source; after red moves, blue is poured into the former red cylinder rather than the empty cylinder directly to blue’s left.",
+  "verdict": "reject",
+  "errors": [
+    "Destination search does not shift each liquid exactly one cylinder left."
+  ],
+  "reason": "FindOne key=\"targetCylinder\" filters for type=\"measuring cylinder\" and holds_liquid=false with position=\"leftmost\", so when processing blue it selects the former red cylinder at y=-0.31 instead of the immediately-left empty cylinder at y=-0.17."
+}

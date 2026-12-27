@@ -1,0 +1,22 @@
+COMMAND: Pour the leftmost measuring cylinder into the next one on its right, then that one into the next one, and so on, until all the liquid is in the rightmost measuring cylinder.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCylinder" key="cylinder1" type="measuring_cylinder" graspable="True" position="leftmost"/>
+      <FindOne name="FindSecondCylinder" key="cylinder2" type="measuring_cylinder" graspable="True" position="leftmost" nth="2"/>
+      <Pour name="PourCylinder1Into2" source="{cylinder1}" target="{cylinder2}"/>
+      <FindOne name="FindSecondCylinderAgain" key="cylinder2Again" type="measuring_cylinder" graspable="True" position="leftmost" nth="2"/>
+      <FindOne name="FindThirdCylinder" key="cylinder3" type="measuring_cylinder" graspable="True" position="leftmost" nth="3"/>
+      <Pour name="PourCylinder2Into3" source="{cylinder2Again}" target="{cylinder3}"/>
+      <FindOne name="FindThirdCylinderAgain" key="cylinder3Again" type="measuring_cylinder" graspable="True" position="leftmost" nth="3"/>
+      <FindOne name="FindFourthCylinder" key="cylinder4" type="measuring_cylinder" graspable="True" position="leftmost" nth="4"/>
+      <Pour name="PourCylinder3Into4" source="{cylinder3Again}" target="{cylinder4}"/>
+      <FindOne name="FindFourthCylinderAgain" key="cylinder4Again" type="measuring_cylinder" graspable="True" position="leftmost" nth="4"/>
+      <FindOne name="FindRightmostCylinder" key="cylinder5" type="measuring_cylinder" graspable="True" position="rightmost"/>
+      <Pour name="PourCylinder4Into5" source="{cylinder4Again}" target="{cylinder5}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Objects are described with properties the robot has: line 4: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 5: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 7: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 8: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 10: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 11: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 13: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 14: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder)

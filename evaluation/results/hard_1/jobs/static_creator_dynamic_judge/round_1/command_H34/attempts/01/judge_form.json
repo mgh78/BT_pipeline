@@ -1,0 +1,6 @@
+{
+  "analysis": "Marked-package count and selection: passes; there are three marked packages, and the two frontmost are selected. Package destinations: passes; all packages are put in the blue box, then the selected two are put back on the palette, leaving the other packages in the box. Open test tubes: passes; the one open test tube can be closed with an unused cap.",
+  "verdict": "accept",
+  "errors": [],
+  "reason": ""
+}

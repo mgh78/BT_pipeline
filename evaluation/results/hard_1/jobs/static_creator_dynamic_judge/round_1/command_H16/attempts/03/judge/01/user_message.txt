@@ -1,0 +1,42 @@
+COMMAND: Move every liquid one measuring cylinder to the left: pour the leftmost one into the bowl, then the second one into the leftmost one, then the third one into the second one, and so on.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="firstCylinder", type="measuring cylinder", graspable=true, holds_liquid=true, position="leftmost") [FindLeftmostLiquidCylinder]
+    FindOne(key="bowl", type="bowl", pour_container=true) [FindBowl]
+    Pour(source="{firstCylinder}", target="{bowl}") [PourFirstCylinderIntoBowl]
+    FindAll(key="remainingCylinders", type="measuring cylinder", graspable=true, holds_liquid=true, position="leftmost") [FindRemainingLiquidCylinders]
+    ForEach(source_key="remainingCylinders", target_key="sourceCylinder") [ForEachRemainingCylinder]
+        Sequence [PourIntoLeftmostEmptyCylinder]
+            FindOne(key="targetCylinder", type="measuring cylinder", holds_liquid=false, position="leftmost") [FindLeftmostEmptyCylinder]
+            Pour(source="{sourceCylinder}", target="{targetCylinder}") [PourCylinderIntoPreviousCylinder]
+Verdict: reject
+Errors: Destinations skip empty cylinders instead of shifting each liquid one cylinder left.
+Reason: FindOne key="targetCylinder" filters for holds_liquid=false and position="leftmost", so after the red liquid goes into the first cylinder it sends the blue liquid into the second cylinder instead of the empty third cylinder immediately to its left.
+
+Attempt 2
+Tree:
+Sequence [Root]
+    FindOne(key="firstCylinder", type="measuring cylinder", graspable=true, holds_liquid=true, position="leftmost") [FindLeftmostLiquidCylinder]
+    FindOne(key="bowl", type="bowl", pour_container=true) [FindBowl]
+    Pour(source="{firstCylinder}", target="{bowl}") [PourFirstCylinderIntoBowl]
+    FindAll(key="remainingCylinders", type="measuring cylinder", graspable=true, holds_liquid=true, position="leftmost") [FindRemainingLiquidCylinders]
+    ForEach(source_key="remainingCylinders", target_key="sourceCylinder") [ForEachRemainingCylinder]
+        Sequence [PourIntoPreviousCylinder]
+            FindOne(key="targetCylinder", type="measuring cylinder", holds_liquid=false, position="rightmost") [FindRightmostEmptyCylinder]
+            Pour(source="{sourceCylinder}", target="{targetCylinder}") [PourCylinderIntoPreviousCylinder]
+Verdict: reject
+Errors: The destination search sends the red liquid to the wrong cylinder instead of shifting it one cylinder left.
+Reason: FindOne key="targetCylinder" filters for type="measuring cylinder" and holds_liquid=false with position="rightmost", so after the first pour it selects the empty cylinder at y=-0.17 rather than the leftmost cylinder at y=-0.45 for the red liquid.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="firstCylinder", type="measuring cylinder", graspable=true, holds_liquid=true, position="leftmost") [FindLeftmostLiquidCylinder]
+    FindOne(key="bowl", type="bowl", pour_container=true) [FindBowl]
+    Pour(source="{firstCylinder}", target="{bowl}") [PourFirstCylinderIntoBowl]
+    FindAll(key="remainingCylinders", type="measuring cylinder", graspable=true, holds_liquid=true, position="leftmost") [FindRemainingLiquidCylinders]
+    ForEach(source_key="remainingCylinders", target_key="sourceCylinder") [ForEachRemainingCylinder]
+        Sequence [PourIntoPreviousCylinder]
+            FindOne(key="targetCylinder", type="measuring cylinder", holds_liquid=false, position="leftmost") [FindLeftmostEmptyCylinder]
+            Pour(source="{sourceCylinder}", target="{targetCylinder}") [PourCylinderIntoPreviousCylinder]

@@ -1,0 +1,21 @@
+<!--
+  Scene:    cylinders
+  Mode:     Dynamic creator
+  Command:  Move every liquid one measuring cylinder to the left: pour the leftmost one into the bowl, then the second one into the leftmost one, then the third one into the second one, and so on.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostLiquidCylinder" key="firstSource" type="measuring cylinder" graspable="True" pour_container="True" holds_liquid="True" position="leftmost"/>
+      <FindOne name="FindBowl" key="bowl" type="bowl" pour_container="True"/>
+      <Pour name="PourFirstCylinderIntoBowl" source="{firstSource}" target="{bowl}"/>
+      <FindOne name="FindNextLiquidCylinder" key="secondSource" type="measuring cylinder" graspable="True" pour_container="True" holds_liquid="True" position="leftmost"/>
+      <FindOne name="FindLeftmostCylinder" key="firstTarget" type="measuring cylinder" pour_container="True" position="leftmost"/>
+      <Pour name="PourSecondCylinderIntoFirst" source="{secondSource}" target="{firstTarget}"/>
+      <FindOne name="FindThirdLiquidCylinder" key="thirdSource" type="measuring cylinder" graspable="True" pour_container="True" holds_liquid="True" position="leftmost"/>
+      <FindOne name="FindSecondCylinder" key="secondTarget" type="measuring cylinder" pour_container="True" position="leftmost" nth="2"/>
+      <Pour name="PourThirdCylinderIntoSecond" source="{thirdSource}" target="{secondTarget}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

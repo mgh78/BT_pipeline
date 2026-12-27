@@ -1,0 +1,6 @@
+{
+  "analysis": "Checks: Find red liquid source—passes; find black-liquid measuring cylinder—passes; pour red into black—valid; find green-liquid measuring cylinder after the first pour—passes; pour the black cylinder mixture into green—valid; select the filled green cylinder for the final pour—passes because it is left of the still-filled blue cylinder; find bowl and pour into it—passes.",
+  "verdict": "accept",
+  "errors": [],
+  "reason": ""
+}

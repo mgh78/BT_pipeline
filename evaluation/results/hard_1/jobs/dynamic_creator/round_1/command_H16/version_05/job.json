@@ -1,0 +1,120 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": "H16",
+  "command_text": "Move every liquid one measuring cylinder to the left: pour the leftmost one into the bowl, then the second one into the leftmost one, then the third one into the second one, and so on.",
+  "scene": "cylinders",
+  "level": "long",
+  "version": 5,
+  "change": "the bowl is at another place",
+  "table_shown": "tables/cylinders_version_05.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 2,
+    "syntax_failures": 1,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Every node name is unique: used more than once: PourFifthIntoFourth, PourFourthIntoThird, PourLeftmostIntoBowl, PourSecondIntoLeftmost, PourThirdIntoSecond\n- Objects are described with properties the robot has: line 4: type=\"measuring_cylinder\" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 14: type=\"measuring_cylinder\" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 18: type=\"measuring_cylinder\" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 24: type=\"measuring_cylinder\" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 28: type=\"measuring_cylinder\" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 34: type=\"measuring_cylinder\" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 38: type=\"measuring_cylinder\" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 44: type=\"measuring_cylinder\" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 48: type=\"measuring_cylinder\" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder)",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 2,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 2,
+  "tokens": {
+    "input_tokens": 11173,
+    "cached_input_tokens": 9318,
+    "output_tokens": 6685,
+    "reasoning_tokens": 4757
+  },
+  "llm_seconds": 29.226,
+  "wall_seconds": 29.298,
+  "started": "2026-12-27T14:01:17",
+  "finished": "2026-12-27T14:01:46",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4710,
+      "cached_input_tokens": 4659,
+      "output_tokens": 3862,
+      "reasoning_tokens": 2890,
+      "seconds": 16.798,
+      "time": "2026-12-27T14:01:17",
+      "usage": {
+        "input_tokens": 4710,
+        "input_tokens_details": {
+          "cache_write_tokens": 48,
+          "cached_tokens": 4659,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 48
+          }
+        },
+        "output_tokens": 3862,
+        "output_tokens_details": {
+          "reasoning_tokens": 2890
+        },
+        "total_tokens": 8572
+      }
+    },
+    {
+      "tag": "attempts/02/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 6463,
+      "cached_input_tokens": 4659,
+      "output_tokens": 2823,
+      "reasoning_tokens": 1867,
+      "seconds": 12.428,
+      "time": "2026-12-27T14:01:34",
+      "usage": {
+        "input_tokens": 6463,
+        "input_tokens_details": {
+          "cache_write_tokens": 1801,
+          "cached_tokens": 4659,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1801
+          }
+        },
+        "output_tokens": 2823,
+        "output_tokens_details": {
+          "reasoning_tokens": 1867
+        },
+        "total_tokens": 9286
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 5,
+      "change": "the bowl is at another place",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

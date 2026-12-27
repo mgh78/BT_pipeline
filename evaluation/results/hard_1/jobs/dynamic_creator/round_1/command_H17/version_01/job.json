@@ -1,0 +1,183 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": "H17",
+  "command_text": "Pour one measuring cylinder that holds liquid into each empty measuring cylinder, and never use the same one twice.",
+  "scene": "liquids",
+  "level": "in turn",
+  "version": 1,
+  "change": "nothing: the original table",
+  "table_shown": "tables/liquids_version_01.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4694,
+    "cached_input_tokens": 0,
+    "output_tokens": 2624,
+    "reasoning_tokens": 2430
+  },
+  "llm_seconds": 11.67,
+  "wall_seconds": 11.754,
+  "started": "2026-12-27T14:03:03",
+  "finished": "2026-12-27T14:03:15",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4694,
+      "cached_input_tokens": 0,
+      "output_tokens": 2624,
+      "reasoning_tokens": 2430,
+      "seconds": 11.67,
+      "time": "2026-12-27T14:03:03",
+      "usage": {
+        "input_tokens": 4694,
+        "input_tokens_details": {
+          "cache_write_tokens": 4691,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4691
+          }
+        },
+        "output_tokens": 2624,
+        "output_tokens_details": {
+          "reasoning_tokens": 2430
+        },
+        "total_tokens": 7318
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 1,
+      "change": "nothing: the original table",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 1,
+      "change": "nothing: the original table",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 2,
+      "change": "two cylinders are gone, one with blue and one with red liquid",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 3,
+      "change": "five more cylinders: red, yellow and three empty ones",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 4,
+      "change": "the cylinders are at other places",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 5,
+      "change": "the bowl is at another place",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 6,
+      "change": "other liquids: blue, black, red, red",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 7,
+      "change": "an open test tube with blue liquid and an empty cup are added",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 8,
+      "change": "two more empty cylinders",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 9,
+      "change": "no red liquid and no empty cylinder",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 10,
+      "change": "the cylinder with the blue liquid was already poured into the bowl",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidCylinders" key="liquidCylinders" type="measuring cylinder" holds_liquid="True"/>
+      <FindAll name="FindEmptyCylinders" key="emptyCylinders" type="measuring cylinder" holds_liquid="False"/>
+      <Selector name="ChooseCylinderTask" memory="true">
+        <Sequence name="ZeroEmptyCylindersCase" memory="true">
+          <HasCount name="CountZeroEmptyCylinders" key="emptyCylinders" count="0"/>
+          <Selector name="CheckZeroEmptyRatio" memory="true">
+            <Sequence name="ZeroEmptyRatioSatisfied" memory="true">
+              <HasCount name="AtLeastZeroLiquidCylinders" key="liquidCylinders" count="0" comparison="at least"/>
+              <ForEach name="PourEachLiquidCylinderWithZeroEmpty" source_key="liquidCylinders" target_key="liquidCylinderZeroEmpty">
+                <Sequence name="PourOneLiquidCylinderWithZeroEmpty" memory="true">
+                  <FindOne name="FindBowlForZeroEmptyCase" key="bowlZeroEmpty" type="bowl"/>
+                  <Pour name="PourCylinderIntoBowlWithZeroEmpty" source="{liquidCylinderZeroEmpty}" target="{bowlZeroEmpty}"/>
+                </Sequence>
+              </ForEach>
+            </Sequence>
+            <Sequence name="ZeroEmptyRatioNotSatisfied" memory="true">
+              <Inverter name="NotAtLeastZeroLiquidCylinders">
+                <HasCount name="CheckAtLeastZeroLiquidCylinders" key="liquidCylinders" count="0" comparison="at least"/>
+              </Inverter>
+              <ForEach name="ShakeEachEmptyCylinderWithZeroEmpty" source_key="emptyCylinders" target_key="emptyCylinderZeroEmpty">
+                <Shake name="ShakeEmptyCylinderWithZeroEmpty" obj="{emptyCylinderZeroEmpty}" times="2"/>
+              </ForEach>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="OneEmptyCylinderCase" memory="true">
+          <HasCount name="CountOneEmptyCylinder" key="emptyCylinders" count="1"/>
+          <Selector name="CheckOneEmptyRatio" memory="true">
+            <Sequence name="OneEmptyRatioSatisfied" memory="true">
+              <HasCount name="AtLeastTwoLiquidCylinders" key="liquidCylinders" count="2" comparison="at least"/>
+              <ForEach name="PourEachLiquidCylinderWithOneEmpty" source_key="liquidCylinders" target_key="liquidCylinderOneEmpty">
+                <Sequence name="PourOneLiquidCylinderWithOneEmpty" memory="true">
+                  <FindOne name="FindBowlForOneEmptyCase" key="bowlOneEmpty" type="bowl"/>
+                  <Pour name="PourCylinderIntoBowlWithOneEmpty" source="{liquidCylinderOneEmpty}" target="{bowlOneEmpty}"/>
+                </Sequence>
+              </ForEach>
+            </Sequence>
+            <Sequence name="OneEmptyRatioNotSatisfied" memory="true">
+              <Inverter name="NotAtLeastTwoLiquidCylinders">
+                <HasCount name="CheckAtLeastTwoLiquidCylinders" key="liquidCylinders" count="2" comparison="at least"/>
+              </Inverter>
+              <ForEach name="ShakeEachEmptyCylinderWithOneEmpty" source_key="emptyCylinders" target_key="emptyCylinderOneEmpty">
+                <Shake name="ShakeEmptyCylinderWithOneEmpty" obj="{emptyCylinderOneEmpty}" times="2"/>
+              </ForEach>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="TwoEmptyCylindersCase" memory="true">
+          <HasCount name="CountTwoEmptyCylinders" key="emptyCylinders" count="2"/>
+          <Selector name="CheckTwoEmptyRatio" memory="true">
+            <Sequence name="TwoEmptyRatioSatisfied" memory="true">
+              <HasCount name="AtLeastFourLiquidCylinders" key="liquidCylinders" count="4" comparison="at least"/>
+              <ForEach name="PourEachLiquidCylinderWithTwoEmpty" source_key="liquidCylinders" target_key="liquidCylinderTwoEmpty">
+                <Sequence name="PourOneLiquidCylinderWithTwoEmpty" memory="true">
+                  <FindOne name="FindBowlForTwoEmptyCase" key="bowlTwoEmpty" type="bowl"/>
+                  <Pour name="PourCylinderIntoBowlWithTwoEmpty" source="{liquidCylinderTwoEmpty}" target="{bowlTwoEmpty}"/>
+                </Sequence>
+              </ForEach>
+            </Sequence>
+            <Sequence name="TwoEmptyRatioNotSatisfied" memory="true">
+              <Inverter name="NotAtLeastFourLiquidCylinders">
+                <HasCount name="CheckAtLeastFourLiquidCylinders" key="liquidCylinders" count="4" comparison="at least"/>
+              </Inverter>
+              <ForEach name="ShakeEachEmptyCylinderWithTwoEmpty" source_key="emptyCylinders" target_key="emptyCylinderTwoEmpty">
+                <Shake name="ShakeEmptyCylinderWithTwoEmpty" obj="{emptyCylinderTwoEmpty}" times="2"/>
+              </ForEach>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="MoreThanTwoEmptyCylindersCase" memory="true">
+          <Inverter name="NotZeroEmptyCylinders">
+            <HasCount name="CheckZeroEmptyCylinders" key="emptyCylinders" count="0"/>
+          </Inverter>
+          <Inverter name="NotOneEmptyCylinder">
+            <HasCount name="CheckOneEmptyCylinder" key="emptyCylinders" count="1"/>
+          </Inverter>
+          <Inverter name="NotTwoEmptyCylinders">
+            <HasCount name="CheckTwoEmptyCylinders" key="emptyCylinders" count="2"/>
+          </Inverter>
+          <ForEach name="ShakeEachEmptyCylinderWithMoreThanTwoEmpty" source_key="emptyCylinders" target_key="emptyCylinderMoreThanTwo">
+            <Shake name="ShakeEmptyCylinderWithMoreThanTwoEmpty" obj="{emptyCylinderMoreThanTwo}" times="2"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

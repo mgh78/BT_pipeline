@@ -1,0 +1,23 @@
+COMMAND: Put the test tubes onto the foam holder, but leave one open and one closed test tube where they are.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="foamHolder", type="foam test tube holder") [FindFoamHolder]
+    FindAll(key="testTubes", type="test tube") [FindTestTubes]
+    ForEach(source_key="testTubes", target_key="testTube") [ForEachTestTube]
+        Place(obj="{testTube}", location="{foamHolder}") [PlaceTestTubeInFoamHolder]
+Verdict: reject
+Errors: Places all test tubes instead of leaving one open and one closed tube where they are.
+Reason: FindAll key testTubes with type="test tube" finds all five tubes without distinguishing their closed property, and ForEachTestTube places each one on the foam holder, so none is left in place.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="foamHolder", type="foam test tube holder") [FindFoamHolder]
+    FindAll(key="openTestTubes", type="test tube", closed=false) [FindOpenTestTubes]
+    ForEach(source_key="openTestTubes", target_key="openTestTube") [ForEachOpenTestTube]
+        Sequence [LeaveOpenTestTubeInPlace]
+            HasProperty(obj="{openTestTube}", property="closed", value=false) [OpenTestTubeIsOpen]
+    FindAll(key="closedTestTubes", type="test tube", closed=true) [FindClosedTestTubes]
+    ForEach(source_key="closedTestTubes", target_key="closedTestTube") [ForEachClosedTestTube]
+        Place(obj="{closedTestTube}", location="{foamHolder}") [PlaceClosedTestTubeInFoamHolder]

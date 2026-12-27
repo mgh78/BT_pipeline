@@ -1,0 +1,83 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": "H22",
+  "command_text": "Shake the leftmost test tube once, the second one from the left two times, the third one three times, and so on. Nothing may spill.",
+  "scene": "tubes",
+  "level": "in turn",
+  "version": 2,
+  "change": "one open test tube is gone",
+  "table_shown": "tables/tubes_version_02.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4879,
+    "cached_input_tokens": 4839,
+    "output_tokens": 2206,
+    "reasoning_tokens": 1450
+  },
+  "llm_seconds": 9.884,
+  "wall_seconds": 9.934,
+  "started": "2026-12-27T14:15:25",
+  "finished": "2026-12-27T14:15:35",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4879,
+      "cached_input_tokens": 4839,
+      "output_tokens": 2206,
+      "reasoning_tokens": 1450,
+      "seconds": 9.884,
+      "time": "2026-12-27T14:15:25",
+      "usage": {
+        "input_tokens": 4879,
+        "input_tokens_details": {
+          "cache_write_tokens": 37,
+          "cached_tokens": 4839,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 37
+          }
+        },
+        "output_tokens": 2206,
+        "output_tokens_details": {
+          "reasoning_tokens": 1450
+        },
+        "total_tokens": 7085
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 2,
+      "change": "one open test tube is gone",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

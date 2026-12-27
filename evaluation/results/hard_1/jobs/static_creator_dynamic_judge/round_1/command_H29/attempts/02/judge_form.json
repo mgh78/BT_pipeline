@@ -1,0 +1,8 @@
+{
+  "analysis": "Check that all three boxes are used: fails, because each cube iteration finds the same first box. Check that each box receives exactly one cube: fails, since the first box receives multiple cubes and the others receive none.",
+  "verdict": "reject",
+  "errors": [
+    "The tree repeatedly places cubes in the same box, leaving the other boxes empty."
+  ],
+  "reason": "FindBoxForCube searches key \"box\" for type=\"box\", graspable=false on every ForEachCube iteration, so it selects the same box each time instead of placing exactly one cube in each box."
+}

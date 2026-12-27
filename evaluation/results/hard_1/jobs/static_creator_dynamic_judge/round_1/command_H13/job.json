@@ -1,0 +1,366 @@
+{
+  "round": 1,
+  "mode": "static_creator_dynamic_judge",
+  "command": "H13",
+  "command_text": "Pour the red liquid into the measuring cylinder with the black liquid. Then pour this mixture into the measuring cylinder with the green liquid, and then pour that cylinder into the bowl.",
+  "scene": "cylinders",
+  "level": "remember",
+  "version": null,
+  "change": null,
+  "table_shown": "tables/cylinders_version_01.txt",
+  "status": "accepted",
+  "counts": {
+    "generator_calls": 2,
+    "syntax_failures": 0,
+    "judge_calls": 2,
+    "judge_rejections": 1,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": "reject",
+      "judge_errors": [
+        "The mixture-source search selects the green cylinder, causing a self-pour instead of transferring the red-black mixture."
+      ],
+      "judge_reason": "FindMixtureSource stores the leftmost measuring cylinder with holds_liquid=true under mixtureSource, which is the green cylinder, so PourMixtureIntoGreen attempts to pour that cylinder into itself rather than pouring the black cylinder containing the mixture into it.",
+      "judge_calls": 1
+    },
+    {
+      "n": 2,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": "accept",
+      "judge_errors": [],
+      "judge_reason": "",
+      "judge_calls": 1
+    }
+  ],
+  "final_attempt": 2,
+  "tokens": {
+    "input_tokens": 15846,
+    "cached_input_tokens": 11438,
+    "output_tokens": 5032,
+    "reasoning_tokens": 4144
+  },
+  "llm_seconds": 23.848,
+  "wall_seconds": 24.058,
+  "started": "2026-12-27T13:51:35",
+  "finished": "2026-12-27T13:51:59",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4217,
+      "cached_input_tokens": 4214,
+      "output_tokens": 2945,
+      "reasoning_tokens": 2616,
+      "seconds": 12.612,
+      "time": "2026-12-27T13:51:35",
+      "usage": {
+        "input_tokens": 4217,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 4214,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 2945,
+        "output_tokens_details": {
+          "reasoning_tokens": 2616
+        },
+        "total_tokens": 7162
+      }
+    },
+    {
+      "tag": "attempts/01/judge/01",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 3349,
+      "cached_input_tokens": 0,
+      "output_tokens": 577,
+      "reasoning_tokens": 410,
+      "seconds": 3.627,
+      "time": "2026-12-27T13:51:48",
+      "usage": {
+        "input_tokens": 3349,
+        "input_tokens_details": {
+          "cache_write_tokens": 3346,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 3346
+          }
+        },
+        "output_tokens": 577,
+        "output_tokens_details": {
+          "reasoning_tokens": 410
+        },
+        "total_tokens": 3926
+      }
+    },
+    {
+      "tag": "attempts/02/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4622,
+      "cached_input_tokens": 4173,
+      "output_tokens": 1058,
+      "reasoning_tokens": 769,
+      "seconds": 4.968,
+      "time": "2026-12-27T13:51:51",
+      "usage": {
+        "input_tokens": 4622,
+        "input_tokens_details": {
+          "cache_write_tokens": 446,
+          "cached_tokens": 4173,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 446
+          }
+        },
+        "output_tokens": 1058,
+        "output_tokens_details": {
+          "reasoning_tokens": 769
+        },
+        "total_tokens": 5680
+      }
+    },
+    {
+      "tag": "attempts/02/judge/01",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 3658,
+      "cached_input_tokens": 3051,
+      "output_tokens": 452,
+      "reasoning_tokens": 349,
+      "seconds": 2.641,
+      "time": "2026-12-27T13:51:56",
+      "usage": {
+        "input_tokens": 3658,
+        "input_tokens_details": {
+          "cache_write_tokens": 604,
+          "cached_tokens": 3051,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 604
+          }
+        },
+        "output_tokens": 452,
+        "output_tokens_details": {
+          "reasoning_tokens": 349
+        },
+        "total_tokens": 4110
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 1,
+      "change": "nothing: the original table",
+      "attempt": 1,
+      "is_final": false,
+      "tree_status": "FAILURE",
+      "table_right": false,
+      "outcome": "failure"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 2,
+      "change": "the cylinder with the blue liquid is gone",
+      "attempt": 1,
+      "is_final": false,
+      "tree_status": "FAILURE",
+      "table_right": false,
+      "outcome": "failure"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 3,
+      "change": "three more full cylinders (yellow, brown, white)",
+      "attempt": 1,
+      "is_final": false,
+      "tree_status": "FAILURE",
+      "table_right": false,
+      "outcome": "failure"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 4,
+      "change": "the cylinders are at other places",
+      "attempt": 1,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 5,
+      "change": "the bowl is at another place",
+      "attempt": 1,
+      "is_final": false,
+      "tree_status": "FAILURE",
+      "table_right": false,
+      "outcome": "failure"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 6,
+      "change": "other liquids: black, yellow, empty, red, green from left to right",
+      "attempt": 1,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 7,
+      "change": "an open test tube with blue liquid is added on the far left",
+      "attempt": 1,
+      "is_final": false,
+      "tree_status": "FAILURE",
+      "table_right": false,
+      "outcome": "failure"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 8,
+      "change": "one more empty cylinder on the right",
+      "attempt": 1,
+      "is_final": false,
+      "tree_status": "FAILURE",
+      "table_right": false,
+      "outcome": "failure"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 9,
+      "change": "no blue liquid: this cylinder is empty, too",
+      "attempt": 1,
+      "is_final": false,
+      "tree_status": "FAILURE",
+      "table_right": false,
+      "outcome": "failure"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 10,
+      "change": "a cylinder on the far left was already poured into the bowl",
+      "attempt": 1,
+      "is_final": false,
+      "tree_status": "FAILURE",
+      "table_right": false,
+      "outcome": "failure"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 1,
+      "change": "nothing: the original table",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 2,
+      "change": "the cylinder with the blue liquid is gone",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 3,
+      "change": "three more full cylinders (yellow, brown, white)",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 4,
+      "change": "the cylinders are at other places",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 5,
+      "change": "the bowl is at another place",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 6,
+      "change": "other liquids: black, yellow, empty, red, green from left to right",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 7,
+      "change": "an open test tube with blue liquid is added on the far left",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 8,
+      "change": "one more empty cylinder on the right",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 9,
+      "change": "no blue liquid: this cylinder is empty, too",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 10,
+      "change": "a cylinder on the far left was already poured into the bowl",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

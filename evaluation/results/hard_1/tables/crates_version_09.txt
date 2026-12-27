@@ -1,0 +1,6 @@
+- dark_green_crate: crate, dark green, valid location, position x=0.420 y=-0.430 z=0.030
+- grey_crate: crate, grey, valid location, position x=0.420 y=0.430 z=0.030
+- blue_cube: cube, blue, graspable, position x=0.680 y=-0.250 z=0.030
+- green_cube: cube, green, graspable, position x=0.550 y=-0.090 z=0.030
+- red_cube_1: cube, red, graspable, position x=0.200 y=-0.320 z=0.030
+- red_cube_2: cube, red, graspable, position x=0.720 y=0.070 z=0.030

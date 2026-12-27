@@ -1,0 +1,532 @@
+{
+  "round": 1,
+  "mode": "static_creator_dynamic_judge",
+  "command": "H28",
+  "command_text": "Put the test tubes onto the foam holder, but leave one open and one closed test tube where they are.",
+  "scene": "caps",
+  "level": "all but",
+  "version": null,
+  "change": null,
+  "table_shown": "tables/caps_version_01.txt",
+  "status": "accepted",
+  "counts": {
+    "generator_calls": 3,
+    "syntax_failures": 0,
+    "judge_calls": 3,
+    "judge_rejections": 2,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": "reject",
+      "judge_errors": [
+        "Places all test tubes instead of leaving one open and one closed tube where they are."
+      ],
+      "judge_reason": "FindAll key testTubes with type=\"test tube\" finds all five tubes without distinguishing their closed property, and ForEachTestTube places each one on the foam holder, so none is left in place.",
+      "judge_calls": 1
+    },
+    {
+      "n": 2,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": "reject",
+      "judge_errors": [
+        "Leaves every open test tube in place and moves every closed test tube."
+      ],
+      "judge_reason": "FindAll key openTestTubes with closed=false finds all three open tubes, and ForEachOpenTestTube only checks that property without moving any, while FindAll key closedTestTubes with closed=true finds both closed tubes and ForEachClosedTestTube moves both, so the tree does not leave exactly one open and one closed tube where they are.",
+      "judge_calls": 1
+    },
+    {
+      "n": 3,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": "accept",
+      "judge_errors": [],
+      "judge_reason": "",
+      "judge_calls": 1
+    }
+  ],
+  "final_attempt": 3,
+  "tokens": {
+    "input_tokens": 24430,
+    "cached_input_tokens": 22591,
+    "output_tokens": 10052,
+    "reasoning_tokens": 8954
+  },
+  "llm_seconds": 44.917,
+  "wall_seconds": 45.195,
+  "started": "2026-12-27T14:31:07",
+  "finished": "2026-12-27T14:31:52",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4204,
+      "cached_input_tokens": 4201,
+      "output_tokens": 3111,
+      "reasoning_tokens": 2961,
+      "seconds": 12.129,
+      "time": "2026-12-27T14:31:07",
+      "usage": {
+        "input_tokens": 4204,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 4201,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 3111,
+        "output_tokens_details": {
+          "reasoning_tokens": 2961
+        },
+        "total_tokens": 7315
+      }
+    },
+    {
+      "tag": "attempts/01/judge/01",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 3472,
+      "cached_input_tokens": 3348,
+      "output_tokens": 405,
+      "reasoning_tokens": 280,
+      "seconds": 2.339,
+      "time": "2026-12-27T14:31:19",
+      "usage": {
+        "input_tokens": 3472,
+        "input_tokens_details": {
+          "cache_write_tokens": 121,
+          "cached_tokens": 3348,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 121
+          }
+        },
+        "output_tokens": 405,
+        "output_tokens_details": {
+          "reasoning_tokens": 280
+        },
+        "total_tokens": 3877
+      }
+    },
+    {
+      "tag": "attempts/02/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4417,
+      "cached_input_tokens": 4173,
+      "output_tokens": 2829,
+      "reasoning_tokens": 2562,
+      "seconds": 13.247,
+      "time": "2026-12-27T14:31:22",
+      "usage": {
+        "input_tokens": 4417,
+        "input_tokens_details": {
+          "cache_write_tokens": 241,
+          "cached_tokens": 4173,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 241
+          }
+        },
+        "output_tokens": 2829,
+        "output_tokens_details": {
+          "reasoning_tokens": 2562
+        },
+        "total_tokens": 7246
+      }
+    },
+    {
+      "tag": "attempts/02/judge/01",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 3735,
+      "cached_input_tokens": 3348,
+      "output_tokens": 412,
+      "reasoning_tokens": 220,
+      "seconds": 2.277,
+      "time": "2026-12-27T14:31:35",
+      "usage": {
+        "input_tokens": 3735,
+        "input_tokens_details": {
+          "cache_write_tokens": 384,
+          "cached_tokens": 3348,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 384
+          }
+        },
+        "output_tokens": 412,
+        "output_tokens_details": {
+          "reasoning_tokens": 220
+        },
+        "total_tokens": 4147
+      }
+    },
+    {
+      "tag": "attempts/03/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4560,
+      "cached_input_tokens": 4173,
+      "output_tokens": 2854,
+      "reasoning_tokens": 2569,
+      "seconds": 12.365,
+      "time": "2026-12-27T14:31:37",
+      "usage": {
+        "input_tokens": 4560,
+        "input_tokens_details": {
+          "cache_write_tokens": 384,
+          "cached_tokens": 4173,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 384
+          }
+        },
+        "output_tokens": 2854,
+        "output_tokens_details": {
+          "reasoning_tokens": 2569
+        },
+        "total_tokens": 7414
+      }
+    },
+    {
+      "tag": "attempts/03/judge/01",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4042,
+      "cached_input_tokens": 3348,
+      "output_tokens": 441,
+      "reasoning_tokens": 362,
+      "seconds": 2.56,
+      "time": "2026-12-27T14:31:49",
+      "usage": {
+        "input_tokens": 4042,
+        "input_tokens_details": {
+          "cache_write_tokens": 691,
+          "cached_tokens": 3348,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 691
+          }
+        },
+        "output_tokens": 441,
+        "output_tokens_details": {
+          "reasoning_tokens": 362
+        },
+        "total_tokens": 4483
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 1,
+      "change": "nothing: the original table",
+      "attempt": 1,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 2,
+      "change": "three caps are gone",
+      "attempt": 1,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 3,
+      "change": "five more open test tubes and two more caps",
+      "attempt": 1,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 4,
+      "change": "the test tubes and the caps are at other places",
+      "attempt": 1,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 5,
+      "change": "the foam holder and the box are swapped",
+      "attempt": 1,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 6,
+      "change": "other liquids, and all caps are red",
+      "attempt": 1,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 7,
+      "change": "three more open test tubes and a bottle with red liquid",
+      "attempt": 1,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 8,
+      "change": "a white test tube holder with four more open test tubes",
+      "attempt": 1,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 9,
+      "change": "no open test tube",
+      "attempt": 1,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 10,
+      "change": "one more test tube is already closed",
+      "attempt": 1,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 1,
+      "change": "nothing: the original table",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 2,
+      "change": "three caps are gone",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 3,
+      "change": "five more open test tubes and two more caps",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 4,
+      "change": "the test tubes and the caps are at other places",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 5,
+      "change": "the foam holder and the box are swapped",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 6,
+      "change": "other liquids, and all caps are red",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 7,
+      "change": "three more open test tubes and a bottle with red liquid",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 8,
+      "change": "a white test tube holder with four more open test tubes",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 9,
+      "change": "no open test tube",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 10,
+      "change": "one more test tube is already closed",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 1,
+      "change": "nothing: the original table",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 2,
+      "change": "three caps are gone",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 3,
+      "change": "five more open test tubes and two more caps",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 4,
+      "change": "the test tubes and the caps are at other places",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 5,
+      "change": "the foam holder and the box are swapped",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 6,
+      "change": "other liquids, and all caps are red",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 7,
+      "change": "three more open test tubes and a bottle with red liquid",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 8,
+      "change": "a white test tube holder with four more open test tubes",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 9,
+      "change": "no open test tube",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 10,
+      "change": "one more test tube is already closed",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    }
+  ]
+}

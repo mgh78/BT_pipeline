@@ -1,0 +1,16 @@
+COMMAND: Put all cubes that stand to the left of the red box into the red box.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRedBox" key="redBox" type="box" color="red"/>
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Place name="PlaceCubeInRedBox" obj="{cube}" location="{redBox}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: FindAll selects cubes regardless of whether they are left of the red box..
+Reason: FindAll [FindCubes], key cubes, filters only type=cube and graspable=true, so it finds all six cubes instead of only the three with y less than the red box's y position.

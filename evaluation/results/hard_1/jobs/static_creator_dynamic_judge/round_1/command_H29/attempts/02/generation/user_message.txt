@@ -1,0 +1,18 @@
+COMMAND: Put exactly one cube into each box.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBoxes" key="boxes" type="box" graspable="False"/>
+      <ForEach name="ForEachBox" source_key="boxes" target_key="box">
+        <Sequence name="PlaceOneCubeInBox" memory="true">
+          <FindOne name="FindCubeForBox" key="cube" type="cube" graspable="True"/>
+          <Place name="PlaceCubeInBox" obj="{cube}" location="{box}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The same cube can be placed into each box in turn, leaving earlier boxes empty..
+Reason: FindCubeForBox searches key "cube" for type="cube", graspable=true on every iteration, so it can select the cube already placed in the previous box instead of a new cube; the boxes will not each contain exactly one cube.

@@ -1,0 +1,29 @@
+COMMAND: Put every cube into the next box on its right. Cubes that have no box on their right stay where they are.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="cubes", type="cube", graspable=true) [FindEveryCube]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Sequence [PlaceCubeInRightmostBox]
+            FindOne(key="rightmost_box", type="box") [FindRightmostBox]
+            Place(obj="{cube}", location="{rightmost_box}") [PlaceCubeInBox]
+Verdict: reject
+Errors: The selected box is not determined from each cube’s position.; Cubes with no box to their right are still moved.
+Reason: FindOne [FindRightmostBox] stores a box under rightmost_box using only type=box, so its default scan order selects the red box each time, and ForEach then places every cube there, including the white cube that should stay put.
+
+Attempt 2
+Tree:
+Sequence [Root]
+    FindAll(key="cubes", type="cube", graspable=true) [FindEveryCube]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Sequence [PlaceCubeInRightmostBox]
+            FindOne(key="rightmost_box", type="box", position="rightmost") [FindRightmostBox]
+            Place(obj="{cube}", location="{rightmost_box}") [PlaceCubeInBox]
+Verdict: reject
+Errors: The tree chooses one globally rightmost box rather than each cube’s next box to its right.; The tree moves cubes even when they have no box to their right.
+Reason: FindOne [FindRightmostBox] stores a box under rightmost_box using type=box and position=rightmost, so it selects the blue box for every cube instead of finding the next box relative to that cube; Place [PlaceCubeInBox] also moves the white cube despite there being no box to its right.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="cubes", type="cube", graspable=true) [FindEveryCube]

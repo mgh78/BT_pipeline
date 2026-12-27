@@ -1,0 +1,19 @@
+<!--
+  Scene:    cylinders
+  Mode:     Static creator & Dynamic judge
+  Command:  Swap the red and the black liquid, so that each of them ends up in the measuring cylinder where the other one was. Use the empty cup as a helper.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRedCylinder" key="redCylinder" type="measuring cylinder" liquid_color="red" holds_liquid="True" graspable="True"/>
+      <FindOne name="FindEmptyHelperCup" key="helperCup" type="cup" holds_liquid="False" graspable="True"/>
+      <Pour name="PourRedIntoHelperCup" source="{redCylinder}" target="{helperCup}"/>
+      <FindOne name="FindBlackCylinder" key="blackCylinder" type="measuring cylinder" liquid_color="black" holds_liquid="True" graspable="True"/>
+      <Pour name="PourBlackIntoRedCylinder" source="{blackCylinder}" target="{redCylinder}"/>
+      <FindOne name="FindRedLiquidInHelperCup" key="redInHelperCup" type="cup" liquid_color="red" holds_liquid="True" graspable="True"/>
+      <Pour name="PourRedIntoBlackCylinder" source="{redInHelperCup}" target="{blackCylinder}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,26 @@
+<!--
+  Scene:    crates
+  Mode:     Dynamic creator
+  Command:  Put the cubes from the left side of the table into the right crate, and the cubes from the right side of the table into the left crate.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLeftCubes" key="leftCubes" type="cube" graspable="True" area="left"/>
+      <FindAll name="FindRightCubes" key="rightCubes" type="cube" graspable="True" area="right"/>
+      <ForEach name="ForEachLeftCube" source_key="leftCubes" target_key="leftCube">
+        <Sequence name="MoveLeftCubeToRightCrate" memory="true">
+          <FindOne name="FindRightCrate" key="rightCrate" type="crate" graspable="False" area="right"/>
+          <Place name="PlaceLeftCubeInRightCrate" obj="{leftCube}" location="{rightCrate}"/>
+        </Sequence>
+      </ForEach>
+      <ForEach name="ForEachRightCube" source_key="rightCubes" target_key="rightCube">
+        <Sequence name="MoveRightCubeToLeftCrate" memory="true">
+          <FindOne name="FindLeftCrate" key="leftCrate" type="crate" graspable="False" area="left"/>
+          <Place name="PlaceRightCubeInLeftCrate" obj="{rightCube}" location="{leftCrate}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

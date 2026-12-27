@@ -1,0 +1,20 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllCubesForCount" key="all_cubes" type="cube"/>
+      <Selector name="HandleFiveCubes" memory="true">
+        <Sequence name="PlaceHalfWhenFive" memory="true">
+          <HasCount name="CubesAreFive" key="all_cubes" count="5"/>
+          <FindAll name="FindTwoCubes" key="cubes_to_place" type="cube" limit="2"/>
+          <FindOne name="FindLeftCrate" key="left_crate" type="crate" position="leftmost"/>
+          <ForEach name="PlaceEachSelectedCube" source_key="cubes_to_place" target_key="cube">
+            <Place name="PlaceCubeInLeftCrate" obj="{cube}" location="{left_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Inverter name="CubeCountIsNotFive">
+          <HasCount name="CubesAreFiveForNoOp" key="all_cubes" count="5"/>
+        </Inverter>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

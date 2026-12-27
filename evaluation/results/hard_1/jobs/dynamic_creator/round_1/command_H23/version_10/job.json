@@ -1,0 +1,83 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": "H23",
+  "command_text": "Shake every test tube two times, except the leftmost one with red liquid. Nothing may spill.",
+  "scene": "tubes",
+  "level": "all but",
+  "version": 10,
+  "change": "one closed test tube is already on the foam holder",
+  "table_shown": "tables/tubes_version_10.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4909,
+    "cached_input_tokens": 4880,
+    "output_tokens": 4004,
+    "reasoning_tokens": 3501
+  },
+  "llm_seconds": 17.5,
+  "wall_seconds": 17.545,
+  "started": "2026-12-27T14:17:23",
+  "finished": "2026-12-27T14:17:41",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4909,
+      "cached_input_tokens": 4880,
+      "output_tokens": 4004,
+      "reasoning_tokens": 3501,
+      "seconds": 17.5,
+      "time": "2026-12-27T14:17:23",
+      "usage": {
+        "input_tokens": 4909,
+        "input_tokens_details": {
+          "cache_write_tokens": 26,
+          "cached_tokens": 4880,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 26
+          }
+        },
+        "output_tokens": 4004,
+        "output_tokens_details": {
+          "reasoning_tokens": 3501
+        },
+        "total_tokens": 8913
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 10,
+      "change": "one closed test tube is already on the foam holder",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    }
+  ]
+}

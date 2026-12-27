@@ -1,0 +1,19 @@
+COMMAND: Find the most common colour of the cubes, and put all cubes with this colour into the crate.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="cubes", type="cube", graspable=true) [FindCubes]
+    FindOne(key="crate", type="crate") [FindCrate]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Place(obj="{cube}", location="{crate}") [PlaceCubeInCrate]
+Verdict: reject
+Errors: The tree places all cubes instead of only the most common colour, green.
+Reason: ForEachCube uses {cube} from key cubes, whose type=cube and graspable=true properties include every colour, so PlaceCubeInCrate puts blue, red, and yellow cubes in the crate as well as the green ones.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="greenCubes", type="cube", color="green", graspable=true) [FindGreenCubes]
+    FindOne(key="crate", type="crate") [FindCrate]
+    ForEach(source_key="greenCubes", target_key="greenCube") [ForEachGreenCube]
+        Place(obj="{greenCube}", location="{crate}") [PlaceGreenCubeInCrate]

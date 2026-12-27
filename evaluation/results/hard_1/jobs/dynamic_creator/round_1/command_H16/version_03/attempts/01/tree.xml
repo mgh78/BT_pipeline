@@ -1,0 +1,16 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostLiquidCylinder" key="first_source" type="measuring cylinder" holds_liquid="True" graspable="True" position="leftmost"/>
+      <FindOne name="FindBowl" key="bowl" type="bowl" pour_container="True"/>
+      <Pour name="PourFirstIntoBowl" source="{first_source}" target="{bowl}"/>
+      <FindAll name="FindRemainingLiquidCylinders" key="remaining_sources" type="measuring cylinder" holds_liquid="True" graspable="True" position="leftmost"/>
+      <ForEach name="ForEachRemainingSource" source_key="remaining_sources" target_key="source">
+        <Sequence name="PourRemainingIntoLeftmostCylinder" memory="true">
+          <FindOne name="FindLeftmostCylinderTarget" key="target" type="measuring cylinder" pour_container="True" position="leftmost"/>
+          <Pour name="PourSourceIntoLeftmostCylinder" source="{source}" target="{target}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,1 @@
+{"analysis":"Open-tube check: finds the three open test tubes; passes. Unused-cap check: finds five unused caps, enough for the three open tubes. Closure check: each iteration finds a currently unused cap and closes one open tube; all three can be closed. No-op branch: not needed because enough caps are available.","verdict":"accept","errors":[],"reason":""}

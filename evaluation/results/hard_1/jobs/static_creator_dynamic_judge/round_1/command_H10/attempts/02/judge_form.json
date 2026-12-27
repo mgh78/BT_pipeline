@@ -1,0 +1,8 @@
+{
+  "analysis": "Target check: fails; the selected object is not the one directly right of the red box. Destination check: passes; a crate is found. Placement check: passes; the selected object is graspable and the crate is a valid fixed location.",
+  "verdict": "reject",
+  "errors": [
+    "The target selection chooses the second object from the right, not the object directly right of the red box."
+  ],
+  "reason": "FindOne [FindObjectToItsRight] stores blue_cube_2 under key targetObject because graspable=true, position=rightmost, and nth=2 select it; the green_cube is directly to the right of the red box."
+}

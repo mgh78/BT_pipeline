@@ -1,0 +1,27 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidCylindersForCount" key="liquidCylindersForCount" type="measuring cylinder" holds_liquid="True"/>
+      <FindAll name="FindEmptyCylindersForCount" key="emptyCylindersForCount" type="measuring cylinder" holds_liquid="False"/>
+      <Selector name="ChooseByCylinderCounts" memory="true">
+        <Sequence name="LiquidCountMeetsThreshold" memory="true">
+          <HasCount name="AtLeastFourLiquidCylinders" key="liquidCylindersForCount" count="4" comparison="at least"/>
+          <HasCount name="AtMostTwoEmptyCylinders" key="emptyCylindersForCount" count="2" comparison="at most"/>
+          <FindOne name="FindBowlForPouring" key="bowl" type="bowl"/>
+          <ForEach name="PourEveryLiquidCylinder" source_key="liquidCylindersForCount" target_key="liquidCylinder">
+            <Pour name="PourLiquidCylinderIntoBowl" source="{liquidCylinder}" target="{bowl}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="OtherwiseShakeEmptyCylinders" memory="true">
+          <HasCount name="FewerThanFourLiquidCylinders" key="liquidCylindersForCount" count="3" comparison="at most"/>
+          <HasCount name="AtLeastThreeEmptyCylinders" key="emptyCylindersForCount" count="3" comparison="at least"/>
+          <ForEach name="ShakeEveryEmptyCylinder" source_key="emptyCylindersForCount" target_key="emptyCylinder">
+            <Shake name="ShakeEmptyCylinderTwice" obj="{emptyCylinder}" times="2"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

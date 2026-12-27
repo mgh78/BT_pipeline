@@ -1,0 +1,83 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": "H7",
+  "command_text": "Leave one cube of every colour on the table, and put all the other cubes into the crate.",
+  "scene": "colours",
+  "level": "all but",
+  "version": 3,
+  "change": "eight more cubes (three red, five blue)",
+  "table_shown": "tables/colours_version_03.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 5026,
+    "cached_input_tokens": 4997,
+    "output_tokens": 3322,
+    "reasoning_tokens": 2979
+  },
+  "llm_seconds": 14.29,
+  "wall_seconds": 14.319,
+  "started": "2026-12-27T13:35:14",
+  "finished": "2026-12-27T13:35:28",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5026,
+      "cached_input_tokens": 4997,
+      "output_tokens": 3322,
+      "reasoning_tokens": 2979,
+      "seconds": 14.29,
+      "time": "2026-12-27T13:35:14",
+      "usage": {
+        "input_tokens": 5026,
+        "input_tokens_details": {
+          "cache_write_tokens": 26,
+          "cached_tokens": 4997,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 26
+          }
+        },
+        "output_tokens": 3322,
+        "output_tokens_details": {
+          "reasoning_tokens": 2979
+        },
+        "total_tokens": 8348
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 3,
+      "change": "eight more cubes (three red, five blue)",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    }
+  ]
+}

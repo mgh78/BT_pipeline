@@ -1,0 +1,6 @@
+{
+  "analysis": "Checks: Finds all test tubes — passes. Open tubes are given unused caps, closed, then shaken twice — passes; there are two open tubes and enough unused caps. Already-closed tubes are placed on the foam holder — passes; both can be placed and the holder is present.",
+  "verdict": "accept",
+  "errors": [],
+  "reason": ""
+}

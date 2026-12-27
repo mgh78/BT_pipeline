@@ -1,0 +1,19 @@
+<!--
+  Scene:    boxes
+  Mode:     Dynamic creator
+  Command:  Put exactly one cube into each box.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBoxes" key="boxes" type="box" graspable="False"/>
+      <ForEach name="ForEachBox" source_key="boxes" target_key="box">
+        <Sequence name="PlaceOneCubeInEachBox" memory="true">
+          <FindOne name="FindCubeForBox" key="cube" type="cube" graspable="True"/>
+          <Place name="PlaceCubeInBox" obj="{cube}" location="{box}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

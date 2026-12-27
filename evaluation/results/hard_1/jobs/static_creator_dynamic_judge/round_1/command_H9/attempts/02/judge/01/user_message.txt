@@ -1,0 +1,19 @@
+COMMAND: Put all cubes that stand to the left of the red box into the red box.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="redBox", type="box", color="red") [FindRedBox]
+    FindAll(key="cubes", type="cube", graspable=true) [FindCubes]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Place(obj="{cube}", location="{redBox}") [PlaceCubeInRedBox]
+Verdict: reject
+Errors: FindAll selects cubes regardless of whether they are left of the red box.
+Reason: FindAll [FindCubes], key cubes, filters only type=cube and graspable=true, so it finds all six cubes instead of only the three with y less than the red box's y position.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="redBox", type="box", color="red") [FindRedBox]
+    FindAll(key="cubes", type="cube", graspable=true, position="leftmost", limit=3) [FindLeftmostCubes]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Place(obj="{cube}", location="{redBox}") [PlaceCubeInRedBox]

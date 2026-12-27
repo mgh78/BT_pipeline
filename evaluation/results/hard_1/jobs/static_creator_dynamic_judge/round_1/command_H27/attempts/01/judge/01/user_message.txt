@@ -1,0 +1,13 @@
+COMMAND: Close as many open test tubes as possible, beginning on the left.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="open_tubes", type="test tube", closed=false, position="leftmost") [FindOpenTestTubesLeftToRight]
+    ForEach(source_key="open_tubes", target_key="tube") [ForEachOpenTestTube]
+        Sequence [TryToCloseTubeIfCapAvailable]
+            FindAll(key="unused_caps", type="test tube cap", in_use=false) [FindUnusedTestTubeCaps]
+            Selector [CloseTubeIfCapAvailable]
+                Sequence [CloseTubeWithAvailableCap]
+                    HasCount(key="unused_caps", count=1, comparison="at least") [AtLeastOneUnusedCap]
+                    FindOne(key="cap", type="test tube cap", in_use=false) [FindUnusedCapForTube]
+                    Close(obj="{tube}", closing_obj="{cap}") [CloseTestTube]
+                HasCount(key="unused_caps", count=0) [NoUnusedCapsRemain]

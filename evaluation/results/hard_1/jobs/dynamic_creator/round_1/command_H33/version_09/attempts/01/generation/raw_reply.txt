@@ -1,0 +1,40 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="ChooseCubeAction" memory="true">
+          <Sequence name="PlaceNonWhiteCube" memory="true">
+            <HasProperty name="CubeIsNotWhite" obj="{cube}" property="color" value="white"/>
+            <FindOne name="FindRedBoxForCube" key="redBox" type="box" color="red"/>
+            <Place name="PlaceCubeInRedBox" obj="{cube}" location="{redBox}"/>
+          </Sequence>
+          <HasProperty name="CubeIsWhite" obj="{cube}" property="color" value="white"/>
+        </Selector>
+      </ForEach>
+      <FindAll name="FindPackages" key="packages" type="package" graspable="True"/>
+      <ForEach name="ForEachPackage" source_key="packages" target_key="package">
+        <Selector name="ChoosePackageAction" memory="true">
+          <Sequence name="HandleNonWhitePackage" memory="true">
+            <HasProperty name="PackageIsNotWhite" obj="{package}" property="color" value="white"/>
+            <Selector name="ChoosePackageDestination" memory="true">
+              <Sequence name="PlaceMarkedPackageOnPalette" memory="true">
+                <HasProperty name="PackageIsMarked" obj="{package}" property="marked" value="True"/>
+                <FindOne name="FindPaletteForMarkedPackage" key="palette" type="palette"/>
+                <Place name="PlaceMarkedPackageOnPalette" obj="{package}" location="{palette}"/>
+              </Sequence>
+              <Sequence name="PlaceUnmarkedPackageInBlueBox" memory="true">
+                <HasProperty name="PackageIsUnmarked" obj="{package}" property="marked" value="False"/>
+                <FindOne name="FindBlueBoxForPackage" key="blueBox" type="box" color="blue"/>
+                <Place name="PlaceUnmarkedPackageInBlueBox" obj="{package}" location="{blueBox}"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <HasProperty name="PackageIsWhite" obj="{package}" property="color" value="white"/>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

@@ -1,0 +1,22 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCube" key="leftmost_cube" type="cube" graspable="True" position="leftmost"/>
+      <Selector name="ChooseLeftmostCubeColor" memory="true">
+        <Sequence name="LeftmostCubeIsBlue" memory="true">
+          <HasProperty name="CheckLeftmostCubeIsBlue" obj="{leftmost_cube}" property="color" value="blue"/>
+          <FindOne name="FindCrate" key="crate" type="crate"/>
+          <FindAll name="FindOtherBlueCube" key="other_blue_cubes" type="cube" color="blue" graspable="True" position="rightmost" limit="1"/>
+          <ForEach name="ForEachOtherBlueCube" source_key="other_blue_cubes" target_key="other_blue_cube">
+            <Place name="PlaceOtherBlueCubeInCrate" obj="{other_blue_cube}" location="{crate}"/>
+          </ForEach>
+        </Sequence>
+        <Inverter name="LeftmostCubeIsNotBlue">
+          <HasProperty name="CheckLeftmostCubeIsBlueForFallback" obj="{leftmost_cube}" property="color" value="blue"/>
+        </Inverter>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

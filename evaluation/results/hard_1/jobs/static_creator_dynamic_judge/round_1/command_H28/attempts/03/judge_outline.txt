@@ -1,0 +1,8 @@
+Sequence [Root]
+    FindOne(key="foamHolder", type="foam test tube holder") [FindFoamHolder]
+    FindAll(key="openTubesToMove", type="test tube", closed=false, graspable=true, position="rightmost", limit=2) [FindOpenTubesToMove]
+    ForEach(source_key="openTubesToMove", target_key="openTubeToMove") [ForEachOpenTubeToMove]
+        Place(obj="{openTubeToMove}", location="{foamHolder}") [PlaceOpenTubeInFoamHolder]
+    FindAll(key="closedTubesToMove", type="test tube", closed=true, graspable=true, position="rightmost", limit=1) [FindClosedTubesToMove]
+    ForEach(source_key="closedTubesToMove", target_key="closedTubeToMove") [ForEachClosedTubeToMove]
+        Place(obj="{closedTubeToMove}", location="{foamHolder}") [PlaceClosedTubeInFoamHolder]

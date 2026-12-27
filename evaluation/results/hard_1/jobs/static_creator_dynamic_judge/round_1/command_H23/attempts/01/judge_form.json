@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: FindAll selects every graspable test tube — passes. Skip exactly the leftmost red-liquid tube — fails, because the tree skips every tube whose liquid_color is red. Shake all other tubes twice — fails for the other red tube, which is skipped. Prevent spilling — passes for the tubes the tree shakes: liquid-filled tubes are closed first if needed.",
+  "verdict": "reject",
+  "errors": [
+    "The tree skips every red-liquid tube instead of only the leftmost one, so it does not shake the other red-liquid tube twice."
+  ],
+  "reason": "In Selector [HandleTestTube], the HasProperty check for {tube} with liquid_color=\"red\" skips both red tubes; only the leftmost red-liquid tube should be skipped, so the other one is never shaken."
+}

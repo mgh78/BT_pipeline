@@ -1,0 +1,8 @@
+{
+  "analysis": "Target selection: passes; FindOne key=\"target\" selects the leftmost red-liquid measuring cylinder. Source coverage: fails; the tree only searches bottles and cups, missing the other red-liquid measuring cylinders. Pour actions: pass for any bottles or cups found; those are valid sources and the target is a valid destination.",
+  "verdict": "reject",
+  "errors": [
+    "The source searches omit red-liquid measuring cylinders other than the target."
+  ],
+  "reason": "FindAll key=\"bottles\" with type=\"bottle\" and key=\"cups\" with type=\"cup\" miss the red-liquid measuring cylinders, so their liquid is not collected into key=\"target\"."
+}

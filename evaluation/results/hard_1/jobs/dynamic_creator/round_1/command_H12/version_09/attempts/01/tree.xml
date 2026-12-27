@@ -1,0 +1,98 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEveryCube" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="ChooseCubeArea" memory="true">
+          <Sequence name="BackLeftCubeCase" memory="true">
+            <HasProperty name="CubeIsBackLeft" obj="{cube}" property="area" value="back left"/>
+            <FindAll name="FindBackCenterBoxes" key="backCenterBoxes" type="box" area="back center"/>
+            <Selector name="ChooseBackCenterBox" memory="true">
+              <Sequence name="PlaceInBackCenterBoxCase" memory="true">
+                <HasCount name="HasBackCenterBox" key="backCenterBoxes" count="1" comparison="at least"/>
+                <FindOne name="FindLeftmostBackCenterBox" key="backCenterBox" type="box" area="back center" position="leftmost"/>
+                <Place name="PlaceBackLeftCubeInBackCenterBox" obj="{cube}" location="{backCenterBox}"/>
+              </Sequence>
+              <Sequence name="NoBackCenterBoxCase" memory="true">
+                <HasCount name="HasNoBackCenterBox" key="backCenterBoxes" count="0"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <Sequence name="BackCenterCubeCase" memory="true">
+            <HasProperty name="CubeIsBackCenter" obj="{cube}" property="area" value="back center"/>
+            <FindAll name="FindBackRightBoxes" key="backRightBoxes" type="box" area="back right"/>
+            <Selector name="ChooseBackRightBox" memory="true">
+              <Sequence name="PlaceInBackRightBoxCase" memory="true">
+                <HasCount name="HasBackRightBox" key="backRightBoxes" count="1" comparison="at least"/>
+                <FindOne name="FindLeftmostBackRightBox" key="backRightBox" type="box" area="back right" position="leftmost"/>
+                <Place name="PlaceBackCenterCubeInBackRightBox" obj="{cube}" location="{backRightBox}"/>
+              </Sequence>
+              <Sequence name="NoBackRightBoxCase" memory="true">
+                <HasCount name="HasNoBackRightBox" key="backRightBoxes" count="0"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <HasProperty name="CubeIsBackRight" obj="{cube}" property="area" value="back right"/>
+          <Sequence name="MiddleLeftCubeCase" memory="true">
+            <HasProperty name="CubeIsMiddleLeft" obj="{cube}" property="area" value="middle left"/>
+            <FindAll name="FindMiddleCenterBoxes" key="middleCenterBoxes" type="box" area="middle center"/>
+            <Selector name="ChooseMiddleCenterBox" memory="true">
+              <Sequence name="PlaceInMiddleCenterBoxCase" memory="true">
+                <HasCount name="HasMiddleCenterBox" key="middleCenterBoxes" count="1" comparison="at least"/>
+                <FindOne name="FindLeftmostMiddleCenterBox" key="middleCenterBox" type="box" area="middle center" position="leftmost"/>
+                <Place name="PlaceMiddleLeftCubeInMiddleCenterBox" obj="{cube}" location="{middleCenterBox}"/>
+              </Sequence>
+              <Sequence name="NoMiddleCenterBoxCase" memory="true">
+                <HasCount name="HasNoMiddleCenterBox" key="middleCenterBoxes" count="0"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <Sequence name="MiddleCenterCubeCase" memory="true">
+            <HasProperty name="CubeIsMiddleCenter" obj="{cube}" property="area" value="middle center"/>
+            <FindAll name="FindMiddleRightBoxes" key="middleRightBoxes" type="box" area="middle right"/>
+            <Selector name="ChooseMiddleRightBox" memory="true">
+              <Sequence name="PlaceInMiddleRightBoxCase" memory="true">
+                <HasCount name="HasMiddleRightBox" key="middleRightBoxes" count="1" comparison="at least"/>
+                <FindOne name="FindLeftmostMiddleRightBox" key="middleRightBox" type="box" area="middle right" position="leftmost"/>
+                <Place name="PlaceMiddleCenterCubeInMiddleRightBox" obj="{cube}" location="{middleRightBox}"/>
+              </Sequence>
+              <Sequence name="NoMiddleRightBoxCase" memory="true">
+                <HasCount name="HasNoMiddleRightBox" key="middleRightBoxes" count="0"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <HasProperty name="CubeIsMiddleRight" obj="{cube}" property="area" value="middle right"/>
+          <Sequence name="FrontLeftCubeCase" memory="true">
+            <HasProperty name="CubeIsFrontLeft" obj="{cube}" property="area" value="front left"/>
+            <FindAll name="FindFrontCenterBoxes" key="frontCenterBoxes" type="box" area="front center"/>
+            <Selector name="ChooseFrontCenterBox" memory="true">
+              <Sequence name="PlaceInFrontCenterBoxCase" memory="true">
+                <HasCount name="HasFrontCenterBox" key="frontCenterBoxes" count="1" comparison="at least"/>
+                <FindOne name="FindLeftmostFrontCenterBox" key="frontCenterBox" type="box" area="front center" position="leftmost"/>
+                <Place name="PlaceFrontLeftCubeInFrontCenterBox" obj="{cube}" location="{frontCenterBox}"/>
+              </Sequence>
+              <Sequence name="NoFrontCenterBoxCase" memory="true">
+                <HasCount name="HasNoFrontCenterBox" key="frontCenterBoxes" count="0"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <Sequence name="FrontCenterCubeCase" memory="true">
+            <HasProperty name="CubeIsFrontCenter" obj="{cube}" property="area" value="front center"/>
+            <FindAll name="FindFrontRightBoxes" key="frontRightBoxes" type="box" area="front right"/>
+            <Selector name="ChooseFrontRightBox" memory="true">
+              <Sequence name="PlaceInFrontRightBoxCase" memory="true">
+                <HasCount name="HasFrontRightBox" key="frontRightBoxes" count="1" comparison="at least"/>
+                <FindOne name="FindLeftmostFrontRightBox" key="frontRightBox" type="box" area="front right" position="leftmost"/>
+                <Place name="PlaceFrontCenterCubeInFrontRightBox" obj="{cube}" location="{frontRightBox}"/>
+              </Sequence>
+              <Sequence name="NoFrontRightBoxCase" memory="true">
+                <HasCount name="HasNoFrontRightBox" key="frontRightBoxes" count="0"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <HasProperty name="CubeIsFrontRight" obj="{cube}" property="area" value="front right"/>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

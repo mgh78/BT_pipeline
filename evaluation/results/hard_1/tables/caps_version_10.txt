@@ -1,0 +1,15 @@
+- red_box: box, red, valid location, position x=0.720 y=0.420 z=0.030
+- white_foam_test_tube_holder: foam test tube holder, white, valid location, position x=0.420 y=0.250 z=0.030
+- transparent_test_tube_1: test tube, transparent, contains red liquid (67% full), graspable, closed, position x=0.420 y=-0.430 z=0.030
+- transparent_test_tube_2: test tube, transparent, contains blue liquid (67% full), graspable, closed, position x=0.420 y=-0.350 z=0.030
+- transparent_test_tube_3: test tube, transparent, contains blue liquid (67% full), graspable, position x=0.420 y=-0.270 z=0.030
+- transparent_test_tube_4: test tube, transparent, contains red liquid (67% full), graspable, position x=0.420 y=-0.190 z=0.030
+- transparent_test_tube_5: test tube, transparent, contains yellow liquid (67% full), graspable, closed, position x=0.420 y=-0.110 z=0.030
+- yellow_test_tube_cap_1: test tube cap, yellow, graspable, in use, position x=0.420 y=-0.430 z=0.030
+- yellow_test_tube_cap_2: test tube cap, yellow, graspable, in use, position x=0.420 y=-0.350 z=0.030
+- yellow_test_tube_cap_3: test tube cap, yellow, graspable, position x=0.760 y=-0.300 z=0.030
+- yellow_test_tube_cap_4: test tube cap, yellow, graspable, position x=0.700 y=-0.150 z=0.030
+- yellow_test_tube_cap_5: test tube cap, yellow, graspable, in use, position x=0.420 y=-0.110 z=0.030
+- yellow_test_tube_cap_6: test tube cap, yellow, graspable, position x=0.740 y=0.020 z=0.030
+- yellow_test_tube_cap_7: test tube cap, yellow, graspable, position x=0.800 y=0.160 z=0.030
+- grey_test_tube_holder: test tube holder, grey, valid location, position x=0.420 y=-0.270 z=0.030

@@ -1,0 +1,167 @@
+{
+  "passed": false,
+  "checks": [
+    {
+      "id": "syntax.parse",
+      "title": "The tree parses as XML",
+      "passed": true,
+      "message": "well-formed XML",
+      "line": null,
+      "severity": "error",
+      "group": "Syntax"
+    },
+    {
+      "id": "syntax.document",
+      "title": "The document has the root and BehaviorTree frame",
+      "passed": true,
+      "message": "<root main_tree_to_execute=\"MainTree\"> holds one <BehaviorTree ID=\"MainTree\"> with one root node",
+      "line": null,
+      "severity": "error",
+      "group": "Syntax"
+    },
+    {
+      "id": "syntax.text",
+      "title": "Nothing but tags between the tags",
+      "passed": true,
+      "message": "no stray text",
+      "line": null,
+      "severity": "warning",
+      "group": "Syntax"
+    },
+    {
+      "id": "structure.root_type",
+      "title": "The root is a Sequence named \"Root\"",
+      "passed": true,
+      "message": "correct",
+      "line": 3,
+      "severity": "error",
+      "group": "Structure"
+    },
+    {
+      "id": "structure.allowed_nodes",
+      "title": "Only the nodes the prompt allows",
+      "passed": true,
+      "message": "43 nodes, all allowed",
+      "line": null,
+      "severity": "error",
+      "group": "Structure"
+    },
+    {
+      "id": "structure.memory",
+      "title": "No Sequence or Selector turns memory off",
+      "passed": true,
+      "message": "all 13 composites keep memory",
+      "line": null,
+      "severity": "error",
+      "group": "Structure"
+    },
+    {
+      "id": "structure.memory_written",
+      "title": "Every Sequence and Selector writes memory=\"true\"",
+      "passed": true,
+      "message": "all composites write it",
+      "line": null,
+      "severity": "warning",
+      "group": "Structure"
+    },
+    {
+      "id": "structure.children",
+      "title": "Every node has the right number of children",
+      "passed": true,
+      "message": "composites have children, decorators one, leaves none",
+      "line": null,
+      "severity": "error",
+      "group": "Structure"
+    },
+    {
+      "id": "structure.unique_names",
+      "title": "Every node name is unique",
+      "passed": false,
+      "message": "used more than once: PourFifthIntoFourth, PourFourthIntoThird, PourLeftmostIntoBowl, PourSecondIntoLeftmost, PourSixthIntoFifth, PourThirdIntoSecond",
+      "line": null,
+      "severity": "error",
+      "group": "Structure"
+    },
+    {
+      "id": "structure.name_style",
+      "title": "Node names are PascalCase",
+      "passed": true,
+      "message": "all names start with a capital",
+      "line": null,
+      "severity": "warning",
+      "group": "Structure"
+    },
+    {
+      "id": "structure.inverter",
+      "title": "An Inverter wraps only a condition",
+      "passed": true,
+      "message": "every Inverter wraps HasProperty or HasCount",
+      "line": null,
+      "severity": "error",
+      "group": "Structure"
+    },
+    {
+      "id": "arguments.signatures",
+      "title": "Every node gets exactly its own arguments",
+      "passed": true,
+      "message": "43 nodes are correct",
+      "line": null,
+      "severity": "error",
+      "group": "Arguments"
+    },
+    {
+      "id": "arguments.counts",
+      "title": "Counts are whole numbers",
+      "passed": true,
+      "message": "all counts are whole numbers",
+      "line": null,
+      "severity": "error",
+      "group": "Arguments"
+    },
+    {
+      "id": "arguments.names",
+      "title": "Every node has a name of letters and digits",
+      "passed": true,
+      "message": "all nodes are named",
+      "line": null,
+      "severity": "error",
+      "group": "Arguments"
+    },
+    {
+      "id": "objects.properties",
+      "title": "Objects are described with properties the robot has",
+      "passed": true,
+      "message": "every property and value is one the robot perceives",
+      "line": null,
+      "severity": "error",
+      "group": "Objects"
+    },
+    {
+      "id": "objects.keys",
+      "title": "Every key is a plain name that is stored once",
+      "passed": true,
+      "message": "12 keys",
+      "line": null,
+      "severity": "error",
+      "group": "Objects"
+    },
+    {
+      "id": "objects.references",
+      "title": "Every object is a {key} stored before it is used",
+      "passed": true,
+      "message": "every reference points at an object found earlier",
+      "line": null,
+      "severity": "error",
+      "group": "Objects"
+    },
+    {
+      "id": "build.parse",
+      "title": "py_trees builds the tree",
+      "passed": false,
+      "message": "not built: fix the errors above first",
+      "line": null,
+      "severity": "warning",
+      "group": "Build"
+    }
+  ]
+}

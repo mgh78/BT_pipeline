@@ -1,0 +1,63 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostTube" key="firstTube" type="test tube" position="leftmost"/>
+      <Selector name="HandleFirstTube" memory="true">
+        <Sequence name="FirstTubeAlreadyClosed" memory="true">
+          <HasProperty name="FirstTubeClosed" obj="{firstTube}" property="closed" value="True"/>
+          <Shake name="ShakeFirstTubeOnce" obj="{firstTube}" times="1"/>
+        </Sequence>
+        <Sequence name="CloseFirstTubeBeforeShaking" memory="true">
+          <HasProperty name="FirstTubeOpen" obj="{firstTube}" property="closed" value="False"/>
+          <HasProperty name="FirstTubeHoldsLiquid" obj="{firstTube}" property="holds_liquid" value="True"/>
+          <FindOne name="FindFirstTubeCap" key="firstTubeCap" type="closure" in_use="False" graspable="True"/>
+          <Close name="CloseFirstTube" obj="{firstTube}" closing_obj="{firstTubeCap}"/>
+          <Shake name="ShakeFirstTubeOnceAfterClosing" obj="{firstTube}" times="1"/>
+        </Sequence>
+        <Sequence name="FirstTubeOpenAndEmpty" memory="true">
+          <HasProperty name="FirstTubeOpenForEmptyTube" obj="{firstTube}" property="closed" value="False"/>
+          <HasProperty name="FirstTubeDoesNotHoldLiquid" obj="{firstTube}" property="holds_liquid" value="False"/>
+          <Shake name="ShakeEmptyFirstTubeOnce" obj="{firstTube}" times="1"/>
+        </Sequence>
+      </Selector>
+      <FindOne name="FindSecondTubeFromLeft" key="secondTube" type="test tube" position="leftmost" nth="2"/>
+      <Selector name="HandleSecondTube" memory="true">
+        <Sequence name="SecondTubeAlreadyClosed" memory="true">
+          <HasProperty name="SecondTubeClosed" obj="{secondTube}" property="closed" value="True"/>
+          <Shake name="ShakeSecondTubeTwice" obj="{secondTube}" times="2"/>
+        </Sequence>
+        <Sequence name="CloseSecondTubeBeforeShaking" memory="true">
+          <HasProperty name="SecondTubeOpen" obj="{secondTube}" property="closed" value="False"/>
+          <HasProperty name="SecondTubeHoldsLiquid" obj="{secondTube}" property="holds_liquid" value="True"/>
+          <FindOne name="FindSecondTubeCap" key="secondTubeCap" type="closure" in_use="False" graspable="True"/>
+          <Close name="CloseSecondTube" obj="{secondTube}" closing_obj="{secondTubeCap}"/>
+          <Shake name="ShakeSecondTubeTwiceAfterClosing" obj="{secondTube}" times="2"/>
+        </Sequence>
+        <Sequence name="SecondTubeOpenAndEmpty" memory="true">
+          <HasProperty name="SecondTubeOpenForEmptyTube" obj="{secondTube}" property="closed" value="False"/>
+          <HasProperty name="SecondTubeDoesNotHoldLiquid" obj="{secondTube}" property="holds_liquid" value="False"/>
+          <Shake name="ShakeEmptySecondTubeTwice" obj="{secondTube}" times="2"/>
+        </Sequence>
+      </Selector>
+      <FindOne name="FindThirdTubeFromLeft" key="thirdTube" type="test tube" position="leftmost" nth="3"/>
+      <Selector name="HandleThirdTube" memory="true">
+        <Sequence name="ThirdTubeAlreadyClosed" memory="true">
+          <HasProperty name="ThirdTubeClosed" obj="{thirdTube}" property="closed" value="True"/>
+          <Shake name="ShakeThirdTubeThreeTimes" obj="{thirdTube}" times="3"/>
+        </Sequence>
+        <Sequence name="CloseThirdTubeBeforeShaking" memory="true">
+          <HasProperty name="ThirdTubeOpen" obj="{thirdTube}" property="closed" value="False"/>
+          <HasProperty name="ThirdTubeHoldsLiquid" obj="{thirdTube}" property="holds_liquid" value="True"/>
+          <FindOne name="FindThirdTubeCap" key="thirdTubeCap" type="closure" in_use="False" graspable="True"/>
+          <Close name="CloseThirdTube" obj="{thirdTube}" closing_obj="{thirdTubeCap}"/>
+          <Shake name="ShakeThirdTubeThreeTimesAfterClosing" obj="{thirdTube}" times="3"/>
+        </Sequence>
+        <Sequence name="ThirdTubeOpenAndEmpty" memory="true">
+          <HasProperty name="ThirdTubeOpenForEmptyTube" obj="{thirdTube}" property="closed" value="False"/>
+          <HasProperty name="ThirdTubeDoesNotHoldLiquid" obj="{thirdTube}" property="holds_liquid" value="False"/>
+          <Shake name="ShakeEmptyThirdTubeThreeTimes" obj="{thirdTube}" times="3"/>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

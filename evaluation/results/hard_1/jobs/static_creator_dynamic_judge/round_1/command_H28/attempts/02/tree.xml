@@ -1,0 +1,17 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindFoamHolder" key="foamHolder" type="foam test tube holder"/>
+      <FindAll name="FindOpenTestTubes" key="openTestTubes" type="test tube" closed="False"/>
+      <ForEach name="ForEachOpenTestTube" source_key="openTestTubes" target_key="openTestTube">
+        <Sequence name="LeaveOpenTestTubeInPlace" memory="true">
+          <HasProperty name="OpenTestTubeIsOpen" obj="{openTestTube}" property="closed" value="False"/>
+        </Sequence>
+      </ForEach>
+      <FindAll name="FindClosedTestTubes" key="closedTestTubes" type="test tube" closed="True"/>
+      <ForEach name="ForEachClosedTestTube" source_key="closedTestTubes" target_key="closedTestTube">
+        <Place name="PlaceClosedTestTubeInFoamHolder" obj="{closedTestTube}" location="{foamHolder}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

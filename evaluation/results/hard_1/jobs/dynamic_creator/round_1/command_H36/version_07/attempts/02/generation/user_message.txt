@@ -1,0 +1,29 @@
+COMMAND: Pour all measuring cylinders into the bowl. Then shake the one that held the red liquid three times, and put all the others onto the palette.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRedLiquidCylinder" key="redCylinder" type="measuring_cylinder" liquid_color="red" holds_liquid="True" graspable="True"/>
+      <FindAll name="FindAllMeasuringCylinders" key="cylinders" type="measuring_cylinder" graspable="True"/>
+      <ForEach name="PourEachCylinder" source_key="cylinders" target_key="cylinder">
+        <Sequence name="PourCylinderSequence" memory="true">
+          <FindOne name="FindBowlForPouring" key="bowl" type="bowl"/>
+          <Pour name="PourCylinderIntoBowl" source="{cylinder}" target="{bowl}"/>
+        </Sequence>
+      </ForEach>
+      <Repeat name="ShakeRedCylinderThreeTimes" num_success="3">
+        <Shake name="ShakeRedCylinder" obj="{redCylinder}" times="1"/>
+      </Repeat>
+      <ForEach name="PlaceEachCylinderOnPalette" source_key="cylinders" target_key="cylinder">
+        <Sequence name="PlaceCylinderSequence" memory="true">
+          <FindOne name="FindPaletteForCylinder" key="palette" type="palette"/>
+          <Place name="PlaceCylinderOnPalette" obj="{cylinder}" location="{palette}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Objects are described with properties the robot has: line 4: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 5: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder)
+- Every key is a plain name that is stored once: line 15: target_key="cylinder": "cylinder" is already stored on line 6; every key is stored once
+- Every object is a {key} stored before it is used: line 18: obj="{cylinder}": "cylinder" is the target of the ForEach on line 6 and can only be used inside it

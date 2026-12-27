@@ -1,0 +1,23 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCylinder" key="cylinder1" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost"/>
+      <FindOne name="FindSecondCylinder" key="cylinder2" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="2"/>
+      <Pour name="PourFirstIntoSecond" source="{cylinder1}" target="{cylinder2}"/>
+      <FindOne name="RefindSecondCylinder" key="cylinder2_refound" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="2"/>
+      <FindOne name="FindThirdCylinder" key="cylinder3" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="3"/>
+      <Pour name="PourSecondIntoThird" source="{cylinder2_refound}" target="{cylinder3}"/>
+      <FindOne name="RefindThirdCylinder" key="cylinder3_refound" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="3"/>
+      <FindOne name="FindFourthCylinder" key="cylinder4" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="4"/>
+      <Pour name="PourThirdIntoFourth" source="{cylinder3_refound}" target="{cylinder4}"/>
+      <FindOne name="RefindFourthCylinder" key="cylinder4_refound" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="4"/>
+      <FindOne name="FindFifthCylinder" key="cylinder5" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="5"/>
+      <Pour name="PourFourthIntoFifth" source="{cylinder4_refound}" target="{cylinder5}"/>
+      <FindOne name="RefindFifthCylinder" key="cylinder5_refound" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="5"/>
+      <FindOne name="FindRightmostCylinder" key="cylinder6" type="measuring cylinder" graspable="True" pour_container="True" position="rightmost"/>
+      <Pour name="PourFifthIntoRightmost" source="{cylinder5_refound}" target="{cylinder6}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

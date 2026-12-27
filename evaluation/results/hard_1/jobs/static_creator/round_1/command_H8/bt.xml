@@ -1,0 +1,79 @@
+<!--
+  Scene:    colours
+  Mode:     Static creator
+  Command:  Put all cubes that have the same colour as the leftmost cube into the crate, but leave the leftmost cube itself where it is.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCube" key="leftmost_cube" type="cube" position="leftmost"/>
+      <Selector name="SelectLeftmostCubeColour" memory="true">
+        <Sequence name="HandleRedCubes" memory="true">
+          <HasProperty name="LeftmostCubeIsRed" obj="{leftmost_cube}" property="color" value="red"/>
+          <FindAll name="FindRedCubes" key="red_cubes" type="cube" color="red"/>
+          <FindOne name="FindRedCubeCrate" key="red_crate" type="crate"/>
+          <ForEach name="ForEachRedCube" source_key="red_cubes" target_key="red_cube">
+            <Place name="PlaceRedCubeInCrate" obj="{red_cube}" location="{red_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HandleBlueCubes" memory="true">
+          <HasProperty name="LeftmostCubeIsBlue" obj="{leftmost_cube}" property="color" value="blue"/>
+          <FindAll name="FindBlueCubes" key="blue_cubes" type="cube" color="blue"/>
+          <FindOne name="FindBlueCubeCrate" key="blue_crate" type="crate"/>
+          <ForEach name="ForEachBlueCube" source_key="blue_cubes" target_key="blue_cube">
+            <Place name="PlaceBlueCubeInCrate" obj="{blue_cube}" location="{blue_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HandleGreenCubes" memory="true">
+          <HasProperty name="LeftmostCubeIsGreen" obj="{leftmost_cube}" property="color" value="green"/>
+          <FindAll name="FindGreenCubes" key="green_cubes" type="cube" color="green"/>
+          <FindOne name="FindGreenCubeCrate" key="green_crate" type="crate"/>
+          <ForEach name="ForEachGreenCube" source_key="green_cubes" target_key="green_cube">
+            <Place name="PlaceGreenCubeInCrate" obj="{green_cube}" location="{green_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HandleDarkGreenCubes" memory="true">
+          <HasProperty name="LeftmostCubeIsDarkGreen" obj="{leftmost_cube}" property="color" value="dark green"/>
+          <FindAll name="FindDarkGreenCubes" key="dark_green_cubes" type="cube" color="dark green"/>
+          <FindOne name="FindDarkGreenCubeCrate" key="dark_green_crate" type="crate"/>
+          <ForEach name="ForEachDarkGreenCube" source_key="dark_green_cubes" target_key="dark_green_cube">
+            <Place name="PlaceDarkGreenCubeInCrate" obj="{dark_green_cube}" location="{dark_green_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HandleYellowCubes" memory="true">
+          <HasProperty name="LeftmostCubeIsYellow" obj="{leftmost_cube}" property="color" value="yellow"/>
+          <FindAll name="FindYellowCubes" key="yellow_cubes" type="cube" color="yellow"/>
+          <FindOne name="FindYellowCubeCrate" key="yellow_crate" type="crate"/>
+          <ForEach name="ForEachYellowCube" source_key="yellow_cubes" target_key="yellow_cube">
+            <Place name="PlaceYellowCubeInCrate" obj="{yellow_cube}" location="{yellow_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HandleWhiteCubes" memory="true">
+          <HasProperty name="LeftmostCubeIsWhite" obj="{leftmost_cube}" property="color" value="white"/>
+          <FindAll name="FindWhiteCubes" key="white_cubes" type="cube" color="white"/>
+          <FindOne name="FindWhiteCubeCrate" key="white_crate" type="crate"/>
+          <ForEach name="ForEachWhiteCube" source_key="white_cubes" target_key="white_cube">
+            <Place name="PlaceWhiteCubeInCrate" obj="{white_cube}" location="{white_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HandleGreyCubes" memory="true">
+          <HasProperty name="LeftmostCubeIsGrey" obj="{leftmost_cube}" property="color" value="grey"/>
+          <FindAll name="FindGreyCubes" key="grey_cubes" type="cube" color="grey"/>
+          <FindOne name="FindGreyCubeCrate" key="grey_crate" type="crate"/>
+          <ForEach name="ForEachGreyCube" source_key="grey_cubes" target_key="grey_cube">
+            <Place name="PlaceGreyCubeInCrate" obj="{grey_cube}" location="{grey_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HandleBrownCubes" memory="true">
+          <HasProperty name="LeftmostCubeIsBrown" obj="{leftmost_cube}" property="color" value="brown"/>
+          <FindAll name="FindBrownCubes" key="brown_cubes" type="cube" color="brown"/>
+          <FindOne name="FindBrownCubeCrate" key="brown_crate" type="crate"/>
+          <ForEach name="ForEachBrownCube" source_key="brown_cubes" target_key="brown_cube">
+            <Place name="PlaceBrownCubeInCrate" obj="{brown_cube}" location="{brown_crate}"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

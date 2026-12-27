@@ -1,0 +1,9 @@
+{
+  "analysis": "Checks: Find every cube — passes. Choose the next box to the right of each cube — fails; the selected box is the globally rightmost box, not the next box relative to the current cube. Leave cubes with no box to their right in place — fails; every cube is passed to Place.",
+  "verdict": "reject",
+  "errors": [
+    "The tree chooses one globally rightmost box rather than each cube’s next box to its right.",
+    "The tree moves cubes even when they have no box to their right."
+  ],
+  "reason": "FindOne [FindRightmostBox] stores a box under rightmost_box using type=box and position=rightmost, so it selects the blue box for every cube instead of finding the next box relative to that cube; Place [PlaceCubeInBox] also moves the white cube despite there being no box to its right."
+}

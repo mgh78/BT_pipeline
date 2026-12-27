@@ -1,0 +1,16 @@
+COMMAND: Pour the leftmost measuring cylinder into the next one on its right, then that one into the next one, and so on, until all the liquid is in the rightmost measuring cylinder.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostLiquidCylinder" key="leftmostCylinder" type="measuring cylinder" holds_liquid="True" position="leftmost"/>
+      <FindOne name="FindSecondCylinder" key="secondCylinder" type="measuring cylinder" position="leftmost" nth="2"/>
+      <Pour name="PourFirstCylinderIntoSecond" source="{leftmostCylinder}" target="{secondCylinder}"/>
+      <FindOne name="FindThirdCylinder" key="thirdCylinder" type="measuring cylinder" position="leftmost" nth="3"/>
+      <Pour name="PourSecondCylinderIntoThird" source="{secondCylinder}" target="{thirdCylinder}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree stops at the third cylinder and leaves the cascade to the rightmost cylinder unfinished..
+Reason: FindThirdCylinder uses key "thirdCylinder" with type="measuring cylinder" and position="leftmost", nth=3, but the tree has no finds or pours for the fourth and fifth cylinders, so the liquid does not all reach the rightmost cylinder.

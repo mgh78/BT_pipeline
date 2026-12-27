@@ -1,0 +1,16 @@
+COMMAND: Collect all the red liquid in the leftmost measuring cylinder that holds red liquid.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostRedCylinder" key="target" type="measuring cylinder" holds_liquid="True" liquid_color="red" position="leftmost"/>
+      <FindAll name="FindRedLiquidSources" key="sources" type="liquid_vessel" graspable="True" pour_container="True" holds_liquid="True" liquid_color="red"/>
+      <ForEach name="ForEachRedLiquidSource" source_key="sources" target_key="source">
+        <Pour name="PourRedLiquidIntoCylinder" source="{source}" target="{target}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The source list includes the target, causing a self-pour..
+Reason: FindAll key="sources" selects every graspable pour_container holding red liquid, including the object stored as key="target", so ForEach attempts Pour with the same object as source and target.

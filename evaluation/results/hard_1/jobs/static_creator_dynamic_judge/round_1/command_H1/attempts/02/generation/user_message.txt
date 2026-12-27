@@ -1,0 +1,25 @@
+COMMAND: Put the cubes from the left side of the table into the right crate, and the cubes from the right side of the table into the left crate.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLeftSideCubes" key="leftCubes" type="cube" graspable="True" area="left"/>
+      <ForEach name="ForEachLeftCube" source_key="leftCubes" target_key="leftCube">
+        <Sequence name="PlaceLeftCubeInRightCrate" memory="true">
+          <FindOne name="FindRightCrate" key="rightCrate" type="crate" area="right"/>
+          <Place name="PlaceCubeInRightCrate" obj="{leftCube}" location="{rightCrate}"/>
+        </Sequence>
+      </ForEach>
+      <FindAll name="FindRightSideCubes" key="rightCubes" type="cube" graspable="True" area="right"/>
+      <ForEach name="ForEachRightCube" source_key="rightCubes" target_key="rightCube">
+        <Sequence name="PlaceRightCubeInLeftCrate" memory="true">
+          <FindOne name="FindLeftCrate" key="leftCrate" type="crate" area="left"/>
+          <Place name="PlaceCubeInLeftCrate" obj="{rightCube}" location="{leftCrate}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The later right-side find also selects the left-side cubes already placed in the right crate, then sends them to the left crate..
+Reason: FindAll key="rightCubes" selects every graspable cube with area="right" after the first placements, including the former left-side cubes now in the right-side crate, so the tree moves them to the left crate.

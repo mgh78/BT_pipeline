@@ -1,0 +1,44 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCylinder" key="cylinder1" type="measuring cylinder" graspable="True" position="leftmost"/>
+      <Selector name="PourLeftmostOrSkip" memory="true">
+        <Sequence name="PourLeftmostIntoBowl" memory="true">
+          <HasProperty name="LeftmostHasLiquid" obj="{cylinder1}" property="holds_liquid" value="True"/>
+          <FindOne name="FindBowlForLeftmost" key="bowl" type="bowl" pour_container="True"/>
+          <Pour name="PourLeftmostIntoBowlAction" source="{cylinder1}" target="{bowl}"/>
+        </Sequence>
+        <HasProperty name="LeftmostHasNoLiquid" obj="{cylinder1}" property="holds_liquid" value="False"/>
+      </Selector>
+      <FindOne name="FindSecondCylinder" key="cylinder2" type="measuring cylinder" graspable="True" position="leftmost" nth="2"/>
+      <Selector name="PourSecondIntoLeftmostOrSkip" memory="true">
+        <Sequence name="PourSecondIntoLeftmost" memory="true">
+          <HasProperty name="SecondHasLiquid" obj="{cylinder2}" property="holds_liquid" value="True"/>
+          <FindOne name="FindLeftmostTargetForSecond" key="target1" type="measuring cylinder" graspable="True" position="leftmost"/>
+          <Pour name="PourSecondIntoLeftmostAction" source="{cylinder2}" target="{target1}"/>
+        </Sequence>
+        <HasProperty name="SecondHasNoLiquid" obj="{cylinder2}" property="holds_liquid" value="False"/>
+      </Selector>
+      <FindOne name="FindThirdCylinder" key="cylinder3" type="measuring cylinder" graspable="True" position="leftmost" nth="3"/>
+      <Selector name="PourThirdIntoSecondOrSkip" memory="true">
+        <Sequence name="PourThirdIntoSecond" memory="true">
+          <HasProperty name="ThirdHasLiquid" obj="{cylinder3}" property="holds_liquid" value="True"/>
+          <FindOne name="FindSecondTargetForThird" key="target2" type="measuring cylinder" graspable="True" position="leftmost" nth="2"/>
+          <Pour name="PourThirdIntoSecondAction" source="{cylinder3}" target="{target2}"/>
+        </Sequence>
+        <HasProperty name="ThirdHasNoLiquid" obj="{cylinder3}" property="holds_liquid" value="False"/>
+      </Selector>
+      <FindOne name="FindFourthCylinder" key="cylinder4" type="measuring cylinder" graspable="True" position="leftmost" nth="4"/>
+      <Selector name="PourFourthIntoThirdOrSkip" memory="true">
+        <Sequence name="PourFourthIntoThird" memory="true">
+          <HasProperty name="FourthHasLiquid" obj="{cylinder4}" property="holds_liquid" value="True"/>
+          <FindOne name="FindThirdTargetForFourth" key="target3" type="measuring cylinder" graspable="True" position="leftmost" nth="3"/>
+          <Pour name="PourFourthIntoThirdAction" source="{cylinder4}" target="{target3}"/>
+        </Sequence>
+        <HasProperty name="FourthHasNoLiquid" obj="{cylinder4}" property="holds_liquid" value="False"/>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

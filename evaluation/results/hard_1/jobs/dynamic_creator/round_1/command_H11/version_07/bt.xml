@@ -1,0 +1,21 @@
+<!--
+  Scene:    row
+  Mode:     Dynamic creator
+  Command:  Put everything that stands between the red box and the blue box into the crate.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindCrate" key="crate" type="crate"/>
+      <FindAll name="FindCenterGraspables" key="centerGraspables" area="center" graspable="True"/>
+      <ForEach name="ForEachCenterGraspable" source_key="centerGraspables" target_key="centerObject">
+        <Place name="PlaceCenterObjectInCrate" obj="{centerObject}" location="{crate}"/>
+      </ForEach>
+      <FindAll name="FindRightGraspables" key="rightGraspables" area="right" graspable="True"/>
+      <ForEach name="ForEachRightGraspable" source_key="rightGraspables" target_key="rightObject">
+        <Place name="PlaceRightObjectInCrate" obj="{rightObject}" location="{crate}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

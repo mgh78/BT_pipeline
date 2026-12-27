@@ -1,0 +1,21 @@
+COMMAND: Pour the leftmost measuring cylinder into the next one on its right, then that one into the next one, and so on, until all the liquid is in the rightmost measuring cylinder.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCylindersBeforeRightmost" key="sources" type="measuring_cylinder" graspable="True" position="leftmost" limit="7"/>
+      <ForEach name="ForEachSourceCylinder" source_key="sources" target_key="source">
+        <Selector name="PourIfSourceHoldsLiquid" memory="true">
+          <Sequence name="PourLiquidSource" memory="true">
+            <HasProperty name="SourceHoldsLiquid" obj="{source}" property="holds_liquid" value="True"/>
+            <FindOne name="FindRightmostCylinder" key="target" type="measuring_cylinder" pour_container="True" position="rightmost"/>
+            <Pour name="PourIntoRightmostCylinder" source="{source}" target="{target}"/>
+          </Sequence>
+          <HasProperty name="SourceIsEmpty" obj="{source}" property="holds_liquid" value="False"/>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Objects are described with properties the robot has: line 4: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 9: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder)

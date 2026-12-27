@@ -1,0 +1,47 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBlocks" key="blocks" type="block"/>
+      <Selector name="ChooseDestination" memory="true">
+        <Sequence name="AtLeastThreeBlocks" memory="true">
+          <HasCount name="HasAtLeastThreeBlocks" key="blocks" count="3" comparison="at least"/>
+          <ForEach name="ForEachBlockForBlueBox" source_key="blocks" target_key="block">
+            <Selector name="PlaceBlockInBlueBoxOrCrate" memory="true">
+              <Sequence name="PlaceRedBlockInCrateFromBlueCase" memory="true">
+                <HasProperty name="BlockIsRedInBlueCase" obj="{block}" property="color" value="red"/>
+                <FindOne name="FindCrateForBlueCase" key="crate" type="crate"/>
+                <Place name="PlaceRedBlockInCrateFromBlueCase" obj="{block}" location="{crate}"/>
+              </Sequence>
+              <Sequence name="PlaceNonRedBlockInBlueBox" memory="true">
+                <Inverter name="BlockIsNotRedInBlueCase">
+                  <HasProperty name="BlockIsRedForBlueCase" obj="{block}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindBlueBox" key="blue_box" type="box" color="blue"/>
+                <Place name="PlaceNonRedBlockInBlueBox" obj="{block}" location="{blue_box}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FewerThanThreeBlocks" memory="true">
+          <HasCount name="HasAtMostTwoBlocks" key="blocks" count="2" comparison="at most"/>
+          <ForEach name="ForEachBlockForPalette" source_key="blocks" target_key="block">
+            <Selector name="PlaceBlockOnPaletteOrCrate" memory="true">
+              <Sequence name="PlaceRedBlockInCrateFromPaletteCase" memory="true">
+                <HasProperty name="BlockIsRedInPaletteCase" obj="{block}" property="color" value="red"/>
+                <FindOne name="FindCrateForPaletteCase" key="crate" type="crate"/>
+                <Place name="PlaceRedBlockInCrateFromPaletteCase" obj="{block}" location="{crate}"/>
+              </Sequence>
+              <Sequence name="PlaceNonRedBlockOnPalette" memory="true">
+                <Inverter name="BlockIsNotRedInPaletteCase">
+                  <HasProperty name="BlockIsRedForPaletteCase" obj="{block}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindPalette" key="palette" type="palette"/>
+                <Place name="PlaceNonRedBlockOnPalette" obj="{block}" location="{palette}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

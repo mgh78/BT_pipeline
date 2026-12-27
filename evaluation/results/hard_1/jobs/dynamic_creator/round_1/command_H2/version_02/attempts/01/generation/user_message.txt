@@ -1,0 +1,1 @@
+COMMAND: Put all cubes into the right crate, except the leftmost cube.

@@ -1,0 +1,55 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCylinder" key="cylinder1" type="measuring_cylinder" graspable="True" position="leftmost"/>
+      <Selector name="PourLeftmostIntoBowlOrSkip" memory="true">
+        <Sequence name="PourLeftmostIntoBowl" memory="true">
+          <HasProperty name="LeftmostHasLiquid" obj="{cylinder1}" property="holds_liquid" value="True"/>
+          <FindOne name="FindBowl" key="bowl" type="bowl"/>
+          <Pour name="PourLeftmostIntoBowl" source="{cylinder1}" target="{bowl}"/>
+        </Sequence>
+        <HasProperty name="LeftmostIsEmpty" obj="{cylinder1}" property="holds_liquid" value="False"/>
+      </Selector>
+
+      <FindOne name="FindSecondCylinder" key="cylinder2" type="measuring_cylinder" graspable="True" position="leftmost" nth="2"/>
+      <Selector name="PourSecondIntoLeftmostOrSkip" memory="true">
+        <Sequence name="PourSecondIntoLeftmost" memory="true">
+          <HasProperty name="SecondHasLiquid" obj="{cylinder2}" property="holds_liquid" value="True"/>
+          <FindOne name="FindLeftmostTarget" key="target1" type="measuring_cylinder" graspable="True" position="leftmost"/>
+          <Pour name="PourSecondIntoLeftmost" source="{cylinder2}" target="{target1}"/>
+        </Sequence>
+        <HasProperty name="SecondIsEmpty" obj="{cylinder2}" property="holds_liquid" value="False"/>
+      </Selector>
+
+      <FindOne name="FindThirdCylinder" key="cylinder3" type="measuring_cylinder" graspable="True" position="leftmost" nth="3"/>
+      <Selector name="PourThirdIntoSecondOrSkip" memory="true">
+        <Sequence name="PourThirdIntoSecond" memory="true">
+          <HasProperty name="ThirdHasLiquid" obj="{cylinder3}" property="holds_liquid" value="True"/>
+          <FindOne name="FindSecondTarget" key="target2" type="measuring_cylinder" graspable="True" position="leftmost" nth="2"/>
+          <Pour name="PourThirdIntoSecond" source="{cylinder3}" target="{target2}"/>
+        </Sequence>
+        <HasProperty name="ThirdIsEmpty" obj="{cylinder3}" property="holds_liquid" value="False"/>
+      </Selector>
+
+      <FindOne name="FindFourthCylinder" key="cylinder4" type="measuring_cylinder" graspable="True" position="leftmost" nth="4"/>
+      <Selector name="PourFourthIntoThirdOrSkip" memory="true">
+        <Sequence name="PourFourthIntoThird" memory="true">
+          <HasProperty name="FourthHasLiquid" obj="{cylinder4}" property="holds_liquid" value="True"/>
+          <FindOne name="FindThirdTarget" key="target3" type="measuring_cylinder" graspable="True" position="leftmost" nth="3"/>
+          <Pour name="PourFourthIntoThird" source="{cylinder4}" target="{target3}"/>
+        </Sequence>
+        <HasProperty name="FourthIsEmpty" obj="{cylinder4}" property="holds_liquid" value="False"/>
+      </Selector>
+
+      <FindOne name="FindFifthCylinder" key="cylinder5" type="measuring_cylinder" graspable="True" position="leftmost" nth="5"/>
+      <Selector name="PourFifthIntoFourthOrSkip" memory="true">
+        <Sequence name="PourFifthIntoFourth" memory="true">
+          <HasProperty name="FifthHasLiquid" obj="{cylinder5}" property="holds_liquid" value="True"/>
+          <FindOne name="FindFourthTarget" key="target4" type="measuring_cylinder" graspable="True" position="leftmost" nth="4"/>
+          <Pour name="PourFifthIntoFourth" source="{cylinder5}" target="{target4}"/>
+        </Sequence>
+        <HasProperty name="FifthIsEmpty" obj="{cylinder5}" property="holds_liquid" value="False"/>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

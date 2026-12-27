@@ -1,0 +1,11 @@
+COMMAND: Move every liquid one measuring cylinder to the left: pour the leftmost one into the bowl, then the second one into the leftmost one, then the third one into the second one, and so on.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="firstCylinder", type="measuring cylinder", graspable=true, holds_liquid=true, position="leftmost") [FindLeftmostLiquidCylinder]
+    FindOne(key="bowl", type="bowl", pour_container=true) [FindBowl]
+    Pour(source="{firstCylinder}", target="{bowl}") [PourFirstCylinderIntoBowl]
+    FindAll(key="remainingCylinders", type="measuring cylinder", graspable=true, holds_liquid=true, position="leftmost") [FindRemainingLiquidCylinders]
+    ForEach(source_key="remainingCylinders", target_key="sourceCylinder") [ForEachRemainingCylinder]
+        Sequence [PourIntoLeftmostEmptyCylinder]
+            FindOne(key="targetCylinder", type="measuring cylinder", holds_liquid=false, position="leftmost") [FindLeftmostEmptyCylinder]
+            Pour(source="{sourceCylinder}", target="{targetCylinder}") [PourCylinderIntoPreviousCylinder]

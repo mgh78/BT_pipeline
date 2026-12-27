@@ -1,0 +1,54 @@
+COMMAND: Put all cubes that have the same colour as the leftmost cube into the crate, but leave the leftmost cube itself where it is.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCube" key="leftmost_cube" type="cube" graspable="True" position="leftmost"/>
+      <Selector name="SelectLeftmostCubeColor" memory="true">
+        <Sequence name="BlueCubeCase" memory="true">
+          <HasProperty name="LeftmostCubeIsBlue" obj="{leftmost_cube}" property="color" value="blue"/>
+          <FindAll name="FindBlueCubes" key="blue_cubes" type="cube" color="blue" graspable="True"/>
+          <ForEach name="ForEachBlueCube" source_key="blue_cubes" target_key="cube">
+            <Sequence name="PlaceBlueCubeInCrate" memory="true">
+              <FindOne name="FindCrateForBlueCube" key="crate" type="crate" graspable="False"/>
+              <Place name="PlaceBlueCubeInCrateAction" obj="{cube}" location="{crate}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="GreenCubeCase" memory="true">
+          <HasProperty name="LeftmostCubeIsGreen" obj="{leftmost_cube}" property="color" value="green"/>
+          <FindAll name="FindGreenCubes" key="green_cubes" type="cube" color="green" graspable="True"/>
+          <ForEach name="ForEachGreenCube" source_key="green_cubes" target_key="cube">
+            <Sequence name="PlaceGreenCubeInCrate" memory="true">
+              <FindOne name="FindCrateForGreenCube" key="crate" type="crate" graspable="False"/>
+              <Place name="PlaceGreenCubeInCrateAction" obj="{cube}" location="{crate}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="RedCubeCase" memory="true">
+          <HasProperty name="LeftmostCubeIsRed" obj="{leftmost_cube}" property="color" value="red"/>
+          <FindAll name="FindRedCubes" key="red_cubes" type="cube" color="red" graspable="True"/>
+          <ForEach name="ForEachRedCube" source_key="red_cubes" target_key="cube">
+            <Sequence name="PlaceRedCubeInCrate" memory="true">
+              <FindOne name="FindCrateForRedCube" key="crate" type="crate" graspable="False"/>
+              <Place name="PlaceRedCubeInCrateAction" obj="{cube}" location="{crate}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="YellowCubeCase" memory="true">
+          <HasProperty name="LeftmostCubeIsYellow" obj="{leftmost_cube}" property="color" value="yellow"/>
+          <FindAll name="FindYellowCubes" key="yellow_cubes" type="cube" color="yellow" graspable="True"/>
+          <ForEach name="ForEachYellowCube" source_key="yellow_cubes" target_key="cube">
+            <Sequence name="PlaceYellowCubeInCrate" memory="true">
+              <FindOne name="FindCrateForYellowCube" key="crate" type="crate" graspable="False"/>
+              <Place name="PlaceYellowCubeInCrateAction" obj="{cube}" location="{crate}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Every key is a plain name that is stored once: line 19: target_key="cube": "cube" is already stored on line 9; every key is stored once; line 21: key="crate": "crate" is already stored on line 11; every key is stored once; line 29: target_key="cube": "cube" is already stored on line 9; every key is stored once; line 31: key="crate": "crate" is already stored on line 11; every key is stored once; line 39: target_key="cube": "cube" is already stored on line 9; every key is stored once; line 41: key="crate": "crate" is already stored on line 11; every key is stored once
+- Every object is a {key} stored before it is used: line 22: obj="{cube}": "cube" is the target of the ForEach on line 9 and can only be used inside it; line 32: obj="{cube}": "cube" is the target of the ForEach on line 9 and can only be used inside it; line 42: obj="{cube}": "cube" is the target of the ForEach on line 9 and can only be used inside it

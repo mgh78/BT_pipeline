@@ -1,0 +1,22 @@
+COMMAND: Put exactly one cube into each box.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="boxes", type="box", graspable=false) [FindAllBoxes]
+    ForEach(source_key="boxes", target_key="box") [ForEachBox]
+        Sequence [PlaceOneCubeInBox]
+            FindOne(key="cube", type="cube", graspable=true) [FindCubeForBox]
+            Place(obj="{cube}", location="{box}") [PlaceCubeInBox]
+Verdict: reject
+Errors: The same cube can be placed into each box in turn, leaving earlier boxes empty.
+Reason: FindCubeForBox searches key "cube" for type="cube", graspable=true on every iteration, so it can select the cube already placed in the previous box instead of a new cube; the boxes will not each contain exactly one cube.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="boxes", type="box", graspable=false) [FindAllBoxes]
+    FindAll(key="cubes", type="cube", graspable=true) [FindAllCubes]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Sequence [PlaceCubeInBox]
+            FindOne(key="box", type="box", graspable=false) [FindBoxForCube]
+            Place(obj="{cube}", location="{box}") [PlaceCubeInBoxAction]

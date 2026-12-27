@@ -1,0 +1,1 @@
+COMMAND: Collect all the red liquid in the leftmost measuring cylinder that holds red liquid.

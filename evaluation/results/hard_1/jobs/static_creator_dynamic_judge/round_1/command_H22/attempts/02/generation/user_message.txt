@@ -1,0 +1,46 @@
+COMMAND: Shake the leftmost test tube once, the second one from the left two times, the third one three times, and so on. Nothing may spill.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostTube" key="tubeOne" type="test tube" graspable="True" position="leftmost" nth="1"/>
+      <Selector name="EnsureFirstTubeClosed" memory="true">
+        <HasProperty name="FirstTubeIsClosed" obj="{tubeOne}" property="closed" value="True"/>
+        <Sequence name="CloseFirstTubeIfOpen" memory="true">
+          <HasProperty name="FirstTubeIsOpen" obj="{tubeOne}" property="closed" value="False"/>
+          <FindOne name="FindFirstAvailableCap" key="capOne" type="closure" in_use="False"/>
+          <Close name="CloseFirstTube" obj="{tubeOne}" closing_obj="{capOne}"/>
+        </Sequence>
+      </Selector>
+      <FindOne name="FindClosedLeftmostTube" key="closedTubeOne" type="test tube" graspable="True" closed="True" position="leftmost" nth="1"/>
+      <Shake name="ShakeLeftmostTubeOnce" obj="{closedTubeOne}" times="1"/>
+
+      <FindOne name="FindSecondTubeFromLeft" key="tubeTwo" type="test tube" graspable="True" position="leftmost" nth="2"/>
+      <Selector name="EnsureSecondTubeClosed" memory="true">
+        <HasProperty name="SecondTubeIsClosed" obj="{tubeTwo}" property="closed" value="True"/>
+        <Sequence name="CloseSecondTubeIfOpen" memory="true">
+          <HasProperty name="SecondTubeIsOpen" obj="{tubeTwo}" property="closed" value="False"/>
+          <FindOne name="FindSecondAvailableCap" key="capTwo" type="closure" in_use="False"/>
+          <Close name="CloseSecondTube" obj="{tubeTwo}" closing_obj="{capTwo}"/>
+        </Sequence>
+      </Selector>
+      <FindOne name="FindClosedSecondTubeFromLeft" key="closedTubeTwo" type="test tube" graspable="True" closed="True" position="leftmost" nth="2"/>
+      <Shake name="ShakeSecondTubeTwice" obj="{closedTubeTwo}" times="2"/>
+
+      <FindOne name="FindThirdTubeFromLeft" key="tubeThree" type="test tube" graspable="True" position="leftmost" nth="3"/>
+      <Selector name="EnsureThirdTubeClosed" memory="true">
+        <HasProperty name="ThirdTubeIsClosed" obj="{tubeThree}" property="closed" value="True"/>
+        <Sequence name="CloseThirdTubeIfOpen" memory="true">
+          <HasProperty name="ThirdTubeIsOpen" obj="{tubeThree}" property="closed" value="False"/>
+          <FindOne name="FindThirdAvailableCap" key="capThree" type="closure" in_use="False"/>
+          <Close name="CloseThirdTube" obj="{tubeThree}" closing_obj="{capThree}"/>
+        </Sequence>
+      </Selector>
+      <FindOne name="FindClosedThirdTubeFromLeft" key="closedTubeThree" type="test tube" graspable="True" closed="True" position="leftmost" nth="3"/>
+      <Shake name="ShakeThirdTubeThreeTimes" obj="{closedTubeThree}" times="3"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The fourth test tube is never shaken..
+Reason: The tree stops after ShakeThirdTubeThreeTimes and never finds or shakes a fourth test tube, so the command’s “and so on” requirement is incomplete.

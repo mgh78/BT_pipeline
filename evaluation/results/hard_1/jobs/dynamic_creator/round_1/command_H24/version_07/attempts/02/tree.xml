@@ -1,0 +1,55 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindTubesOpenAtStart" key="open_start_tubes" type="test tube" closed="False"/>
+      <FindAll name="FindAllTestTubes" key="tubes" type="test tube"/>
+      <ForEach name="ForEachTestTube" source_key="tubes" target_key="tube">
+        <Selector name="ChooseTubeShakeCount" memory="true">
+          <Sequence name="ShakeRedTubeBranch" memory="true">
+            <HasProperty name="TubeHasRedLiquid" obj="{tube}" property="liquid_color" value="red"/>
+            <Selector name="EnsureRedTubeWillNotSpill" memory="true">
+              <Sequence name="CloseOpenRedLiquidTube" memory="true">
+                <HasProperty name="RedTubeContainsLiquid" obj="{tube}" property="holds_liquid" value="True"/>
+                <HasProperty name="RedTubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                <FindOne name="FindCapForRedTube" key="red_tube_cap" type="test tube cap" graspable="True" in_use="False"/>
+                <Close name="CloseRedLiquidTube" obj="{tube}" closing_obj="{red_tube_cap}"/>
+              </Sequence>
+              <Sequence name="RedTubeAlreadySafe" memory="true">
+                <HasProperty name="RedTubeIsAlreadyClosed" obj="{tube}" property="closed" value="True"/>
+              </Sequence>
+              <HasProperty name="RedTubeIsEmpty" obj="{tube}" property="holds_liquid" value="False"/>
+            </Selector>
+            <Shake name="ShakeRedTubeThreeTimes" obj="{tube}" times="3"/>
+          </Sequence>
+          <Sequence name="ShakeOtherTubeBranch" memory="true">
+            <Inverter name="TubeDoesNotHaveRedLiquid">
+              <HasProperty name="TubeHasRedLiquidForOtherBranch" obj="{tube}" property="liquid_color" value="red"/>
+            </Inverter>
+            <Selector name="EnsureOtherTubeWillNotSpill" memory="true">
+              <Sequence name="CloseOpenOtherLiquidTube" memory="true">
+                <HasProperty name="OtherTubeContainsLiquid" obj="{tube}" property="holds_liquid" value="True"/>
+                <HasProperty name="OtherTubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                <FindOne name="FindCapForOtherTube" key="other_tube_cap" type="test tube cap" graspable="True" in_use="False"/>
+                <Close name="CloseOtherLiquidTube" obj="{tube}" closing_obj="{other_tube_cap}"/>
+              </Sequence>
+              <Sequence name="OtherTubeAlreadySafe" memory="true">
+                <HasProperty name="OtherTubeIsAlreadyClosed" obj="{tube}" property="closed" value="True"/>
+              </Sequence>
+              <HasProperty name="OtherTubeIsEmpty" obj="{tube}" property="holds_liquid" value="False"/>
+            </Selector>
+            <Shake name="ShakeOtherTubeOnce" obj="{tube}" times="1"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+      <FindOne name="FindFoamTubeHolder" key="foam_holder" type="foam test tube holder"/>
+      <ForEach name="ForEachTubeOpenAtStart" source_key="open_start_tubes" target_key="open_start_tube">
+        <Place name="PlaceOpenAtStartTubeOnFoamHolder" obj="{open_start_tube}" location="{foam_holder}"/>
+      </ForEach>
+      <FindAll name="FindUnusedCaps" key="unused_caps" type="test tube cap" in_use="False" graspable="True"/>
+      <FindOne name="FindBox" key="box" type="box"/>
+      <ForEach name="ForEachUnusedCap" source_key="unused_caps" target_key="unused_cap">
+        <Place name="PlaceUnusedCapInBox" obj="{unused_cap}" location="{box}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

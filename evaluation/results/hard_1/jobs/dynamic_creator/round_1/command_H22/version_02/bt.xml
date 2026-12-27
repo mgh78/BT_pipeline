@@ -1,0 +1,51 @@
+<!--
+  Scene:    tubes
+  Mode:     Dynamic creator
+  Command:  Shake the leftmost test tube once, the second one from the left two times, the third one three times, and so on. Nothing may spill.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostTube" key="firstTube" type="test tube" graspable="True" position="leftmost"/>
+      <Selector name="PrepareAndShakeFirstTube" memory="true">
+        <Sequence name="ShakeFirstTubeIfClosed" memory="true">
+          <HasProperty name="FirstTubeIsClosed" obj="{firstTube}" property="closed" value="True"/>
+          <Shake name="ShakeFirstTubeOnce" obj="{firstTube}" times="1"/>
+        </Sequence>
+        <Sequence name="CloseAndShakeFirstTube" memory="true">
+          <HasProperty name="FirstTubeIsOpen" obj="{firstTube}" property="closed" value="False"/>
+          <FindOne name="FindCapForFirstTube" key="firstCap" type="test tube cap" graspable="True" in_use="False"/>
+          <Close name="CloseFirstTube" obj="{firstTube}" closing_obj="{firstCap}"/>
+          <Shake name="ShakeFirstTubeOnceAfterClosing" obj="{firstTube}" times="1"/>
+        </Sequence>
+      </Selector>
+      <FindOne name="FindSecondTubeFromLeft" key="secondTube" type="test tube" graspable="True" position="leftmost" nth="2"/>
+      <Selector name="PrepareAndShakeSecondTube" memory="true">
+        <Sequence name="ShakeSecondTubeIfClosed" memory="true">
+          <HasProperty name="SecondTubeIsClosed" obj="{secondTube}" property="closed" value="True"/>
+          <Shake name="ShakeSecondTubeTwice" obj="{secondTube}" times="2"/>
+        </Sequence>
+        <Sequence name="CloseAndShakeSecondTube" memory="true">
+          <HasProperty name="SecondTubeIsOpen" obj="{secondTube}" property="closed" value="False"/>
+          <FindOne name="FindCapForSecondTube" key="secondCap" type="test tube cap" graspable="True" in_use="False"/>
+          <Close name="CloseSecondTube" obj="{secondTube}" closing_obj="{secondCap}"/>
+          <Shake name="ShakeSecondTubeTwiceAfterClosing" obj="{secondTube}" times="2"/>
+        </Sequence>
+      </Selector>
+      <FindOne name="FindThirdTubeFromLeft" key="thirdTube" type="test tube" graspable="True" position="leftmost" nth="3"/>
+      <Selector name="PrepareAndShakeThirdTube" memory="true">
+        <Sequence name="ShakeThirdTubeIfClosed" memory="true">
+          <HasProperty name="ThirdTubeIsClosed" obj="{thirdTube}" property="closed" value="True"/>
+          <Shake name="ShakeThirdTubeThreeTimes" obj="{thirdTube}" times="3"/>
+        </Sequence>
+        <Sequence name="CloseAndShakeThirdTube" memory="true">
+          <HasProperty name="ThirdTubeIsOpen" obj="{thirdTube}" property="closed" value="False"/>
+          <FindOne name="FindCapForThirdTube" key="thirdCap" type="test tube cap" graspable="True" in_use="False"/>
+          <Close name="CloseThirdTube" obj="{thirdTube}" closing_obj="{thirdCap}"/>
+          <Shake name="ShakeThirdTubeThreeTimesAfterClosing" obj="{thirdTube}" times="3"/>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

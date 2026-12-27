@@ -1,0 +1,83 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": "H21",
+  "command_text": "Close the open test tubes and shake them two times. Put the other test tubes onto the foam holder.",
+  "scene": "tubes",
+  "level": "remember",
+  "version": 5,
+  "change": "the foam holder is on the far left",
+  "table_shown": "tables/tubes_version_05.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4910,
+    "cached_input_tokens": 0,
+    "output_tokens": 2094,
+    "reasoning_tokens": 1782
+  },
+  "llm_seconds": 8.875,
+  "wall_seconds": 8.899,
+  "started": "2026-12-27T14:11:51",
+  "finished": "2026-12-27T14:12:00",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4910,
+      "cached_input_tokens": 0,
+      "output_tokens": 2094,
+      "reasoning_tokens": 1782,
+      "seconds": 8.875,
+      "time": "2026-12-27T14:11:51",
+      "usage": {
+        "input_tokens": 4910,
+        "input_tokens_details": {
+          "cache_write_tokens": 4907,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4907
+          }
+        },
+        "output_tokens": 2094,
+        "output_tokens_details": {
+          "reasoning_tokens": 1782
+        },
+        "total_tokens": 7004
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 5,
+      "change": "the foam holder is on the far left",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

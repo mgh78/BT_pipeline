@@ -1,0 +1,38 @@
+COMMAND: Pour the leftmost measuring cylinder into the next one on its right, then that one into the next one, and so on, until all the liquid is in the rightmost measuring cylinder.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="leftmostCylinder", type="measuring cylinder", holds_liquid=true, position="leftmost") [FindLeftmostLiquidCylinder]
+    FindOne(key="nextCylinder", type="measuring cylinder", nth=2) [FindNextCylinder]
+    Pour(source="{leftmostCylinder}", target="{nextCylinder}") [PourIntoNextCylinder]
+Verdict: reject
+Errors: The tree stops after the first pour and does not continue the cascade to the rightmost cylinder.
+Reason: FindOne(key="nextCylinder", type="measuring cylinder", nth=2) finds only the second cylinder, and the Sequence then performs only Pour(source="{leftmostCylinder}", target="{nextCylinder}"), with no further finds or pours to move the liquid through the remaining cylinders.
+
+Attempt 2
+Tree:
+Sequence [Root]
+    FindOne(key="leftmostCylinder", type="measuring cylinder", holds_liquid=true, position="leftmost") [FindLeftmostLiquidCylinder]
+    FindOne(key="secondCylinder", type="measuring cylinder", position="leftmost", nth=2) [FindSecondCylinder]
+    Pour(source="{leftmostCylinder}", target="{secondCylinder}") [PourFirstCylinderIntoSecond]
+    FindOne(key="thirdCylinder", type="measuring cylinder", position="leftmost", nth=3) [FindThirdCylinder]
+    Pour(source="{secondCylinder}", target="{thirdCylinder}") [PourSecondCylinderIntoThird]
+Verdict: reject
+Errors: The tree stops at the third cylinder and leaves the cascade to the rightmost cylinder unfinished.
+Reason: FindThirdCylinder uses key "thirdCylinder" with type="measuring cylinder" and position="leftmost", nth=3, but the tree has no finds or pours for the fourth and fifth cylinders, so the liquid does not all reach the rightmost cylinder.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="leftmostCylinder", type="measuring cylinder", holds_liquid=true, position="leftmost") [FindLeftmostLiquidCylinder]
+    FindOne(key="secondCylinder", type="measuring cylinder", position="leftmost", nth=2) [FindSecondCylinder]
+    Pour(source="{leftmostCylinder}", target="{secondCylinder}") [PourFirstCylinderIntoSecond]
+    FindOne(key="sourceForThird", type="measuring cylinder", holds_liquid=true, position="leftmost") [FindLeftmostLiquidCylinderForThird]
+    FindOne(key="thirdCylinder", type="measuring cylinder", position="leftmost", nth=3) [FindThirdCylinder]
+    Pour(source="{sourceForThird}", target="{thirdCylinder}") [PourSecondCylinderIntoThird]
+    FindOne(key="sourceForFourth", type="measuring cylinder", holds_liquid=true, position="leftmost") [FindLeftmostLiquidCylinderForFourth]
+    FindOne(key="fourthCylinder", type="measuring cylinder", position="leftmost", nth=4) [FindFourthCylinder]
+    Pour(source="{sourceForFourth}", target="{fourthCylinder}") [PourThirdCylinderIntoFourth]
+    FindOne(key="sourceForFifth", type="measuring cylinder", holds_liquid=true, position="leftmost") [FindLeftmostLiquidCylinderForFifth]
+    FindOne(key="fifthCylinder", type="measuring cylinder", position="leftmost", nth=5) [FindFifthCylinder]
+    Pour(source="{sourceForFifth}", target="{fifthCylinder}") [PourFourthCylinderIntoFifth]

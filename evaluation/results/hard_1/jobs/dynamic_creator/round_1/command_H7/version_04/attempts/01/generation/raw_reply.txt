@@ -1,0 +1,29 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindBlueCubesToMove" key="blueCubesToMove" type="cube" color="blue" graspable="True" position="leftmost" limit="1"/>
+      <ForEach name="ForEachBlueCubeToMove" source_key="blueCubesToMove" target_key="blueCube">
+        <Sequence name="MoveBlueCubeToCrate" memory="true">
+          <FindOne name="FindCrateForBlueCube" key="blueCubeCrate" type="crate"/>
+          <Place name="PlaceBlueCubeInCrate" obj="{blueCube}" location="{blueCubeCrate}"/>
+        </Sequence>
+      </ForEach>
+      <FindAll name="FindGreenCubesToMove" key="greenCubesToMove" type="cube" color="green" graspable="True" position="leftmost" limit="3"/>
+      <ForEach name="ForEachGreenCubeToMove" source_key="greenCubesToMove" target_key="greenCube">
+        <Sequence name="MoveGreenCubeToCrate" memory="true">
+          <FindOne name="FindCrateForGreenCube" key="greenCubeCrate" type="crate"/>
+          <Place name="PlaceGreenCubeInCrate" obj="{greenCube}" location="{greenCubeCrate}"/>
+        </Sequence>
+      </ForEach>
+      <FindAll name="FindRedCubesToMove" key="redCubesToMove" type="cube" color="red" graspable="True" position="leftmost" limit="2"/>
+      <ForEach name="ForEachRedCubeToMove" source_key="redCubesToMove" target_key="redCube">
+        <Sequence name="MoveRedCubeToCrate" memory="true">
+          <FindOne name="FindCrateForRedCube" key="redCubeCrate" type="crate"/>
+          <Place name="PlaceRedCubeInCrate" obj="{redCube}" location="{redCubeCrate}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

@@ -1,0 +1,11 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCylinder" key="source" type="measuring cylinder" graspable="True" holds_liquid="True" position="leftmost"/>
+      <FindOne name="FindNextCylinder" key="target" type="measuring cylinder" pour_container="True" position="leftmost" nth="2"/>
+      <Pour name="PourIntoNextCylinder" source="{source}" target="{target}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

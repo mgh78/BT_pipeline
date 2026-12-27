@@ -1,0 +1,12 @@
+- blue_box: box, blue, valid location, position x=0.420 y=0.000 z=0.030
+- green_box: box, green, valid location, position x=0.420 y=0.400 z=0.030
+- red_box: box, red, valid location, position x=0.420 y=-0.400 z=0.030
+- grey_crate: crate, grey, valid location, position x=0.120 y=0.200 z=0.030
+- blue_cube: cube, blue, graspable, position x=0.760 y=0.280 z=0.030
+- green_cube: cube, green, graspable, position x=0.740 y=-0.140 z=0.030
+- orange_cube_1: cube, orange, graspable, position x=0.700 y=-0.500 z=0.030
+- orange_cube_2: cube, orange, graspable, position x=0.680 y=0.100 z=0.030
+- purple_cube: cube, purple, graspable, position x=0.220 y=-0.340 z=0.030
+- red_cube_1: cube, red, graspable, position x=0.240 y=-0.050 z=0.030
+- red_cube_2: cube, red, graspable, position x=0.700 y=0.480 z=0.030
+- yellow_cube: cube, yellow, graspable, position x=0.660 y=-0.260 z=0.030

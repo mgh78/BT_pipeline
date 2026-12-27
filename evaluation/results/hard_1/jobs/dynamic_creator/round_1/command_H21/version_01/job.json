@@ -1,0 +1,220 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": "H21",
+  "command_text": "Close the open test tubes and shake them two times. Put the other test tubes onto the foam holder.",
+  "scene": "tubes",
+  "level": "remember",
+  "version": 1,
+  "change": "nothing: the original table",
+  "table_shown": "tables/tubes_version_01.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 2,
+    "syntax_failures": 1,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Objects are described with properties the robot has: line 4: type=\"test_tube\" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder)",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 2,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 2,
+  "tokens": {
+    "input_tokens": 10228,
+    "cached_input_tokens": 4880,
+    "output_tokens": 2344,
+    "reasoning_tokens": 1711
+  },
+  "llm_seconds": 12.303,
+  "wall_seconds": 12.409,
+  "started": "2026-12-27T14:12:46",
+  "finished": "2026-12-27T14:12:59",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4910,
+      "cached_input_tokens": 0,
+      "output_tokens": 1677,
+      "reasoning_tokens": 1360,
+      "seconds": 7.998,
+      "time": "2026-12-27T14:12:46",
+      "usage": {
+        "input_tokens": 4910,
+        "input_tokens_details": {
+          "cache_write_tokens": 4907,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4907
+          }
+        },
+        "output_tokens": 1677,
+        "output_tokens_details": {
+          "reasoning_tokens": 1360
+        },
+        "total_tokens": 6587
+      }
+    },
+    {
+      "tag": "attempts/02/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5318,
+      "cached_input_tokens": 4880,
+      "output_tokens": 667,
+      "reasoning_tokens": 351,
+      "seconds": 4.305,
+      "time": "2026-12-27T14:12:54",
+      "usage": {
+        "input_tokens": 5318,
+        "input_tokens_details": {
+          "cache_write_tokens": 435,
+          "cached_tokens": 4880,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 435
+          }
+        },
+        "output_tokens": 667,
+        "output_tokens_details": {
+          "reasoning_tokens": 351
+        },
+        "total_tokens": 5985
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 1,
+      "change": "nothing: the original table",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 1,
+      "change": "nothing: the original table",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 2,
+      "change": "one open test tube is gone",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 3,
+      "change": "three more test tubes (two open, one closed) and more caps",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 4,
+      "change": "the test tubes and the caps are at other places",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 5,
+      "change": "the foam holder is on the far left",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 6,
+      "change": "other liquids: blue, red, red, yellow",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 7,
+      "change": "a measuring cylinder with red liquid is added on the far left",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 8,
+      "change": "a white test tube holder is added",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 9,
+      "change": "no open test tube",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 10,
+      "change": "one closed test tube is already on the foam holder",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

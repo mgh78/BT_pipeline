@@ -1,0 +1,63 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindTubesOpenAtStart" key="openAtStart" type="test tube" closed="False" graspable="True"/>
+      <FindAll name="FindAllTestTubesToShake" key="tubesToShake" type="test tube" graspable="True"/>
+      <ForEach name="ForEachTestTubeToShake" source_key="tubesToShake" target_key="tube">
+        <Selector name="ChooseShakeCountByLiquidColor" memory="true">
+          <Sequence name="ShakeRedLiquidTubeThreeTimes" memory="true">
+            <HasProperty name="TubeHasRedLiquid" obj="{tube}" property="liquid_color" value="red"/>
+            <Selector name="MakeRedTubeSafeToShake" memory="true">
+              <Sequence name="CloseOpenRedTubeIfNeeded" memory="true">
+                <HasProperty name="RedTubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                <Selector name="CloseRedTubeOnlyIfItHoldsLiquid" memory="true">
+                  <Sequence name="CloseOpenRedTubeWithLiquid" memory="true">
+                    <HasProperty name="RedTubeHoldsLiquid" obj="{tube}" property="holds_liquid" value="True"/>
+                    <FindOne name="FindUnusedCapForRedTube" key="redTubeCap" type="closure" in_use="False" graspable="True"/>
+                    <Close name="CloseRedTube" obj="{tube}" closing_obj="{redTubeCap}"/>
+                  </Sequence>
+                  <HasProperty name="RedTubeIsEmpty" obj="{tube}" property="holds_liquid" value="False"/>
+                </Selector>
+              </Sequence>
+              <HasProperty name="RedTubeIsAlreadyClosed" obj="{tube}" property="closed" value="True"/>
+            </Selector>
+            <Shake name="ShakeRedTubeThreeTimes" obj="{tube}" times="3"/>
+          </Sequence>
+          <Sequence name="ShakeOtherTubeOnce" memory="true">
+            <Inverter name="TubeDoesNotHaveRedLiquid">
+              <HasProperty name="TubeHasRedLiquidForOtherCase" obj="{tube}" property="liquid_color" value="red"/>
+            </Inverter>
+            <Selector name="MakeOtherTubeSafeToShake" memory="true">
+              <Sequence name="CloseOpenOtherTubeIfNeeded" memory="true">
+                <HasProperty name="OtherTubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                <Selector name="CloseOtherTubeOnlyIfItHoldsLiquid" memory="true">
+                  <Sequence name="CloseOpenOtherTubeWithLiquid" memory="true">
+                    <HasProperty name="OtherTubeHoldsLiquid" obj="{tube}" property="holds_liquid" value="True"/>
+                    <FindOne name="FindUnusedCapForOtherTube" key="otherTubeCap" type="closure" in_use="False" graspable="True"/>
+                    <Close name="CloseOtherTube" obj="{tube}" closing_obj="{otherTubeCap}"/>
+                  </Sequence>
+                  <HasProperty name="OtherTubeIsEmpty" obj="{tube}" property="holds_liquid" value="False"/>
+                </Selector>
+              </Sequence>
+              <HasProperty name="OtherTubeIsAlreadyClosed" obj="{tube}" property="closed" value="True"/>
+            </Selector>
+            <Shake name="ShakeOtherTubeOnce" obj="{tube}" times="1"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+      <ForEach name="ForEachTubeOpenAtStart" source_key="openAtStart" target_key="openTube">
+        <Sequence name="PlaceInitiallyOpenTubeOnFoamHolder" memory="true">
+          <FindOne name="FindFoamTestTubeHolder" key="foamHolder" type="foam test tube holder"/>
+          <Place name="PlaceOpenTubeOnFoamHolder" obj="{openTube}" location="{foamHolder}"/>
+        </Sequence>
+      </ForEach>
+      <FindAll name="FindCapsStillUnused" key="unusedCaps" type="closure" in_use="False" graspable="True"/>
+      <ForEach name="ForEachUnusedCap" source_key="unusedCaps" target_key="unusedCap">
+        <Sequence name="PlaceUnusedCapInBox" memory="true">
+          <FindOne name="FindBoxForUnusedCap" key="capBox" type="box"/>
+          <Place name="PlaceUnusedCapInBoxAction" obj="{unusedCap}" location="{capBox}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

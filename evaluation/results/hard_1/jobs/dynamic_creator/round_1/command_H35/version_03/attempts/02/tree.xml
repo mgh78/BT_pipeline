@@ -1,0 +1,63 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBlocks" key="blocks" type="block" graspable="True"/>
+      <Selector name="ChooseDestination" memory="true">
+        <Sequence name="AtLeastThreeBlocks" memory="true">
+          <HasCount name="AtLeastThreeBlocksFound" key="blocks" count="3" comparison="at least"/>
+          <FindOne name="FindBlueBox" key="bluebox" type="box" color="blue"/>
+          <ForEach name="ForEachBlockToBlueBox" source_key="blocks" target_key="block">
+            <Selector name="PlaceNonRedBlockInBlueBox" memory="true">
+              <Sequence name="NonRedBlockToBlueBox" memory="true">
+                <Inverter name="BlockIsNotRed">
+                  <HasProperty name="BlockIsRedForBlueBox" obj="{block}" property="color" value="red"/>
+                </Inverter>
+                <Place name="PlaceBlockInBlueBox" obj="{block}" location="{bluebox}"/>
+              </Sequence>
+              <HasProperty name="RedBlockSkipsBlueBox" obj="{block}" property="color" value="red"/>
+            </Selector>
+          </ForEach>
+          <FindOne name="FindCrateForBlueBoxCase" key="crate_blue_case" type="crate"/>
+          <ForEach name="ForEachRedBlockToCrateFromBlueBoxCase" source_key="blocks" target_key="red_candidate_blue_case">
+            <Selector name="PlaceRedBlockInCrateFromBlueBoxCase" memory="true">
+              <Sequence name="RedBlockToCrateFromBlueBoxCase" memory="true">
+                <HasProperty name="CandidateIsRedForBlueBoxCase" obj="{red_candidate_blue_case}" property="color" value="red"/>
+                <Place name="PlaceRedBlockInCrateFromBlueBoxCaseBlueCase" obj="{red_candidate_blue_case}" location="{crate_blue_case}"/>
+              </Sequence>
+              <Inverter name="NonRedBlockSkipsCrateFromBlueBoxCase">
+                <HasProperty name="CandidateIsRedForCrateSkipBlueBoxCase" obj="{red_candidate_blue_case}" property="color" value="red"/>
+              </Inverter>
+            </Selector>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FewerThanThreeBlocks" memory="true">
+          <HasCount name="AtMostTwoBlocksFound" key="blocks" count="2" comparison="at most"/>
+          <FindOne name="FindPalette" key="palette" type="palette"/>
+          <ForEach name="ForEachBlockToPalette" source_key="blocks" target_key="palette_candidate">
+            <Selector name="PlaceNonRedBlockOnPalette" memory="true">
+              <Sequence name="NonRedBlockToPalette" memory="true">
+                <Inverter name="BlockIsNotRedForPalette">
+                  <HasProperty name="BlockIsRedForPalette" obj="{palette_candidate}" property="color" value="red"/>
+                </Inverter>
+                <Place name="PlaceBlockOnPalette" obj="{palette_candidate}" location="{palette}"/>
+              </Sequence>
+              <HasProperty name="RedBlockSkipsPalette" obj="{palette_candidate}" property="color" value="red"/>
+            </Selector>
+          </ForEach>
+          <FindOne name="FindCrateForPaletteCase" key="crate_palette_case" type="crate"/>
+          <ForEach name="ForEachRedBlockToCrateFromPaletteCase" source_key="blocks" target_key="red_candidate_palette_case">
+            <Selector name="PlaceRedBlockInCrateFromPaletteCase" memory="true">
+              <Sequence name="RedBlockToCrateFromPaletteCase" memory="true">
+                <HasProperty name="CandidateIsRedForPaletteCase" obj="{red_candidate_palette_case}" property="color" value="red"/>
+                <Place name="PlaceRedBlockInCrateFromPaletteCasePaletteCase" obj="{red_candidate_palette_case}" location="{crate_palette_case}"/>
+              </Sequence>
+              <Inverter name="NonRedBlockSkipsCrateFromPaletteCase">
+                <HasProperty name="CandidateIsRedForCrateSkipPaletteCase" obj="{red_candidate_palette_case}" property="color" value="red"/>
+              </Inverter>
+            </Selector>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

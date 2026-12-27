@@ -1,0 +1,20 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostLiquidCylinder" key="leftmostCylinder" type="measuring cylinder" holds_liquid="True" position="leftmost"/>
+      <FindOne name="FindSecondCylinder" key="secondCylinder" type="measuring cylinder" position="leftmost" nth="2"/>
+      <Pour name="PourFirstCylinderIntoSecond" source="{leftmostCylinder}" target="{secondCylinder}"/>
+      <FindOne name="FindLeftmostLiquidCylinderForThird" key="sourceForThird" type="measuring cylinder" holds_liquid="True" position="leftmost"/>
+      <FindOne name="FindThirdCylinder" key="thirdCylinder" type="measuring cylinder" position="leftmost" nth="3"/>
+      <Pour name="PourSecondCylinderIntoThird" source="{sourceForThird}" target="{thirdCylinder}"/>
+      <FindOne name="FindLeftmostLiquidCylinderForFourth" key="sourceForFourth" type="measuring cylinder" holds_liquid="True" position="leftmost"/>
+      <FindOne name="FindFourthCylinder" key="fourthCylinder" type="measuring cylinder" position="leftmost" nth="4"/>
+      <Pour name="PourThirdCylinderIntoFourth" source="{sourceForFourth}" target="{fourthCylinder}"/>
+      <FindOne name="FindLeftmostLiquidCylinderForFifth" key="sourceForFifth" type="measuring cylinder" holds_liquid="True" position="leftmost"/>
+      <FindOne name="FindFifthCylinder" key="fifthCylinder" type="measuring cylinder" position="leftmost" nth="5"/>
+      <Pour name="PourFourthCylinderIntoFifth" source="{sourceForFifth}" target="{fifthCylinder}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

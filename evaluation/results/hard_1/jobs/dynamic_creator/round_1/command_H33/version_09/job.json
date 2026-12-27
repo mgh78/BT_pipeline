@@ -1,0 +1,157 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": "H33",
+  "command_text": "Tidy up the table: put the cubes into the red box, the cuboids into the crate, the marked packages onto the palette and the other packages into the blue box. But leave everything that is white where it is, and also the leftmost cuboid.",
+  "scene": "mixed",
+  "level": "long",
+  "version": 9,
+  "change": "no marked packages and no red blocks",
+  "table_shown": "tables/mixed_version_09.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 3,
+    "syntax_failures": 2,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Every node name is unique: used more than once: PlaceMarkedPackageOnPalette, PlaceUnmarkedPackageInBlueBox",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 2,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Every node name is unique: used more than once: PlaceMarkedPackageOnPalette, PlaceUnmarkedPackageInBlueBox",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 3,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 3,
+  "tokens": {
+    "input_tokens": 16426,
+    "cached_input_tokens": 10024,
+    "output_tokens": 10210,
+    "reasoning_tokens": 8157
+  },
+  "llm_seconds": 45.06,
+  "wall_seconds": 45.152,
+  "started": "2026-12-27T14:43:39",
+  "finished": "2026-12-27T14:44:24",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5075,
+      "cached_input_tokens": 0,
+      "output_tokens": 3504,
+      "reasoning_tokens": 2959,
+      "seconds": 14.978,
+      "time": "2026-12-27T14:43:39",
+      "usage": {
+        "input_tokens": 5075,
+        "input_tokens_details": {
+          "cache_write_tokens": 5072,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 5072
+          }
+        },
+        "output_tokens": 3504,
+        "output_tokens_details": {
+          "reasoning_tokens": 2959
+        },
+        "total_tokens": 8579
+      }
+    },
+    {
+      "tag": "attempts/02/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5646,
+      "cached_input_tokens": 5012,
+      "output_tokens": 2854,
+      "reasoning_tokens": 2250,
+      "seconds": 13.463,
+      "time": "2026-12-27T14:43:54",
+      "usage": {
+        "input_tokens": 5646,
+        "input_tokens_details": {
+          "cache_write_tokens": 631,
+          "cached_tokens": 5012,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 631
+          }
+        },
+        "output_tokens": 2854,
+        "output_tokens_details": {
+          "reasoning_tokens": 2250
+        },
+        "total_tokens": 8500
+      }
+    },
+    {
+      "tag": "attempts/03/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5705,
+      "cached_input_tokens": 5012,
+      "output_tokens": 3852,
+      "reasoning_tokens": 2948,
+      "seconds": 16.619,
+      "time": "2026-12-27T14:44:08",
+      "usage": {
+        "input_tokens": 5705,
+        "input_tokens_details": {
+          "cache_write_tokens": 690,
+          "cached_tokens": 5012,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 690
+          }
+        },
+        "output_tokens": 3852,
+        "output_tokens_details": {
+          "reasoning_tokens": 2948
+        },
+        "total_tokens": 9557
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 9,
+      "change": "no marked packages and no red blocks",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

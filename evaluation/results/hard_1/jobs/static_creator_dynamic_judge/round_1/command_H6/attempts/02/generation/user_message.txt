@@ -1,0 +1,16 @@
+COMMAND: Find the most common colour of the cubes, and put all cubes with this colour into the crate.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <FindOne name="FindCrate" key="crate" type="crate"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Place name="PlaceCubeInCrate" obj="{cube}" location="{crate}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree places all cubes instead of only the most common colour, green..
+Reason: ForEachCube uses {cube} from key cubes, whose type=cube and graspable=true properties include every colour, so PlaceCubeInCrate puts blue, red, and yellow cubes in the crate as well as the green ones.

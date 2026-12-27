@@ -1,0 +1,31 @@
+<!--
+  Scene:    colours
+  Mode:     Dynamic creator
+  Command:  Leave one cube of every colour on the table, and put all the other cubes into the crate.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindCrate" key="crate" type="crate" graspable="False"/>
+      <Sequence name="MoveExtraBlueCubes" memory="true">
+        <FindOne name="FindSecondBlueCube" key="blueCube2" type="cube" color="blue" graspable="True" nth="2"/>
+        <Place name="PlaceSecondBlueCubeInCrate" obj="{blueCube2}" location="{crate}"/>
+      </Sequence>
+      <Sequence name="MoveExtraGreenCubes" memory="true">
+        <FindOne name="FindSecondGreenCube" key="greenCube2" type="cube" color="green" graspable="True" nth="2"/>
+        <Place name="PlaceSecondGreenCubeInCrate" obj="{greenCube2}" location="{crate}"/>
+        <FindOne name="FindNextGreenCube" key="greenCube3" type="cube" color="green" graspable="True" nth="2"/>
+        <Place name="PlaceNextGreenCubeInCrate" obj="{greenCube3}" location="{crate}"/>
+        <FindOne name="FindLastGreenCube" key="greenCube4" type="cube" color="green" graspable="True" nth="2"/>
+        <Place name="PlaceLastGreenCubeInCrate" obj="{greenCube4}" location="{crate}"/>
+      </Sequence>
+      <Sequence name="MoveExtraRedCubes" memory="true">
+        <FindOne name="FindSecondRedCube" key="redCube2" type="cube" color="red" graspable="True" nth="2"/>
+        <Place name="PlaceSecondRedCubeInCrate" obj="{redCube2}" location="{crate}"/>
+        <FindOne name="FindNextRedCube" key="redCube3" type="cube" color="red" graspable="True" nth="2"/>
+        <Place name="PlaceNextRedCubeInCrate" obj="{redCube3}" location="{crate}"/>
+      </Sequence>
+    </Sequence>
+  </BehaviorTree>
+</root>

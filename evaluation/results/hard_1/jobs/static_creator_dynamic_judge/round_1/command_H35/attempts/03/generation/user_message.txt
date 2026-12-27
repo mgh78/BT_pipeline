@@ -1,0 +1,52 @@
+COMMAND: If at least three blocks are not red, put all blocks that are not red into the blue box. Otherwise, put them onto the palette. The red blocks go into the crate in both cases.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBlocks" key="blocks" type="block"/>
+      <Selector name="ChooseBlockDestination" memory="true">
+        <Sequence name="AtLeastThreeBlocks" memory="true">
+          <HasCount name="AtLeastThreeBlocksCondition" key="blocks" count="3" comparison="at least"/>
+          <ForEach name="ForEachBlockWhenAtLeastThree" source_key="blocks" target_key="blockAtLeastThree">
+            <Selector name="ChooseDestinationForBlockWhenAtLeastThree" memory="true">
+              <Sequence name="PlaceNonRedBlockInBlueBox" memory="true">
+                <Inverter name="BlockIsNotRed">
+                  <HasProperty name="BlockIsRed" obj="{blockAtLeastThree}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+                <Place name="PlaceNonRedBlockInBlueBoxAction" obj="{blockAtLeastThree}" location="{blueBox}"/>
+              </Sequence>
+              <Sequence name="PlaceRedBlockInCrateWhenAtLeastThree" memory="true">
+                <HasProperty name="BlockIsRedForCrate" obj="{blockAtLeastThree}" property="color" value="red"/>
+                <FindOne name="FindCrateWhenAtLeastThree" key="crateWhenAtLeastThree" type="crate"/>
+                <Place name="PlaceRedBlockInCrateWhenAtLeastThreeAction" obj="{blockAtLeastThree}" location="{crateWhenAtLeastThree}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+        <Sequence name="AtMostTwoBlocks" memory="true">
+          <HasCount name="AtMostTwoBlocksCondition" key="blocks" count="2" comparison="at most"/>
+          <ForEach name="ForEachBlockWhenAtMostTwo" source_key="blocks" target_key="blockAtMostTwo">
+            <Selector name="ChooseDestinationForBlockWhenAtMostTwo" memory="true">
+              <Sequence name="PlaceNonRedBlockOnPalette" memory="true">
+                <Inverter name="BlockIsNotRedForPalette">
+                  <HasProperty name="BlockIsRedForPalette" obj="{blockAtMostTwo}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindPalette" key="palette" type="palette"/>
+                <Place name="PlaceNonRedBlockOnPaletteAction" obj="{blockAtMostTwo}" location="{palette}"/>
+              </Sequence>
+              <Sequence name="PlaceRedBlockInCrateWhenAtMostTwo" memory="true">
+                <HasProperty name="BlockIsRedForCrateAtMostTwo" obj="{blockAtMostTwo}" property="color" value="red"/>
+                <FindOne name="FindCrateWhenAtMostTwo" key="crateWhenAtMostTwo" type="crate"/>
+                <Place name="PlaceRedBlockInCrateWhenAtMostTwoAction" obj="{blockAtMostTwo}" location="{crateWhenAtMostTwo}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: Branch condition counts all blocks instead of non-red blocks, sending the two non-red blocks to the blue box instead of the palette..
+Reason: HasCount with key "blocks" counts all six blocks, so AtLeastThreeBlocks succeeds even though only two blocks have color other than red, and the tree puts those blocks in the blue box instead of onto the palette.

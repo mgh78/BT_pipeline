@@ -1,0 +1,31 @@
+COMMAND: Put the cubes from the left side of the table into the right crate, and the cubes from the right side of the table into the left crate.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="leftCubes", type="cube", graspable=true, area="left") [FindLeftSideCubes]
+    ForEach(source_key="leftCubes", target_key="leftCube") [ForEachLeftCube]
+        Sequence [PlaceLeftCubeInRightCrate]
+            FindOne(key="rightCrate", type="crate", area="right") [FindRightCrate]
+            Place(obj="{leftCube}", location="{rightCrate}") [PlaceCubeInRightCrate]
+    FindAll(key="rightCubes", type="cube", graspable=true, area="right") [FindRightSideCubes]
+    ForEach(source_key="rightCubes", target_key="rightCube") [ForEachRightCube]
+        Sequence [PlaceRightCubeInLeftCrate]
+            FindOne(key="leftCrate", type="crate", area="left") [FindLeftCrate]
+            Place(obj="{rightCube}", location="{leftCrate}") [PlaceCubeInLeftCrate]
+Verdict: reject
+Errors: The later right-side find also selects the left-side cubes already placed in the right crate, then sends them to the left crate.
+Reason: FindAll key="rightCubes" selects every graspable cube with area="right" after the first placements, including the former left-side cubes now in the right-side crate, so the tree moves them to the left crate.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="leftCubes", type="cube", graspable=true, area="left") [FindLeftSideCubes]
+    FindAll(key="rightCubes", type="cube", graspable=true, area="right") [FindRightSideCubes]
+    ForEach(source_key="leftCubes", target_key="leftCube") [ForEachLeftCube]
+        Sequence [PlaceLeftCubeInRightCrate]
+            FindOne(key="rightCrate", type="crate", area="right") [FindRightCrate]
+            Place(obj="{leftCube}", location="{rightCrate}") [PlaceCubeInRightCrate]
+    ForEach(source_key="rightCubes", target_key="rightCube") [ForEachRightCube]
+        Sequence [PlaceRightCubeInLeftCrate]
+            FindOne(key="leftCrate", type="crate", area="left") [FindLeftCrate]
+            Place(obj="{rightCube}", location="{leftCrate}") [PlaceCubeInLeftCrate]

@@ -1,0 +1,23 @@
+<!--
+  Scene:    liquids
+  Mode:     Dynamic creator
+  Command:  Pour the two leftmost measuring cylinders that hold liquid into the bowl. Then shake every measuring cylinder two times that was already empty at the start.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindInitiallyEmptyCylinders" key="initially_empty_cylinders" type="measuring cylinder" graspable="True" holds_liquid="False"/>
+      <FindAll name="FindTwoLeftmostLiquidCylinders" key="liquid_cylinders" type="measuring cylinder" graspable="True" holds_liquid="True" position="leftmost" limit="2"/>
+      <ForEach name="ForEachLiquidCylinder" source_key="liquid_cylinders" target_key="liquid_cylinder">
+        <Sequence name="PourCylinderIntoBowl" memory="true">
+          <FindOne name="FindPouringBowl" key="pouring_bowl" type="bowl" pour_container="True"/>
+          <Pour name="PourCylinder" source="{liquid_cylinder}" target="{pouring_bowl}"/>
+        </Sequence>
+      </ForEach>
+      <ForEach name="ForEachInitiallyEmptyCylinder" source_key="initially_empty_cylinders" target_key="empty_cylinder">
+        <Shake name="ShakeEmptyCylinderTwice" obj="{empty_cylinder}" times="2"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

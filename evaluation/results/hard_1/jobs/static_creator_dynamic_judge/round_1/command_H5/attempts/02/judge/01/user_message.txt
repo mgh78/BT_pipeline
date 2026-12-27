@@ -1,0 +1,28 @@
+COMMAND: Put as many red cubes into the crate as there are blue cubes. If there are fewer red cubes than blue ones, put all red cubes into the crate.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="blue_cubes", type="cube", color="blue", graspable=true) [FindBlueCubes]
+    FindOne(key="crate", type="crate") [FindCrate]
+    ForEach(source_key="blue_cubes", target_key="blue_cube") [ForEachBlueCube]
+        Sequence [PlaceOneRedPerBlue]
+            FindAll(key="red_cubes", type="cube", color="red", graspable=true) [RefreshRedCubes]
+            Selector [PlaceRedIfAvailable]
+                Sequence [RedCubeAvailable]
+                    HasCount(key="red_cubes", count=1, comparison="at least") [HasRedCube]
+                    FindOne(key="red_cube", type="cube", color="red", graspable=true, position="leftmost") [FindRedCubeToPlace]
+                    Place(obj="{red_cube}", location="{crate}") [PlaceRedCubeInCrate]
+                Sequence [NoRedCubeAvailable]
+                    HasCount(key="red_cubes", count=0) [NoRedCubes]
+Verdict: reject
+Errors: The loop can place the same red cube twice instead of placing two distinct red cubes.
+Reason: FindOne key="red_cube" selects by type="cube", color="red" and graspable=true without excluding cubes already in the crate, so the second loop can select the first placed cube again and leave only one distinct red cube in the crate.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="blue_cubes", type="cube", color="blue", graspable=true) [FindBlueCubes]
+    FindAll(key="red_cubes", type="cube", color="red", graspable=true) [FindRedCubes]
+    FindOne(key="crate", type="crate") [FindCrate]
+    ForEach(source_key="red_cubes", target_key="red_cube") [ForEachRedCube]
+        Place(obj="{red_cube}", location="{crate}") [PlaceRedCubeInCrate]

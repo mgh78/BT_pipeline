@@ -1,0 +1,20 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCylinder" key="cylinder1" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="1"/>
+      <FindOne name="FindSecondCylinder" key="cylinder2" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="2"/>
+      <Pour name="PourCylinder1Into2" source="{cylinder1}" target="{cylinder2}"/>
+      <FindOne name="FindSecondCylinderAgain" key="cylinder2Again" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="2"/>
+      <FindOne name="FindThirdCylinder" key="cylinder3" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="3"/>
+      <Pour name="PourCylinder2Into3" source="{cylinder2Again}" target="{cylinder3}"/>
+      <FindOne name="FindThirdCylinderAgain" key="cylinder3Again" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="3"/>
+      <FindOne name="FindFourthCylinder" key="cylinder4" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="4"/>
+      <Pour name="PourCylinder3Into4" source="{cylinder3Again}" target="{cylinder4}"/>
+      <FindOne name="FindFourthCylinderAgain" key="cylinder4Again" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="4"/>
+      <FindOne name="FindRightmostCylinder" key="cylinder5" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="5"/>
+      <Pour name="PourCylinder4Into5" source="{cylinder4Again}" target="{cylinder5}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

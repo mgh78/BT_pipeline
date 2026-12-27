@@ -1,0 +1,8 @@
+COMMAND: Pour one measuring cylinder that holds liquid into each empty measuring cylinder, and never use the same one twice.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="emptyCylinders", type="measuring cylinder", holds_liquid=false) [FindEmptyMeasuringCylinders]
+    ForEach(source_key="emptyCylinders", target_key="emptyCylinder") [ForEachEmptyCylinder]
+        Sequence [PourIntoEmptyCylinder]
+            FindOne(key="liquidCylinder", type="measuring cylinder", graspable=true, holds_liquid=true) [FindLiquidMeasuringCylinder]
+            Pour(source="{liquidCylinder}", target="{emptyCylinder}") [PourLiquidIntoEmptyCylinder]

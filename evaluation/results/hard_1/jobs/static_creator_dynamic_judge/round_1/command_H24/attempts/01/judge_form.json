@@ -1,0 +1,6 @@
+{
+  "analysis": "Checks: Identify initially open test tubes and close them before shaking to prevent spills — passes; two open tubes and four unused caps are available. Shake every test tube according to liquid color — passes; red-liquid tubes get three shakes and the others one. Place all tubes that were open initially on the foam holder — passes; the saved list is used after shaking. Put caps still unused into the box — passes; the unused caps are found after closing and then placed in the box.",
+  "verdict": "accept",
+  "errors": [],
+  "reason": ""
+}

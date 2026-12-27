@@ -1,0 +1,8 @@
+{
+  "analysis": "Left-side cube selection and right-crate lookup: pass for the initial left-side cubes. Right-side selection after the first placements: fail, because the moved cubes are now in the right-side area and match the find properties. Left-crate lookup: pass, but it does not prevent the misclassification.",
+  "verdict": "reject",
+  "errors": [
+    "The later right-side find also selects the left-side cubes already placed in the right crate, then sends them to the left crate."
+  ],
+  "reason": "FindAll key=\"rightCubes\" selects every graspable cube with area=\"right\" after the first placements, including the former left-side cubes now in the right-side crate, so the tree moves them to the left crate."
+}

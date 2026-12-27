@@ -1,0 +1,27 @@
+- yellow_bowl: bowl, yellow, valid location, position x=0.150 y=-0.150 z=0.030
+- blue_box: box, blue, valid location, position x=0.150 y=0.450 z=0.030
+- green_box: box, green, valid location, position x=0.840 y=-0.520 z=0.030
+- red_box: box, red, valid location, position x=0.150 y=-0.450 z=0.030
+- dark_green_crate: crate, dark green, valid location, position x=0.400 y=-0.500 z=0.030
+- red_cube_1: cube, red, graspable, position x=0.620 y=-0.420 z=0.030
+- red_cube_2: cube, red, graspable, position x=0.720 y=0.120 z=0.030
+- white_cube: cube, white, graspable, position x=0.550 y=0.300 z=0.030
+- green_cuboid: cuboid, green, graspable, position x=0.780 y=-0.330 z=0.030
+- red_cuboid_1: cuboid, red, graspable, position x=0.520 y=-0.240 z=0.030
+- red_cuboid_2: cuboid, red, graspable, position x=0.640 y=0.400 z=0.030
+- white_foam_test_tube_holder: foam test tube holder, white, valid location, position x=0.150 y=0.150 z=0.030
+- brown_marked_package_1: marked package, brown, graspable, position x=0.740 y=-0.080 z=0.030
+- brown_marked_package_2: marked package, brown, graspable, position x=0.450 y=0.360 z=0.030
+- white_marked_package: marked package, white, graspable, position x=0.600 y=0.180 z=0.030
+- transparent_measuring_cylinder_1: measuring cylinder, transparent, contains red liquid (50% full), graspable, position x=0.360 y=-0.100 z=0.030
+- transparent_measuring_cylinder_2: measuring cylinder, transparent, contains black liquid (50% full), graspable, position x=0.360 y=0.050 z=0.030
+- transparent_measuring_cylinder_3: measuring cylinder, transparent, contains green liquid (50% full), graspable, position x=0.360 y=0.240 z=0.030
+- grey_mortar: mortar, grey, valid location, position x=0.150 y=0.300 z=0.030
+- brown_package: package, brown, graspable, position x=0.820 y=0.440 z=0.030
+- white_package: package, white, graspable, position x=0.500 y=-0.360 z=0.030
+- brown_palette: palette, brown, valid location, position x=0.400 y=0.500 z=0.030
+- transparent_test_tube_1: test tube, transparent, contains blue liquid (67% full), graspable, position x=0.280 y=0.320 z=0.030
+- transparent_test_tube_2: test tube, transparent, contains red liquid (67% full), graspable, closed, position x=0.280 y=0.380 z=0.030
+- yellow_test_tube_cap_1: test tube cap, yellow, graspable, position x=0.500 y=-0.120 z=0.030
+- yellow_test_tube_cap_2: test tube cap, yellow, graspable, position x=0.500 y=0.020 z=0.030
+- yellow_test_tube_cap_3: test tube cap, yellow, graspable, in use, position x=0.280 y=0.380 z=0.030

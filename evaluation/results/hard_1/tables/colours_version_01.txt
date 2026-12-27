@@ -1,0 +1,12 @@
+- grey_crate: crate, grey, valid location, position x=0.800 y=-0.560 z=0.030
+- blue_cube_1: cube, blue, graspable, position x=0.200 y=-0.360 z=0.030
+- blue_cube_2: cube, blue, graspable, position x=0.350 y=0.020 z=0.030
+- green_cube_1: cube, green, graspable, position x=0.300 y=-0.500 z=0.030
+- green_cube_2: cube, green, graspable, position x=0.750 y=-0.290 z=0.030
+- green_cube_3: cube, green, graspable, position x=0.650 y=-0.060 z=0.030
+- green_cube_4: cube, green, graspable, position x=0.220 y=0.180 z=0.030
+- red_cube_1: cube, red, graspable, position x=0.600 y=-0.430 z=0.030
+- red_cube_2: cube, red, graspable, position x=0.450 y=-0.220 z=0.030
+- red_cube_3: cube, red, graspable, position x=0.720 y=0.100 z=0.030
+- yellow_cube: cube, yellow, graspable, position x=0.150 y=-0.140 z=0.030
+- green_cuboid: cuboid, green, graspable, position x=0.550 y=0.270 z=0.030

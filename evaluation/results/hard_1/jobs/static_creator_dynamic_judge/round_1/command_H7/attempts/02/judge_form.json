@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: identify all cubes — passes; leave one cube of each colour on the table and put every other cube in the crate — fails, because the tree has no actions to move cubes.",
+  "verdict": "reject",
+  "errors": [
+    "The tree only finds cubes and does not leave one of each colour on the table or put the others in the crate."
+  ],
+  "reason": "FindAll key=\"cubes\" with type=\"cube\" finds the cubes, but no node places the extra cubes in the crate while leaving one cube of each colour on the table."
+}

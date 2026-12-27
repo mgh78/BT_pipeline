@@ -1,0 +1,19 @@
+<!--
+  Scene:    crates
+  Mode:     Dynamic creator
+  Command:  Put half of the cubes into the left crate. If the number of cubes is odd, round down.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindThreeLeftmostCubes" key="cubes" type="cube" graspable="True" position="leftmost" limit="3"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Sequence name="PlaceEachCubeInLeftCrate" memory="true">
+          <FindOne name="FindLeftCrate" key="leftCrate" type="crate" graspable="False" position="leftmost"/>
+          <Place name="PlaceCubeInLeftCrate" obj="{cube}" location="{leftCrate}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,5 @@
+Sequence [Root]
+    FindOne(key="foamHolder", type="foam test tube holder") [FindFoamHolder]
+    FindAll(key="testTubes", type="test tube") [FindTestTubes]
+    ForEach(source_key="testTubes", target_key="testTube") [ForEachTestTube]
+        Place(obj="{testTube}", location="{foamHolder}") [PlaceTestTubeInFoamHolder]

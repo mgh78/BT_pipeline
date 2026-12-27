@@ -1,0 +1,49 @@
+COMMAND: If there are two or more marked packages, put the two frontmost ones of them onto the palette and all other packages into the blue box. If there is exactly one marked package, put only this one into the red box. If there is none, leave the packages alone. After that, close all open test tubes.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindMarkedPackagesForCount" key="marked_packages" type="package" marked="True" graspable="True"/>
+      <Selector name="ChoosePackageHandling" memory="true">
+        <Sequence name="HandleTwoOrMoreMarkedPackages" memory="true">
+          <HasCount name="AtLeastTwoMarkedPackages" key="marked_packages" count="2" comparison="at least"/>
+          <FindAll name="FindTwoFrontmostMarkedPackages" key="frontmost_marked_packages" type="package" marked="True" graspable="True" limit="2" position="frontmost"/>
+          <FindAll name="FindAllPackagesForBox" key="all_packages_for_box" type="package" graspable="True"/>
+          <ForEach name="PlaceAllPackagesInBlueBox" source_key="all_packages_for_box" target_key="package_for_box">
+            <Sequence name="PlacePackageInBlueBox" memory="true">
+              <FindOne name="FindBlueBoxForPackage" key="blue_box_for_package" type="box" color="blue"/>
+              <Place name="PlacePackageInBox" obj="{package_for_box}" location="{blue_box_for_package}"/>
+            </Sequence>
+          </ForEach>
+          <ForEach name="PlaceTwoFrontmostPackagesOnPalette" source_key="frontmost_marked_packages" target_key="marked_package_for_palette">
+            <Sequence name="PlaceMarkedPackageOnPaletteStep" memory="true">
+              <FindOne name="FindPaletteForPackage" key="palette_for_package" type="palette"/>
+              <Place name="PlaceMarkedPackageOnPalette" obj="{marked_package_for_palette}" location="{palette_for_package}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HandleExactlyOneMarkedPackage" memory="true">
+          <HasCount name="ExactlyOneMarkedPackage" key="marked_packages" count="1"/>
+          <ForEach name="PlaceSingleMarkedPackageInRedBox" source_key="marked_packages" target_key="single_marked_package">
+            <Sequence name="PlaceSingleMarkedPackageStep" memory="true">
+              <FindOne name="FindRedBoxForPackage" key="red_box_for_package" type="box" color="red"/>
+              <Place name="PlaceSingleMarkedPackageInRedBox" obj="{single_marked_package}" location="{red_box_for_package}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="LeavePackagesAloneWhenNoneAreMarked" memory="true">
+          <HasCount name="NoMarkedPackages" key="marked_packages" count="0"/>
+        </Sequence>
+      </Selector>
+      <FindAll name="FindOpenTestTubes" key="open_test_tubes" type="test tube" closed="False"/>
+      <ForEach name="CloseEveryOpenTestTube" source_key="open_test_tubes" target_key="open_tube">
+        <Sequence name="CloseOpenTestTube" memory="true">
+          <FindOne name="FindAvailableTestTubeCap" key="available_test_tube_cap" type="test tube cap" in_use="False" graspable="True"/>
+          <Close name="CloseTestTubeWithCap" obj="{open_tube}" closing_obj="{available_test_tube_cap}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Every node name is unique: used more than once: PlaceSingleMarkedPackageInRedBox
