@@ -1,0 +1,72 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRedBox" key="redBox" type="box" color="red"/>
+      <Selector name="ChooseByRedBoxArea" memory="true">
+        <Sequence name="RedBoxBackLeftCase" memory="true">
+          <HasProperty name="RedBoxIsBackLeft" obj="{redBox}" property="area" value="back left"/>
+        </Sequence>
+        <Sequence name="RedBoxMiddleLeftCase" memory="true">
+          <HasProperty name="RedBoxIsMiddleLeft" obj="{redBox}" property="area" value="middle left"/>
+        </Sequence>
+        <Sequence name="RedBoxFrontLeftCase" memory="true">
+          <HasProperty name="RedBoxIsFrontLeft" obj="{redBox}" property="area" value="front left"/>
+        </Sequence>
+        <Sequence name="RedBoxBackCenterCase" memory="true">
+          <HasProperty name="RedBoxIsBackCenter" obj="{redBox}" property="area" value="back center"/>
+          <FindAll name="FindCubesLeftOfBackCenterBox" key="backCenterLeftCubes" type="cube" graspable="True" area="left"/>
+          <ForEach name="ForEachBackCenterLeftCube" source_key="backCenterLeftCubes" target_key="backCenterLeftCube">
+            <Place name="PlaceBackCenterLeftCubeInBox" obj="{backCenterLeftCube}" location="{redBox}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="RedBoxCenterCase" memory="true">
+          <HasProperty name="RedBoxIsCenter" obj="{redBox}" property="area" value="center"/>
+          <FindAll name="FindCubesLeftOfCenterBox" key="centerLeftCubes" type="cube" graspable="True" area="left"/>
+          <ForEach name="ForEachCenterLeftCube" source_key="centerLeftCubes" target_key="centerLeftCube">
+            <Place name="PlaceCenterLeftCubeInBox" obj="{centerLeftCube}" location="{redBox}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="RedBoxFrontCenterCase" memory="true">
+          <HasProperty name="RedBoxIsFrontCenter" obj="{redBox}" property="area" value="front center"/>
+          <FindAll name="FindCubesLeftOfFrontCenterBox" key="frontCenterLeftCubes" type="cube" graspable="True" area="left"/>
+          <ForEach name="ForEachFrontCenterLeftCube" source_key="frontCenterLeftCubes" target_key="frontCenterLeftCube">
+            <Place name="PlaceFrontCenterLeftCubeInBox" obj="{frontCenterLeftCube}" location="{redBox}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="RedBoxBackRightCase" memory="true">
+          <HasProperty name="RedBoxIsBackRight" obj="{redBox}" property="area" value="back right"/>
+          <FindAll name="FindBackRightBoxLeftColumnCubes" key="backRightLeftCubes" type="cube" graspable="True" area="left"/>
+          <ForEach name="ForEachBackRightLeftCube" source_key="backRightLeftCubes" target_key="backRightLeftCube">
+            <Place name="PlaceBackRightLeftCubeInBox" obj="{backRightLeftCube}" location="{redBox}"/>
+          </ForEach>
+          <FindAll name="FindBackRightBoxMiddleColumnCubes" key="backRightMiddleCubes" type="cube" graspable="True" area="middle"/>
+          <ForEach name="ForEachBackRightMiddleCube" source_key="backRightMiddleCubes" target_key="backRightMiddleCube">
+            <Place name="PlaceBackRightMiddleCubeInBox" obj="{backRightMiddleCube}" location="{redBox}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="RedBoxMiddleRightCase" memory="true">
+          <HasProperty name="RedBoxIsMiddleRight" obj="{redBox}" property="area" value="middle right"/>
+          <FindAll name="FindMiddleRightBoxLeftColumnCubes" key="middleRightLeftCubes" type="cube" graspable="True" area="left"/>
+          <ForEach name="ForEachMiddleRightLeftCube" source_key="middleRightLeftCubes" target_key="middleRightLeftCube">
+            <Place name="PlaceMiddleRightLeftCubeInBox" obj="{middleRightLeftCube}" location="{redBox}"/>
+          </ForEach>
+          <FindAll name="FindMiddleRightBoxMiddleColumnCubes" key="middleRightMiddleCubes" type="cube" graspable="True" area="middle"/>
+          <ForEach name="ForEachMiddleRightMiddleCube" source_key="middleRightMiddleCubes" target_key="middleRightMiddleCube">
+            <Place name="PlaceMiddleRightMiddleCubeInBox" obj="{middleRightMiddleCube}" location="{redBox}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="RedBoxFrontRightCase" memory="true">
+          <HasProperty name="RedBoxIsFrontRight" obj="{redBox}" property="area" value="front right"/>
+          <FindAll name="FindFrontRightBoxLeftColumnCubes" key="frontRightLeftCubes" type="cube" graspable="True" area="left"/>
+          <ForEach name="ForEachFrontRightLeftCube" source_key="frontRightLeftCubes" target_key="frontRightLeftCube">
+            <Place name="PlaceFrontRightLeftCubeInBox" obj="{frontRightLeftCube}" location="{redBox}"/>
+          </ForEach>
+          <FindAll name="FindFrontRightBoxMiddleColumnCubes" key="frontRightMiddleCubes" type="cube" graspable="True" area="middle"/>
+          <ForEach name="ForEachFrontRightMiddleCube" source_key="frontRightMiddleCubes" target_key="frontRightMiddleCube">
+            <Place name="PlaceFrontRightMiddleCubeInBox" obj="{frontRightMiddleCube}" location="{redBox}"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

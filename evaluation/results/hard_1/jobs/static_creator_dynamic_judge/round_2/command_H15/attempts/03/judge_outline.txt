@@ -1,0 +1,5 @@
+Sequence [Root]
+    FindAll(key="liquidCylinders", type="measuring cylinder", graspable=true, pour_container=true, holds_liquid=true, position="leftmost") [FindLiquidCylinders]
+    FindOne(key="rightmostCylinder", type="measuring cylinder", graspable=true, pour_container=true, position="rightmost") [FindRightmostCylinder]
+    ForEach(source_key="liquidCylinders", target_key="sourceCylinder") [PourEachLiquidCylinderToRightmost]
+        Pour(source="{sourceCylinder}", target="{rightmostCylinder}") [PourCylinderToRightmost]

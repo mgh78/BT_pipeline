@@ -1,0 +1,29 @@
+<!--
+  Scene:    boxes
+  Mode:     Dynamic creator
+  Command:  Deal the cubes out to the boxes, always from left to right: the first cube into the first box, the second cube into the second box, and so on. After the last box, start again with the first box, until every cube is in a box.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindFirstCube" key="cube1" type="cube" graspable="True" position="leftmost" nth="1"/>
+      <FindOne name="FindSecondCube" key="cube2" type="cube" graspable="True" position="leftmost" nth="2"/>
+      <FindOne name="FindThirdCube" key="cube3" type="cube" graspable="True" position="leftmost" nth="3"/>
+      <FindOne name="FindFourthCube" key="cube4" type="cube" graspable="True" position="leftmost" nth="4"/>
+      <FindOne name="FindFifthCube" key="cube5" type="cube" graspable="True" position="leftmost" nth="5"/>
+      <FindOne name="FindSixthCube" key="cube6" type="cube" graspable="True" position="leftmost" nth="6"/>
+      <FindOne name="FindSeventhCube" key="cube7" type="cube" graspable="True" position="leftmost" nth="7"/>
+      <FindOne name="FindFirstBox" key="box1" type="box" position="leftmost" nth="1"/>
+      <FindOne name="FindSecondBox" key="box2" type="box" position="leftmost" nth="2"/>
+      <FindOne name="FindThirdBox" key="box3" type="box" position="leftmost" nth="3"/>
+      <Place name="PlaceFirstCubeInFirstBox" obj="{cube1}" location="{box1}"/>
+      <Place name="PlaceSecondCubeInSecondBox" obj="{cube2}" location="{box2}"/>
+      <Place name="PlaceThirdCubeInThirdBox" obj="{cube3}" location="{box3}"/>
+      <Place name="PlaceFourthCubeInFirstBox" obj="{cube4}" location="{box1}"/>
+      <Place name="PlaceFifthCubeInSecondBox" obj="{cube5}" location="{box2}"/>
+      <Place name="PlaceSixthCubeInThirdBox" obj="{cube6}" location="{box3}"/>
+      <Place name="PlaceSeventhCubeInFirstBox" obj="{cube7}" location="{box1}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

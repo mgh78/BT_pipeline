@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: Identify liquid-holding and empty measuring cylinders — passes (4 hold liquid; 2 are empty). Apply the requested ratio (liquid-holding count at least twice the empty count) — the condition is met (4 ≥ 2×2), but the tree does not test it for two empty cylinders. Pour all liquid-holding cylinders into the bowl — fails; the pour branches require zero or exactly one empty cylinder. Shake every empty cylinder otherwise — runs incorrectly and shakes both empty cylinders.",
+  "verdict": "reject",
+  "errors": [
+    "The tree shakes the empty cylinders even though the liquid-to-empty ratio requires pouring."
+  ],
+  "reason": "The HasCount node ExactlyOneEmptyCylinder checks empty_cylinders (measuring cylinders with holds_liquid=false) for exactly 1 and fails because there are 2; the zero-empty branch also fails, so ShakeEachEmptyCylinder runs instead of pouring the 4 liquid-holding cylinders into the bowl."
+}

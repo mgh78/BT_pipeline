@@ -1,0 +1,96 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="ChooseCubeAction" memory="true">
+          <Sequence name="LeaveWhiteCube" memory="true">
+            <HasProperty name="CubeIsWhite" obj="{cube}" property="color" value="white"/>
+          </Sequence>
+          <Sequence name="PlaceNonWhiteCube" memory="true">
+            <Inverter name="CubeIsNotWhite">
+              <HasProperty name="CubeIsWhiteForPlacement" obj="{cube}" property="color" value="white"/>
+            </Inverter>
+            <FindOne name="FindRedBoxForCube" key="red_box" type="box" color="red"/>
+            <Place name="PlaceCubeInRedBox" obj="{cube}" location="{red_box}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+
+      <FindOne name="FindSecondCuboidFromLeft" key="second_cuboid" type="cuboid" graspable="True" position="leftmost" nth="2"/>
+      <FindOne name="FindThirdCuboidFromLeft" key="third_cuboid" type="cuboid" graspable="True" position="leftmost" nth="3"/>
+      <FindOne name="FindFourthCuboidFromLeft" key="fourth_cuboid" type="cuboid" graspable="True" position="leftmost" nth="4"/>
+
+      <Selector name="ChooseSecondCuboidAction" memory="true">
+        <Sequence name="LeaveSecondCuboidWhite" memory="true">
+          <HasProperty name="SecondCuboidIsWhite" obj="{second_cuboid}" property="color" value="white"/>
+        </Sequence>
+        <Sequence name="PlaceNonWhiteSecondCuboid" memory="true">
+          <Inverter name="SecondCuboidIsNotWhite">
+            <HasProperty name="SecondCuboidIsWhiteForPlacement" obj="{second_cuboid}" property="color" value="white"/>
+          </Inverter>
+          <FindOne name="FindCrateForSecondCuboid" key="crate_for_second" type="crate"/>
+          <Place name="PlaceSecondCuboidInCrate" obj="{second_cuboid}" location="{crate_for_second}"/>
+        </Sequence>
+      </Selector>
+
+      <Selector name="ChooseThirdCuboidAction" memory="true">
+        <Sequence name="LeaveThirdCuboidWhite" memory="true">
+          <HasProperty name="ThirdCuboidIsWhite" obj="{third_cuboid}" property="color" value="white"/>
+        </Sequence>
+        <Sequence name="PlaceNonWhiteThirdCuboid" memory="true">
+          <Inverter name="ThirdCuboidIsNotWhite">
+            <HasProperty name="ThirdCuboidIsWhiteForPlacement" obj="{third_cuboid}" property="color" value="white"/>
+          </Inverter>
+          <FindOne name="FindCrateForThirdCuboid" key="crate_for_third" type="crate"/>
+          <Place name="PlaceThirdCuboidInCrate" obj="{third_cuboid}" location="{crate_for_third}"/>
+        </Sequence>
+      </Selector>
+
+      <Selector name="ChooseFourthCuboidAction" memory="true">
+        <Sequence name="LeaveFourthCuboidWhite" memory="true">
+          <HasProperty name="FourthCuboidIsWhite" obj="{fourth_cuboid}" property="color" value="white"/>
+        </Sequence>
+        <Sequence name="PlaceNonWhiteFourthCuboid" memory="true">
+          <Inverter name="FourthCuboidIsNotWhite">
+            <HasProperty name="FourthCuboidIsWhiteForPlacement" obj="{fourth_cuboid}" property="color" value="white"/>
+          </Inverter>
+          <FindOne name="FindCrateForFourthCuboid" key="crate_for_fourth" type="crate"/>
+          <Place name="PlaceFourthCuboidInCrate" obj="{fourth_cuboid}" location="{crate_for_fourth}"/>
+        </Sequence>
+      </Selector>
+
+      <FindAll name="FindMarkedPackages" key="marked_packages" type="package" graspable="True" marked="True"/>
+      <ForEach name="ForEachMarkedPackage" source_key="marked_packages" target_key="marked_package">
+        <Selector name="ChooseMarkedPackageAction" memory="true">
+          <Sequence name="LeaveWhiteMarkedPackage" memory="true">
+            <HasProperty name="MarkedPackageIsWhite" obj="{marked_package}" property="color" value="white"/>
+          </Sequence>
+          <Sequence name="PlaceNonWhiteMarkedPackage" memory="true">
+            <Inverter name="MarkedPackageIsNotWhite">
+              <HasProperty name="MarkedPackageIsWhiteForPlacement" obj="{marked_package}" property="color" value="white"/>
+            </Inverter>
+            <FindOne name="FindPaletteForMarkedPackage" key="palette_for_marked" type="palette"/>
+            <Place name="PlaceMarkedPackageOnPalette" obj="{marked_package}" location="{palette_for_marked}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+
+      <FindAll name="FindOtherPackages" key="other_packages" type="package" graspable="True" marked="False"/>
+      <ForEach name="ForEachOtherPackage" source_key="other_packages" target_key="other_package">
+        <Selector name="ChooseOtherPackageAction" memory="true">
+          <Sequence name="LeaveWhiteOtherPackage" memory="true">
+            <HasProperty name="OtherPackageIsWhite" obj="{other_package}" property="color" value="white"/>
+          </Sequence>
+          <Sequence name="PlaceNonWhiteOtherPackage" memory="true">
+            <Inverter name="OtherPackageIsNotWhite">
+              <HasProperty name="OtherPackageIsWhiteForPlacement" obj="{other_package}" property="color" value="white"/>
+            </Inverter>
+            <FindOne name="FindBlueBoxForOtherPackage" key="blue_box" type="box" color="blue"/>
+            <Place name="PlaceOtherPackageInBlueBox" obj="{other_package}" location="{blue_box}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

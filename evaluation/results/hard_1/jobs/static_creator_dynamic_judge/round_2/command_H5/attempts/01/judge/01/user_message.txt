@@ -1,0 +1,10 @@
+COMMAND: Put as many red cubes into the crate as there are blue cubes. If there are fewer red cubes than blue ones, put all red cubes into the crate.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="blueCubes", type="cube", color="blue") [FindBlueCubes]
+    ForEach(source_key="blueCubes", target_key="blueCube") [ForEachBlueCube]
+        FailureIsSuccess [TryPlaceOneRedCube]
+            Sequence [PlaceOneRedCube]
+                FindOne(key="redCube", type="cube", color="red", graspable=true) [FindRedCube]
+                FindOne(key="crate", type="crate") [FindCrate]
+                Place(obj="{redCube}", location="{crate}") [PlaceRedCubeInCrate]

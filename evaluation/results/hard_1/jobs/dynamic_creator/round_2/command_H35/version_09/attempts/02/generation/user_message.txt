@@ -1,0 +1,61 @@
+COMMAND: If at least three blocks are not red, put all blocks that are not red into the blue box. Otherwise, put them onto the palette. The red blocks go into the crate in both cases.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBlocks" key="blocks" type="block"/>
+      <Selector name="ChooseDestination" memory="true">
+        <Sequence name="AtLeastThreeBlocksBranch" memory="true">
+          <HasCount name="AtLeastThreeBlocks" key="blocks" count="3" comparison="at least"/>
+          <ForEach name="ForEachBlockForBlueBox" source_key="blocks" target_key="block">
+            <Selector name="PlaceNonRedBlockInBlueBox" memory="true">
+              <Sequence name="NonRedBlockToBlueBoxBranch" memory="true">
+                <Inverter name="BlockIsNotRed">
+                  <HasProperty name="BlockIsRed" obj="{block}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindBlueBox" key="blue_box" type="box" color="blue"/>
+                <Place name="PlaceNonRedBlockInBlueBox" obj="{block}" location="{blue_box}"/>
+              </Sequence>
+              <HasProperty name="BlockIsRedForBlueBoxChoice" obj="{block}" property="color" value="red"/>
+            </Selector>
+          </ForEach>
+          <FindAll name="FindRedBlocksForCrate" key="red_blocks" type="block" color="red"/>
+          <ForEach name="ForEachRedBlockForCrate" source_key="red_blocks" target_key="red_block">
+            <Sequence name="PlaceRedBlockInCrate" memory="true">
+              <FindOne name="FindCrate" key="crate" type="crate"/>
+              <Place name="PlaceRedBlockInCrate" obj="{red_block}" location="{crate}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FewerThanThreeBlocksBranch" memory="true">
+          <Inverter name="FewerThanThreeBlocks">
+            <HasCount name="AtLeastThreeBlocksForOpposite" key="blocks" count="3" comparison="at least"/>
+          </Inverter>
+          <ForEach name="ForEachBlockForPalette" source_key="blocks" target_key="block">
+            <Selector name="PlaceNonRedBlockOnPalette" memory="true">
+              <Sequence name="NonRedBlockToPaletteBranch" memory="true">
+                <Inverter name="BlockIsNotRedForPalette">
+                  <HasProperty name="BlockIsRedForPalette" obj="{block}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindPalette" key="palette" type="palette"/>
+                <Place name="PlaceNonRedBlockOnPalette" obj="{block}" location="{palette}"/>
+              </Sequence>
+              <HasProperty name="BlockIsRedForPaletteChoice" obj="{block}" property="color" value="red"/>
+            </Selector>
+          </ForEach>
+          <FindAll name="FindRedBlocksForPaletteCaseCrate" key="red_blocks_palette_case" type="block" color="red"/>
+          <ForEach name="ForEachRedBlockForPaletteCaseCrate" source_key="red_blocks_palette_case" target_key="red_block_palette_case">
+            <Sequence name="PlaceRedBlockInCratePaletteCase" memory="true">
+              <FindOne name="FindCrateForPaletteCase" key="crate_palette_case" type="crate"/>
+              <Place name="PlaceRedBlockInCratePaletteCase" obj="{red_block_palette_case}" location="{crate_palette_case}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Every node name is unique: used more than once: PlaceNonRedBlockInBlueBox, PlaceNonRedBlockOnPalette, PlaceRedBlockInCrate, PlaceRedBlockInCratePaletteCase
+- Every key is a plain name that is stored once: line 32: target_key="block": "block" is already stored on line 8; every key is stored once
+- Every object is a {key} stored before it is used: line 36: obj="{block}": "block" is the target of the ForEach on line 8 and can only be used inside it; line 39: obj="{block}": "block" is the target of the ForEach on line 8 and can only be used inside it; line 41: obj="{block}": "block" is the target of the ForEach on line 8 and can only be used inside it

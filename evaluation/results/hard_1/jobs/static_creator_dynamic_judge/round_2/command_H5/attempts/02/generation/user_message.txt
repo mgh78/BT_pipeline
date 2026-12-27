@@ -1,0 +1,21 @@
+COMMAND: Put as many red cubes into the crate as there are blue cubes. If there are fewer red cubes than blue ones, put all red cubes into the crate.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindBlueCubes" key="blueCubes" type="cube" color="blue"/>
+      <ForEach name="ForEachBlueCube" source_key="blueCubes" target_key="blueCube">
+        <FailureIsSuccess name="TryPlaceOneRedCube">
+          <Sequence name="PlaceOneRedCube" memory="true">
+            <FindOne name="FindRedCube" key="redCube" type="cube" color="red" graspable="True"/>
+            <FindOne name="FindCrate" key="crate" type="crate"/>
+            <Place name="PlaceRedCubeInCrate" obj="{redCube}" location="{crate}"/>
+          </Sequence>
+        </FailureIsSuccess>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The repeated FindOne can select and place the same red cube twice instead of placing two distinct cubes..
+Reason: FindOne [FindRedCube], key="redCube", matches the same first cube with type="cube", color="red", and graspable=true on both iterations, so only one distinct red cube is placed.

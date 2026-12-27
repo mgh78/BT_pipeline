@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: Identify measuring cylinders in left-to-right order — passes. Pour each cylinder into the next cylinder to its right, continuing until the rightmost holds all liquid — fails: the tree sends each initially nonempty cylinder directly to the rightmost and eventually attempts to pour the rightmost into itself.",
+  "verdict": "reject",
+  "errors": [
+    "Pours directly into the rightmost instead of advancing to the next cylinder, then attempts a self-pour."
+  ],
+  "reason": "ForEach node PourEachLiquidCylinderToRightmost iterates key=\"liquidCylinders\" (which FindAll filters to holds_liquid=true, excluding the empty intervening cylinder) and pours every source to key=\"rightmostCylinder\", so it skips the required sequence and eventually selects the rightmost as both source and target."
+}

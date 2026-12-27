@@ -1,0 +1,1 @@
+{"analysis":"Checks: Finds all open test tubes — passes (3 tubes). Uses only unused caps — passes (5 caps are available, and each close uses one). Closes every open tube when enough caps exist — passes (three caps are needed, so all three tubes can be closed).","verdict":"accept","errors":[],"reason":""}

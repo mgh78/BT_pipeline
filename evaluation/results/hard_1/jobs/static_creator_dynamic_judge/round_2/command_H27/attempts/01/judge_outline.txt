@@ -1,0 +1,7 @@
+Sequence [Root]
+    FindAll(key="openTubes", type="test tube", closed=false, position="leftmost") [FindOpenTubesLeftToRight]
+    ForEach(source_key="openTubes", target_key="tube") [ForEachOpenTube]
+        FailureIsSuccess [SkipTubeIfNoCapOrCloseFails]
+            Sequence [FindCapAndCloseTube]
+                FindOne(key="availableCap", type="test tube cap", in_use=false, graspable=true) [FindAvailableCap]
+                Close(obj="{tube}", closing_obj="{availableCap}") [CloseTubeWithCap]

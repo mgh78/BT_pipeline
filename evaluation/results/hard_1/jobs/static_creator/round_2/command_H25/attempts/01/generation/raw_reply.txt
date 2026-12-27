@@ -1,0 +1,15 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubes" key="openTubes" type="test tube" closed="False"/>
+      <ForEach name="ForEachOpenTube" source_key="openTubes" target_key="tube">
+        <Sequence name="CloseTubeSequence" memory="true">
+          <FindOne name="FindUnusedCap" key="unusedCap" type="test tube cap" in_use="False" graspable="True"/>
+          <Close name="CloseTestTube" obj="{tube}" closing_obj="{unusedCap}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

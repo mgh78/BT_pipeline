@@ -1,0 +1,33 @@
+COMMAND: Put everything that stands between the red box and the blue box into the crate.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="redBox", type="box", color="red") [FindRedBox]
+    FindOne(key="blueBox", type="box", color="blue") [FindBlueBox]
+    FindOne(key="crate", type="crate") [FindCrate]
+    FindAll(key="objectsToMove", graspable=true) [FindGraspableObjects]
+    ForEach(source_key="objectsToMove", target_key="objectToMove") [ForEachObjectToMove]
+        Place(obj="{objectToMove}", location="{crate}") [PlaceObjectInCrate]
+Verdict: reject
+Errors: The search selects all graspable objects, not just objects between the boxes.
+Reason: FindAll key="objectsToMove" with graspable=true finds every graspable object, including objects outside the space between the red and blue boxes, so the ForEach moves objects the user did not ask to move.
+
+Attempt 2
+Tree:
+Sequence [Root]
+    FindOne(key="redBox", type="box", color="red") [FindRedBox]
+    FindOne(key="blueBox", type="box", color="blue") [FindBlueBox]
+    FindOne(key="crate", type="crate") [FindCrate]
+Verdict: reject
+Errors: The tree finds the destination but never selects or moves the objects between the boxes.
+Reason: The sequence ends at FindOne(key="crate") [FindCrate] and has no FindAll for key="objectsToMove" using graspable and between-the-box position constraints, or any Place action to put those objects in the crate.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="redBox", type="box", color="red") [FindRedBox]
+    FindOne(key="blueBox", type="box", color="blue") [FindBlueBox]
+    FindOne(key="crate", type="crate") [FindCrate]
+    FindAll(key="objectsToMove", graspable=true) [FindGraspableObjects]
+    ForEach(source_key="objectsToMove", target_key="objectToMove") [ForEachObjectToMove]
+        Place(obj="{objectToMove}", location="{crate}") [PlaceObjectInCrate]

@@ -1,0 +1,8 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindBlueCubes" key="blue_cubes" type="cube" color="blue"/>
+      <HasCount name="NoBlueCubes" key="blue_cubes" count="0"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

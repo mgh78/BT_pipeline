@@ -1,0 +1,37 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEveryTestTube" key="tubes" type="test tube"/>
+      <ForEach name="ForEachTestTube" source_key="tubes" target_key="tube">
+        <Selector name="SkipExemptOrProcessTube" memory="true">
+          <Sequence name="SkipLeftSideRedTube" memory="true">
+            <HasProperty name="TubeHasRedLiquid" obj="{tube}" property="liquid_color" value="red"/>
+            <HasProperty name="TubeIsOnLeftSide" obj="{tube}" property="area" value="left"/>
+          </Sequence>
+          <Sequence name="ProcessNonExemptTube" memory="true">
+            <Selector name="TubeIsNotTheExemptTube" memory="true">
+              <Inverter name="TubeDoesNotHaveRedLiquid">
+                <HasProperty name="TubeHasRedLiquidForCheck" obj="{tube}" property="liquid_color" value="red"/>
+              </Inverter>
+              <Inverter name="TubeIsNotOnLeftSide">
+                <HasProperty name="TubeIsOnLeftSideForCheck" obj="{tube}" property="area" value="left"/>
+              </Inverter>
+            </Selector>
+            <Selector name="ShakeTubeSafely" memory="true">
+              <Sequence name="ShakeAlreadyClosedTube" memory="true">
+                <HasProperty name="TubeIsClosed" obj="{tube}" property="closed" value="True"/>
+                <Shake name="ShakeClosedTubeTwice" obj="{tube}" times="2"/>
+              </Sequence>
+              <Sequence name="CloseThenShakeOpenTube" memory="true">
+                <HasProperty name="TubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                <FindOne name="FindAvailableTubeCap" key="cap" type="closure" graspable="True" in_use="False"/>
+                <Close name="CloseTubeBeforeShaking" obj="{tube}" closing_obj="{cap}"/>
+                <Shake name="ShakeNewlyClosedTubeTwice" obj="{tube}" times="2"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

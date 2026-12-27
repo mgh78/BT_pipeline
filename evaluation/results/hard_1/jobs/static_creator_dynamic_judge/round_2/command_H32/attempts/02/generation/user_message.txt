@@ -1,0 +1,21 @@
+COMMAND: Put exactly two cubes into each box.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBoxes" key="boxes" type="box"/>
+      <ForEach name="ForEachBox" source_key="boxes" target_key="box">
+        <Sequence name="FillBoxWithTwoCubes" memory="true">
+          <FindAll name="FindTwoCubes" key="cubes" type="cube" graspable="True" limit="2"/>
+          <HasCount name="CheckForTwoCubes" key="cubes" count="2"/>
+          <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+            <Place name="PlaceCubeInBox" obj="{cube}" location="{box}"/>
+          </ForEach>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The per-box search can select cubes already placed in another box, moving them out and leaving that box short..
+Reason: FindTwoCubes stores the first two graspable type=cube objects in key="cubes" anew for each box, without excluding cubes already placed, so later Place actions can move those cubes out of earlier boxes.

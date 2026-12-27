@@ -1,0 +1,8 @@
+{
+  "analysis": "Cubes: passes; it leaves white cubes and places the other cubes in the red box. Cuboids: fails; the tree selects and places only the rightmost cuboid, leaving another non-leftmost cuboid unmoved. Packages: passes; it leaves white packages in place and routes the other packages by marked status.",
+  "verdict": "reject",
+  "errors": [
+    "The cuboid logic places only the rightmost cuboid and leaves another non-leftmost cuboid out of the crate."
+  ],
+  "reason": "FindAll(key=\"cuboids\", type=\"cuboid\", graspable=true) finds three cuboids, but the selector places only the rightmost one; red_cuboid_1 is also nonwhite and not the leftmost, so it should be placed in the crate."
+}

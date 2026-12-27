@@ -1,0 +1,40 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindMarkedPackages" key="markedPackages" type="package" marked="True" graspable="True"/>
+      <Selector name="ChooseMarkedPackageCase" memory="true">
+        <Sequence name="TwoOrMoreMarkedPackages" memory="true">
+          <HasCount name="AtLeastTwoMarkedPackages" key="markedPackages" count="2" comparison="at least"/>
+          <FindAll name="FindTwoFrontmostMarkedPackages" key="frontmostMarkedPackages" type="package" marked="True" graspable="True" position="frontmost" limit="2"/>
+          <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue" graspable="False"/>
+          <FindAll name="FindAllPackages" key="allPackages" type="package" graspable="True"/>
+          <ForEach name="ForEachPackageToBlueBox" source_key="allPackages" target_key="packageToBlueBox">
+            <Place name="PlacePackageInBlueBox" obj="{packageToBlueBox}" location="{blueBox}"/>
+          </ForEach>
+          <FindOne name="FindPalette" key="palette" type="palette" graspable="False"/>
+          <ForEach name="ForEachFrontmostMarkedPackageToPalette" source_key="frontmostMarkedPackages" target_key="frontmostMarkedPackage">
+            <Place name="PlaceMarkedPackageOnPalette" obj="{frontmostMarkedPackage}" location="{palette}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ExactlyOneMarkedPackage" memory="true">
+          <HasCount name="ExactlyOneMarkedPackageCondition" key="markedPackages" count="1" comparison="exactly"/>
+          <FindOne name="FindTheMarkedPackage" key="theMarkedPackage" type="package" marked="True" graspable="True"/>
+          <FindOne name="FindRedBox" key="redBox" type="box" color="red" graspable="False"/>
+          <Place name="PlaceMarkedPackageInRedBox" obj="{theMarkedPackage}" location="{redBox}"/>
+        </Sequence>
+        <Sequence name="NoMarkedPackages" memory="true">
+          <HasCount name="NoMarkedPackagesCondition" key="markedPackages" count="0" comparison="exactly"/>
+        </Sequence>
+      </Selector>
+      <FindAll name="FindOpenTestTubes" key="openTestTubes" type="test tube" closed="False"/>
+      <ForEach name="ForEachOpenTestTube" source_key="openTestTubes" target_key="openTestTube">
+        <Sequence name="CloseTestTubeSequence" memory="true">
+          <FindOne name="FindAvailableTestTubeCap" key="availableTestTubeCap" type="test tube cap" in_use="False" graspable="True"/>
+          <Close name="CloseOpenTestTube" obj="{openTestTube}" closing_obj="{availableTestTubeCap}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

@@ -1,0 +1,83 @@
+{
+  "round": 2,
+  "mode": "dynamic_creator",
+  "command": "H34",
+  "command_text": "If there are two or more marked packages, put the two frontmost ones of them onto the palette and all other packages into the blue box. If there is exactly one marked package, put only this one into the red box. If there is none, leave the packages alone. After that, close all open test tubes.",
+  "scene": "mixed",
+  "level": "long",
+  "version": 8,
+  "change": "a green box and a grey mortar are added",
+  "table_shown": "tables/mixed_version_08.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 5366,
+    "cached_input_tokens": 5292,
+    "output_tokens": 3598,
+    "reasoning_tokens": 2932
+  },
+  "llm_seconds": 16.684,
+  "wall_seconds": 16.732,
+  "started": "2026-12-27T19:07:12",
+  "finished": "2026-12-27T19:07:29",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5366,
+      "cached_input_tokens": 5292,
+      "output_tokens": 3598,
+      "reasoning_tokens": 2932,
+      "seconds": 16.684,
+      "time": "2026-12-27T19:07:12",
+      "usage": {
+        "input_tokens": 5366,
+        "input_tokens_details": {
+          "cache_write_tokens": 71,
+          "cached_tokens": 5292,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 71
+          }
+        },
+        "output_tokens": 3598,
+        "output_tokens_details": {
+          "reasoning_tokens": 2932
+        },
+        "total_tokens": 8964
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 8,
+      "change": "a green box and a grey mortar are added",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    }
+  ]
+}

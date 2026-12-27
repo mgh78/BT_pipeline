@@ -1,0 +1,41 @@
+COMMAND: Pour all measuring cylinders into the bowl. Then shake the one that held the red liquid three times, and put all the others onto the palette.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="cylinders", type="measuring cylinder", graspable=true, holds_liquid=true) [FindLiquidMeasuringCylinders]
+    ForEach(source_key="cylinders", target_key="cylinder") [ForEachMeasuringCylinder]
+        Selector [ChooseCylinderAction]
+            Sequence [HandleRedCylinder]
+                HasProperty(obj="{cylinder}", property="liquid_color", value="red") [CylinderHoldsRedLiquid]
+                FindOne(key="redCylinderBowl", type="bowl", pour_container=true) [FindBowlForRedCylinder]
+                Pour(source="{cylinder}", target="{redCylinderBowl}") [PourRedCylinderIntoBowl]
+                Shake(obj="{cylinder}", times=3) [ShakeRedCylinder]
+            Sequence [HandleOtherCylinder]
+                Inverter [CylinderDoesNotHoldRedLiquid]
+                    HasProperty(obj="{cylinder}", property="liquid_color", value="red") [CylinderHoldsRedLiquidForOther]
+                FindOne(key="otherCylinderBowl", type="bowl", pour_container=true) [FindBowlForOtherCylinder]
+                Pour(source="{cylinder}", target="{otherCylinderBowl}") [PourOtherCylinderIntoBowl]
+                FindOne(key="palette", type="palette") [FindPaletteForOtherCylinder]
+                Place(obj="{cylinder}", location="{palette}") [PlaceOtherCylinderOnPalette]
+Verdict: reject
+Errors: The ForEach interleaves pouring, shaking, and placement instead of completing all pours first.
+Reason: ForEachMeasuringCylinder processes the red cylinder first in the cylinders list, so ShakeRedCylinder shakes it before the remaining cylinders are poured; it also places each non-red cylinder on the palette before later cylinders have been poured.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="redCylinder", type="measuring cylinder", graspable=true, holds_liquid=true, liquid_color="red") [FindRedLiquidCylinder]
+    FindOne(key="bowl", type="bowl", pour_container=true) [FindBowl]
+    FindAll(key="cylindersToPour", type="measuring cylinder", graspable=true, holds_liquid=true) [FindCylindersToPour]
+    ForEach(source_key="cylindersToPour", target_key="cylinderToPour") [PourEveryCylinder]
+        Pour(source="{cylinderToPour}", target="{bowl}") [PourCylinderIntoBowl]
+    Shake(obj="{redCylinder}", times=3) [ShakeRedLiquidCylinder]
+    FindOne(key="palette", type="palette") [FindPalette]
+    FindAll(key="cylindersToPlace", type="measuring cylinder", graspable=true) [FindCylindersToPlace]
+    ForEach(source_key="cylindersToPlace", target_key="cylinderToPlaceOnPalette") [PlaceEveryOtherCylinder]
+        Selector [PlaceOnlyNonRedCylinders]
+            Sequence [PlaceCylinderIfNotRed]
+                Inverter [CylinderIsNotRed]
+                    HasProperty(obj="{cylinderToPlaceOnPalette}", property="liquid_color", value="red") [CylinderHasRedLiquid]
+                Place(obj="{cylinderToPlaceOnPalette}", location="{palette}") [PlaceNonRedCylinderOnPalette]
+            HasProperty(obj="{cylinderToPlaceOnPalette}", property="liquid_color", value="red") [CylinderIsRed]

@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: First pour from the leftmost cylinder into the second cylinder — passes. Continue the liquid cascade in order until all liquid reaches the rightmost cylinder — fails: after the first pour, the second liquid-holding cylinder from the left is the fourth cylinder, and the tree pours it into the third; the tree then stops before reaching the rightmost cylinder.",
+  "verdict": "reject",
+  "errors": [
+    "The second pour selects the fourth cylinder instead of the cylinder that received the first pour, and the tree stops before all liquid reaches the rightmost cylinder."
+  ],
+  "reason": "FindOne key=\"secondCylinderWithLiquid\" with holds_liquid=true, position=\"leftmost\", nth=2 selects the fourth cylinder after the first pour, so Pour sends its liquid backward into the third cylinder and the sequence never carries all liquid to the rightmost cylinder."
+}

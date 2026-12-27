@@ -1,0 +1,83 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="ChooseCubeAction" memory="true">
+          <Sequence name="LeaveWhiteCube" memory="true">
+            <HasProperty name="CubeIsWhite" obj="{cube}" property="color" value="white"/>
+          </Sequence>
+          <Sequence name="PlaceNonWhiteCube" memory="true">
+            <Inverter name="CubeIsNotWhite">
+              <HasProperty name="CubeIsWhiteForPlacement" obj="{cube}" property="color" value="white"/>
+            </Inverter>
+            <FindOne name="FindRedBoxForCube" key="redBoxForCube" type="box" color="red"/>
+            <Place name="PlaceCubeInRedBox" obj="{cube}" location="{redBoxForCube}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+      <FindAll name="FindCuboids" key="cuboids" type="cuboid" graspable="True"/>
+      <Sequence name="ProcessNonLeftmostCuboids" memory="true">
+        <Sequence name="ProcessRightmostCuboidWhenMultiple" memory="true">
+          <HasCount name="AtLeastTwoCuboids" key="cuboids" count="2" comparison="at least"/>
+          <FindOne name="FindRightmostCuboid" key="rightmostCuboid" type="cuboid" graspable="True" position="rightmost"/>
+          <Selector name="ChooseRightmostCuboidAction" memory="true">
+            <Sequence name="LeaveWhiteRightmostCuboid" memory="true">
+              <HasProperty name="RightmostCuboidIsWhite" obj="{rightmostCuboid}" property="color" value="white"/>
+            </Sequence>
+            <Sequence name="PlaceNonWhiteRightmostCuboid" memory="true">
+              <Inverter name="RightmostCuboidIsNotWhite">
+                <HasProperty name="RightmostCuboidIsWhiteForPlacement" obj="{rightmostCuboid}" property="color" value="white"/>
+              </Inverter>
+              <FindOne name="FindCrateForRightmostCuboid" key="crateForRightmostCuboid" type="crate"/>
+              <Place name="PlaceRightmostCuboidInCrate" obj="{rightmostCuboid}" location="{crateForRightmostCuboid}"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="ProcessSecondCuboidWhenAtLeastThree" memory="true">
+          <HasCount name="AtLeastThreeCuboids" key="cuboids" count="3" comparison="at least"/>
+          <FindOne name="FindSecondLeftmostCuboid" key="secondLeftmostCuboid" type="cuboid" graspable="True" position="leftmost" nth="2"/>
+          <Selector name="ChooseSecondLeftmostCuboidAction" memory="true">
+            <Sequence name="LeaveWhiteSecondLeftmostCuboid" memory="true">
+              <HasProperty name="SecondLeftmostCuboidIsWhite" obj="{secondLeftmostCuboid}" property="color" value="white"/>
+            </Sequence>
+            <Sequence name="PlaceNonWhiteSecondLeftmostCuboid" memory="true">
+              <Inverter name="SecondLeftmostCuboidIsNotWhite">
+                <HasProperty name="SecondLeftmostCuboidIsWhiteForPlacement" obj="{secondLeftmostCuboid}" property="color" value="white"/>
+              </Inverter>
+              <FindOne name="FindCrateForSecondLeftmostCuboid" key="crateForSecondLeftmostCuboid" type="crate"/>
+              <Place name="PlaceSecondLeftmostCuboidInCrate" obj="{secondLeftmostCuboid}" location="{crateForSecondLeftmostCuboid}"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+      </Sequence>
+      <FindAll name="FindPackages" key="packages" type="package" graspable="True"/>
+      <ForEach name="ForEachPackage" source_key="packages" target_key="package">
+        <Selector name="ChoosePackageAction" memory="true">
+          <Sequence name="LeaveWhitePackage" memory="true">
+            <HasProperty name="PackageIsWhite" obj="{package}" property="color" value="white"/>
+          </Sequence>
+          <Sequence name="PlaceNonWhitePackage" memory="true">
+            <Inverter name="PackageIsNotWhite">
+              <HasProperty name="PackageIsWhiteForPlacement" obj="{package}" property="color" value="white"/>
+            </Inverter>
+            <Selector name="ChoosePackageDestination" memory="true">
+              <Sequence name="PlaceMarkedPackage" memory="true">
+                <HasProperty name="PackageIsMarked" obj="{package}" property="marked" value="True"/>
+                <FindOne name="FindPaletteForMarkedPackage" key="paletteForMarkedPackage" type="palette"/>
+                <Place name="PlaceMarkedPackageOnPalette" obj="{package}" location="{paletteForMarkedPackage}"/>
+              </Sequence>
+              <Sequence name="PlaceUnmarkedPackage" memory="true">
+                <HasProperty name="PackageIsUnmarked" obj="{package}" property="marked" value="False"/>
+                <FindOne name="FindBlueBoxForUnmarkedPackage" key="blueBoxForUnmarkedPackage" type="box" color="blue"/>
+                <Place name="PlaceUnmarkedPackageInBlueBox" obj="{package}" location="{blueBoxForUnmarkedPackage}"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

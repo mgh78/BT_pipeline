@@ -1,0 +1,8 @@
+{
+  "analysis": "Find the foam holder: passes. Identify test tubes that must remain in place: fails, since the tree selects every open tube rather than leaving one there. Move the remaining tubes onto the holder: fails, since it places all three open tubes and never places either closed tube.",
+  "verdict": "reject",
+  "errors": [
+    "Places every open tube and does not place the closed tubes."
+  ],
+  "reason": "FindAll key \"open_tubes\" selects all three graspable test tubes with closed=false, and ForEachOpenTestTube places them all; it leaves no open tube where it was and does not put the closed tubes onto the holder."
+}

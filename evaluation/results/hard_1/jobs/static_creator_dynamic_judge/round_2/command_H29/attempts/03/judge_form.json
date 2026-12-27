@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: FindAll(key=\"boxes\", type=\"box\") finds all three boxes—passes. The table has enough cubes for one distinct cube per box—passes. Each ForEach iteration must place a different cube so every box retains exactly one—fails, because FindOne can select a cube already placed in an earlier box.",
+  "verdict": "reject",
+  "errors": [
+    "FindOne can reuse a cube already placed in an earlier box, leaving that box without a cube."
+  ],
+  "reason": "FindOne key=\"cube\" filters only for type=\"cube\" and graspable=true, so it can find the cube placed in a previous box and move it again instead of filling each box with a distinct cube."
+}

@@ -1,0 +1,182 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCube" key="leftmost_cube" type="cube" graspable="True" position="leftmost"/>
+      <Selector name="ChooseLeftmostCubeColor" memory="true">
+        <Sequence name="BlueCase" memory="true">
+          <HasProperty name="LeftmostCubeIsBlue" obj="{leftmost_cube}" property="color" value="blue"/>
+          <FindAll name="FindBlueCubes" key="blue_cubes" type="cube" color="blue" graspable="True"/>
+          <Selector name="HandleBlueCubes" memory="true">
+            <Sequence name="MoveBlueCubesWhenSeveral" memory="true">
+              <HasCount name="AtLeastTwoBlueCubes" key="blue_cubes" count="2" comparison="at least"/>
+              <FindOne name="FindCrateForBlueCubes" key="blue_crate" type="crate"/>
+              <ForEach name="ForEachBlueCube" source_key="blue_cubes" target_key="blue_cube">
+                <Place name="PlaceBlueCubeInCrate" obj="{blue_cube}" location="{blue_crate}"/>
+              </ForEach>
+            </Sequence>
+            <Sequence name="LeaveSingleBlueCube" memory="true">
+              <HasCount name="AtMostOneBlueCube" key="blue_cubes" count="1" comparison="at most"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="GreenCase" memory="true">
+          <HasProperty name="LeftmostCubeIsGreen" obj="{leftmost_cube}" property="color" value="green"/>
+          <FindAll name="FindGreenCubes" key="green_cubes" type="cube" color="green" graspable="True"/>
+          <Selector name="HandleGreenCubes" memory="true">
+            <Sequence name="MoveGreenCubesWhenSeveral" memory="true">
+              <HasCount name="AtLeastTwoGreenCubes" key="green_cubes" count="2" comparison="at least"/>
+              <FindOne name="FindCrateForGreenCubes" key="green_crate" type="crate"/>
+              <ForEach name="ForEachGreenCube" source_key="green_cubes" target_key="green_cube">
+                <Place name="PlaceGreenCubeInCrate" obj="{green_cube}" location="{green_crate}"/>
+              </ForEach>
+            </Sequence>
+            <Sequence name="LeaveSingleGreenCube" memory="true">
+              <HasCount name="AtMostOneGreenCube" key="green_cubes" count="1" comparison="at most"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="RedCase" memory="true">
+          <HasProperty name="LeftmostCubeIsRed" obj="{leftmost_cube}" property="color" value="red"/>
+          <FindAll name="FindRedCubes" key="red_cubes" type="cube" color="red" graspable="True"/>
+          <Selector name="HandleRedCubes" memory="true">
+            <Sequence name="MoveRedCubesWhenSeveral" memory="true">
+              <HasCount name="AtLeastTwoRedCubes" key="red_cubes" count="2" comparison="at least"/>
+              <FindOne name="FindCrateForRedCubes" key="red_crate" type="crate"/>
+              <ForEach name="ForEachRedCube" source_key="red_cubes" target_key="red_cube">
+                <Place name="PlaceRedCubeInCrate" obj="{red_cube}" location="{red_crate}"/>
+              </ForEach>
+            </Sequence>
+            <Sequence name="LeaveSingleRedCube" memory="true">
+              <HasCount name="AtMostOneRedCube" key="red_cubes" count="1" comparison="at most"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="YellowCase" memory="true">
+          <HasProperty name="LeftmostCubeIsYellow" obj="{leftmost_cube}" property="color" value="yellow"/>
+          <FindAll name="FindYellowCubes" key="yellow_cubes" type="cube" color="yellow" graspable="True"/>
+          <Selector name="HandleYellowCubes" memory="true">
+            <Sequence name="MoveYellowCubesWhenSeveral" memory="true">
+              <HasCount name="AtLeastTwoYellowCubes" key="yellow_cubes" count="2" comparison="at least"/>
+              <FindOne name="FindCrateForYellowCubes" key="yellow_crate" type="crate"/>
+              <ForEach name="ForEachYellowCube" source_key="yellow_cubes" target_key="yellow_cube">
+                <Place name="PlaceYellowCubeInCrate" obj="{yellow_cube}" location="{yellow_crate}"/>
+              </ForEach>
+            </Sequence>
+            <Sequence name="LeaveSingleYellowCube" memory="true">
+              <HasCount name="AtMostOneYellowCube" key="yellow_cubes" count="1" comparison="at most"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="WhiteCase" memory="true">
+          <HasProperty name="LeftmostCubeIsWhite" obj="{leftmost_cube}" property="color" value="white"/>
+          <FindAll name="FindWhiteCubes" key="white_cubes" type="cube" color="white" graspable="True"/>
+          <Selector name="HandleWhiteCubes" memory="true">
+            <Sequence name="MoveWhiteCubesWhenSeveral" memory="true">
+              <HasCount name="AtLeastTwoWhiteCubes" key="white_cubes" count="2" comparison="at least"/>
+              <FindOne name="FindCrateForWhiteCubes" key="white_crate" type="crate"/>
+              <ForEach name="ForEachWhiteCube" source_key="white_cubes" target_key="white_cube">
+                <Place name="PlaceWhiteCubeInCrate" obj="{white_cube}" location="{white_crate}"/>
+              </ForEach>
+            </Sequence>
+            <Sequence name="LeaveSingleWhiteCube" memory="true">
+              <HasCount name="AtMostOneWhiteCube" key="white_cubes" count="1" comparison="at most"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="GreyCase" memory="true">
+          <HasProperty name="LeftmostCubeIsGrey" obj="{leftmost_cube}" property="color" value="grey"/>
+          <FindAll name="FindGreyCubes" key="grey_cubes" type="cube" color="grey" graspable="True"/>
+          <Selector name="HandleGreyCubes" memory="true">
+            <Sequence name="MoveGreyCubesWhenSeveral" memory="true">
+              <HasCount name="AtLeastTwoGreyCubes" key="grey_cubes" count="2" comparison="at least"/>
+              <FindOne name="FindCrateForGreyCubes" key="grey_crate" type="crate"/>
+              <ForEach name="ForEachGreyCube" source_key="grey_cubes" target_key="grey_cube">
+                <Place name="PlaceGreyCubeInCrate" obj="{grey_cube}" location="{grey_crate}"/>
+              </ForEach>
+            </Sequence>
+            <Sequence name="LeaveSingleGreyCube" memory="true">
+              <HasCount name="AtMostOneGreyCube" key="grey_cubes" count="1" comparison="at most"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="BrownCase" memory="true">
+          <HasProperty name="LeftmostCubeIsBrown" obj="{leftmost_cube}" property="color" value="brown"/>
+          <FindAll name="FindBrownCubes" key="brown_cubes" type="cube" color="brown" graspable="True"/>
+          <Selector name="HandleBrownCubes" memory="true">
+            <Sequence name="MoveBrownCubesWhenSeveral" memory="true">
+              <HasCount name="AtLeastTwoBrownCubes" key="brown_cubes" count="2" comparison="at least"/>
+              <FindOne name="FindCrateForBrownCubes" key="brown_crate" type="crate"/>
+              <ForEach name="ForEachBrownCube" source_key="brown_cubes" target_key="brown_cube">
+                <Place name="PlaceBrownCubeInCrate" obj="{brown_cube}" location="{brown_crate}"/>
+              </ForEach>
+            </Sequence>
+            <Sequence name="LeaveSingleBrownCube" memory="true">
+              <HasCount name="AtMostOneBrownCube" key="brown_cubes" count="1" comparison="at most"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="DarkGreenCase" memory="true">
+          <HasProperty name="LeftmostCubeIsDarkGreen" obj="{leftmost_cube}" property="color" value="dark green"/>
+          <FindAll name="FindDarkGreenCubes" key="dark_green_cubes" type="cube" color="dark green" graspable="True"/>
+          <Selector name="HandleDarkGreenCubes" memory="true">
+            <Sequence name="MoveDarkGreenCubesWhenSeveral" memory="true">
+              <HasCount name="AtLeastTwoDarkGreenCubes" key="dark_green_cubes" count="2" comparison="at least"/>
+              <FindOne name="FindCrateForDarkGreenCubes" key="dark_green_crate" type="crate"/>
+              <ForEach name="ForEachDarkGreenCube" source_key="dark_green_cubes" target_key="dark_green_cube">
+                <Place name="PlaceDarkGreenCubeInCrate" obj="{dark_green_cube}" location="{dark_green_crate}"/>
+              </ForEach>
+            </Sequence>
+            <Sequence name="LeaveSingleDarkGreenCube" memory="true">
+              <HasCount name="AtMostOneDarkGreenCube" key="dark_green_cubes" count="1" comparison="at most"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="TransparentCase" memory="true">
+          <HasProperty name="LeftmostCubeIsTransparent" obj="{leftmost_cube}" property="color" value="transparent"/>
+          <FindAll name="FindTransparentCubes" key="transparent_cubes" type="cube" color="transparent" graspable="True"/>
+          <Selector name="HandleTransparentCubes" memory="true">
+            <Sequence name="MoveTransparentCubesWhenSeveral" memory="true">
+              <HasCount name="AtLeastTwoTransparentCubes" key="transparent_cubes" count="2" comparison="at least"/>
+              <FindOne name="FindCrateForTransparentCubes" key="transparent_crate" type="crate"/>
+              <ForEach name="ForEachTransparentCube" source_key="transparent_cubes" target_key="transparent_cube">
+                <Place name="PlaceTransparentCubeInCrate" obj="{transparent_cube}" location="{transparent_crate}"/>
+              </ForEach>
+            </Sequence>
+            <Sequence name="LeaveSingleTransparentCube" memory="true">
+              <HasCount name="AtMostOneTransparentCube" key="transparent_cubes" count="1" comparison="at most"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="NoListedColorCase" memory="true">
+          <Inverter name="LeftmostCubeIsNotBlue">
+            <HasProperty name="LeftmostCubeIsBlueForFallback" obj="{leftmost_cube}" property="color" value="blue"/>
+          </Inverter>
+          <Inverter name="LeftmostCubeIsNotGreen">
+            <HasProperty name="LeftmostCubeIsGreenForFallback" obj="{leftmost_cube}" property="color" value="green"/>
+          </Inverter>
+          <Inverter name="LeftmostCubeIsNotRed">
+            <HasProperty name="LeftmostCubeIsRedForFallback" obj="{leftmost_cube}" property="color" value="red"/>
+          </Inverter>
+          <Inverter name="LeftmostCubeIsNotYellow">
+            <HasProperty name="LeftmostCubeIsYellowForFallback" obj="{leftmost_cube}" property="color" value="yellow"/>
+          </Inverter>
+          <Inverter name="LeftmostCubeIsNotWhite">
+            <HasProperty name="LeftmostCubeIsWhiteForFallback" obj="{leftmost_cube}" property="color" value="white"/>
+          </Inverter>
+          <Inverter name="LeftmostCubeIsNotGrey">
+            <HasProperty name="LeftmostCubeIsGreyForFallback" obj="{leftmost_cube}" property="color" value="grey"/>
+          </Inverter>
+          <Inverter name="LeftmostCubeIsNotBrown">
+            <HasProperty name="LeftmostCubeIsBrownForFallback" obj="{leftmost_cube}" property="color" value="brown"/>
+          </Inverter>
+          <Inverter name="LeftmostCubeIsNotDarkGreen">
+            <HasProperty name="LeftmostCubeIsDarkGreenForFallback" obj="{leftmost_cube}" property="color" value="dark green"/>
+          </Inverter>
+          <Inverter name="LeftmostCubeIsNotTransparent">
+            <HasProperty name="LeftmostCubeIsTransparentForFallback" obj="{leftmost_cube}" property="color" value="transparent"/>
+          </Inverter>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

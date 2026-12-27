@@ -1,0 +1,47 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEveryCube" key="cubes" type="cube"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="ChooseCubeHandling" memory="true">
+          <Sequence name="HandleLeftCube" memory="true">
+            <HasProperty name="CubeIsOnLeft" obj="{cube}" property="area" value="left"/>
+            <FindAll name="FindCenterBoxesForLeftCube" key="centerBoxesForLeftCube" type="box" area="center"/>
+            <Selector name="PlaceLeftCubeOrLeaveIt" memory="true">
+              <Sequence name="PlaceLeftCubeInNextCenterBox" memory="true">
+                <HasCount name="CenterBoxExistsForLeftCube" key="centerBoxesForLeftCube" count="1" comparison="at least"/>
+                <FindOne name="FindNearestCenterBoxForLeftCube" key="nearestCenterBoxForLeftCube" type="box" area="center" position="leftmost"/>
+                <Place name="PlaceLeftCubeInCenterBox" obj="{cube}" location="{nearestCenterBoxForLeftCube}"/>
+              </Sequence>
+              <HasCount name="NoCenterBoxForLeftCube" key="centerBoxesForLeftCube" count="0"/>
+            </Selector>
+          </Sequence>
+          <Sequence name="HandleCenterCube" memory="true">
+            <HasProperty name="CubeIsInCenter" obj="{cube}" property="area" value="center"/>
+            <FindAll name="FindRightSideBoxesForCenterCube" key="rightSideBoxesForCenterCube" type="box" area="right"/>
+            <Selector name="PlaceCenterCubeOrLeaveIt" memory="true">
+              <Sequence name="PlaceCenterCubeInNextRightSideBox" memory="true">
+                <HasCount name="RightSideBoxExistsForCenterCube" key="rightSideBoxesForCenterCube" count="1" comparison="at least"/>
+                <FindOne name="FindNearestRightSideBoxForCenterCube" key="nearestRightSideBoxForCenterCube" type="box" area="right" position="leftmost"/>
+                <Place name="PlaceCenterCubeInRightSideBox" obj="{cube}" location="{nearestRightSideBoxForCenterCube}"/>
+              </Sequence>
+              <HasCount name="NoRightSideBoxForCenterCube" key="rightSideBoxesForCenterCube" count="0"/>
+            </Selector>
+          </Sequence>
+          <Sequence name="HandleRightCube" memory="true">
+            <HasProperty name="CubeIsOnRight" obj="{cube}" property="area" value="right"/>
+            <FindAll name="FindRightSideBoxesForRightCube" key="rightSideBoxesForRightCube" type="box" area="right"/>
+            <Selector name="PlaceRightCubeOrLeaveIt" memory="true">
+              <Sequence name="PlaceRightCubeInNextRightSideBox" memory="true">
+                <HasCount name="RightSideBoxExistsForRightCube" key="rightSideBoxesForRightCube" count="1" comparison="at least"/>
+                <FindOne name="FindNextRightSideBoxForRightCube" key="nextRightSideBoxForRightCube" type="box" area="right" position="rightmost"/>
+                <Place name="PlaceRightCubeInRightSideBox" obj="{cube}" location="{nextRightSideBoxForRightCube}"/>
+              </Sequence>
+              <HasCount name="NoRightSideBoxForRightCube" key="rightSideBoxesForRightCube" count="0"/>
+            </Selector>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

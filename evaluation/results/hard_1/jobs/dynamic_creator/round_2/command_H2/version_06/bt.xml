@@ -1,0 +1,17 @@
+<!--
+  Scene:    crates
+  Mode:     Dynamic creator
+  Command:  Put all cubes into the right crate, except the leftmost cube.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRightCrate" key="rightCrate" type="crate" graspable="False" position="rightmost"/>
+      <FindAll name="FindCubesExceptLeftmost" key="cubesToPlace" type="cube" graspable="True" position="rightmost" limit="5"/>
+      <ForEach name="ForEachCubeToPlace" source_key="cubesToPlace" target_key="cube">
+        <Place name="PlaceCubeInRightCrate" obj="{cube}" location="{rightCrate}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,39 @@
+<!--
+  Scene:    mixed
+  Mode:     Static creator
+  Command:  Tidy up the table: put the cubes into the red box, the cuboids into the crate, the marked packages onto the palette and the other packages into the blue box. But leave everything that is white where it is, and also the leftmost cuboid.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="ChooseCubeAction" memory="true">
+          <HasProperty name="CubeIsWhite" obj="{cube}" property="color" value="white"/>
+          <Sequence name="PlaceNonWhiteCube" memory="true">
+            <HasProperty name="CubeIsNotWhite" obj="{cube}" property="color" value="white"/>
+            <FindOne name="FindRedBoxForCube" key="redBoxForCube" type="box" color="red" graspable="False"/>
+            <Place name="PlaceCubeInRedBox" obj="{cube}" location="{redBoxForCube}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+      <FindAll name="FindPackages" key="packages" type="package" graspable="True"/>
+      <ForEach name="ForEachPackage" source_key="packages" target_key="package">
+        <Selector name="ChoosePackageAction" memory="true">
+          <HasProperty name="PackageIsWhite" obj="{package}" property="color" value="white"/>
+          <Sequence name="PlaceMarkedPackage" memory="true">
+            <HasProperty name="PackageIsMarked" obj="{package}" property="marked" value="True"/>
+            <FindOne name="FindPaletteForMarkedPackage" key="paletteForMarkedPackage" type="palette" graspable="False"/>
+            <Place name="PlaceMarkedPackageOnPalette" obj="{package}" location="{paletteForMarkedPackage}"/>
+          </Sequence>
+          <Sequence name="PlaceUnmarkedPackage" memory="true">
+            <HasProperty name="PackageIsUnmarked" obj="{package}" property="marked" value="False"/>
+            <FindOne name="FindBlueBoxForPackage" key="blueBoxForPackage" type="box" color="blue" graspable="False"/>
+            <Place name="PlaceUnmarkedPackageInBlueBox" obj="{package}" location="{blueBoxForPackage}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

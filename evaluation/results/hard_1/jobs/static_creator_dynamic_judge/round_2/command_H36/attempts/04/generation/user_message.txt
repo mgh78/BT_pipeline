@@ -1,0 +1,31 @@
+COMMAND: Pour all measuring cylinders into the bowl. Then shake the one that held the red liquid three times, and put all the others onto the palette.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRedLiquidCylinder" key="redCylinder" type="measuring cylinder" graspable="True" holds_liquid="True" liquid_color="red"/>
+      <FindOne name="FindBowl" key="bowl" type="bowl" pour_container="True"/>
+      <FindAll name="FindCylindersToPour" key="cylindersToPour" type="measuring cylinder" graspable="True" holds_liquid="True"/>
+      <ForEach name="PourEveryCylinder" source_key="cylindersToPour" target_key="cylinderToPour">
+        <Pour name="PourCylinderIntoBowl" source="{cylinderToPour}" target="{bowl}"/>
+      </ForEach>
+      <Shake name="ShakeRedLiquidCylinder" obj="{redCylinder}" times="3"/>
+      <FindOne name="FindPalette" key="palette" type="palette"/>
+      <FindAll name="FindCylindersToPlace" key="cylindersToPlace" type="measuring cylinder" graspable="True"/>
+      <ForEach name="PlaceEveryOtherCylinder" source_key="cylindersToPlace" target_key="cylinderToPlaceOnPalette">
+        <Selector name="PlaceOnlyNonRedCylinders" memory="true">
+          <Sequence name="PlaceCylinderIfNotRed" memory="true">
+            <Inverter name="CylinderIsNotRed">
+              <HasProperty name="CylinderHasRedLiquid" obj="{cylinderToPlaceOnPalette}" property="liquid_color" value="red"/>
+            </Inverter>
+            <Place name="PlaceNonRedCylinderOnPalette" obj="{cylinderToPlaceOnPalette}" location="{palette}"/>
+          </Sequence>
+          <HasProperty name="CylinderIsRed" obj="{cylinderToPlaceOnPalette}" property="liquid_color" value="red"/>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The palette loop places the emptied red cylinder as well as the other cylinders..
+Reason: PlaceEveryOtherCylinder checks the current liquid_color of each object in cylindersToPlace; after PourEveryCylinder empties the red cylinder, its liquid_color is empty, so the Inverter in PlaceCylinderIfNotRed allows that cylinder to be placed on the palette instead of excluding the cylinder stored under redCylinder.

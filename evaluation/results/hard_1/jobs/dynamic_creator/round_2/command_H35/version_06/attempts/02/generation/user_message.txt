@@ -1,0 +1,53 @@
+COMMAND: If at least three blocks are not red, put all blocks that are not red into the blue box. Otherwise, put them onto the palette. The red blocks go into the crate in both cases.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindBlocks" key="blocks" type="block" graspable="True"/>
+      <Selector name="ChooseBlockDestination" memory="true">
+        <Sequence name="AtLeastThreeBlocks" memory="true">
+          <HasCount name="AtLeastThreeBlocksFound" key="blocks" count="3" comparison="at least"/>
+          <ForEach name="ForEachBlockWhenAtLeastThree" source_key="blocks" target_key="block">
+            <Selector name="RouteBlockToBlueBoxOrCrate" memory="true">
+              <Sequence name="PlaceRedBlockInCrateWhenAtLeastThree" memory="true">
+                <HasProperty name="BlockIsRedWhenAtLeastThree" obj="{block}" property="color" value="red"/>
+                <FindOne name="FindCrateWhenAtLeastThree" key="crateWhenAtLeastThree" type="crate" graspable="False"/>
+                <Place name="PlaceRedBlockInCrateWhenAtLeastThree" obj="{block}" location="{crateWhenAtLeastThree}"/>
+              </Sequence>
+              <Sequence name="PlaceNonRedBlockInBlueBox" memory="true">
+                <Inverter name="BlockIsNotRedWhenAtLeastThree">
+                  <HasProperty name="BlockIsRedBeforeBlueBox" obj="{block}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue" graspable="False"/>
+                <Place name="PlaceNonRedBlockInBlueBox" obj="{block}" location="{blueBox}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FewerThanThreeBlocks" memory="true">
+          <HasCount name="AtMostTwoBlocksFound" key="blocks" count="2" comparison="at most"/>
+          <ForEach name="ForEachBlockWhenFewerThanThree" source_key="blocks" target_key="block">
+            <Selector name="RouteBlockToPaletteOrCrate" memory="true">
+              <Sequence name="PlaceRedBlockInCrateWhenFewerThanThree" memory="true">
+                <HasProperty name="BlockIsRedWhenFewerThanThree" obj="{block}" property="color" value="red"/>
+                <FindOne name="FindCrateWhenFewerThanThree" key="crateWhenFewerThanThree" type="crate" graspable="False"/>
+                <Place name="PlaceRedBlockInCrateWhenFewerThanThree" obj="{block}" location="{crateWhenFewerThanThree}"/>
+              </Sequence>
+              <Sequence name="PlaceNonRedBlockOnPalette" memory="true">
+                <Inverter name="BlockIsNotRedWhenFewerThanThree">
+                  <HasProperty name="BlockIsRedBeforePalette" obj="{block}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindPalette" key="palette" type="palette" graspable="False"/>
+                <Place name="PlaceNonRedBlockOnPalette" obj="{block}" location="{palette}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Every node name is unique: used more than once: PlaceNonRedBlockInBlueBox, PlaceNonRedBlockOnPalette, PlaceRedBlockInCrateWhenAtLeastThree, PlaceRedBlockInCrateWhenFewerThanThree
+- Every key is a plain name that is stored once: line 27: target_key="block": "block" is already stored on line 8; every key is stored once
+- Every object is a {key} stored before it is used: line 30: obj="{block}": "block" is the target of the ForEach on line 8 and can only be used inside it; line 32: obj="{block}": "block" is the target of the ForEach on line 8 and can only be used inside it; line 36: obj="{block}": "block" is the target of the ForEach on line 8 and can only be used inside it; line 39: obj="{block}": "block" is the target of the ForEach on line 8 and can only be used inside it

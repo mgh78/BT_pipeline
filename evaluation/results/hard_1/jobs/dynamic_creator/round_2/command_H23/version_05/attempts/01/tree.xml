@@ -1,0 +1,29 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEveryTestTube" key="tubes" type="test tube"/>
+      <ForEach name="ForEachTestTube" source_key="tubes" target_key="tube">
+        <Selector name="ChooseWhetherToShakeTube" memory="true">
+          <HasProperty name="TubeHasRedLiquid" obj="{tube}" property="liquid_color" value="red"/>
+          <Sequence name="ShakeNonRedTube" memory="true">
+            <Inverter name="TubeDoesNotHaveRedLiquid">
+              <HasProperty name="TubeHasRedLiquidForOpposite" obj="{tube}" property="liquid_color" value="red"/>
+            </Inverter>
+            <Selector name="ChooseHowToShakeNonRedTube" memory="true">
+              <Sequence name="ShakeClosedNonRedTube" memory="true">
+                <HasProperty name="NonRedTubeIsClosed" obj="{tube}" property="closed" value="True"/>
+                <Shake name="ShakeClosedNonRedTubeTwice" obj="{tube}" times="2"/>
+              </Sequence>
+              <Sequence name="CloseAndShakeOpenNonRedTube" memory="true">
+                <HasProperty name="NonRedTubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                <FindOne name="FindFreeTestTubeCap" key="cap" type="test tube cap" graspable="True" in_use="False"/>
+                <Close name="CloseNonRedTube" obj="{tube}" closing_obj="{cap}"/>
+                <Shake name="ShakeClosedNonRedTubeTwiceAfterClosing" obj="{tube}" times="2"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

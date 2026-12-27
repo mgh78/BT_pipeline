@@ -1,0 +1,25 @@
+COMMAND: Keep one unused cap for every open test tube, and put all other unused caps into the box.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubes" key="openTubes" type="test tube" closed="False"/>
+      <ForEach name="ForEachOpenTube" source_key="openTubes" target_key="tube">
+        <Sequence name="CapOpenTube" memory="true">
+          <FindOne name="FindUnusedCapForTube" key="cap" type="test tube cap" in_use="False"/>
+          <Close name="CloseTubeWithCap" obj="{tube}" closing_obj="{cap}"/>
+        </Sequence>
+      </ForEach>
+      <FindAll name="FindRemainingUnusedCaps" key="remainingCaps" type="test tube cap" in_use="False"/>
+      <ForEach name="ForEachRemainingUnusedCap" source_key="remainingCaps" target_key="remainingCap">
+        <Sequence name="PlaceRemainingCapInBox" memory="true">
+          <FindOne name="FindBox" key="box" type="box"/>
+          <Place name="PlaceCapInBox" obj="{remainingCap}" location="{box}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree closes every open tube with an unused cap instead of keeping one unused cap per open tube..
+Reason: FindOne [FindUnusedCapForTube] finds a cap with in_use=false for each tube in openTubes, and Close [CloseTubeWithCap] uses those caps, leaving no unused cap to keep for each open tube.

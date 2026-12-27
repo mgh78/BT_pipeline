@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: FindAll boxes — passes; enough distinct cubes for every box — fails; place exactly two cubes in each box — fails because the same two cubes are reused for all boxes.",
+  "verdict": "reject",
+  "errors": [
+    "The tree reuses the same two cubes for every box, moving them out of earlier boxes."
+  ],
+  "reason": "FindAllCubes stores only two graspable type=cube objects in key=\"cubes\", and ForEachBox reuses that list, so Place moves those same cubes between boxes instead of leaving exactly two in each."
+}

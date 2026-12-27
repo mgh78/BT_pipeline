@@ -1,0 +1,21 @@
+COMMAND: Put exactly two cubes into each box.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBoxes" key="boxes" type="box"/>
+      <FindAll name="FindAllCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachBox" source_key="boxes" target_key="box">
+        <Sequence name="FillBoxWithTwoCubes" memory="true">
+          <HasCount name="CheckForTwoCubes" key="cubes" count="2"/>
+          <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+            <Place name="PlaceCubeInBox" obj="{cube}" location="{box}"/>
+          </ForEach>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The cube-count check fails, preventing any cubes from being placed..
+Reason: FindAllCubes stores all seven graspable type=cube objects in key="cubes", so HasCount [CheckForTwoCubes] requires count=2 but fails and stops the sequence before any box is filled.

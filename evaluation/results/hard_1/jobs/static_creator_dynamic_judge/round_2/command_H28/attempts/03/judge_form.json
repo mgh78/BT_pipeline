@@ -1,0 +1,9 @@
+{
+  "analysis": "Checks: FindFoamHolder finds the foam test tube holder; passes. FindOpenTestTubes selects all graspable open test tubes, and the loop places every one; fails to leave one open tube in place. FindClosedTestTubes selects all graspable closed test tubes, and the loop places every one; fails to leave one closed tube in place. Place actions use graspable tubes and a fixed holder; physically valid.",
+  "verdict": "reject",
+  "errors": [
+    "Moves every open tube instead of leaving one in place.",
+    "Moves every closed tube instead of leaving one in place."
+  ],
+  "reason": "FindAll key \"open_tubes\" selects all test tubes with closed=false and graspable=true, and ForEachOpenTestTube places them all; FindAll key \"closed_tubes\" selects all test tubes with closed=true and graspable=true, and ForEachClosedTestTube places them all, so neither one open nor one closed tube remains where it was."
+}

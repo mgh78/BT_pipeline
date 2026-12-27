@@ -1,0 +1,4 @@
+Sequence [Root]
+    FindOne(key="source", type="measuring cylinder", liquid_color="red", holds_liquid=true, graspable=true, position="leftmost") [FindLeftmostRedMeasuringCylinder]
+    FindOne(key="target", type="receptacle", pour_container=true) [FindLiquidCollectingReceptacle]
+    Pour(source="{source}", target="{target}") [CollectRedLiquid]

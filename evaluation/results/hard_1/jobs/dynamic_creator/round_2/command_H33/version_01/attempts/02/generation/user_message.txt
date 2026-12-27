@@ -1,0 +1,68 @@
+COMMAND: Tidy up the table: put the cubes into the red box, the cuboids into the crate, the marked packages onto the palette and the other packages into the blue box. But leave everything that is white where it is, and also the leftmost cuboid.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="ChooseCubeAction" memory="true">
+          <Sequence name="PlaceNonwhiteCube" memory="true">
+            <HasProperty name="CubeIsNotWhite" obj="{cube}" property="color" value="white"/>
+            <FindOne name="FindRedBoxForCube" key="redBoxForCube" type="box" color="red"/>
+            <Place name="PlaceCubeInRedBox" obj="{cube}" location="{redBoxForCube}"/>
+          </Sequence>
+          <Sequence name="LeaveWhiteCube" memory="true">
+            <HasProperty name="CubeIsWhite" obj="{cube}" property="color" value="white"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+      <FindAll name="FindCuboidsToMove" key="cuboidsToMove" type="cuboid" graspable="True" position="rightmost" limit="2"/>
+      <ForEach name="ForEachCuboid" source_key="cuboidsToMove" target_key="cuboid">
+        <Selector name="ChooseCuboidAction" memory="true">
+          <Sequence name="PlaceNonwhiteCuboid" memory="true">
+            <Inverter name="CuboidIsNotWhite">
+              <HasProperty name="CuboidIsWhite" obj="{cuboid}" property="color" value="white"/>
+            </Inverter>
+            <FindOne name="FindCrateForCuboid" key="crateForCuboid" type="crate"/>
+            <Place name="PlaceCuboidInCrate" obj="{cuboid}" location="{crateForCuboid}"/>
+          </Sequence>
+          <Sequence name="LeaveWhiteCuboid" memory="true">
+            <HasProperty name="CuboidIsWhite" obj="{cuboid}" property="color" value="white"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+      <FindAll name="FindMarkedPackages" key="markedPackages" type="package" marked="True" graspable="True"/>
+      <ForEach name="ForEachMarkedPackage" source_key="markedPackages" target_key="markedPackage">
+        <Selector name="ChooseMarkedPackageAction" memory="true">
+          <Sequence name="PlaceNonwhiteMarkedPackage" memory="true">
+            <Inverter name="MarkedPackageIsNotWhite">
+              <HasProperty name="MarkedPackageIsWhite" obj="{markedPackage}" property="color" value="white"/>
+            </Inverter>
+            <FindOne name="FindPaletteForMarkedPackage" key="paletteForMarkedPackage" type="palette"/>
+            <Place name="PlaceMarkedPackageOnPalette" obj="{markedPackage}" location="{paletteForMarkedPackage}"/>
+          </Sequence>
+          <Sequence name="LeaveWhiteMarkedPackage" memory="true">
+            <HasProperty name="MarkedPackageIsWhite" obj="{markedPackage}" property="color" value="white"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+      <FindAll name="FindOtherPackages" key="otherPackages" type="package" marked="False" graspable="True"/>
+      <ForEach name="ForEachOtherPackage" source_key="otherPackages" target_key="otherPackage">
+        <Selector name="ChooseOtherPackageAction" memory="true">
+          <Sequence name="PlaceNonwhiteOtherPackage" memory="true">
+            <Inverter name="OtherPackageIsNotWhite">
+              <HasProperty name="OtherPackageIsWhite" obj="{otherPackage}" property="color" value="white"/>
+            </Inverter>
+            <FindOne name="FindBlueBoxForPackage" key="blueBoxForPackage" type="box" color="blue"/>
+            <Place name="PlaceOtherPackageInBlueBox" obj="{otherPackage}" location="{blueBoxForPackage}"/>
+          </Sequence>
+          <Sequence name="LeaveWhiteOtherPackage" memory="true">
+            <HasProperty name="OtherPackageIsWhite" obj="{otherPackage}" property="color" value="white"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Every node name is unique: used more than once: CuboidIsWhite, MarkedPackageIsWhite, OtherPackageIsWhite

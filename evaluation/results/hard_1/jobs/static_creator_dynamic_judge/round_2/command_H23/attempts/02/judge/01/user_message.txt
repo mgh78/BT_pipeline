@@ -1,0 +1,39 @@
+COMMAND: Shake every test tube two times, except the leftmost one with red liquid. Nothing may spill.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="testTubes", type="test tube") [FindTestTubes]
+    ForEach(source_key="testTubes", target_key="tube") [ForEachTestTube]
+        Selector [SkipRedOrShakeTube]
+            Sequence [LeaveRedTubeUnshaken]
+                HasProperty(obj="{tube}", property="liquid_color", value="red") [TubeHasRedLiquid]
+            Sequence [ShakeNonRedTube]
+                Inverter [TubeDoesNotHaveRedLiquid]
+                    HasProperty(obj="{tube}", property="liquid_color", value="red") [TubeIsRed]
+                Selector [CloseIfOpenThenShake]
+                    Sequence [ShakeAlreadyClosedTube]
+                        HasProperty(obj="{tube}", property="closed", value=true) [TubeIsClosed]
+                        Shake(obj="{tube}", times=2) [ShakeClosedTube]
+                    Sequence [CloseOpenTubeThenShake]
+                        HasProperty(obj="{tube}", property="closed", value=false) [TubeIsOpen]
+                        FindOne(key="tubeCap", type="test tube cap", graspable=true, in_use=false) [FindUnusedTubeCap]
+                        Close(obj="{tube}", closing_obj="{tubeCap}") [CloseTube]
+                        Shake(obj="{tube}", times=2) [ShakeClosedOpenTube]
+Verdict: reject
+Errors: The tree skips every tube with red liquid, not just the leftmost one, so it leaves a required tube unshaken.
+Reason: The LeaveRedTubeUnshaken node checks liquid_color="red" on {tube} and skips it regardless of position, so it also skips the red-liquid test tube at y=-0.150 instead of shaking it.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="testTubes", type="test tube") [FindTestTubes]
+    ForEach(source_key="testTubes", target_key="tube") [ForEachTestTube]
+        Selector [CloseIfOpenThenShake]
+            Sequence [ShakeAlreadyClosedTube]
+                HasProperty(obj="{tube}", property="closed", value=true) [TubeIsClosed]
+                Shake(obj="{tube}", times=2) [ShakeClosedTube]
+            Sequence [CloseOpenTubeThenShake]
+                HasProperty(obj="{tube}", property="closed", value=false) [TubeIsOpen]
+                FindOne(key="tubeCap", type="test tube cap", graspable=true, in_use=false) [FindUnusedTubeCap]
+                Close(obj="{tube}", closing_obj="{tubeCap}") [CloseTube]
+                Shake(obj="{tube}", times=2) [ShakeClosedOpenTube]

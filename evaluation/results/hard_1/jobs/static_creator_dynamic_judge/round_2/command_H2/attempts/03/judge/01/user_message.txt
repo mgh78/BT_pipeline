@@ -1,0 +1,31 @@
+COMMAND: Put all cubes into the right crate, except the leftmost cube.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="cubes", type="cube", graspable=true) [FindCubes]
+    FindOne(key="crate", type="crate") [FindRightCrate]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Place(obj="{cube}", location="{crate}") [PlaceCubeInCrate]
+Verdict: reject
+Errors: The ForEach places the leftmost cube instead of leaving it out.; The crate FindOne selects the left crate, not the right crate.
+Reason: FindAll key "cubes" matches all cubes without excluding the leftmost (red_cube_1), so ForEach places it, and FindOne key "crate" with type="crate" selects the dark green crate at the lower y position rather than the right-side grey crate.
+
+Attempt 2
+Tree:
+Sequence [Root]
+    FindAll(key="cubes", type="cube", graspable=true, position="rightmost") [FindCubesFromRight]
+    FindOne(key="crate", type="crate", position="rightmost") [FindRightmostCrate]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Place(obj="{cube}", location="{crate}") [PlaceCubeInRightmostCrate]
+Verdict: reject
+Errors: The ForEach places the leftmost cube instead of leaving it out.
+Reason: FindAll key "cubes" with type="cube" and graspable=true includes the leftmost cube; position="rightmost" only orders the list and does not exclude it, so ForEach places it.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="cubes", type="cube", graspable=true) [FindCubes]
+    HasCount(key="cubes", count=2, comparison="at least") [AtLeastTwoCubes]
+    FindOne(key="rightmostCube", type="cube", graspable=true, position="rightmost") [FindRightmostCube]
+    FindOne(key="crate", type="crate", position="rightmost") [FindRightmostCrate]
+    Place(obj="{rightmostCube}", location="{crate}") [PlaceRightmostCubeInCrate]

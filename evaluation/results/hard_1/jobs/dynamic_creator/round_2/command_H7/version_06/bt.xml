@@ -1,0 +1,33 @@
+<!--
+  Scene:    colours
+  Mode:     Dynamic creator
+  Command:  Leave one cube of every colour on the table, and put all the other cubes into the crate.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOrangeCubesToMove" key="orangeCubesToMove" type="cube" color="orange" graspable="True" position="leftmost" limit="2"/>
+      <ForEach name="ForEachOrangeCubeToMove" source_key="orangeCubesToMove" target_key="orangeCube">
+        <Sequence name="MoveOrangeCubeToCrate" memory="true">
+          <FindOne name="FindCrateForOrangeCube" key="orangeCrate" type="crate" graspable="False"/>
+          <Place name="PlaceOrangeCubeInCrate" obj="{orangeCube}" location="{orangeCrate}"/>
+        </Sequence>
+      </ForEach>
+      <FindAll name="FindPurpleCubesToMove" key="purpleCubesToMove" type="cube" color="purple" graspable="True" position="leftmost" limit="1"/>
+      <ForEach name="ForEachPurpleCubeToMove" source_key="purpleCubesToMove" target_key="purpleCube">
+        <Sequence name="MovePurpleCubeToCrate" memory="true">
+          <FindOne name="FindCrateForPurpleCube" key="purpleCrate" type="crate" graspable="False"/>
+          <Place name="PlacePurpleCubeInCrate" obj="{purpleCube}" location="{purpleCrate}"/>
+        </Sequence>
+      </ForEach>
+      <FindAll name="FindWhiteCubesToMove" key="whiteCubesToMove" type="cube" color="white" graspable="True" position="leftmost" limit="1"/>
+      <ForEach name="ForEachWhiteCubeToMove" source_key="whiteCubesToMove" target_key="whiteCube">
+        <Sequence name="MoveWhiteCubeToCrate" memory="true">
+          <FindOne name="FindCrateForWhiteCube" key="whiteCrate" type="crate" graspable="False"/>
+          <Place name="PlaceWhiteCubeInCrate" obj="{whiteCube}" location="{whiteCrate}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

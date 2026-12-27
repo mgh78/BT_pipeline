@@ -1,0 +1,25 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBlocks" key="blocks" type="block" graspable="True"/>
+      <ForEach name="ForEachBlock" source_key="blocks" target_key="block">
+        <Selector name="RouteBlock" memory="true">
+          <Sequence name="PlaceRedBlockInCrate" memory="true">
+            <HasProperty name="BlockIsRed" obj="{block}" property="color" value="red"/>
+            <FindOne name="FindCrate" key="crate" type="crate"/>
+            <Place name="PlaceRedBlockInCrateAction" obj="{block}" location="{crate}"/>
+          </Sequence>
+          <Sequence name="PlaceNonRedBlockOnPalette" memory="true">
+            <Inverter name="BlockIsNotRed">
+              <HasProperty name="BlockIsRedForInverter" obj="{block}" property="color" value="red"/>
+            </Inverter>
+            <FindOne name="FindPalette" key="palette" type="palette"/>
+            <Place name="PlaceNonRedBlockOnPaletteAction" obj="{block}" location="{palette}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

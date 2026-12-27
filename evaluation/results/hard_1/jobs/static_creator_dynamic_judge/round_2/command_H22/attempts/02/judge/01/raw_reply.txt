@@ -1,0 +1,1 @@
+{"analysis":"Check all four test tubes are selected from left to right: passes; their shake counts increase from one through four: passes; open tubes are capped before shaking to prevent spills: passes; available unused caps suffice for both open tubes: passes.","verdict":"accept","errors":[],"reason":""}

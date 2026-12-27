@@ -1,0 +1,26 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidMeasuringCylinders" key="liquidCylinders" type="measuring cylinder" graspable="True" holds_liquid="True"/>
+      <ForEach name="ForEachLiquidCylinder" source_key="liquidCylinders" target_key="source">
+        <Sequence name="PourIntoAnEmptyCylinderIfAvailable" memory="true">
+          <FindAll name="FindCurrentlyEmptyCylinders" key="emptyCylinders" type="measuring cylinder" holds_liquid="False"/>
+          <Selector name="PourIfAnEmptyCylinderRemains" memory="true">
+            <Sequence name="PourIntoAnAvailableEmptyCylinder" memory="true">
+              <HasCount name="AnEmptyCylinderRemains" key="emptyCylinders" count="1" comparison="at least"/>
+              <FindOne name="FindAnEmptyTargetCylinder" key="target" type="measuring cylinder" holds_liquid="False"/>
+              <Pour name="PourSourceIntoTarget" source="{source}" target="{target}"/>
+            </Sequence>
+            <Sequence name="NoEmptyCylinderRemains" memory="true">
+              <HasCount name="EmptyCylinderCountIsZero" key="emptyCylinders" count="0"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+      </ForEach>
+      <FindAll name="FindAnyRemainingEmptyCylinders" key="remainingEmptyCylinders" type="measuring cylinder" holds_liquid="False"/>
+      <HasCount name="AllEmptyCylindersWereFilled" key="remainingEmptyCylinders" count="0"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

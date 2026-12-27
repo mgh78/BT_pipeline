@@ -1,0 +1,6 @@
+{
+  "analysis": "Finds the empty measuring cylinders as targets: passes. For each target, finds a currently liquid-holding, graspable measuring cylinder and pours into it: passes. After a pour the source no longer holds liquid, so the next iteration selects a different source; there are enough liquid-holding cylinders for both empty targets: passes.",
+  "verdict": "accept",
+  "errors": [],
+  "reason": ""
+}

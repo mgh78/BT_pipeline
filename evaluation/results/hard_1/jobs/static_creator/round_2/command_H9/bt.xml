@@ -1,0 +1,19 @@
+<!--
+  Scene:    row
+  Mode:     Static creator
+  Command:  Put all cubes that stand to the left of the red box into the red box.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Sequence name="PlaceCubeInRedBox" memory="true">
+          <FindOne name="FindRedBox" key="redBox" type="box" color="red" graspable="False"/>
+          <Place name="PlaceCubeInBox" obj="{cube}" location="{redBox}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

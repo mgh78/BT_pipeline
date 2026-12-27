@@ -1,0 +1,14 @@
+COMMAND: Put everything that stands between the red box and the blue box into the crate.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRedBox" key="redBox" type="box" color="red"/>
+      <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+      <FindOne name="FindCrate" key="crate" type="crate"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree finds the destination but never selects or moves the objects between the boxes..
+Reason: The sequence ends at FindOne(key="crate") [FindCrate] and has no FindAll for key="objectsToMove" using graspable and between-the-box position constraints, or any Place action to put those objects in the crate.

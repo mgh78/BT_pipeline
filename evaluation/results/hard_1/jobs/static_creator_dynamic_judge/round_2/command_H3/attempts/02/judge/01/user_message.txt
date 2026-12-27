@@ -1,0 +1,37 @@
+COMMAND: Put the cubes into the two crates in turn, from left to right: the first cube into the left crate, the second cube into the right crate, the third cube into the left crate, and so on.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="firstCube", type="cube", graspable=true, position="leftmost", nth=1) [FindFirstCube]
+    FindOne(key="leftCrate", type="crate", position="leftmost", nth=1) [FindLeftCrate]
+    Place(obj="{firstCube}", location="{leftCrate}") [PlaceFirstCubeInLeftCrate]
+    FindOne(key="secondCube", type="cube", graspable=true, position="leftmost", nth=2) [FindSecondCube]
+    FindOne(key="rightCrate", type="crate", position="leftmost", nth=2) [FindRightCrate]
+    Place(obj="{secondCube}", location="{rightCrate}") [PlaceSecondCubeInRightCrate]
+    FindOne(key="thirdCube", type="cube", graspable=true, position="leftmost", nth=3) [FindThirdCube]
+    Place(obj="{thirdCube}", location="{leftCrate}") [PlaceThirdCubeInLeftCrate]
+Verdict: reject
+Errors: FindThirdCube selects the wrong cube after earlier placements.; The tree places only three of the six cubes.
+Reason: FindThirdCube stores key thirdCube using type=cube, graspable=true, position=leftmost, nth=3 after earlier placements, so it selects the wrong cube; Root then ends after three placements, leaving three cubes out.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="allCubes", type="cube", graspable=true) [FindAllCubes]
+    HasCount(key="allCubes", count=6) [CheckSixCubes]
+    FindAll(key="allCrates", type="crate") [FindAllCrates]
+    HasCount(key="allCrates", count=2) [CheckTwoCrates]
+    FindOne(key="firstCube", type="cube", graspable=true, position="leftmost", nth=1) [FindFirstCube]
+    FindOne(key="secondCube", type="cube", graspable=true, position="leftmost", nth=2) [FindSecondCube]
+    FindOne(key="thirdCube", type="cube", graspable=true, position="leftmost", nth=3) [FindThirdCube]
+    FindOne(key="fourthCube", type="cube", graspable=true, position="leftmost", nth=4) [FindFourthCube]
+    FindOne(key="fifthCube", type="cube", graspable=true, position="leftmost", nth=5) [FindFifthCube]
+    FindOne(key="sixthCube", type="cube", graspable=true, position="leftmost", nth=6) [FindSixthCube]
+    FindOne(key="leftCrate", type="crate", position="leftmost") [FindLeftCrate]
+    FindOne(key="rightCrate", type="crate", position="rightmost") [FindRightCrate]
+    Place(obj="{firstCube}", location="{leftCrate}") [PlaceFirstCubeInLeftCrate]
+    Place(obj="{secondCube}", location="{rightCrate}") [PlaceSecondCubeInRightCrate]
+    Place(obj="{thirdCube}", location="{leftCrate}") [PlaceThirdCubeInLeftCrate]
+    Place(obj="{fourthCube}", location="{rightCrate}") [PlaceFourthCubeInRightCrate]
+    Place(obj="{fifthCube}", location="{leftCrate}") [PlaceFifthCubeInLeftCrate]
+    Place(obj="{sixthCube}", location="{rightCrate}") [PlaceSixthCubeInRightCrate]

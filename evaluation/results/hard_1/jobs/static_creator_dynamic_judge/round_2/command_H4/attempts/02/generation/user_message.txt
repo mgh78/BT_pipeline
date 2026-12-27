@@ -1,0 +1,16 @@
+COMMAND: Put half of the cubes into the left crate. If the number of cubes is odd, round down.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <HasCount name="AtLeastTwoCubes" key="cubes" count="2" comparison="at least"/>
+      <FindOne name="FindLeftCrate" key="leftCrate" type="crate" area="left"/>
+      <FindOne name="FindLeftmostCube" key="leftmostCube" type="cube" graspable="True" position="leftmost"/>
+      <Place name="PlaceLeftmostCubeInCrate" obj="{leftmostCube}" location="{leftCrate}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: Places only one cube instead of the required three..
+Reason: PlaceLeftmostCubeInCrate uses {leftmostCube}, selected by FindOne with type=cube, graspable=True and position=leftmost, so it places only one of the 6 cubes rather than the required 3.

@@ -1,0 +1,15 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidCylinders" key="liquidCylinders" type="measuring cylinder" graspable="True" pour_container="True" holds_liquid="True" position="leftmost"/>
+      <ForEach name="ForEachLiquidCylinder" source_key="liquidCylinders" target_key="sourceCylinder">
+        <Sequence name="PourIntoRightmostCylinder" memory="true">
+          <FindOne name="FindRightmostCylinder" key="rightmostCylinder" type="measuring cylinder" graspable="True" pour_container="True" position="rightmost"/>
+          <Pour name="PourCylinderIntoRightmost" source="{sourceCylinder}" target="{rightmostCylinder}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

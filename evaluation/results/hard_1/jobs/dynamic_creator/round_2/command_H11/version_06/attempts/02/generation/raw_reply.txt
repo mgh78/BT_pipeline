@@ -1,0 +1,22 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCenterGraspables" key="center_graspables" graspable="True" area="center"/>
+      <ForEach name="ForEachCenterGraspable" source_key="center_graspables" target_key="item">
+        <Sequence name="PlaceCenterGraspable" memory="true">
+          <FindOne name="FindCrateForCenterItem" key="center_crate" type="crate"/>
+          <Place name="PlaceCenterItemInCrate" obj="{item}" location="{center_crate}"/>
+        </Sequence>
+      </ForEach>
+      <FindAll name="FindRightGraspables" key="right_graspables" graspable="True" area="right"/>
+      <ForEach name="ForEachRightGraspable" source_key="right_graspables" target_key="right_item">
+        <Sequence name="PlaceRightGraspable" memory="true">
+          <FindOne name="FindCrateForRightItem" key="right_crate" type="crate"/>
+          <Place name="PlaceRightItemInCrate" obj="{right_item}" location="{right_crate}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

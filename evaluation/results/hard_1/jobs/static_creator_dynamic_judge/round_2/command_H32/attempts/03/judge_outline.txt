@@ -1,0 +1,8 @@
+Sequence [Root]
+    FindAll(key="boxes", type="box") [FindAllBoxes]
+    FindAll(key="cubes", type="cube", graspable=true, limit=2) [FindAllCubes]
+    ForEach(source_key="boxes", target_key="box") [ForEachBox]
+        Sequence [FillBoxWithTwoCubes]
+            HasCount(key="cubes", count=2) [CheckForTwoCubes]
+            ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+                Place(obj="{cube}", location="{box}") [PlaceCubeInBox]

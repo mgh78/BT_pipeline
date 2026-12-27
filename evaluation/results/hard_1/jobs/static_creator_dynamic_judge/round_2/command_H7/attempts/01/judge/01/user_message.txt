@@ -1,0 +1,8 @@
+COMMAND: Leave one cube of every colour on the table, and put all the other cubes into the crate.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="cubes", type="cube") [FindCubes]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Sequence [PlaceCubeInCrate]
+            FindOne(key="crate", type="crate") [FindCrate]
+            Place(obj="{cube}", location="{crate}") [PlaceCubeInCrateAction]

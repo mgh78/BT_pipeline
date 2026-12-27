@@ -1,0 +1,55 @@
+<!--
+  Scene:    mixed
+  Mode:     Dynamic creator
+  Command:  If at least three blocks are not red, put all blocks that are not red into the blue box. Otherwise, put them onto the palette. The red blocks go into the crate in both cases.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBlocks" key="blocks" type="block"/>
+      <Selector name="ChooseBlockDestination" memory="true">
+        <Sequence name="AtLeastThreeBlocks" memory="true">
+          <HasCount name="AtLeastThreeBlocksFound" key="blocks" count="3" comparison="at least"/>
+          <ForEach name="ForEachBlockToBlueBox" source_key="blocks" target_key="block">
+            <Selector name="RouteBlockToBlueBox" memory="true">
+              <Sequence name="PutRedBlockInCrateFromBlueCase" memory="true">
+                <HasProperty name="BlockIsRedInBlueCase" obj="{block}" property="color" value="red"/>
+                <FindOne name="FindCrateForRedBlockInBlueCase" key="crateForRedBlueCase" type="crate"/>
+                <Place name="PlaceRedBlockInCrateFromBlueCase" obj="{block}" location="{crateForRedBlueCase}"/>
+              </Sequence>
+              <Sequence name="PutNonRedBlockInBlueBox" memory="true">
+                <Inverter name="BlockIsNotRedInBlueCase">
+                  <HasProperty name="BlockIsRedForBlueCase" obj="{block}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+                <Place name="PlaceNonRedBlockInBlueBox" obj="{block}" location="{blueBox}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+        <Sequence name="OtherwisePutNonRedBlocksOnPalette" memory="true">
+          <Inverter name="FewerThanThreeBlocksFound">
+            <HasCount name="AtLeastThreeBlocksForOtherwise" key="blocks" count="3" comparison="at least"/>
+          </Inverter>
+          <ForEach name="ForEachBlockToPalette" source_key="blocks" target_key="blockForPalette">
+            <Selector name="RouteBlockToPaletteOrCrate" memory="true">
+              <Sequence name="PutRedBlockInCrateFromPaletteCase" memory="true">
+                <HasProperty name="BlockIsRedInPaletteCase" obj="{blockForPalette}" property="color" value="red"/>
+                <FindOne name="FindCrateForRedBlockInPaletteCase" key="crateForRedPaletteCase" type="crate"/>
+                <Place name="PlaceRedBlockInCrateFromPaletteCase" obj="{blockForPalette}" location="{crateForRedPaletteCase}"/>
+              </Sequence>
+              <Sequence name="PutNonRedBlockOnPalette" memory="true">
+                <Inverter name="BlockIsNotRedInPaletteCase">
+                  <HasProperty name="BlockIsRedForPaletteCase" obj="{blockForPalette}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindPalette" key="palette" type="palette"/>
+                <Place name="PlaceNonRedBlockOnPalette" obj="{blockForPalette}" location="{palette}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,36 @@
+COMMAND: Shake every test tube two times, except the leftmost one with red liquid. Nothing may spill.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindTestTubes" key="testTubes" type="test tube"/>
+      <ForEach name="ForEachTestTube" source_key="testTubes" target_key="tube">
+        <Selector name="SkipRedOrShakeTube" memory="true">
+          <Sequence name="LeaveRedTubeUnshaken" memory="true">
+            <HasProperty name="TubeHasRedLiquid" obj="{tube}" property="liquid_color" value="red"/>
+          </Sequence>
+          <Sequence name="ShakeNonRedTube" memory="true">
+            <Inverter name="TubeDoesNotHaveRedLiquid">
+              <HasProperty name="TubeIsRed" obj="{tube}" property="liquid_color" value="red"/>
+            </Inverter>
+            <Selector name="CloseIfOpenThenShake" memory="true">
+              <Sequence name="ShakeAlreadyClosedTube" memory="true">
+                <HasProperty name="TubeIsClosed" obj="{tube}" property="closed" value="True"/>
+                <Shake name="ShakeClosedTube" obj="{tube}" times="2"/>
+              </Sequence>
+              <Sequence name="CloseOpenTubeThenShake" memory="true">
+                <HasProperty name="TubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                <FindOne name="FindUnusedTubeCap" key="tubeCap" type="test tube cap" graspable="True" in_use="False"/>
+                <Close name="CloseTube" obj="{tube}" closing_obj="{tubeCap}"/>
+                <Shake name="ShakeClosedOpenTube" obj="{tube}" times="2"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree skips every tube with red liquid, not just the leftmost one, so it leaves a required tube unshaken..
+Reason: The LeaveRedTubeUnshaken node checks liquid_color="red" on {tube} and skips it regardless of position, so it also skips the red-liquid test tube at y=-0.150 instead of shaking it.

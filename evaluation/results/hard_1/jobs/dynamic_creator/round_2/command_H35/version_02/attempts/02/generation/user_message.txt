@@ -1,0 +1,33 @@
+COMMAND: If at least three blocks are not red, put all blocks that are not red into the blue box. Otherwise, put them onto the palette. The red blocks go into the crate in both cases.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindNonRedBlocks" key="nonRedBlocks" type="block" color="not red"/>
+      <Selector name="ChooseNonRedBlockDestination" memory="true">
+        <Sequence name="AtLeastThreeNonRedBlocks" memory="true">
+          <HasCount name="AtLeastThreeNonRedBlocksCondition" key="nonRedBlocks" count="3" comparison="at least"/>
+          <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+          <ForEach name="PlaceNonRedBlocksInBlueBox" source_key="nonRedBlocks" target_key="nonRedBlock">
+            <Place name="PlaceNonRedBlockInBlueBox" obj="{nonRedBlock}" location="{blueBox}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FewerThanThreeNonRedBlocks" memory="true">
+          <HasCount name="AtMostTwoNonRedBlocksCondition" key="nonRedBlocks" count="2" comparison="at most"/>
+          <FindOne name="FindPalette" key="palette" type="palette"/>
+          <ForEach name="PlaceNonRedBlocksOnPalette" source_key="nonRedBlocks" target_key="nonRedBlock">
+            <Place name="PlaceNonRedBlockOnPalette" obj="{nonRedBlock}" location="{palette}"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+      <FindAll name="FindRedBlocks" key="redBlocks" type="block" color="red"/>
+      <FindOne name="FindCrate" key="crate" type="crate"/>
+      <ForEach name="PlaceRedBlocksInCrate" source_key="redBlocks" target_key="redBlock">
+        <Place name="PlaceRedBlockInCrate" obj="{redBlock}" location="{crate}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Every key is a plain name that is stored once: line 16: target_key="nonRedBlock": "nonRedBlock" is already stored on line 9; every key is stored once
+- Every object is a {key} stored before it is used: line 17: obj="{nonRedBlock}": "nonRedBlock" is the target of the ForEach on line 9 and can only be used inside it

@@ -1,0 +1,19 @@
+<!--
+  Scene:    liquids
+  Mode:     Dynamic creator
+  Command:  Collect all the red liquid in the leftmost measuring cylinder that holds red liquid.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostRedCylinder" key="target" type="measuring cylinder" holds_liquid="True" liquid_color="red" graspable="True" position="leftmost"/>
+      <FindAll name="FindRedLiquidCylinders" key="sources" type="measuring cylinder" holds_liquid="True" liquid_color="red" graspable="True"/>
+      <ForEach name="ForEachRedLiquidCylinder" source_key="sources" target_key="source">
+        <FailureIsSuccess name="TolerateTargetSelfPour">
+          <Pour name="PourIntoTarget" source="{source}" target="{target}"/>
+        </FailureIsSuccess>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

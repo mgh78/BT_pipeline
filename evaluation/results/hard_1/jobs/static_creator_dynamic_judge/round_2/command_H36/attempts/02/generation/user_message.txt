@@ -1,0 +1,31 @@
+COMMAND: Pour all measuring cylinders into the bowl. Then shake the one that held the red liquid three times, and put all the others onto the palette.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidMeasuringCylinders" key="cylinders" type="measuring cylinder" graspable="True" holds_liquid="True"/>
+      <ForEach name="ForEachMeasuringCylinder" source_key="cylinders" target_key="cylinder">
+        <Selector name="ChooseCylinderAction" memory="true">
+          <Sequence name="HandleRedCylinder" memory="true">
+            <HasProperty name="CylinderHoldsRedLiquid" obj="{cylinder}" property="liquid_color" value="red"/>
+            <FindOne name="FindBowlForRedCylinder" key="redCylinderBowl" type="bowl" pour_container="True"/>
+            <Pour name="PourRedCylinderIntoBowl" source="{cylinder}" target="{redCylinderBowl}"/>
+            <Shake name="ShakeRedCylinder" obj="{cylinder}" times="3"/>
+          </Sequence>
+          <Sequence name="HandleOtherCylinder" memory="true">
+            <Inverter name="CylinderDoesNotHoldRedLiquid">
+              <HasProperty name="CylinderHoldsRedLiquidForOther" obj="{cylinder}" property="liquid_color" value="red"/>
+            </Inverter>
+            <FindOne name="FindBowlForOtherCylinder" key="otherCylinderBowl" type="bowl" pour_container="True"/>
+            <Pour name="PourOtherCylinderIntoBowl" source="{cylinder}" target="{otherCylinderBowl}"/>
+            <FindOne name="FindPaletteForOtherCylinder" key="palette" type="palette"/>
+            <Place name="PlaceOtherCylinderOnPalette" obj="{cylinder}" location="{palette}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The ForEach interleaves pouring, shaking, and placement instead of completing all pours first..
+Reason: ForEachMeasuringCylinder processes the red cylinder first in the cylinders list, so ShakeRedCylinder shakes it before the remaining cylinders are poured; it also places each non-red cylinder on the palette before later cylinders have been poured.

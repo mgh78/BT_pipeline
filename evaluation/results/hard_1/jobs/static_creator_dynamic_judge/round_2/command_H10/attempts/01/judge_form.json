@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: Find the red box — passes. Identify the object directly to its right — fails: the tree selects the globally rightmost graspable object, not the object immediately to the right of the red box; here that is the white cube, while the green cube is directly to the right. Find the crate — passes. Place the selected object in the crate — the action is valid, but it places the wrong object.",
+  "verdict": "reject",
+  "errors": [
+    "FindRightmostGraspableObject selects the wrong object instead of locating the object directly right of the red box."
+  ],
+  "reason": "FindRightmostGraspableObject stores the globally rightmost object matching graspable=true under key object (the white cube), rather than the green cube directly right of the red box."
+}

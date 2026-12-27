@@ -1,0 +1,15 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBoxes" key="boxes" type="box" graspable="False"/>
+      <ForEach name="ForEachBox" source_key="boxes" target_key="box">
+        <Repeat name="PlaceTwoCubesInBox" num_success="2">
+          <Sequence name="FindAndPlaceCube" memory="true">
+            <FindOne name="FindNextCube" key="cube" type="cube" graspable="True"/>
+            <Place name="PlaceCubeInBox" obj="{cube}" location="{box}"/>
+          </Sequence>
+        </Repeat>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,7 @@
+COMMAND: Put the test tubes onto the foam holder, but leave one open and one closed test tube where they are.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="holder", type="foam test tube holder") [FindFoamHolder]
+    FindAll(key="tubes", type="liquid_vessel", closable=true, graspable=true) [FindTestTubes]
+    ForEach(source_key="tubes", target_key="tube") [ForEachTestTube]
+        Place(obj="{tube}", location="{holder}") [PlaceTestTubeOnFoamHolder]

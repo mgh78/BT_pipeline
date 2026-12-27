@@ -1,0 +1,83 @@
+{
+  "round": 2,
+  "mode": "dynamic_creator",
+  "command": "H3",
+  "command_text": "Put the cubes into the two crates in turn, from left to right: the first cube into the left crate, the second cube into the right crate, the third cube into the left crate, and so on.",
+  "scene": "crates",
+  "level": "in turn",
+  "version": 6,
+  "change": "four cubes have other colours",
+  "table_shown": "tables/crates_version_06.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4683,
+    "cached_input_tokens": 4631,
+    "output_tokens": 2991,
+    "reasoning_tokens": 2525
+  },
+  "llm_seconds": 13.919,
+  "wall_seconds": 13.962,
+  "started": "2026-12-27T17:45:16",
+  "finished": "2026-12-27T17:45:30",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4683,
+      "cached_input_tokens": 4631,
+      "output_tokens": 2991,
+      "reasoning_tokens": 2525,
+      "seconds": 13.919,
+      "time": "2026-12-27T17:45:16",
+      "usage": {
+        "input_tokens": 4683,
+        "input_tokens_details": {
+          "cache_write_tokens": 49,
+          "cached_tokens": 4631,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 49
+          }
+        },
+        "output_tokens": 2991,
+        "output_tokens_details": {
+          "reasoning_tokens": 2525
+        },
+        "total_tokens": 7674
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 6,
+      "change": "four cubes have other colours",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    }
+  ]
+}

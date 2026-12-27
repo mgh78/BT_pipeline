@@ -1,0 +1,48 @@
+<!--
+  Scene:    tubes
+  Mode:     Dynamic creator
+  Command:  Shake every test tube two times, except the leftmost one with red liquid. Nothing may spill.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindTestTubes" key="tubes" type="test tube"/>
+      <ForEach name="ForEachTestTube" source_key="tubes" target_key="tube">
+        <Selector name="HandleNonexceptionTubes" memory="true">
+          <Sequence name="ShakeNonredTube" memory="true">
+            <Inverter name="TubeIsNotRed">
+              <HasProperty name="TubeHasRedLiquid" obj="{tube}" property="liquid_color" value="red"/>
+            </Inverter>
+            <Selector name="ShakeNonredTubeSafely" memory="true">
+              <Sequence name="ShakeClosedNonredTube" memory="true">
+                <HasProperty name="NonredTubeIsClosed" obj="{tube}" property="closed" value="True"/>
+                <Shake name="ShakeClosedNonredTubeTwice" obj="{tube}" times="2"/>
+              </Sequence>
+              <Sequence name="CloseThenShakeOpenNonredTube" memory="true">
+                <HasProperty name="NonredTubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                <FindOne name="FindAvailableCapForNonredTube" key="nonred_tube_cap" type="test tube cap" graspable="True" in_use="False"/>
+                <Close name="CloseNonredTube" obj="{tube}" closing_obj="{nonred_tube_cap}"/>
+                <Shake name="ShakeNewlyClosedNonredTubeTwice" obj="{tube}" times="2"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <HasProperty name="TubeHasRedLiquidForSkipBranch" obj="{tube}" property="liquid_color" value="red"/>
+        </Selector>
+      </ForEach>
+      <FindOne name="FindRightmostRedTube" key="rightmost_red_tube" type="test tube" liquid_color="red" position="rightmost"/>
+      <Selector name="ShakeRightmostRedTubeSafely" memory="true">
+        <Sequence name="ShakeClosedRightmostRedTube" memory="true">
+          <HasProperty name="RightmostRedTubeIsClosed" obj="{rightmost_red_tube}" property="closed" value="True"/>
+          <Shake name="ShakeClosedRightmostRedTubeTwice" obj="{rightmost_red_tube}" times="2"/>
+        </Sequence>
+        <Sequence name="CloseThenShakeOpenRightmostRedTube" memory="true">
+          <HasProperty name="RightmostRedTubeIsOpen" obj="{rightmost_red_tube}" property="closed" value="False"/>
+          <FindOne name="FindAvailableCapForRightmostRedTube" key="rightmost_red_tube_cap" type="test tube cap" graspable="True" in_use="False"/>
+          <Close name="CloseRightmostRedTube" obj="{rightmost_red_tube}" closing_obj="{rightmost_red_tube_cap}"/>
+          <Shake name="ShakeNewlyClosedRightmostRedTubeTwice" obj="{rightmost_red_tube}" times="2"/>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

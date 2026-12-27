@@ -1,0 +1,94 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidMeasuringCylinders" key="liquidCylinders" type="measuring cylinder" graspable="True" holds_liquid="True"/>
+      <FindAll name="FindEmptyMeasuringCylinders" key="emptyCylinders" type="measuring cylinder" graspable="True" holds_liquid="False"/>
+      <Selector name="RatioChoice" memory="true">
+        <Sequence name="PourWhenZeroAreEmpty" memory="true">
+          <HasCount name="NoEmptyCylinders" key="emptyCylinders" count="0"/>
+          <HasCount name="AtLeastZeroLiquidCylinders" key="liquidCylinders" count="0" comparison="at least"/>
+          <ForEach name="PourEachLiquidCylinderZeroEmpty" source_key="liquidCylinders" target_key="liquidCylinderZeroEmpty">
+            <Sequence name="PourCylinderZeroEmpty" memory="true">
+              <FindOne name="FindBowlZeroEmpty" key="bowlZeroEmpty" type="bowl" pour_container="True"/>
+              <Pour name="PourCylinderIntoBowlZeroEmpty" source="{liquidCylinderZeroEmpty}" target="{bowlZeroEmpty}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="PourWhenOneIsEmpty" memory="true">
+          <HasCount name="ExactlyOneEmptyCylinder" key="emptyCylinders" count="1"/>
+          <HasCount name="AtLeastTwoLiquidCylinders" key="liquidCylinders" count="2" comparison="at least"/>
+          <ForEach name="PourEachLiquidCylinderOneEmpty" source_key="liquidCylinders" target_key="liquidCylinderOneEmpty">
+            <Sequence name="PourCylinderOneEmpty" memory="true">
+              <FindOne name="FindBowlOneEmpty" key="bowlOneEmpty" type="bowl" pour_container="True"/>
+              <Pour name="PourCylinderIntoBowlOneEmpty" source="{liquidCylinderOneEmpty}" target="{bowlOneEmpty}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="PourWhenTwoAreEmpty" memory="true">
+          <HasCount name="ExactlyTwoEmptyCylinders" key="emptyCylinders" count="2"/>
+          <HasCount name="AtLeastFourLiquidCylinders" key="liquidCylinders" count="4" comparison="at least"/>
+          <ForEach name="PourEachLiquidCylinderTwoEmpty" source_key="liquidCylinders" target_key="liquidCylinderTwoEmpty">
+            <Sequence name="PourCylinderTwoEmpty" memory="true">
+              <FindOne name="FindBowlTwoEmpty" key="bowlTwoEmpty" type="bowl" pour_container="True"/>
+              <Pour name="PourCylinderIntoBowlTwoEmpty" source="{liquidCylinderTwoEmpty}" target="{bowlTwoEmpty}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="PourWhenThreeAreEmpty" memory="true">
+          <HasCount name="ExactlyThreeEmptyCylinders" key="emptyCylinders" count="3"/>
+          <HasCount name="AtLeastSixLiquidCylinders" key="liquidCylinders" count="6" comparison="at least"/>
+          <ForEach name="PourEachLiquidCylinderThreeEmpty" source_key="liquidCylinders" target_key="liquidCylinderThreeEmpty">
+            <Sequence name="PourCylinderThreeEmpty" memory="true">
+              <FindOne name="FindBowlThreeEmpty" key="bowlThreeEmpty" type="bowl" pour_container="True"/>
+              <Pour name="PourCylinderIntoBowlThreeEmpty" source="{liquidCylinderThreeEmpty}" target="{bowlThreeEmpty}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ShakeWhenOneIsEmpty" memory="true">
+          <HasCount name="ExactlyOneEmptyForShake" key="emptyCylinders" count="1"/>
+          <HasCount name="AtMostOneLiquidCylinder" key="liquidCylinders" count="1" comparison="at most"/>
+          <ForEach name="ShakeEachEmptyCylinderOne" source_key="emptyCylinders" target_key="emptyCylinderOne">
+            <Shake name="ShakeEmptyCylinderOne" obj="{emptyCylinderOne}" times="2"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ShakeWhenTwoAreEmpty" memory="true">
+          <HasCount name="ExactlyTwoEmptyForShake" key="emptyCylinders" count="2"/>
+          <HasCount name="AtMostThreeLiquidCylinders" key="liquidCylinders" count="3" comparison="at most"/>
+          <ForEach name="ShakeEachEmptyCylinderTwo" source_key="emptyCylinders" target_key="emptyCylinderTwo">
+            <Shake name="ShakeEmptyCylinderTwo" obj="{emptyCylinderTwo}" times="2"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ShakeWhenThreeAreEmpty" memory="true">
+          <HasCount name="ExactlyThreeEmptyForShake" key="emptyCylinders" count="3"/>
+          <HasCount name="AtMostFiveLiquidCylinders" key="liquidCylinders" count="5" comparison="at most"/>
+          <ForEach name="ShakeEachEmptyCylinderThree" source_key="emptyCylinders" target_key="emptyCylinderThree">
+            <Shake name="ShakeEmptyCylinderThree" obj="{emptyCylinderThree}" times="2"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ShakeWhenFourAreEmpty" memory="true">
+          <HasCount name="ExactlyFourEmptyForShake" key="emptyCylinders" count="4"/>
+          <HasCount name="AtMostTwoLiquidCylinders" key="liquidCylinders" count="2" comparison="at most"/>
+          <ForEach name="ShakeEachEmptyCylinderFour" source_key="emptyCylinders" target_key="emptyCylinderFour">
+            <Shake name="ShakeEmptyCylinderFour" obj="{emptyCylinderFour}" times="2"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ShakeWhenFiveAreEmpty" memory="true">
+          <HasCount name="ExactlyFiveEmptyForShake" key="emptyCylinders" count="5"/>
+          <HasCount name="AtMostOneLiquidForFiveEmpty" key="liquidCylinders" count="1" comparison="at most"/>
+          <ForEach name="ShakeEachEmptyCylinderFive" source_key="emptyCylinders" target_key="emptyCylinderFive">
+            <Shake name="ShakeEmptyCylinderFive" obj="{emptyCylinderFive}" times="2"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ShakeWhenSixAreEmpty" memory="true">
+          <HasCount name="ExactlySixEmptyForShake" key="emptyCylinders" count="6"/>
+          <HasCount name="NoLiquidCylinders" key="liquidCylinders" count="0"/>
+          <ForEach name="ShakeEachEmptyCylinderSix" source_key="emptyCylinders" target_key="emptyCylinderSix">
+            <Shake name="ShakeEmptyCylinderSix" obj="{emptyCylinderSix}" times="2"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

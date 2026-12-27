@@ -1,0 +1,120 @@
+{
+  "round": 2,
+  "mode": "dynamic_creator",
+  "command": "H36",
+  "command_text": "Pour all measuring cylinders into the bowl. Then shake the one that held the red liquid three times, and put all the others onto the palette.",
+  "scene": "mixed",
+  "level": "remember",
+  "version": 4,
+  "change": "the blocks, packages and cylinders are at other places",
+  "table_shown": "tables/mixed_version_04.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 2,
+    "syntax_failures": 1,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Objects are described with properties the robot has: line 4: type=\"measuring_cylinder\" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 5: type=\"measuring_cylinder\" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 18: type=\"measuring_cylinder\" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder)",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 2,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 2,
+  "tokens": {
+    "input_tokens": 11266,
+    "cached_input_tokens": 10470,
+    "output_tokens": 8166,
+    "reasoning_tokens": 7256
+  },
+  "llm_seconds": 38.733,
+  "wall_seconds": 38.796,
+  "started": "2026-12-27T19:14:26",
+  "finished": "2026-12-27T19:15:05",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5273,
+      "cached_input_tokens": 5235,
+      "output_tokens": 4839,
+      "reasoning_tokens": 4373,
+      "seconds": 23.004,
+      "time": "2026-12-27T19:14:26",
+      "usage": {
+        "input_tokens": 5273,
+        "input_tokens_details": {
+          "cache_write_tokens": 35,
+          "cached_tokens": 5235,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 35
+          }
+        },
+        "output_tokens": 4839,
+        "output_tokens_details": {
+          "reasoning_tokens": 4373
+        },
+        "total_tokens": 10112
+      }
+    },
+    {
+      "tag": "attempts/02/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5993,
+      "cached_input_tokens": 5235,
+      "output_tokens": 3327,
+      "reasoning_tokens": 2883,
+      "seconds": 15.729,
+      "time": "2026-12-27T19:14:49",
+      "usage": {
+        "input_tokens": 5993,
+        "input_tokens_details": {
+          "cache_write_tokens": 755,
+          "cached_tokens": 5235,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 755
+          }
+        },
+        "output_tokens": 3327,
+        "output_tokens_details": {
+          "reasoning_tokens": 2883
+        },
+        "total_tokens": 9320
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 4,
+      "change": "the blocks, packages and cylinders are at other places",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    }
+  ]
+}

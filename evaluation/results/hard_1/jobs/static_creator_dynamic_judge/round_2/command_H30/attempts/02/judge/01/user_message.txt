@@ -1,0 +1,21 @@
+COMMAND: Deal the cubes out to the boxes, always from left to right: the first cube into the first box, the second cube into the second box, and so on. After the last box, start again with the first box, until every cube is in a box.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="cubes", type="cube", graspable=true, position="leftmost") [FindCubesLeftToRight]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Sequence [PlaceCubeInBox]
+            FindOne(key="box", type="box", graspable=false, position="leftmost") [FindLeftmostBox]
+            Place(obj="{cube}", location="{box}") [PlaceCubeInBoxAction]
+Verdict: reject
+Errors: Every cube is placed in the same box instead of cycling through the boxes.
+Reason: FindOne key="box" with type="box", graspable=false, and position="leftmost" finds the same leftmost box on every iteration, so the tree does not place successive cubes in successive boxes or wrap around.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="boxes", type="box", graspable=false, position="leftmost") [FindBoxesLeftToRight]
+    ForEach(source_key="boxes", target_key="box") [ForEachBoxLeftToRight]
+        Sequence [PlaceNextCubeInBox]
+            FindOne(key="cube", type="cube", graspable=true, position="leftmost") [FindLeftmostRemainingCube]
+            Place(obj="{cube}", location="{box}") [PlaceCubeInCurrentBox]

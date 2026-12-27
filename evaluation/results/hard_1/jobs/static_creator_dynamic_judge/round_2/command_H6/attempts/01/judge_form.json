@@ -1,0 +1,8 @@
+{
+  "analysis": "- Determine most common cube colour: green (4 cubes); the tree does not determine or use this.\n- Find the crate: passes; a crate is present.\n- Move only cubes of the most common colour: fails; ForEach processes every cube in the list.",
+  "verdict": "reject",
+  "errors": [
+    "The tree places cubes of every colour, not only the most common colour (green)."
+  ],
+  "reason": "FindAll [FindCubes] stores all type=cube objects in key cubes without filtering for color=green, so ForEach places blue, red, and yellow cubes too."
+}

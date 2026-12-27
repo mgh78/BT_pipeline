@@ -1,0 +1,1 @@
+COMMAND: Put exactly two cubes into each box.

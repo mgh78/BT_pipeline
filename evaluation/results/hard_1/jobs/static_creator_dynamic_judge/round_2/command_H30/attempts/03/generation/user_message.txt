@@ -1,0 +1,18 @@
+COMMAND: Deal the cubes out to the boxes, always from left to right: the first cube into the first box, the second cube into the second box, and so on. After the last box, start again with the first box, until every cube is in a box.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindBoxesLeftToRight" key="boxes" type="box" graspable="False" position="leftmost"/>
+      <ForEach name="ForEachBoxLeftToRight" source_key="boxes" target_key="box">
+        <Sequence name="PlaceNextCubeInBox" memory="true">
+          <FindOne name="FindLeftmostRemainingCube" key="cube" type="cube" graspable="True" position="leftmost"/>
+          <Place name="PlaceCubeInCurrentBox" obj="{cube}" location="{box}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree makes only one pass through the three boxes, so it cannot place all eight cubes or cycle through the boxes until all cubes are placed..
+Reason: ForEachBoxLeftToRight iterates the three objects in key="boxes" found with type="box", and its body runs FindLeftmostRemainingCube only once per box, so it places at most three cubes rather than all eight and never starts a second cycle.

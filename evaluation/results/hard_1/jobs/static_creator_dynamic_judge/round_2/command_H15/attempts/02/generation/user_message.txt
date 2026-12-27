@@ -1,0 +1,18 @@
+COMMAND: Pour the leftmost measuring cylinder into the next one on its right, then that one into the next one, and so on, until all the liquid is in the rightmost measuring cylinder.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidCylinders" key="liquidCylinders" type="measuring cylinder" graspable="True" pour_container="True" holds_liquid="True" position="leftmost"/>
+      <ForEach name="ForEachLiquidCylinder" source_key="liquidCylinders" target_key="sourceCylinder">
+        <Sequence name="PourIntoRightmostCylinder" memory="true">
+          <FindOne name="FindRightmostCylinder" key="rightmostCylinder" type="measuring cylinder" graspable="True" pour_container="True" position="rightmost"/>
+          <Pour name="PourCylinderIntoRightmost" source="{sourceCylinder}" target="{rightmostCylinder}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: Pours into the rightmost cylinder instead of advancing to the next cylinder on the right, and eventually attempts a self-pour..
+Reason: In PourIntoRightmostCylinder, FindOne key="rightmostCylinder" selects the rightmost measuring cylinder, while ForEach key="liquidCylinders" includes that cylinder because it has holds_liquid=true; consequently PourCylinderIntoRightmost eventually uses the same object as source and target, and earlier pours also skip the next-cylinder sequence.

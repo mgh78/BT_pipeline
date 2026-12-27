@@ -1,0 +1,83 @@
+{
+  "round": 2,
+  "mode": "dynamic_creator",
+  "command": "H24",
+  "command_text": "Shake the test tubes with red liquid three times and all other test tubes once. Nothing may spill. Then put every test tube that was open at the start onto the foam holder, and all caps that are still unused into the box.",
+  "scene": "tubes",
+  "level": "long",
+  "version": 9,
+  "change": "no open test tube",
+  "table_shown": "tables/tubes_version_09.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4946,
+    "cached_input_tokens": 4890,
+    "output_tokens": 4150,
+    "reasoning_tokens": 3413
+  },
+  "llm_seconds": 18.679,
+  "wall_seconds": 18.73,
+  "started": "2026-12-27T18:43:12",
+  "finished": "2026-12-27T18:43:31",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4946,
+      "cached_input_tokens": 4890,
+      "output_tokens": 4150,
+      "reasoning_tokens": 3413,
+      "seconds": 18.679,
+      "time": "2026-12-27T18:43:12",
+      "usage": {
+        "input_tokens": 4946,
+        "input_tokens_details": {
+          "cache_write_tokens": 53,
+          "cached_tokens": 4890,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 53
+          }
+        },
+        "output_tokens": 4150,
+        "output_tokens_details": {
+          "reasoning_tokens": 3413
+        },
+        "total_tokens": 9096
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 9,
+      "change": "no open test tube",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

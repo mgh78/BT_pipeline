@@ -1,0 +1,18 @@
+COMMAND: Put everything that stands between the red box and the blue box into the crate.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRedBox" key="redBox" type="box" color="red"/>
+      <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+      <FindOne name="FindCrate" key="crate" type="crate"/>
+      <FindAll name="FindGraspableObjects" key="objectsToMove" graspable="True"/>
+      <ForEach name="ForEachObjectToMove" source_key="objectsToMove" target_key="objectToMove">
+        <Place name="PlaceObjectInCrate" obj="{objectToMove}" location="{crate}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The search selects all graspable objects, not just objects between the boxes..
+Reason: FindAll key="objectsToMove" with graspable=true finds every graspable object, including objects outside the space between the red and blue boxes, so the ForEach moves objects the user did not ask to move.

@@ -1,0 +1,25 @@
+COMMAND: Put every cube into the next box on its right. Cubes that have no box on their right stay where they are.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEveryCube" key="cubes" type="cube"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Sequence name="HandleCube" memory="true">
+          <FindAll name="FindBoxes" key="boxes" type="box"/>
+          <Selector name="ChooseBoxAction" memory="true">
+            <Sequence name="BoxExists" memory="true">
+              <HasCount name="AtLeastOneBox" key="boxes" count="1" comparison="at least"/>
+              <FindOne name="FindRightmostBox" key="rightmostBox" type="box" position="rightmost"/>
+              <Place name="PlaceCubeInRightmostBox" obj="{cube}" location="{rightmostBox}"/>
+            </Sequence>
+            <HasCount name="NoBoxes" key="boxes" count="0"/>
+          </Selector>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree always places cubes in the rightmost box instead of the next box to their right.; The tree places cubes even when no box is to their right..
+Reason: FindOne [FindRightmostBox], key rightmostBox, selects the rightmost type=box (blue_box) for every cube, so it does not choose the next box to the right and still places white_cube despite there being no type=box to its right.

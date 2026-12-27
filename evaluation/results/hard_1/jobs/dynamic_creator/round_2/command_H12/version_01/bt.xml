@@ -1,0 +1,57 @@
+<!--
+  Scene:    row
+  Mode:     Dynamic creator
+  Command:  Put every cube into the next box on its right. Cubes that have no box on their right stay where they are.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="ChooseBoxToRight" memory="true">
+          <Sequence name="LeftCubeBranch" memory="true">
+            <HasProperty name="CubeIsLeft" obj="{cube}" property="area" value="left"/>
+            <FindAll name="FindCenterBoxesForLeftCube" key="center_boxes" type="box" area="center"/>
+            <Selector name="PlaceLeftCubeIfCenterBoxExists" memory="true">
+              <Sequence name="UseCenterBox" memory="true">
+                <HasCount name="HasCenterBox" key="center_boxes" count="1" comparison="at least"/>
+                <FindOne name="FindLeftmostCenterBox" key="center_box" type="box" area="center" position="leftmost"/>
+                <Place name="PlaceLeftCubeInCenterBox" obj="{cube}" location="{center_box}"/>
+              </Sequence>
+              <Sequence name="NoCenterBoxForLeftCube" memory="true">
+                <HasCount name="NoCenterBox" key="center_boxes" count="1" comparison="at most"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <Sequence name="CenterCubeBranch" memory="true">
+            <HasProperty name="CubeIsCenter" obj="{cube}" property="area" value="center"/>
+            <FindAll name="FindRightBoxesForCenterCube" key="right_boxes" type="box" area="right"/>
+            <Selector name="PlaceCenterCubeIfRightBoxExists" memory="true">
+              <Sequence name="UseRightBox" memory="true">
+                <HasCount name="HasRightBox" key="right_boxes" count="1" comparison="at least"/>
+                <FindOne name="FindLeftmostRightBox" key="right_box" type="box" area="right" position="leftmost"/>
+                <Place name="PlaceCenterCubeInRightBox" obj="{cube}" location="{right_box}"/>
+              </Sequence>
+              <Sequence name="NoRightBoxForCenterCube" memory="true">
+                <HasCount name="NoRightBox" key="right_boxes" count="1" comparison="at most"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <HasProperty name="CubeIsRight" obj="{cube}" property="area" value="right"/>
+          <Sequence name="CubeInOtherArea" memory="true">
+            <Inverter name="CubeIsNotLeft">
+              <HasProperty name="CubeIsLeftForDefault" obj="{cube}" property="area" value="left"/>
+            </Inverter>
+            <Inverter name="CubeIsNotCenter">
+              <HasProperty name="CubeIsCenterForDefault" obj="{cube}" property="area" value="center"/>
+            </Inverter>
+            <Inverter name="CubeIsNotRight">
+              <HasProperty name="CubeIsRightForDefault" obj="{cube}" property="area" value="right"/>
+            </Inverter>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

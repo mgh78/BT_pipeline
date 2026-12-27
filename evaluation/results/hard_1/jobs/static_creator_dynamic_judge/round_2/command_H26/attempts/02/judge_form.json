@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: Identify open test tubes—passes, the tree finds tubes with closed=false. Keep one unused cap for each open tube—fails, because the loop uses each found cap to close a tube instead of leaving it unused. Put all other unused caps in the box—passes for the caps still unused after the loop.",
+  "verdict": "reject",
+  "errors": [
+    "The tree closes every open tube with an unused cap instead of keeping one unused cap per open tube."
+  ],
+  "reason": "FindOne [FindUnusedCapForTube] finds a cap with in_use=false for each tube in openTubes, and Close [CloseTubeWithCap] uses those caps, leaving no unused cap to keep for each open tube."
+}

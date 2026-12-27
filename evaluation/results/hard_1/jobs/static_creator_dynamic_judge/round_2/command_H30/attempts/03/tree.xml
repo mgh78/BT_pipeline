@@ -1,0 +1,17 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindBoxesLeftToRight" key="boxes" type="box" graspable="False" position="leftmost"/>
+      <Repeat name="RepeatBoxRounds" num_success="8">
+        <ForEach name="ForEachBoxLeftToRight" source_key="boxes" target_key="box">
+          <FailureIsSuccess name="ContinueWhenNoCubeRemains">
+            <Sequence name="PlaceNextCubeInCurrentBox" memory="true">
+              <FindOne name="FindLeftmostRemainingCube" key="cube" type="cube" graspable="True" position="leftmost"/>
+              <Place name="PlaceCubeInCurrentBox" obj="{cube}" location="{box}"/>
+            </Sequence>
+          </FailureIsSuccess>
+        </ForEach>
+      </Repeat>
+    </Sequence>
+  </BehaviorTree>
+</root>

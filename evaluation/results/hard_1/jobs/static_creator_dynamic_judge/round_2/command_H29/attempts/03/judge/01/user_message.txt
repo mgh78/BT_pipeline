@@ -1,0 +1,33 @@
+COMMAND: Put exactly one cube into each box.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="boxes", type="box") [FindAllBoxes]
+    ForEach(source_key="boxes", target_key="box") [ForEachBox]
+        Sequence [PlaceOneCubeInBox]
+            FindOne(key="cube", type="cube", graspable=true) [FindCubeForBox]
+            Place(obj="{cube}", location="{box}") [PlaceCubeInBox]
+Verdict: reject
+Errors: The cube search can select a cube already placed in an earlier box, so later placements may leave earlier boxes empty.
+Reason: FindOne key="cube" filters only type="cube" and graspable=true, so it can find the cube already placed in the previous box and move it instead of placing a distinct cube in each box.
+
+Attempt 2
+Tree:
+Sequence [Root]
+    FindAll(key="boxes", type="box") [FindAllBoxes]
+    ForEach(source_key="boxes", target_key="box") [ForEachBox]
+        Sequence [PlaceOneCubeInBox]
+            FindOne(key="cube", type="cube", graspable=true) [FindCubeForBox]
+            Place(obj="{cube}", location="{box}") [PlaceCubeInBox]
+Verdict: reject
+Errors: The cube search can reuse a cube already placed in an earlier box.
+Reason: FindOne key="cube" filters only for type="cube" and graspable=true, so after a cube is placed, the next search can select that same cube and leave a previous box without one.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="boxes", type="box") [FindAllBoxes]
+    ForEach(source_key="boxes", target_key="box") [ForEachBox]
+        Sequence [PlaceOneCubeInBox]
+            FindOne(key="cube", type="cube", graspable=true) [FindCubeForBox]
+            Place(obj="{cube}", location="{box}") [PlaceCubeInBox]

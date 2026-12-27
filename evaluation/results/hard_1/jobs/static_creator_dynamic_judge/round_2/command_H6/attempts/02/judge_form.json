@@ -1,0 +1,6 @@
+{
+  "analysis": "Checks: Identify the most common color among cubes—passes (green, with four cubes; red has three, blue two, yellow one). Select all cubes of that color—passes (FindGreenCubes filters type=cube and color=green). Put them in the crate—passes (the crate exists, and each selected cube can be placed in it).",
+  "verdict": "accept",
+  "errors": [],
+  "reason": ""
+}

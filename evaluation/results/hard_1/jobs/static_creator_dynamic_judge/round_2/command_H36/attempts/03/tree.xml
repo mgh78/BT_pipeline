@@ -1,0 +1,26 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRedLiquidCylinder" key="redCylinder" type="measuring cylinder" graspable="True" holds_liquid="True" liquid_color="red"/>
+      <FindOne name="FindBowl" key="bowl" type="bowl" pour_container="True"/>
+      <FindAll name="FindCylindersToPour" key="cylindersToPour" type="measuring cylinder" graspable="True" holds_liquid="True"/>
+      <ForEach name="PourEveryCylinder" source_key="cylindersToPour" target_key="cylinderToPour">
+        <Pour name="PourCylinderIntoBowl" source="{cylinderToPour}" target="{bowl}"/>
+      </ForEach>
+      <Shake name="ShakeRedLiquidCylinder" obj="{redCylinder}" times="3"/>
+      <FindOne name="FindPalette" key="palette" type="palette"/>
+      <FindAll name="FindCylindersToPlace" key="cylindersToPlace" type="measuring cylinder" graspable="True"/>
+      <ForEach name="PlaceEveryOtherCylinder" source_key="cylindersToPlace" target_key="cylinderToPlaceOnPalette">
+        <Selector name="PlaceOnlyNonRedCylinders" memory="true">
+          <Sequence name="PlaceCylinderIfNotRed" memory="true">
+            <Inverter name="CylinderIsNotRed">
+              <HasProperty name="CylinderHasRedLiquid" obj="{cylinderToPlaceOnPalette}" property="liquid_color" value="red"/>
+            </Inverter>
+            <Place name="PlaceNonRedCylinderOnPalette" obj="{cylinderToPlaceOnPalette}" location="{palette}"/>
+          </Sequence>
+          <HasProperty name="CylinderIsRed" obj="{cylinderToPlaceOnPalette}" property="liquid_color" value="red"/>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

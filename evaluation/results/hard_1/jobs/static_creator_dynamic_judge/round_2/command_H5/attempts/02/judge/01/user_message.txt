@@ -1,0 +1,23 @@
+COMMAND: Put as many red cubes into the crate as there are blue cubes. If there are fewer red cubes than blue ones, put all red cubes into the crate.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="blueCubes", type="cube", color="blue") [FindBlueCubes]
+    ForEach(source_key="blueCubes", target_key="blueCube") [ForEachBlueCube]
+        FailureIsSuccess [TryPlaceOneRedCube]
+            Sequence [PlaceOneRedCube]
+                FindOne(key="redCube", type="cube", color="red", graspable=true) [FindRedCube]
+                FindOne(key="crate", type="crate") [FindCrate]
+                Place(obj="{redCube}", location="{crate}") [PlaceRedCubeInCrate]
+Verdict: reject
+Errors: The repeated FindOne can select and place the same red cube twice instead of placing two distinct cubes.
+Reason: FindOne [FindRedCube], key="redCube", matches the same first cube with type="cube", color="red", and graspable=true on both iterations, so only one distinct red cube is placed.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="blueCubes", type="cube", color="blue") [FindBlueCubes]
+    FindAll(key="redCubes", type="cube", color="red", graspable=true) [FindRedCubes]
+    FindOne(key="crate", type="crate") [FindCrate]
+    ForEach(source_key="redCubes", target_key="redCube") [ForEachRedCube]
+        Place(obj="{redCube}", location="{crate}") [PlaceRedCubeInCrate]

@@ -1,0 +1,8 @@
+{
+  "analysis": "Check left-side selection and placement into the right crate: passes for the initially left-side cubes. Check right-side selection and placement into the left crate: fails because this FindAll runs after the first loop and includes cubes just moved into the right-side crate.",
+  "verdict": "reject",
+  "errors": [
+    "The second FindAll reselects the left-side cubes after they have been placed on the right, so they are moved into the left crate instead."
+  ],
+  "reason": "FindAll key=\"right_side_cubes\" with type=\"cube\", area=\"right\" and graspable=true runs after the first loop, so it finds the left-side cubes now in the right crate as well as the original right-side cubes."
+}

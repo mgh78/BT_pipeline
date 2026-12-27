@@ -1,0 +1,40 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEveryCube" key="cubes" type="cube"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="ChooseCubeHandling" memory="true">
+          <Sequence name="HandleLeftCube" memory="true">
+            <HasProperty name="CubeIsOnLeft" obj="{cube}" property="area" value="left"/>
+            <FindAll name="FindRightSideBoxesForLeftCube" key="rightSideBoxesForLeftCube" type="box" area="right"/>
+            <Selector name="PlaceLeftCubeIfBoxExists" memory="true">
+              <Sequence name="PlaceLeftCubeInLeftmostRightSideBox" memory="true">
+                <HasCount name="RightSideBoxExistsForLeftCube" key="rightSideBoxesForLeftCube" count="1" comparison="at least"/>
+                <FindOne name="FindLeftmostRightSideBoxForLeftCube" key="leftmostRightSideBoxForLeftCube" type="box" area="right" position="leftmost"/>
+                <Place name="PlaceLeftCubeInRightSideBox" obj="{cube}" location="{leftmostRightSideBoxForLeftCube}"/>
+              </Sequence>
+              <HasCount name="NoRightSideBoxesForLeftCube" key="rightSideBoxesForLeftCube" count="0"/>
+            </Selector>
+          </Sequence>
+          <Sequence name="HandleCenterCube" memory="true">
+            <HasProperty name="CubeIsInCenter" obj="{cube}" property="area" value="center"/>
+            <FindAll name="FindRightSideBoxesForCenterCube" key="rightSideBoxesForCenterCube" type="box" area="right"/>
+            <Selector name="PlaceCenterCubeIfBoxExists" memory="true">
+              <Sequence name="PlaceCenterCubeInLeftmostRightSideBox" memory="true">
+                <HasCount name="RightSideBoxExistsForCenterCube" key="rightSideBoxesForCenterCube" count="1" comparison="at least"/>
+                <FindOne name="FindLeftmostRightSideBoxForCenterCube" key="leftmostRightSideBoxForCenterCube" type="box" area="right" position="leftmost"/>
+                <Place name="PlaceCenterCubeInRightSideBox" obj="{cube}" location="{leftmostRightSideBoxForCenterCube}"/>
+              </Sequence>
+              <HasCount name="NoRightSideBoxesForCenterCube" key="rightSideBoxesForCenterCube" count="0"/>
+            </Selector>
+          </Sequence>
+          <Sequence name="LeaveRightCubeInPlace" memory="true">
+            <HasProperty name="CubeIsOnRight" obj="{cube}" property="area" value="right"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

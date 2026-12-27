@@ -1,0 +1,30 @@
+<!--
+  Scene:    caps
+  Mode:     Dynamic creator
+  Command:  If there are enough unused caps to close every open test tube, close all of them. Otherwise, close none.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTubes" key="open_tubes" type="test tube" closed="False" graspable="True"/>
+      <FindAll name="FindUnusedCaps" key="unused_caps" type="test tube cap" in_use="False" graspable="True"/>
+      <Selector name="EnoughCapsChoice" memory="true">
+        <Sequence name="CloseTubesWhenEnoughCaps" memory="true">
+          <HasCount name="AtLeastThreeUnusedCaps" key="unused_caps" count="3" comparison="at least"/>
+          <ForEach name="ForEachOpenTube" source_key="open_tubes" target_key="tube">
+            <Sequence name="FindCapAndCloseTube" memory="true">
+              <FindOne name="FindUnusedCapForTube" key="cap" type="test tube cap" in_use="False" graspable="True"/>
+              <Close name="CloseTubeWithCap" obj="{tube}" closing_obj="{cap}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="DoNothingWhenNotEnoughCaps" memory="true">
+          <Inverter name="FewerThanThreeUnusedCaps">
+            <HasCount name="AtLeastThreeUnusedCapsForFallback" key="unused_caps" count="3" comparison="at least"/>
+          </Inverter>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

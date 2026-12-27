@@ -1,0 +1,22 @@
+COMMAND: Pour the leftmost measuring cylinder into the next one on its right, then that one into the next one, and so on, until all the liquid is in the rightmost measuring cylinder.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="liquidCylinders", type="measuring cylinder", graspable=true, pour_container=true, holds_liquid=true, position="leftmost") [FindLiquidCylinders]
+    ForEach(source_key="liquidCylinders", target_key="sourceCylinder") [ForEachLiquidCylinder]
+        Sequence [PourIntoRightmostCylinder]
+            FindOne(key="rightmostCylinder", type="measuring cylinder", graspable=true, pour_container=true, position="rightmost") [FindRightmostCylinder]
+            Pour(source="{sourceCylinder}", target="{rightmostCylinder}") [PourCylinderIntoRightmost]
+Verdict: reject
+Errors: Pours into the rightmost cylinder instead of advancing to the next cylinder on the right, and eventually attempts a self-pour.
+Reason: In PourIntoRightmostCylinder, FindOne key="rightmostCylinder" selects the rightmost measuring cylinder, while ForEach key="liquidCylinders" includes that cylinder because it has holds_liquid=true; consequently PourCylinderIntoRightmost eventually uses the same object as source and target, and earlier pours also skip the next-cylinder sequence.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="leftmostCylinder", type="measuring cylinder", graspable=true, pour_container=true, holds_liquid=true, position="leftmost") [FindLeftmostCylinder]
+    FindOne(key="secondCylinder", type="measuring cylinder", graspable=true, pour_container=true, position="leftmost", nth=2) [FindSecondCylinder]
+    Pour(source="{leftmostCylinder}", target="{secondCylinder}") [PourFirstIntoSecond]
+    FindOne(key="secondCylinderWithLiquid", type="measuring cylinder", graspable=true, pour_container=true, holds_liquid=true, position="leftmost", nth=2) [FindSecondCylinderWithLiquid]
+    FindOne(key="thirdCylinder", type="measuring cylinder", graspable=true, pour_container=true, position="leftmost", nth=3) [FindThirdCylinder]
+    Pour(source="{secondCylinderWithLiquid}", target="{thirdCylinder}") [PourSecondIntoThird]

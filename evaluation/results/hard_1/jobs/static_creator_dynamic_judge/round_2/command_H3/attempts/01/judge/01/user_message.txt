@@ -1,0 +1,11 @@
+COMMAND: Put the cubes into the two crates in turn, from left to right: the first cube into the left crate, the second cube into the right crate, the third cube into the left crate, and so on.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="firstCube", type="cube", graspable=true, position="leftmost", nth=1) [FindFirstCube]
+    FindOne(key="leftCrate", type="crate", position="leftmost", nth=1) [FindLeftCrate]
+    Place(obj="{firstCube}", location="{leftCrate}") [PlaceFirstCubeInLeftCrate]
+    FindOne(key="secondCube", type="cube", graspable=true, position="leftmost", nth=2) [FindSecondCube]
+    FindOne(key="rightCrate", type="crate", position="leftmost", nth=2) [FindRightCrate]
+    Place(obj="{secondCube}", location="{rightCrate}") [PlaceSecondCubeInRightCrate]
+    FindOne(key="thirdCube", type="cube", graspable=true, position="leftmost", nth=3) [FindThirdCube]
+    Place(obj="{thirdCube}", location="{leftCrate}") [PlaceThirdCubeInLeftCrate]

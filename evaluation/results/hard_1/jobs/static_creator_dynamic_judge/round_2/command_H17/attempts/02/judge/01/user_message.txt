@@ -1,0 +1,20 @@
+COMMAND: Pour one measuring cylinder that holds liquid into each empty measuring cylinder, and never use the same one twice.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="source", type="measuring cylinder", holds_liquid=true, graspable=true) [FindLiquidMeasuringCylinder]
+    FindAll(key="targets", type="measuring cylinder", holds_liquid=false) [FindEmptyMeasuringCylinders]
+    ForEach(source_key="targets", target_key="target") [ForEachEmptyMeasuringCylinder]
+        Pour(source="{source}", target="{target}") [PourIntoEmptyMeasuringCylinder]
+Verdict: reject
+Errors: The loop reuses one source for multiple targets.
+Reason: ForEachEmptyMeasuringCylinder uses the single object stored under key "source" by FindLiquidMeasuringCylinder (type="measuring cylinder", holds_liquid=true, graspable=true) for both objects in "targets"; after the first Pour that source no longer holds liquid, so it cannot fill the second empty target.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="targets", type="measuring cylinder", holds_liquid=false) [FindEmptyMeasuringCylinders]
+    ForEach(source_key="targets", target_key="target") [ForEachEmptyMeasuringCylinder]
+        Sequence [PourIntoCurrentTarget]
+            FindOne(key="source", type="measuring cylinder", holds_liquid=true, graspable=true) [FindLiquidMeasuringCylinder]
+            Pour(source="{source}", target="{target}") [PourIntoEmptyMeasuringCylinder]

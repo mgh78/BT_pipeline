@@ -1,0 +1,6 @@
+Sequence [Root]
+    FindAll(key="openTubes", type="test tube", closed=false) [FindOpenTestTubes]
+    ForEach(source_key="openTubes", target_key="tube") [ForEachOpenTestTube]
+        Sequence [CloseTubeWithUnusedCap]
+            FindOne(key="unusedCap", type="test tube cap", in_use=false) [FindUnusedCap]
+            Close(obj="{tube}", closing_obj="{unusedCap}") [CloseTestTube]

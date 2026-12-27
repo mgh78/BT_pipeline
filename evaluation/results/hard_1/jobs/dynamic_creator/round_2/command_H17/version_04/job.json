@@ -1,0 +1,120 @@
+{
+  "round": 2,
+  "mode": "dynamic_creator",
+  "command": "H17",
+  "command_text": "Pour one measuring cylinder that holds liquid into each empty measuring cylinder, and never use the same one twice.",
+  "scene": "liquids",
+  "level": "in turn",
+  "version": 4,
+  "change": "the cylinders are at other places",
+  "table_shown": "tables/liquids_version_04.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 2,
+    "syntax_failures": 1,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Every node name is unique: used more than once: NoEmptyCylinderRemains",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 2,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 2,
+  "tokens": {
+    "input_tokens": 9798,
+    "cached_input_tokens": 4664,
+    "output_tokens": 3974,
+    "reasoning_tokens": 3190
+  },
+  "llm_seconds": 16.778,
+  "wall_seconds": 16.826,
+  "started": "2026-12-27T18:22:38",
+  "finished": "2026-12-27T18:22:55",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4694,
+      "cached_input_tokens": 0,
+      "output_tokens": 3003,
+      "reasoning_tokens": 2611,
+      "seconds": 12.442,
+      "time": "2026-12-27T18:22:38",
+      "usage": {
+        "input_tokens": 4694,
+        "input_tokens_details": {
+          "cache_write_tokens": 4691,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4691
+          }
+        },
+        "output_tokens": 3003,
+        "output_tokens_details": {
+          "reasoning_tokens": 2611
+        },
+        "total_tokens": 7697
+      }
+    },
+    {
+      "tag": "attempts/02/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5104,
+      "cached_input_tokens": 4664,
+      "output_tokens": 971,
+      "reasoning_tokens": 579,
+      "seconds": 4.336,
+      "time": "2026-12-27T18:22:51",
+      "usage": {
+        "input_tokens": 5104,
+        "input_tokens_details": {
+          "cache_write_tokens": 437,
+          "cached_tokens": 4664,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 437
+          }
+        },
+        "output_tokens": 971,
+        "output_tokens_details": {
+          "reasoning_tokens": 579
+        },
+        "total_tokens": 6075
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 4,
+      "change": "the cylinders are at other places",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "FAILURE",
+      "table_right": false,
+      "outcome": "failure"
+    }
+  ]
+}

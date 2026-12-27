@@ -1,0 +1,83 @@
+{
+  "round": 2,
+  "mode": "dynamic_creator",
+  "command": "H18",
+  "command_text": "Collect all the red liquid in the leftmost measuring cylinder that holds red liquid.",
+  "scene": "liquids",
+  "level": "all but",
+  "version": 4,
+  "change": "the cylinders are at other places",
+  "table_shown": "tables/liquids_version_04.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4689,
+    "cached_input_tokens": 4664,
+    "output_tokens": 2695,
+    "reasoning_tokens": 2514
+  },
+  "llm_seconds": 11.474,
+  "wall_seconds": 11.499,
+  "started": "2026-12-27T18:24:59",
+  "finished": "2026-12-27T18:25:10",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4689,
+      "cached_input_tokens": 4664,
+      "output_tokens": 2695,
+      "reasoning_tokens": 2514,
+      "seconds": 11.474,
+      "time": "2026-12-27T18:24:59",
+      "usage": {
+        "input_tokens": 4689,
+        "input_tokens_details": {
+          "cache_write_tokens": 22,
+          "cached_tokens": 4664,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 22
+          }
+        },
+        "output_tokens": 2695,
+        "output_tokens_details": {
+          "reasoning_tokens": 2514
+        },
+        "total_tokens": 7384
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 4,
+      "change": "the cylinders are at other places",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "FAILURE",
+      "table_right": false,
+      "outcome": "failure"
+    }
+  ]
+}

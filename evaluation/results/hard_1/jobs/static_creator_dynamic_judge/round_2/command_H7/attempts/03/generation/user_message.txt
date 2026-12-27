@@ -1,0 +1,12 @@
+COMMAND: Leave one cube of every colour on the table, and put all the other cubes into the crate.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree only finds cubes; it does not leave one per colour or put the others in the crate..
+Reason: FindCubes stores objects with type="cube" under key="cubes", but no node uses their colours to leave one of each on the table or places the remaining cubes in a crate.

@@ -1,0 +1,118 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubes" key="openTubes" type="test tube" closable="True" closed="False"/>
+      <FindAll name="FindUnusedCaps" key="unusedCaps" type="closure" in_use="False"/>
+      <Selector name="ChooseByOpenTubeCount" memory="true">
+        <Sequence name="NoOpenTubes" memory="true">
+          <HasCount name="OpenTubeCountZero" key="openTubes" count="0"/>
+        </Sequence>
+        <Sequence name="OneOpenTube" memory="true">
+          <HasCount name="OpenTubeCountOne" key="openTubes" count="1"/>
+          <Selector name="CheckOneCapAvailable" memory="true">
+            <Sequence name="OneCapAvailable" memory="true">
+              <HasCount name="AtLeastOneUnusedCap" key="unusedCaps" count="1" comparison="at least"/>
+              <ForEach name="CloseOneTube" source_key="openTubes" target_key="tube">
+                <Sequence name="CloseCurrentTube" memory="true">
+                  <FindOne name="FindCapForCurrentTube" key="cap" type="closure" in_use="False"/>
+                  <Close name="CloseCurrentTubeWithCap" obj="{tube}" closing_obj="{cap}"/>
+                </Sequence>
+              </ForEach>
+            </Sequence>
+            <Inverter name="NotEnoughCapsForOneTube">
+              <HasCount name="CheckAtLeastOneUnusedCap" key="unusedCaps" count="1" comparison="at least"/>
+            </Inverter>
+          </Selector>
+        </Sequence>
+        <Sequence name="TwoOpenTubes" memory="true">
+          <HasCount name="OpenTubeCountTwo" key="openTubes" count="2"/>
+          <Selector name="CheckTwoCapsAvailable" memory="true">
+            <Sequence name="TwoCapsAvailable" memory="true">
+              <HasCount name="AtLeastTwoUnusedCaps" key="unusedCaps" count="2" comparison="at least"/>
+              <ForEach name="CloseTwoTubes" source_key="openTubes" target_key="tube">
+                <Sequence name="CloseCurrentTubeWithTwo" memory="true">
+                  <FindOne name="FindUnusedCapForTwo" key="cap" type="closure" in_use="False"/>
+                  <Close name="CloseTubeWithTwoCaps" obj="{tube}" closing_obj="{cap}"/>
+                </Sequence>
+              </ForEach>
+            </Sequence>
+            <Inverter name="NotEnoughCapsForTwoTubes">
+              <HasCount name="CheckAtLeastTwoUnusedCaps" key="unusedCaps" count="2" comparison="at least"/>
+            </Inverter>
+          </Selector>
+        </Sequence>
+        <Sequence name="ThreeOpenTubes" memory="true">
+          <HasCount name="OpenTubeCountThree" key="openTubes" count="3"/>
+          <Selector name="CheckThreeCapsAvailable" memory="true">
+            <Sequence name="ThreeCapsAvailable" memory="true">
+              <HasCount name="AtLeastThreeUnusedCaps" key="unusedCaps" count="3" comparison="at least"/>
+              <ForEach name="CloseThreeTubes" source_key="openTubes" target_key="tube">
+                <Sequence name="CloseCurrentTubeWithThree" memory="true">
+                  <FindOne name="FindUnusedCapForThree" key="cap" type="closure" in_use="False"/>
+                  <Close name="CloseTubeWithThreeCaps" obj="{tube}" closing_obj="{cap}"/>
+                </Sequence>
+              </ForEach>
+            </Sequence>
+            <Inverter name="NotEnoughCapsForThreeTubes">
+              <HasCount name="CheckAtLeastThreeUnusedCaps" key="unusedCaps" count="3" comparison="at least"/>
+            </Inverter>
+          </Selector>
+        </Sequence>
+        <Sequence name="FourOpenTubes" memory="true">
+          <HasCount name="OpenTubeCountFour" key="openTubes" count="4"/>
+          <Selector name="CheckFourCapsAvailable" memory="true">
+            <Sequence name="FourCapsAvailable" memory="true">
+              <HasCount name="AtLeastFourUnusedCaps" key="unusedCaps" count="4" comparison="at least"/>
+              <ForEach name="CloseFourTubes" source_key="openTubes" target_key="tube">
+                <Sequence name="CloseCurrentTubeWithFour" memory="true">
+                  <FindOne name="FindUnusedCapForFour" key="cap" type="closure" in_use="False"/>
+                  <Close name="CloseTubeWithFourCaps" obj="{tube}" closing_obj="{cap}"/>
+                </Sequence>
+              </ForEach>
+            </Sequence>
+            <Inverter name="NotEnoughCapsForFourTubes">
+              <HasCount name="CheckAtLeastFourUnusedCaps" key="unusedCaps" count="4" comparison="at least"/>
+            </Inverter>
+          </Selector>
+        </Sequence>
+        <Sequence name="FiveOpenTubes" memory="true">
+          <HasCount name="OpenTubeCountFive" key="openTubes" count="5"/>
+          <Selector name="CheckFiveCapsAvailable" memory="true">
+            <Sequence name="FiveCapsAvailable" memory="true">
+              <HasCount name="AtLeastFiveUnusedCaps" key="unusedCaps" count="5" comparison="at least"/>
+              <ForEach name="CloseFiveTubes" source_key="openTubes" target_key="tube">
+                <Sequence name="CloseCurrentTubeWithFive" memory="true">
+                  <FindOne name="FindUnusedCapForFive" key="cap" type="closure" in_use="False"/>
+                  <Close name="CloseTubeWithFiveCaps" obj="{tube}" closing_obj="{cap}"/>
+                </Sequence>
+              </ForEach>
+            </Sequence>
+            <Inverter name="NotEnoughCapsForFiveTubes">
+              <HasCount name="CheckAtLeastFiveUnusedCaps" key="unusedCaps" count="5" comparison="at least"/>
+            </Inverter>
+          </Selector>
+        </Sequence>
+        <Sequence name="MoreThanFiveOpenTubes" memory="true">
+          <Inverter name="OpenTubeCountIsNotZero">
+            <HasCount name="CheckOpenTubeCountZero" key="openTubes" count="0"/>
+          </Inverter>
+          <Inverter name="OpenTubeCountIsNotOne">
+            <HasCount name="CheckOpenTubeCountOne" key="openTubes" count="1"/>
+          </Inverter>
+          <Inverter name="OpenTubeCountIsNotTwo">
+            <HasCount name="CheckOpenTubeCountTwo" key="openTubes" count="2"/>
+          </Inverter>
+          <Inverter name="OpenTubeCountIsNotThree">
+            <HasCount name="CheckOpenTubeCountThree" key="openTubes" count="3"/>
+          </Inverter>
+          <Inverter name="OpenTubeCountIsNotFour">
+            <HasCount name="CheckOpenTubeCountFour" key="openTubes" count="4"/>
+          </Inverter>
+          <Inverter name="OpenTubeCountIsNotFive">
+            <HasCount name="CheckOpenTubeCountFive" key="openTubes" count="5"/>
+          </Inverter>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

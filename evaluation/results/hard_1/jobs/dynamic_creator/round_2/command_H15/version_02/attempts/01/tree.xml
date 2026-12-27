@@ -1,0 +1,21 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <Sequence name="PourFirstIntoSecond" memory="true">
+        <FindOne name="FindLeftmostLiquidCylinder" key="firstCylinder" type="measuring cylinder" graspable="True" holds_liquid="True" position="leftmost"/>
+        <FindOne name="FindSecondCylinder" key="secondCylinder" type="measuring cylinder" position="leftmost" nth="2"/>
+        <Pour name="PourFirstIntoSecondAction" source="{firstCylinder}" target="{secondCylinder}"/>
+      </Sequence>
+      <Sequence name="PourSecondIntoThird" memory="true">
+        <FindOne name="FindSecondCylinderAgain" key="secondCylinderAgain" type="measuring cylinder" graspable="True" position="leftmost" nth="2"/>
+        <FindOne name="FindThirdCylinder" key="thirdCylinder" type="measuring cylinder" position="leftmost" nth="3"/>
+        <Pour name="PourSecondIntoThirdAction" source="{secondCylinderAgain}" target="{thirdCylinder}"/>
+      </Sequence>
+      <Sequence name="PourThirdIntoFourth" memory="true">
+        <FindOne name="FindThirdCylinderAgain" key="thirdCylinderAgain" type="measuring cylinder" graspable="True" position="leftmost" nth="3"/>
+        <FindOne name="FindRightmostCylinder" key="rightmostCylinder" type="measuring cylinder" position="leftmost" nth="4"/>
+        <Pour name="PourThirdIntoFourthAction" source="{thirdCylinderAgain}" target="{rightmostCylinder}"/>
+      </Sequence>
+    </Sequence>
+  </BehaviorTree>
+</root>

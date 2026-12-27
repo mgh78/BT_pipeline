@@ -1,0 +1,25 @@
+COMMAND: Close the open test tubes and shake them two times. Put the other test tubes onto the foam holder.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOtherTestTubes" key="otherTubes" type="test_tube" graspable="True" closed="True"/>
+      <FindAll name="FindOpenTestTubes" key="openTubes" type="test_tube" graspable="True" closed="False"/>
+      <ForEach name="ForEachOpenTube" source_key="openTubes" target_key="openTube">
+        <Sequence name="CloseAndShakeOpenTube" memory="true">
+          <FindOne name="FindFreeCap" key="freeCap" type="test tube cap" graspable="True" in_use="False"/>
+          <Close name="CloseOpenTube" obj="{openTube}" closing_obj="{freeCap}"/>
+          <Shake name="ShakeClosedTube" obj="{openTube}" times="2"/>
+        </Sequence>
+      </ForEach>
+      <ForEach name="ForEachOtherTube" source_key="otherTubes" target_key="otherTube">
+        <Sequence name="PlaceOtherTubeOnHolder" memory="true">
+          <FindOne name="FindFoamHolder" key="foamHolder" type="foam test tube holder"/>
+          <Place name="PlaceOtherTube" obj="{otherTube}" location="{foamHolder}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Objects are described with properties the robot has: line 4: type="test_tube" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 5: type="test_tube" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder)

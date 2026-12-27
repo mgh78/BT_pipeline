@@ -1,0 +1,63 @@
+COMMAND: If at least three blocks are not red, put all blocks that are not red into the blue box. Otherwise, put them onto the palette. The red blocks go into the crate in both cases.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindNonRedBlocks" key="nonredblocks" type="block" color="not red"/>
+      <Selector name="ChooseNonRedBlockDestination" memory="true">
+        <Sequence name="AtLeastThreeNonRedBlocksCase" memory="true">
+          <HasCount name="AtLeastThreeNonRedBlocks" key="nonredblocks" count="3" comparison="at least"/>
+          <ForEach name="ForEachNonRedBlockToBlueBox" source_key="nonredblocks" target_key="bluecaseblock">
+            <Sequence name="PlaceNonRedBlockInBlueBoxSequence" memory="true">
+              <FindOne name="FindBlueBox" key="bluebox" type="box" color="blue"/>
+              <Place name="PlaceNonRedBlockInBlueBox" obj="{bluecaseblock}" location="{bluebox}"/>
+            </Sequence>
+          </ForEach>
+          <FindAll name="FindBlocksForCrateAfterBlueBox" key="blocksafterbluebox" type="block"/>
+          <ForEach name="ForEachBlockForCrateAfterBlueBox" source_key="blocksafterbluebox" target_key="bluecasecrateblock">
+            <Selector name="ChooseRedBlockCrateAfterBlueBox" memory="true">
+              <Sequence name="PlaceRedBlockInCrateAfterBlueBox" memory="true">
+                <HasProperty name="BlockIsRedAfterBlueBox" obj="{bluecasecrateblock}" property="color" value="red"/>
+                <FindOne name="FindCrateAfterBlueBox" key="crateafterbluebox" type="crate"/>
+                <Place name="PlaceRedBlockInCrateAfterBlueBox" obj="{bluecasecrateblock}" location="{crateafterbluebox}"/>
+              </Sequence>
+              <Sequence name="SkipNonRedBlockAfterBlueBox" memory="true">
+                <Inverter name="BlockIsNotRedAfterBlueBox">
+                  <HasProperty name="BlockIsRedForSkipAfterBlueBox" obj="{bluecasecrateblock}" property="color" value="red"/>
+                </Inverter>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+        <Sequence name="OtherwiseCase" memory="true">
+          <Inverter name="FewerThanThreeNonRedBlocks">
+            <HasCount name="AtLeastThreeNonRedBlocksForOtherwise" key="nonredblocks" count="3" comparison="at least"/>
+          </Inverter>
+          <ForEach name="ForEachNonRedBlockToPalette" source_key="nonredblocks" target_key="palettecaseblock">
+            <Sequence name="PlaceNonRedBlockOnPaletteSequence" memory="true">
+              <FindOne name="FindPalette" key="palette" type="palette"/>
+              <Place name="PlaceNonRedBlockOnPalette" obj="{palettecaseblock}" location="{palette}"/>
+            </Sequence>
+          </ForEach>
+          <FindAll name="FindBlocksForCrateAfterPalette" key="blocksafterpalette" type="block"/>
+          <ForEach name="ForEachBlockForCrateAfterPalette" source_key="blocksafterpalette" target_key="palettecasecrateblock">
+            <Selector name="ChooseRedBlockCrateAfterPalette" memory="true">
+              <Sequence name="PlaceRedBlockInCrateAfterPalette" memory="true">
+                <HasProperty name="BlockIsRedAfterPalette" obj="{palettecasecrateblock}" property="color" value="red"/>
+                <FindOne name="FindCrateAfterPalette" key="crateafterpalette" type="crate"/>
+                <Place name="PlaceRedBlockInCrateAfterPalette" obj="{palettecasecrateblock}" location="{crateafterpalette}"/>
+              </Sequence>
+              <Sequence name="SkipNonRedBlockAfterPalette" memory="true">
+                <Inverter name="BlockIsNotRedAfterPalette">
+                  <HasProperty name="BlockIsRedForSkipAfterPalette" obj="{palettecasecrateblock}" property="color" value="red"/>
+                </Inverter>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Every node name is unique: used more than once: PlaceRedBlockInCrateAfterBlueBox, PlaceRedBlockInCrateAfterPalette

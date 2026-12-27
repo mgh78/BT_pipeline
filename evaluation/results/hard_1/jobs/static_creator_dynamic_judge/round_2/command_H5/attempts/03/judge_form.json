@@ -1,0 +1,6 @@
+{
+  "analysis": "Blue-cube count: passes; the tree finds both blue cubes. Red-cube selection: passes; there are three red cubes, and the limit selects two. Destination and placement: passes; it finds the crate and places each selected red cube into it.",
+  "verdict": "accept",
+  "errors": [],
+  "reason": ""
+}

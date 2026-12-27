@@ -1,0 +1,20 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubesLeftToRight" key="openTubes" type="test tube" closed="False" position="leftmost"/>
+      <ForEach name="ForEachOpenTestTube" source_key="openTubes" target_key="tube">
+        <Sequence name="CloseTubeIfCapAvailable" memory="true">
+          <FindAll name="FindUnusedTestTubeCaps" key="unusedCaps" type="test tube cap" in_use="False"/>
+          <Selector name="CloseTubeOrSkip" memory="true">
+            <Sequence name="CloseTubeWhenCapAvailable" memory="true">
+              <HasCount name="HasAvailableCap" key="unusedCaps" count="1" comparison="at least"/>
+              <FindOne name="FindUnusedCap" key="cap" type="test tube cap" in_use="False"/>
+              <Close name="CloseTestTube" obj="{tube}" closing_obj="{cap}"/>
+            </Sequence>
+            <HasCount name="NoAvailableCap" key="unusedCaps" count="0" comparison="at most"/>
+          </Selector>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

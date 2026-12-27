@@ -1,0 +1,6 @@
+{
+  "analysis": "First liquid cylinder and bowl found: passes. Pour leftmost liquid into bowl: passes. Remaining liquid cylinders processed left-to-right: passes. Each source pours into the leftmost currently empty measuring cylinder: passes; this advances the liquids one cylinder left, accounting for the initially empty cylinder.",
+  "verdict": "accept",
+  "errors": [],
+  "reason": ""
+}

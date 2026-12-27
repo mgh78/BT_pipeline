@@ -1,0 +1,50 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBlocksForCount" key="allBlocks" type="block"/>
+      <Selector name="ChooseDestinationForNonRedBlocks" memory="true">
+        <Sequence name="AtLeastThreeBlocksCase" memory="true">
+          <HasCount name="AtLeastThreeBlocks" key="allBlocks" count="3" comparison="at least"/>
+          <ForEach name="ForEachBlockInBlueBoxCase" source_key="allBlocks" target_key="blockForBlueBox">
+            <Selector name="SkipRedOrPlaceInBlueBox" memory="true">
+              <Sequence name="RedBlockNeedsNoBlueBoxPlacement" memory="true">
+                <HasProperty name="BlockIsRedForBlueBox" obj="{blockForBlueBox}" property="color" value="red"/>
+              </Sequence>
+              <Sequence name="PlaceNonRedBlockInBlueBox" memory="true">
+                <Inverter name="BlockIsNotRedForBlueBox">
+                  <HasProperty name="BlockIsRedForBlueBoxCheck" obj="{blockForBlueBox}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+                <Place name="PlaceNonRedBlockInBlueBox" obj="{blockForBlueBox}" location="{blueBox}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FewerThanThreeBlocksCase" memory="true">
+          <HasCount name="AtMostTwoBlocks" key="allBlocks" count="2" comparison="at most"/>
+          <ForEach name="ForEachBlockOnPaletteCase" source_key="allBlocks" target_key="blockForPalette">
+            <Selector name="SkipRedOrPlaceOnPalette" memory="true">
+              <Sequence name="RedBlockNeedsNoPalettePlacement" memory="true">
+                <HasProperty name="BlockIsRedForPalette" obj="{blockForPalette}" property="color" value="red"/>
+              </Sequence>
+              <Sequence name="PlaceNonRedBlockOnPalette" memory="true">
+                <Inverter name="BlockIsNotRedForPalette">
+                  <HasProperty name="BlockIsRedForPaletteCheck" obj="{blockForPalette}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindPalette" key="palette" type="palette"/>
+                <Place name="PlaceNonRedBlockOnPalette" obj="{blockForPalette}" location="{palette}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+      </Selector>
+      <FindAll name="FindAllRedBlocks" key="redBlocks" type="block" color="red"/>
+      <FindOne name="FindCrate" key="crate" type="crate"/>
+      <ForEach name="ForEachRedBlockInCrate" source_key="redBlocks" target_key="redBlock">
+        <Place name="PlaceRedBlockInCrate" obj="{redBlock}" location="{crate}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

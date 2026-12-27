@@ -1,0 +1,14 @@
+COMMAND: Keep one unused cap for every open test tube, and put all other unused caps into the box.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="openTubes", type="test tube", closed=false) [FindOpenTestTubes]
+    Selector [HandleUnusedCaps]
+        Sequence [OpenTubesRemain]
+            HasCount(key="openTubes", count=1, comparison="at least") [HasOpenTestTubes]
+        Sequence [NoOpenTubes]
+            HasCount(key="openTubes", count=0) [HasNoOpenTestTubes]
+            FindAll(key="unusedCaps", type="test tube cap", in_use=false) [FindUnusedCaps]
+            ForEach(source_key="unusedCaps", target_key="cap") [ForEachUnusedCap]
+                Sequence [PutCapInBox]
+                    FindOne(key="box", type="box") [FindBox]
+                    Place(obj="{cap}", location="{box}") [PlaceCapInBox]

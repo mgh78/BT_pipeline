@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: Open tubes — passes: FindAll finds 3 test tubes with closed=false. Available unused caps — passes as a scene check: 5 test tube caps have in_use=false, enough for 3 tubes with 2 left over. Preserve one cap per open tube and put only the extras in the box — fails: the first Selector branch succeeds on the nonzero tube count and performs no actions, so no caps are placed in the box.",
+  "verdict": "reject",
+  "errors": [
+    "The nonzero-open-tubes branch succeeds without keeping caps or placing the extras in the box."
+  ],
+  "reason": "HasCount on key openTubes finds at least one test tube with closed=false, so OpenTubesRemain succeeds and the Selector skips the branch that finds caps with in_use=false and places them in the box."
+}

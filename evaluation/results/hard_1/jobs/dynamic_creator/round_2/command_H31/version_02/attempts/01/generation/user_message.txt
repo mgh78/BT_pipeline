@@ -1,0 +1,1 @@
+COMMAND: Put every cube into the box that has the same colour. Cubes that have no box of their own colour go into the crate.

@@ -1,0 +1,47 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindFirstCylinder" key="FirstCylinder" type="measuring cylinder" graspable="True" position="leftmost" nth="1"/>
+      <Selector name="FirstCylinderTransferChoice" memory="true">
+        <Sequence name="TransferFirstCylinder" memory="true">
+          <HasProperty name="FirstCylinderHoldsLiquid" obj="{FirstCylinder}" property="holds_liquid" value="True"/>
+          <FindOne name="FindSecondCylinder" key="SecondCylinder" type="measuring cylinder" graspable="True" position="leftmost" nth="2"/>
+          <Pour name="PourFirstIntoSecond" source="{FirstCylinder}" target="{SecondCylinder}"/>
+        </Sequence>
+        <HasProperty name="FirstCylinderIsEmpty" obj="{FirstCylinder}" property="holds_liquid" value="False"/>
+      </Selector>
+
+      <FindOne name="FindSecondCylinderForTransfer" key="SecondCylinderForTransfer" type="measuring cylinder" graspable="True" position="leftmost" nth="2"/>
+      <Selector name="SecondCylinderTransferChoice" memory="true">
+        <Sequence name="TransferSecondCylinder" memory="true">
+          <HasProperty name="SecondCylinderHoldsLiquid" obj="{SecondCylinderForTransfer}" property="holds_liquid" value="True"/>
+          <FindOne name="FindThirdCylinder" key="ThirdCylinder" type="measuring cylinder" graspable="True" position="leftmost" nth="3"/>
+          <Pour name="PourSecondIntoThird" source="{SecondCylinderForTransfer}" target="{ThirdCylinder}"/>
+        </Sequence>
+        <HasProperty name="SecondCylinderIsEmpty" obj="{SecondCylinderForTransfer}" property="holds_liquid" value="False"/>
+      </Selector>
+
+      <FindOne name="FindThirdCylinderForTransfer" key="ThirdCylinderForTransfer" type="measuring cylinder" graspable="True" position="leftmost" nth="3"/>
+      <Selector name="ThirdCylinderTransferChoice" memory="true">
+        <Sequence name="TransferThirdCylinder" memory="true">
+          <HasProperty name="ThirdCylinderHoldsLiquid" obj="{ThirdCylinderForTransfer}" property="holds_liquid" value="True"/>
+          <FindOne name="FindFourthCylinder" key="FourthCylinder" type="measuring cylinder" graspable="True" position="leftmost" nth="4"/>
+          <Pour name="PourThirdIntoFourth" source="{ThirdCylinderForTransfer}" target="{FourthCylinder}"/>
+        </Sequence>
+        <HasProperty name="ThirdCylinderIsEmpty" obj="{ThirdCylinderForTransfer}" property="holds_liquid" value="False"/>
+      </Selector>
+
+      <FindOne name="FindFourthCylinderForTransfer" key="FourthCylinderForTransfer" type="measuring cylinder" graspable="True" position="leftmost" nth="4"/>
+      <Selector name="FourthCylinderTransferChoice" memory="true">
+        <Sequence name="TransferFourthCylinder" memory="true">
+          <HasProperty name="FourthCylinderHoldsLiquid" obj="{FourthCylinderForTransfer}" property="holds_liquid" value="True"/>
+          <FindOne name="FindFifthCylinder" key="FifthCylinder" type="measuring cylinder" graspable="True" position="leftmost" nth="5"/>
+          <Pour name="PourFourthIntoFifth" source="{FourthCylinderForTransfer}" target="{FifthCylinder}"/>
+        </Sequence>
+        <HasProperty name="FourthCylinderIsEmpty" obj="{FourthCylinderForTransfer}" property="holds_liquid" value="False"/>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

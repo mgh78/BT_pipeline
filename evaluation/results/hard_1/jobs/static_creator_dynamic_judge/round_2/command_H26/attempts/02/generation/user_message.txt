@@ -1,0 +1,27 @@
+COMMAND: Keep one unused cap for every open test tube, and put all other unused caps into the box.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubes" key="openTubes" type="test tube" closed="False"/>
+      <Selector name="HandleUnusedCaps" memory="true">
+        <Sequence name="OpenTubesRemain" memory="true">
+          <HasCount name="HasOpenTestTubes" key="openTubes" count="1" comparison="at least"/>
+        </Sequence>
+        <Sequence name="NoOpenTubes" memory="true">
+          <HasCount name="HasNoOpenTestTubes" key="openTubes" count="0"/>
+          <FindAll name="FindUnusedCaps" key="unusedCaps" type="test tube cap" in_use="False"/>
+          <ForEach name="ForEachUnusedCap" source_key="unusedCaps" target_key="cap">
+            <Sequence name="PutCapInBox" memory="true">
+              <FindOne name="FindBox" key="box" type="box"/>
+              <Place name="PlaceCapInBox" obj="{cap}" location="{box}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The nonzero-open-tubes branch succeeds without keeping caps or placing the extras in the box..
+Reason: HasCount on key openTubes finds at least one test tube with closed=false, so OpenTubesRemain succeeds and the Selector skips the branch that finds caps with in_use=false and places them in the box.

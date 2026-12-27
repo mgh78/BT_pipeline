@@ -1,0 +1,30 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindNonRedBlocks" key="nonRedBlocks" type="block" color="not red"/>
+      <Selector name="ChooseNonRedBlockDestination" memory="true">
+        <Sequence name="AtLeastThreeNonRedBlocks" memory="true">
+          <HasCount name="AtLeastThreeNonRedBlocksCondition" key="nonRedBlocks" count="3" comparison="at least"/>
+          <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+          <ForEach name="PlaceNonRedBlocksInBlueBox" source_key="nonRedBlocks" target_key="nonRedBlock">
+            <Place name="PlaceNonRedBlockInBlueBox" obj="{nonRedBlock}" location="{blueBox}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FewerThanThreeNonRedBlocks" memory="true">
+          <HasCount name="AtMostTwoNonRedBlocksCondition" key="nonRedBlocks" count="2" comparison="at most"/>
+          <FindOne name="FindPalette" key="palette" type="palette"/>
+          <ForEach name="PlaceNonRedBlocksOnPalette" source_key="nonRedBlocks" target_key="nonRedBlock">
+            <Place name="PlaceNonRedBlockOnPalette" obj="{nonRedBlock}" location="{palette}"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+      <FindAll name="FindRedBlocks" key="redBlocks" type="block" color="red"/>
+      <FindOne name="FindCrate" key="crate" type="crate"/>
+      <ForEach name="PlaceRedBlocksInCrate" source_key="redBlocks" target_key="redBlock">
+        <Place name="PlaceRedBlockInCrate" obj="{redBlock}" location="{crate}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

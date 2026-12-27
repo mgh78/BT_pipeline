@@ -1,0 +1,81 @@
+COMMAND: Put every cube into the next box on its right. Cubes that have no box on their right stay where they are.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="cubes", type="cube") [FindEveryCube]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Sequence [HandleCube]
+            FindAll(key="boxes", type="box") [FindBoxes]
+            Selector [ChooseBoxAction]
+                Sequence [BoxExists]
+                    HasCount(key="boxes", count=1, comparison="at least") [AtLeastOneBox]
+                    FindOne(key="rightmostBox", type="box", position="rightmost") [FindRightmostBox]
+                    Place(obj="{cube}", location="{rightmostBox}") [PlaceCubeInRightmostBox]
+                HasCount(key="boxes", count=0) [NoBoxes]
+Verdict: reject
+Errors: The tree always places cubes in the rightmost box instead of the next box to their right.; The tree places cubes even when no box is to their right.
+Reason: FindOne [FindRightmostBox], key rightmostBox, selects the rightmost type=box (blue_box) for every cube, so it does not choose the next box to the right and still places white_cube despite there being no type=box to its right.
+
+Attempt 2
+Tree:
+Sequence [Root]
+    FindAll(key="cubes", type="cube") [FindEveryCube]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Selector [ChooseCubeHandling]
+            Sequence [HandleLeftCube]
+                HasProperty(obj="{cube}", property="area", value="left") [CubeIsOnLeft]
+                FindAll(key="rightSideBoxesForLeftCube", type="box", area="right") [FindRightSideBoxesForLeftCube]
+                Selector [PlaceLeftCubeIfBoxExists]
+                    Sequence [PlaceLeftCubeInLeftmostRightSideBox]
+                        HasCount(key="rightSideBoxesForLeftCube", count=1, comparison="at least") [RightSideBoxExistsForLeftCube]
+                        FindOne(key="leftmostRightSideBoxForLeftCube", type="box", area="right", position="leftmost") [FindLeftmostRightSideBoxForLeftCube]
+                        Place(obj="{cube}", location="{leftmostRightSideBoxForLeftCube}") [PlaceLeftCubeInRightSideBox]
+                    HasCount(key="rightSideBoxesForLeftCube", count=0) [NoRightSideBoxesForLeftCube]
+            Sequence [HandleCenterCube]
+                HasProperty(obj="{cube}", property="area", value="center") [CubeIsInCenter]
+                FindAll(key="rightSideBoxesForCenterCube", type="box", area="right") [FindRightSideBoxesForCenterCube]
+                Selector [PlaceCenterCubeIfBoxExists]
+                    Sequence [PlaceCenterCubeInLeftmostRightSideBox]
+                        HasCount(key="rightSideBoxesForCenterCube", count=1, comparison="at least") [RightSideBoxExistsForCenterCube]
+                        FindOne(key="leftmostRightSideBoxForCenterCube", type="box", area="right", position="leftmost") [FindLeftmostRightSideBoxForCenterCube]
+                        Place(obj="{cube}", location="{leftmostRightSideBoxForCenterCube}") [PlaceCenterCubeInRightSideBox]
+                    HasCount(key="rightSideBoxesForCenterCube", count=0) [NoRightSideBoxesForCenterCube]
+            Sequence [LeaveRightCubeInPlace]
+                HasProperty(obj="{cube}", property="area", value="right") [CubeIsOnRight]
+Verdict: reject
+Errors: Left-side cubes are placed in the blue box instead of the next box to their right, the red box.; The right-cube branch leaves blue_cube_2 in place even though the blue box is to its right.
+Reason: FindAll key rightSideBoxesForLeftCube filters boxes to area=right and misses the nearer red box in area=center, so left cubes are sent to the wrong box; LeaveRightCubeInPlace handles cubes in area=right without placing blue_cube_2 into the blue box to its right.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="cubes", type="cube") [FindEveryCube]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Selector [ChooseCubeHandling]
+            Sequence [HandleLeftCube]
+                HasProperty(obj="{cube}", property="area", value="left") [CubeIsOnLeft]
+                FindAll(key="centerBoxesForLeftCube", type="box", area="center") [FindCenterBoxesForLeftCube]
+                Selector [PlaceLeftCubeOrLeaveIt]
+                    Sequence [PlaceLeftCubeInNextCenterBox]
+                        HasCount(key="centerBoxesForLeftCube", count=1, comparison="at least") [CenterBoxExistsForLeftCube]
+                        FindOne(key="nearestCenterBoxForLeftCube", type="box", area="center", position="leftmost") [FindNearestCenterBoxForLeftCube]
+                        Place(obj="{cube}", location="{nearestCenterBoxForLeftCube}") [PlaceLeftCubeInCenterBox]
+                    HasCount(key="centerBoxesForLeftCube", count=0) [NoCenterBoxForLeftCube]
+            Sequence [HandleCenterCube]
+                HasProperty(obj="{cube}", property="area", value="center") [CubeIsInCenter]
+                FindAll(key="rightSideBoxesForCenterCube", type="box", area="right") [FindRightSideBoxesForCenterCube]
+                Selector [PlaceCenterCubeOrLeaveIt]
+                    Sequence [PlaceCenterCubeInNextRightSideBox]
+                        HasCount(key="rightSideBoxesForCenterCube", count=1, comparison="at least") [RightSideBoxExistsForCenterCube]
+                        FindOne(key="nearestRightSideBoxForCenterCube", type="box", area="right", position="leftmost") [FindNearestRightSideBoxForCenterCube]
+                        Place(obj="{cube}", location="{nearestRightSideBoxForCenterCube}") [PlaceCenterCubeInRightSideBox]
+                    HasCount(key="rightSideBoxesForCenterCube", count=0) [NoRightSideBoxForCenterCube]
+            Sequence [HandleRightCube]
+                HasProperty(obj="{cube}", property="area", value="right") [CubeIsOnRight]
+                FindAll(key="rightSideBoxesForRightCube", type="box", area="right") [FindRightSideBoxesForRightCube]
+                Selector [PlaceRightCubeOrLeaveIt]
+                    Sequence [PlaceRightCubeInNextRightSideBox]
+                        HasCount(key="rightSideBoxesForRightCube", count=1, comparison="at least") [RightSideBoxExistsForRightCube]
+                        FindOne(key="nextRightSideBoxForRightCube", type="box", area="right", position="rightmost") [FindNextRightSideBoxForRightCube]
+                        Place(obj="{cube}", location="{nextRightSideBoxForRightCube}") [PlaceRightCubeInRightSideBox]
+                    HasCount(key="rightSideBoxesForRightCube", count=0) [NoRightSideBoxForRightCube]

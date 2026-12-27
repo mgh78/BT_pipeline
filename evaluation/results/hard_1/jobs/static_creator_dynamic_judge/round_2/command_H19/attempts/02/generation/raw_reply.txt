@@ -1,0 +1,32 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidMeasuringCylinders" key="liquid_cylinders" type="measuring cylinder" holds_liquid="True"/>
+      <FindAll name="FindEmptyMeasuringCylinders" key="empty_cylinders" type="measuring cylinder" holds_liquid="False"/>
+      <Selector name="ChooseCylinderAction" memory="true">
+        <Sequence name="PourWhenCountConditionHolds" memory="true">
+          <HasCount name="AtMostOneEmptyCylinder" key="empty_cylinders" count="1" comparison="at most"/>
+          <HasCount name="AtLeastTwoLiquidCylinders" key="liquid_cylinders" count="2" comparison="at least"/>
+          <FindOne name="FindBowl" key="bowl" type="bowl" pour_container="True"/>
+          <ForEach name="PourEachLiquidCylinder" source_key="liquid_cylinders" target_key="liquid_cylinder">
+            <Pour name="PourLiquidCylinderIntoBowl" source="{liquid_cylinder}" target="{bowl}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ShakeWhenFewerThanTwoLiquidCylinders" memory="true">
+          <HasCount name="FewerThanTwoLiquidCylinders" key="liquid_cylinders" count="1" comparison="at most"/>
+          <ForEach name="ShakeEachEmptyCylinderForFewerThanTwoLiquidCylinders" source_key="empty_cylinders" target_key="empty_cylinder">
+            <Shake name="ShakeEmptyCylinderForFewerThanTwoLiquidCylinders" obj="{empty_cylinder}" times="2"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ShakeWhenAtLeastTwoEmptyCylinders" memory="true">
+          <HasCount name="AtLeastTwoEmptyCylinders" key="empty_cylinders" count="2" comparison="at least"/>
+          <ForEach name="ShakeEachEmptyCylinderForAtLeastTwoEmptyCylinders" source_key="empty_cylinders" target_key="empty_cylinder_for_at_least_two">
+            <Shake name="ShakeEmptyCylinderForAtLeastTwoEmptyCylinders" obj="{empty_cylinder_for_at_least_two}" times="2"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

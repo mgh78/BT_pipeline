@@ -1,0 +1,49 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBlocks" key="blocks" type="block"/>
+      <Selector name="ChooseDestination" memory="true">
+        <Sequence name="AtLeastThreeBlocksCase" memory="true">
+          <HasCount name="AtLeastThreeBlocks" key="blocks" count="3" comparison="at least"/>
+          <ForEach name="ForEachBlockInBlueBoxCase" source_key="blocks" target_key="bluecaseblock">
+            <Selector name="ChooseBlueBoxOrCrate" memory="true">
+              <Sequence name="PutRedBlockInCrate" memory="true">
+                <HasProperty name="BlockIsRed" obj="{bluecaseblock}" property="color" value="red"/>
+                <FindOne name="FindCrate" key="crate" type="crate"/>
+                <Place name="PlaceRedBlockInCrate" obj="{bluecaseblock}" location="{crate}"/>
+              </Sequence>
+              <Sequence name="PutNonRedBlockInBlueBox" memory="true">
+                <Inverter name="BlockIsNotRed">
+                  <HasProperty name="BlockIsRedForBlueBox" obj="{bluecaseblock}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindBlueBox" key="bluebox" type="box" color="blue"/>
+                <Place name="PlaceNonRedBlockInBlueBox" obj="{bluecaseblock}" location="{bluebox}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+        <Sequence name="OtherwiseCase" memory="true">
+          <Inverter name="FewerThanThreeBlocks">
+            <HasCount name="AtLeastThreeBlocksForOtherwise" key="blocks" count="3" comparison="at least"/>
+          </Inverter>
+          <ForEach name="ForEachBlockOnPaletteCase" source_key="blocks" target_key="palettecaseblock">
+            <Selector name="ChoosePaletteOrCrate" memory="true">
+              <Sequence name="PutRedBlockInCrateOtherwise" memory="true">
+                <HasProperty name="BlockIsRedOtherwise" obj="{palettecaseblock}" property="color" value="red"/>
+                <FindOne name="FindCrateOtherwise" key="crateotherwise" type="crate"/>
+                <Place name="PlaceRedBlockInCrateOtherwise" obj="{palettecaseblock}" location="{crateotherwise}"/>
+              </Sequence>
+              <Sequence name="PutNonRedBlockOnPalette" memory="true">
+                <Inverter name="BlockIsNotRedOtherwise">
+                  <HasProperty name="BlockIsRedForPalette" obj="{palettecaseblock}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindPalette" key="palette" type="palette"/>
+                <Place name="PlaceNonRedBlockOnPalette" obj="{palettecaseblock}" location="{palette}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

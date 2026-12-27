@@ -1,0 +1,6 @@
+{
+  "analysis": "Checks: Finds all four test tubes: passes. Open tubes each get an available cap, are closed, then shaken twice: passes. Already-closed tubes are placed on the foam holder: passes. Actions and locations are physically valid: passes.",
+  "verdict": "accept",
+  "errors": [],
+  "reason": ""
+}
