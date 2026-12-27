@@ -56,12 +56,13 @@ every file it produced.
 21. [The prompts](#the-prompts)
 22. [The scenes](#the-scenes)
 23. [The scene photo is not sent to the model](#the-scene-photo-is-not-sent-to-the-model)
-24. [Settings](#settings)
-25. [Logging](#logging)
-26. [Tests](#tests)
-27. [Requirements](#requirements)
-28. [Branches](#branches)
-29. [Known gaps](#known-gaps)
+24. [Evaluation](#evaluation)
+25. [Settings](#settings)
+26. [Logging](#logging)
+27. [Tests](#tests)
+28. [Requirements](#requirements)
+29. [Branches](#branches)
+30. [Known gaps](#known-gaps)
 
 ---
 
@@ -191,6 +192,8 @@ pipeline/
 │   ├── log_view.py          the Log tab along the bottom
 │   ├── execution_view.py    the Execution tab
 │   └── execution_text.py    the Execution tab's text (testable without the window)
+├── evaluation/              the study: commands, table versions, result check, runner, summary
+│   └── results/<name>/      every evaluation run, in git (see Evaluation)
 ├── modes/                   one folder per mode: its prompts and a README of what each model sees
 │   ├── README.md            the three modes side by side, and how to compare them
 │   ├── static_creator/
@@ -1534,6 +1537,77 @@ sentence about it.
 
 ---
 
+## Evaluation
+
+The study compares the three modes with numbers. The question: should a robot keep **one**
+tree when the table changes, or ask the LLM for a **new** tree every time? Every command is
+given to every mode, every tree is run on the mock world on the 10 versions of its table,
+and a program decides whether the table is right afterwards. Nothing is judged by hand.
+
+**What it uses.** [evaluation/study_set.py](evaluation/study_set.py): the 36 study commands
+(`COMMANDS`), 6 practice commands for a small test (`PRACTICE`), the 10 versions of every
+scene (`versions()`), the version as the LLM sees it (`scene_of()`), and the result check
+(`is_correct()`). [evaluation/study_trees.py](evaluation/study_trees.py): a correct and some
+wrong trees for every command, written by hand, used only by the tests and by `--fake`.
+Both files are used as they were given, unchanged.
+
+**A job** writes one tree with the pipeline's own `GenerationLoopStage`, with the ontology
+on, on `gpt-6-luna` with reasoning effort medium:
+
+| Way | Jobs per command and round | Table the LLM sees | The tree is tested on |
+|---|---|---|---|
+| Static creator | 1 | none | all 10 versions |
+| Static creator & Dynamic judge | 1 | the judge sees version 1 | all 10 versions; every tree that passed the syntax check, not only the final one |
+| Dynamic creator, new tree each time | 10, one per version | the creator sees this version | this version |
+| Dynamic creator, one tree kept | none: the Dynamic creator's tree of version 1 | - | all 10 versions |
+
+A result is `right` (the tree said SUCCESS and the table is right), `goal_mismatch` (SUCCESS,
+but the table is wrong), `failure` (the tree did not say SUCCESS) or `no_tree` (the syntax
+check or the judge stopped the run). Only `right` counts. An API error is not a result: the
+job is tried again up to 3 times with a pause, then written to `errors.log`; `--resume` tries
+it again. No credits, an unknown model or a missing key stop the run.
+
+**How to start:**
+
+```bash
+python -m evaluation.run --set practice --rounds 1 --name small_test --dry-run   # count only
+python -m evaluation.run --set practice --rounds 1 --name small_test             # 72 jobs
+python -m evaluation.run --set study --rounds 5 --name study_1                   # 2,160 jobs
+```
+
+`--dry-run` prints the number of jobs and the lowest and highest number of LLM calls without
+repairs, and calls nothing. `--fake` calls no API: the creator answers with the correct
+trees of `study_trees.py` and the judge accepts, so every way must reach 100%.
+`--max-calls N` stops before a job that could take the run above N calls. The API key is
+read from `.env` as for the window. A run does not start when the code has uncommitted
+changes. The jobs run one at a time, round by round and command by command, and the jobs of
+one command run in a random order seeded with the round number.
+
+**How to resume:** `python -m evaluation.run --name small_test --resume` (add `--fake` for a
+fake run). It skips every complete job and repeats the others. It refuses when the prompts,
+the ontology, the study files or the settings differ from the ones at the start (their
+sha256 is in `settings.json`). A name that exists is never started again without `--resume`.
+
+**Where the results are:** `evaluation/results/<name>/`, which is in git. After every
+round the runner rebuilds the tables and commits only this folder ("Results: small_test,
+round 1"); a fake run is not committed. The folder has its own `README.md` saying what
+every file holds: `settings.json`, `summary.md` (the metrics as tables), `summary.csv`,
+`runs.csv` (one line for every tree on every table), `llm_calls.csv` (one line for every
+call, with input, cached, output and reasoning tokens), `errors.log`, `prompts/` (every exact
+system prompt once), `tables/` (every object list the LLM can see) and `jobs/` (every job:
+`job.json`, `bt.xml` and every reply, tree and judge form). `python -m evaluation.summary
+<name>` makes the CSV files and the summary again from `jobs/` alone.
+
+The code: [evaluation/run.py](evaluation/run.py) (the runner),
+[evaluation/jobs.py](evaluation/jobs.py) (one job and its folder),
+[evaluation/outcomes.py](evaluation/outcomes.py) (running a tree on a version and naming
+the outcome), [evaluation/store.py](evaluation/store.py) (the results folder, settings,
+resume and commits) and [evaluation/summary.py](evaluation/summary.py) (the metrics). The
+token numbers come from `modules/llm.py`, which adds every call to the context's
+`llm_calls` list when the context has one.
+
+---
+
 ## Settings
 
 All in [config.py](config.py). The window's menus override the mode, the models and the
@@ -1564,6 +1638,7 @@ efforts per run.
 | `RESPONSES_API_MODELS` | `{'gpt-6-luna'}` | models called through the Responses API, with a reasoning effort and no temperature |
 | `REASONING_EFFORTS` | low, medium, high | the effort menus |
 | `BT_GENERATION_REASONING_EFFORT`, `JUDGE_REASONING_EFFORT` | medium | the defaults of the effort menus |
+| `EVALUATION_PRICES` | gpt-6-luna: input 0.10, cached input 0.01, output 0.50 dollars for 1 million tokens | the evaluation's cost (December 2026, check on the OpenAI price page) |
 | `SYNTAX_FAILURE_LIMIT` | 3 | see [the caps](#the-generation-loop-its-caps-and-how-a-run-ends) |
 | `JUDGE_REJECTION_LIMIT` | 3 | see the caps |
 | `JUDGE_FORMAT_RETRIES` | 2 | see the caps |
@@ -1607,7 +1682,7 @@ python -m pytest tests -q
 
 No test calls a model: the loop is driven with scripted replies. No test needs Unity:
 the Unity world is tested against a fake Unity server in the tests, which answers the
-protocol the same way. 551 tests:
+protocol the same way. 604 tests:
 
 | File | Tests | What it covers |
 |---|---|---|
@@ -1630,6 +1705,7 @@ protocol the same way. 551 tests:
 | [tests/test_execution_view.py](tests/test_execution_view.py) | 13 | the Execution tab's text, and the world it ran on |
 | [tests/test_foreach.py](tests/test_foreach.py) | 9 | our `ForEach`: once per item, nothing for an empty list, a failing child ends the loop, nested loops, every built tree uses it, the three-FindAll pour tree on scene2_2 |
 | [tests/test_location_layer.py](tests/test_location_layer.py) | 11 | `area` in find nodes and `HasProperty` on the mock world, the area after `Place`, no stored area, the front-blocks tree on scene7, the syntax check for areas and the renamed orders |
+| [tests/test_evaluation.py](tests/test_evaluation.py) | 53 | the study set: 36 + 6 commands and 10 versions per scene, the correct tree of every command right on all 10 versions, the wrong tree "only ten blocks" of P4 wrong on version 3 only (with SUCCESS), version 1 shown as the scene file lists it |
 | [tests/test_without_ontology.py](tests/test_without_ontology.py) | 2 | the prompts without the ontology name none of its words, and the syntax check refuses a class and an area only without it |
 
 ---
@@ -1673,6 +1749,7 @@ Each step of the work is on its own branch, each one built on the one before:
 | `simulation` | the Unity world, the shared world rules, the World and Mode selectors, `compare_worlds.py`, `in_use` |
 | `Ontology` | `ontology/ontology.json`: the types, their classes, affordances and action rules; find nodes may ask for a class |
 | `compare-ontology` | runs without the ontology; the window with the two panes, with and without it |
+| `evaluation-version-1` | gpt-6-luna for every call; the same rules for all three modes; the evaluation (`evaluation/`) |
 
 ---
 
