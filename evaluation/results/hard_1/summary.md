@@ -1,6 +1,8 @@
+Not complete: 1296 of 2160 jobs
+
 # Summary of `hard_1`
 
-Set `hard`, 36 commands, 3 round(s), model `gpt-6-luna`. Prices in dollars for 1 million tokens: {'input': 0.1, 'cached_input': 0.01, 'output': 0.5}.
+Set `hard`, 36 commands, 5 round(s), model `gpt-6-luna`. Prices in dollars for 1 million tokens: {'input': 0.1, 'cached_input': 0.01, 'output': 0.5}.
 
 | Metric | Static creator | Static creator & Dynamic judge | Dynamic creator, new tree each time | Dynamic creator, one tree kept |
 |---|---|---|---|---|
