@@ -12,11 +12,24 @@ Used by the runner and by tests/test_evaluation.py, so both count a result the s
 Only ``right`` counts as a success.
 """
 
-from evaluation.study_set import is_correct
+from evaluation import hard_set, study_set
 from modules.executor import execute
 from modules.mock_world import MockWorld
 
 OUTCOMES = ('right', 'goal_mismatch', 'failure', 'no_tree')
+
+_HARD = {command.number for command in hard_set.COMMANDS}
+
+
+def set_module(command):
+    """The module a command comes from: hard_set for H1 to H36, study_set otherwise. It has
+    the command's tables and its result check."""
+    return hard_set if command.number in _HARD else study_set
+
+
+def is_correct(command, start, end, events):
+    """The result check of the command's own set."""
+    return set_module(command).is_correct(command, start, end, events)
 
 
 def run_tree(command, tree_xml, objects):

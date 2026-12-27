@@ -24,7 +24,7 @@ from collections import namedtuple
 from pathlib import Path
 
 import config
-from evaluation import outcomes
+from evaluation import hard_set, outcomes
 from evaluation.study_set import COMMANDS, PRACTICE, scene_of, versions
 from modules.loop_stage import GenerationLoopStage
 from modules.mock_world import MockWorld
@@ -35,7 +35,7 @@ WAYS = ('static_creator', 'static_creator_dynamic_judge', 'dynamic_creator',
         'dynamic_creator_one_tree')
 VERSIONS = 10
 
-SETS = {'practice': PRACTICE, 'study': COMMANDS}
+SETS = {'practice': PRACTICE, 'study': COMMANDS, 'hard': hard_set.COMMANDS}
 
 Job = namedtuple('Job', 'round mode command version')   # version: None or 1..10
 
@@ -75,22 +75,31 @@ def worst_case_calls(job):
 
 # --- The tables -----------------------------------------------------------------------
 
-_scenes = {}
+_tables = {}
 
 
-def scene_versions(scene_number):
-    """(the scene, [(change, objects)] for its 10 versions), made once per scene."""
-    if scene_number not in _scenes:
-        scene = load_scene(scene_number)
-        start = MockWorld.from_scene(scene).objects
-        _scenes[scene_number] = (scene, versions(scene_number, start))
-    return _scenes[scene_number]
+def tables_of(command):
+    """[(what changes, objects, scene)] for the 10 versions of the command's table, made
+    once per table. objects go into MockWorld(objects); scene is what the LLM is shown.
+
+    The practice and study sets use the lab scenes (load_scene, study_set.versions); the
+    hard set has its own tables, with no scene file and no photo (hard_set.tables)."""
+    source = outcomes.set_module(command)
+    key = (source.__name__, command.scene)
+    if key not in _tables:
+        if source is hard_set:
+            _tables[key] = hard_set.tables(command)
+        else:
+            scene = load_scene(command.scene)
+            start = MockWorld.from_scene(scene).objects
+            _tables[key] = [(change, objects, scene_of(scene, objects))
+                            for change, objects in versions(command.scene, start)]
+    return _tables[key]
 
 
-def shown_table(scene_number, version):
-    """Version ``version`` (1..10) as a Scene: what the LLM sees of it."""
-    scene, all_versions = scene_versions(scene_number)
-    return scene_of(scene, all_versions[version - 1][1])
+def shown_table(command, version):
+    """Version ``version`` (1..10) of the command's table as a Scene: what the LLM sees."""
+    return tables_of(command)[version - 1][2]
 
 
 # --- The job's folder -------------------------------------------------------------------
@@ -143,10 +152,10 @@ class JobContext:
 
 def _rows(way, command, tree_xml, version_numbers, attempt, is_final):
     """Test one tree on the given versions: one row per version."""
-    _, all_versions = scene_versions(command.scene)
+    all_versions = tables_of(command)
     rows = []
     for v in version_numbers:
-        change, objects = all_versions[v - 1]
+        change, objects, _ = all_versions[v - 1]
         result = (outcomes.run_tree(command, tree_xml, objects) if tree_xml is not None
                   else dict(outcomes.NO_TREE))
         rows.append({'way': way, 'version': v, 'change': change, 'attempt': attempt,
@@ -172,7 +181,7 @@ def run_job(job, directory, prompts_dir):
     job, and the folder of a job that did not finish is thrown away.
     """
     command = job.command
-    shown = shown_table(command.scene, job.version or 1)
+    shown = shown_table(command, job.version or 1)
     context = JobContext(directory, prompts_dir)
     payload = {
         'scene_object': shown, 'scene': command.scene, 'command': command.text,
@@ -215,7 +224,7 @@ def run_job(job, directory, prompts_dir):
         'round': job.round, 'mode': job.mode, 'command': command.number,
         'command_text': command.text, 'scene': command.scene, 'level': command.level,
         'version': job.version,
-        'change': scene_versions(command.scene)[1][job.version - 1][0] if job.version else None,
+        'change': tables_of(command)[job.version - 1][0] if job.version else None,
         'table_shown': (f'tables/{command.scene}_version_{job.version or 1:02d}.txt'
                         if job.mode != 'static_creator' else None),
         'status': record['status'], 'counts': record['counts'],

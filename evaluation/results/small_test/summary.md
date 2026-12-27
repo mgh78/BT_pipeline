@@ -29,12 +29,25 @@ The exact change of each version in each scene is in `runs.csv` (column change) 
 
 ## Success for each level
 
-| Way | easy | medium | hard |
+| Way | easy | hard | medium |
 |---|---|---|---|
 | Static creator | 100.0% | 100.0% | 100.0% |
 | Static creator & Dynamic judge | 100.0% | 100.0% | 100.0% |
-| Dynamic creator, new tree each time | 100.0% | 100.0% | 95.0% |
+| Dynamic creator, new tree each time | 100.0% | 95.0% | 100.0% |
 | Dynamic creator, one tree kept | 100.0% | 100.0% | 100.0% |
+
+## Success for each command
+
+How many tables were right, for every command and way.
+
+| Command | Text | Static creator | Static creator & Dynamic judge | Dynamic creator, new tree each time | Dynamic creator, one tree kept |
+|---|---|---|---|---|---|
+| P1 | Put the cube on the left into the red box. | 10 of 10 | 10 of 10 | 10 of 10 | 10 of 10 |
+| P2 | If at least three cubes are in the front of the table, put them into the red box. | 10 of 10 | 10 of 10 | 10 of 10 | 10 of 10 |
+| P3 | Pour the left cylinder into the right cylinder. | 10 of 10 | 10 of 10 | 10 of 10 | 10 of 10 |
+| P4 | Put all blocks onto the crate. | 10 of 10 | 10 of 10 | 10 of 10 | 10 of 10 |
+| P5 | Close every test tube, then put them onto the foam holder. | 10 of 10 | 10 of 10 | 10 of 10 | 10 of 10 |
+| P6 | Shake every test tube two times. | 10 of 10 | 10 of 10 | 9 of 10 | 10 of 10 |
 
 ## Judge effect
 

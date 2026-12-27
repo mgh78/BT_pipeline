@@ -28,7 +28,8 @@ RESULTS_PREFIX = 'evaluation/results/'
 
 # The files whose content must not change while a run is going.
 FINGERPRINT_GLOBS = ('modes/**/*.txt', 'prompts/**/*.txt', 'ontology/ontology.json',
-                     'evaluation/study_set.py', 'evaluation/study_trees.py')
+                     'evaluation/study_set.py', 'evaluation/study_trees.py',
+                     'evaluation/hard_set.py', 'evaluation/hard_trees.py')
 
 RUNS_COLUMNS = ('round', 'way', 'command', 'scene', 'level', 'version', 'change',
                 'tree_status', 'table_right', 'outcome', 'job_folder', 'attempt', 'is_final')
@@ -161,8 +162,11 @@ def open_for_resume(results_dir, args):
     now = compared_settings(settings['set'], settings['rounds'], settings['fake'])
     changed = [key for key in now if now[key] != settings.get(key)]
     files_then, files_now = settings['fingerprint'], fingerprint()
+    # A study file that did not exist at the start (the hard set, for a run made before it)
+    # cannot have changed what the run does.
     changed += [path for path in sorted(set(files_then) | set(files_now))
-                if files_then.get(path) != files_now.get(path)]
+                if files_then.get(path) != files_now.get(path)
+                and not (path not in files_then and path.startswith('evaluation/'))]
     if changed:
         raise StoreError('Not resumed: these differ from the start of the run: '
                          + ', '.join(changed))
@@ -180,10 +184,13 @@ def write_tables(results_dir, commands):
     """The object list of every version of every scene in the set, as the LLM sees it."""
     folder = results_dir / 'tables'
     folder.mkdir(exist_ok=True)
-    for scene in sorted({c.scene for c in commands}):
+    first_of_table = {}
+    for command in commands:
+        first_of_table.setdefault(command.scene, command)
+    for scene, command in sorted(first_of_table.items()):
         for version in range(1, jobs.VERSIONS + 1):
             (folder / f'{scene}_version_{version:02d}.txt').write_text(
-                jobs.shown_table(scene, version).objects_block() + '\n', encoding='utf-8')
+                jobs.shown_table(command, version).objects_block() + '\n', encoding='utf-8')
 
 
 # --- errors -------------------------------------------------------------------------------

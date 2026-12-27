@@ -18,7 +18,12 @@ WAY_TITLES = {
     'dynamic_creator': 'Dynamic creator, new tree each time',
     'dynamic_creator_one_tree': 'Dynamic creator, one tree kept',
 }
-LEVELS = ('easy', 'medium', 'hard')
+
+
+def levels_of(commands):
+    """The levels of a set's commands, in the order in which they first appear: easy,
+    medium, hard for the study set; the six kinds of difficulty for the hard set."""
+    return list(dict.fromkeys(command.level for command in commands))
 # What changes in each version, the same kind of change in every scene (study_set.CHANGES).
 VERSION_KINDS = ('original', 'an object is gone', 'more objects', 'objects moved',
                  'a location moved', 'other colours or liquids', 'a similar object added',
@@ -70,7 +75,9 @@ def metrics(settings, found):
             for _, data in found for r in data['results']]
     final = [r for r in rows if r['is_final']]
 
-    main, by_version, by_level = {}, {}, {}
+    commands = jobs.SETS[settings['set']]
+    levels = levels_of(commands)
+    main, by_version, by_level, by_command = {}, {}, {}, {}
     for way in WAY_TITLES:
         mine = [r for r in final if r['way'] == way]
         right = sum(r['outcome'] == 'right' for r in mine)
@@ -123,9 +130,12 @@ def metrics(settings, found):
                                  sum(r['version'] == v for r in mine))
                            for v in range(1, jobs.VERSIONS + 1)]
         by_level[way] = [_rate(sum(r['outcome'] == 'right' for r in mine if r['level'] == level),
-                               sum(r['level'] == level for r in mine)) for level in LEVELS]
+                               sum(r['level'] == level for r in mine)) for level in levels]
+        by_command[way] = [(sum(r['outcome'] == 'right' for r in mine if r['command'] == c.number),
+                            sum(r['command'] == c.number for r in mine)) for c in commands]
 
-    return {'main': main, 'by_version': by_version, 'by_level': by_level,
+    return {'main': main, 'by_version': by_version, 'by_level': by_level, 'levels': levels,
+            'by_command': by_command, 'commands': [(c.number, c.text) for c in commands],
             'judge': judge_effect(found), 'break_even': break_even(found, prices)}
 
 
@@ -239,8 +249,16 @@ def markdown(settings, found, m):
               'for each version; the other ways test one tree on all of them.', '']
 
     lines += ['## Success for each level', '',
-              _table(['Way'] + list(LEVELS),
+              _table(['Way'] + m['levels'],
                      [[WAY_TITLES[w]] + [_percent(x) for x in m['by_level'][w]] for w in ways]), '']
+
+    lines += ['## Success for each command', '',
+              'How many tables were right, for every command and way.', '',
+              _table(['Command', 'Text'] + [WAY_TITLES[w] for w in ways],
+                     [[number, text.replace('|', '/')]
+                      + [f'{right} of {total}' for right, total in
+                         (m['by_command'][w][i] for w in ways)]
+                      for i, (number, text) in enumerate(m['commands'])]), '']
 
     judge = m['judge']
     tables = judge['tables']
@@ -293,7 +311,12 @@ def csv_rows(settings, found, m):
     for way, values in m['by_version'].items():
         rows += [('by_version', f'version_{v}', way, x) for v, x in enumerate(values, 1)]
     for way, values in m['by_level'].items():
-        rows += [('by_level', level, way, x) for level, x in zip(LEVELS, values)]
+        rows += [('by_level', level, way, x) for level, x in zip(m['levels'], values)]
+    for way, values in m['by_command'].items():
+        rows += [('by_command', f'{number}_right', way, right)
+                 for (number, _), (right, _total) in zip(m['commands'], values)]
+        rows += [('by_command', f'{number}_tables', way, total)
+                 for (number, _), (_right, total) in zip(m['commands'], values)]
     for key, value in m['judge']['tables'].items():
         rows.append(('judge_effect', key, 'static_creator_dynamic_judge', value))
     for key in ('trees_per_command', 'judge_calls_per_command', 'creator_calls_per_command'):

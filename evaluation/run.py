@@ -2,11 +2,12 @@
 
     python -m evaluation.run --set practice --rounds 1 --name small_test
     python -m evaluation.run --set study --rounds 5 --name study_1
+    python -m evaluation.run --set hard --rounds 1 --name hard_1
 
     --resume      continue a stopped run (the same name; set and rounds come from it)
     --dry-run     print the number of jobs and of LLM calls, call nothing
-    --fake        no API: the replies are the correct trees of study_trees.py, and the
-                  judge always accepts
+    --fake        no API: the replies are the correct trees (study_trees.py, or
+                  hard_trees.RIGHT for the hard set), and the judge always accepts
     --max-calls   stop before a job that could take the run above this many LLM calls
 
 Everything goes into evaluation/results/<name>/ (see evaluation/store.py). The jobs run
@@ -56,8 +57,11 @@ def quiet_console():
 def install_fake(commands):
     """Replace the OpenAI client: the creator answers with the correct tree of
     study_trees.py, the judge accepts every tree. Nothing goes over the network."""
+    from evaluation import hard_set, hard_trees
+    from evaluation.outcomes import set_module
     from evaluation.study_trees import TREES
-    trees = {command.text: TREES[command.number][0] for command in commands}
+    trees = {command.text: (hard_trees.RIGHT[command.number] if set_module(command) is hard_set
+                            else TREES[command.number][0]) for command in commands}
 
     def usage(prompt, answer):
         return types.SimpleNamespace(
