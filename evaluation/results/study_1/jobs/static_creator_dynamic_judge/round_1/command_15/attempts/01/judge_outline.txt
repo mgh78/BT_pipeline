@@ -1,0 +1,7 @@
+Sequence [Root]
+    FindAll(key="cubes", type="cube", graspable=true, position="frontmost", limit=3) [FindThreeFrontmostCubes]
+    HasCount(key="cubes", count=3, comparison="exactly") [ConfirmThreeCubesFound]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCubeFrontmostFirst]
+        Sequence [PlaceCubeInRedBox]
+            FindOne(key="redBox", type="box", color="red") [FindRedBox]
+            Place(obj="{cube}", location="{redBox}") [PlaceCubeInBox]

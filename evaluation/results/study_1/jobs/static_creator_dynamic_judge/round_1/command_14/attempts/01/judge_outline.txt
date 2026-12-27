@@ -1,0 +1,6 @@
+Sequence [Root]
+    FindOne(key="blue_cube", type="cube", color="blue", graspable=true) [FindBlueCube]
+    FindOne(key="red_box", type="box", color="red") [FindRedBox]
+    Place(obj="{blue_cube}", location="{red_box}") [PlaceBlueCubeInRedBox]
+    FindOne(key="green_cube", type="cube", color="green", graspable=true) [FindGreenCube]
+    Place(obj="{green_cube}", location="{red_box}") [PlaceGreenCubeInRedBox]

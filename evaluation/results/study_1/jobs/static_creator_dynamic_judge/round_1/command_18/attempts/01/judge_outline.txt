@@ -1,0 +1,7 @@
+Sequence [Root]
+    FindOne(key="backmostCuboid", type="cuboid", graspable=true, position="backmost") [FindBackmostCuboid]
+    FindOne(key="rightmostCrate", type="crate", position="rightmost") [FindRightmostCrate]
+    Place(obj="{backmostCuboid}", location="{rightmostCrate}") [PlaceBackmostCuboidInRightmostCrate]
+    FindOne(key="frontmostCuboid", type="cuboid", graspable=true, position="frontmost") [FindFrontmostCuboid]
+    FindOne(key="leftmostCrate", type="crate", position="leftmost") [FindLeftmostCrate]
+    Place(obj="{frontmostCuboid}", location="{leftmostCrate}") [PlaceFrontmostCuboidInLeftmostCrate]

@@ -1,0 +1,4 @@
+Sequence [Root]
+    FindOne(key="cylinder", type="measuring cylinder", holds_liquid=true, graspable=true, position="rightmost") [FindRightmostFilledMeasuringCylinder]
+    FindOne(key="bowl", type="bowl", pour_container=true) [FindBowl]
+    Pour(source="{cylinder}", target="{bowl}") [PourCylinderIntoBowl]

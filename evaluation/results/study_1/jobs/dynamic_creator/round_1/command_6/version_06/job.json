@@ -1,0 +1,83 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": 6,
+  "command_text": "Pour the green liquid into the bowl.",
+  "scene": "scene2_1",
+  "level": "easy",
+  "version": 6,
+  "change": "other liquids: dark green on the left, red on the right",
+  "table_shown": "tables/scene2_1_version_06.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4530,
+    "cached_input_tokens": 4513,
+    "output_tokens": 380,
+    "reasoning_tokens": 237
+  },
+  "llm_seconds": 2.614,
+  "wall_seconds": 2.639,
+  "started": "2026-12-27T11:57:53",
+  "finished": "2026-12-27T11:57:56",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4530,
+      "cached_input_tokens": 4513,
+      "output_tokens": 380,
+      "reasoning_tokens": 237,
+      "seconds": 2.614,
+      "time": "2026-12-27T11:57:53",
+      "usage": {
+        "input_tokens": 4530,
+        "input_tokens_details": {
+          "cache_write_tokens": 14,
+          "cached_tokens": 4513,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 14
+          }
+        },
+        "output_tokens": 380,
+        "output_tokens_details": {
+          "reasoning_tokens": 237
+        },
+        "total_tokens": 4910
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 6,
+      "change": "other liquids: dark green on the left, red on the right",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

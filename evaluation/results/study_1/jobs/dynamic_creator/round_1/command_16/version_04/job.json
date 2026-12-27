@@ -1,0 +1,83 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": 16,
+  "command_text": "If there are at least two green cubes, put all green cubes into the red box. Otherwise, put all blue cubes into the red box.",
+  "scene": "scene3",
+  "level": "hard",
+  "version": 4,
+  "change": "the cubes are at other places",
+  "table_shown": "tables/scene3_version_04.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4645,
+    "cached_input_tokens": 4607,
+    "output_tokens": 1018,
+    "reasoning_tokens": 622
+  },
+  "llm_seconds": 4.881,
+  "wall_seconds": 4.92,
+  "started": "2026-12-27T12:09:21",
+  "finished": "2026-12-27T12:09:26",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4645,
+      "cached_input_tokens": 4607,
+      "output_tokens": 1018,
+      "reasoning_tokens": 622,
+      "seconds": 4.881,
+      "time": "2026-12-27T12:09:21",
+      "usage": {
+        "input_tokens": 4645,
+        "input_tokens_details": {
+          "cache_write_tokens": 35,
+          "cached_tokens": 4607,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 35
+          }
+        },
+        "output_tokens": 1018,
+        "output_tokens_details": {
+          "reasoning_tokens": 622
+        },
+        "total_tokens": 5663
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 4,
+      "change": "the cubes are at other places",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

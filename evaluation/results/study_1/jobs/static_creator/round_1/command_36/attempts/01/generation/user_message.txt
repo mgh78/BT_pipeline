@@ -1,0 +1,1 @@
+COMMAND: If there are at least three unused caps, close all open test tubes. Otherwise, do nothing.

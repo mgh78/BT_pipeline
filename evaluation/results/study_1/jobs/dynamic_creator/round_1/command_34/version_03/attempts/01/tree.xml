@@ -1,0 +1,28 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostTestTube" key="tube" type="test tube" graspable="True" position="leftmost"/>
+      <Selector name="PreventSpillingChoice" memory="true">
+        <Sequence name="TubeHoldsLiquidCase" memory="true">
+          <HasProperty name="TubeHoldsLiquid" obj="{tube}" property="holds_liquid" value="True"/>
+          <Selector name="CloseIfOpenChoice" memory="true">
+            <Sequence name="TubeAlreadyClosedCase" memory="true">
+              <HasProperty name="TubeIsClosed" obj="{tube}" property="closed" value="True"/>
+            </Sequence>
+            <Sequence name="TubeOpenCase" memory="true">
+              <HasProperty name="TubeIsOpen" obj="{tube}" property="closed" value="False"/>
+              <FindOne name="FindUnusedTestTubeCap" key="cap" type="test tube cap" graspable="True" in_use="False"/>
+              <Close name="CloseTube" obj="{tube}" closing_obj="{cap}"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="TubeDoesNotHoldLiquidCase" memory="true">
+          <HasProperty name="TubeDoesNotHoldLiquid" obj="{tube}" property="holds_liquid" value="False"/>
+        </Sequence>
+      </Selector>
+      <Shake name="ShakeTubeThreeTimes" obj="{tube}" times="3"/>
+      <FindOne name="FindFoamTestTubeHolder" key="holder" type="foam test tube holder" graspable="False"/>
+      <Place name="PlaceTubeOnFoamHolder" obj="{tube}" location="{holder}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,1 @@
+COMMAND: If there is exactly one cube, put it into the red box. Otherwise, put all cubes into the blue box.

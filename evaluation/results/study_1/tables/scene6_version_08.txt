@@ -1,0 +1,8 @@
+- blue_box: box, blue, valid location, position x=0.071 y=0.376 z=0.074
+- red_box: box, red, valid location, position x=0.800 y=0.450 z=0.030
+- white_marked_package_1: marked package, white, graspable, position x=0.669 y=-0.366 z=0.035
+- white_marked_package_2: marked package, white, graspable, position x=0.499 y=-0.235 z=0.035
+- white_package_1: package, white, graspable, position x=0.499 y=-0.366 z=0.035
+- white_package_2: package, white, graspable, position x=0.327 y=-0.235 z=0.035
+- white_package_3: package, white, graspable, position x=0.669 y=-0.235 z=0.035
+- brown_palette: palette, brown, valid location, position x=0.502 y=0.299 z=0.012

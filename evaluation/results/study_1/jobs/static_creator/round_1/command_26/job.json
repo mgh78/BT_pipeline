@@ -1,0 +1,173 @@
+{
+  "round": 1,
+  "mode": "static_creator",
+  "command": 26,
+  "command_text": "Put the frontmost marked package onto the palette.",
+  "scene": "scene6",
+  "level": "easy",
+  "version": null,
+  "change": null,
+  "table_shown": null,
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4192,
+    "cached_input_tokens": 4173,
+    "output_tokens": 210,
+    "reasoning_tokens": 88
+  },
+  "llm_seconds": 1.867,
+  "wall_seconds": 1.939,
+  "started": "2026-12-27T12:18:09",
+  "finished": "2026-12-27T12:18:11",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4192,
+      "cached_input_tokens": 4173,
+      "output_tokens": 210,
+      "reasoning_tokens": 88,
+      "seconds": 1.867,
+      "time": "2026-12-27T12:18:09",
+      "usage": {
+        "input_tokens": 4192,
+        "input_tokens_details": {
+          "cache_write_tokens": 16,
+          "cached_tokens": 4173,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 16
+          }
+        },
+        "output_tokens": 210,
+        "output_tokens_details": {
+          "reasoning_tokens": 88
+        },
+        "total_tokens": 4402
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "static_creator",
+      "version": 1,
+      "change": "nothing: the original scene",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 2,
+      "change": "one marked and one unmarked package are gone",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 3,
+      "change": "one more marked package, and one unmarked package on the right",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 4,
+      "change": "the packages are at other places",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 5,
+      "change": "the blue box and the palette are swapped",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 6,
+      "change": "three packages are brown",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 7,
+      "change": "a white cube is added",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 8,
+      "change": "a red box is added",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 9,
+      "change": "no unmarked packages",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 10,
+      "change": "one unmarked package is already in the blue box",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

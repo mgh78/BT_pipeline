@@ -1,0 +1,173 @@
+{
+  "round": 1,
+  "mode": "static_creator",
+  "command": 20,
+  "command_text": "If there is a brown cuboid, put it into the rightmost crate. If there is none, put all red cuboids into the rightmost crate.",
+  "scene": "scene4",
+  "level": "hard",
+  "version": null,
+  "change": null,
+  "table_shown": null,
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4214,
+    "cached_input_tokens": 4173,
+    "output_tokens": 916,
+    "reasoning_tokens": 503
+  },
+  "llm_seconds": 4.353,
+  "wall_seconds": 4.467,
+  "started": "2026-12-27T12:12:28",
+  "finished": "2026-12-27T12:12:33",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4214,
+      "cached_input_tokens": 4173,
+      "output_tokens": 916,
+      "reasoning_tokens": 503,
+      "seconds": 4.353,
+      "time": "2026-12-27T12:12:28",
+      "usage": {
+        "input_tokens": 4214,
+        "input_tokens_details": {
+          "cache_write_tokens": 38,
+          "cached_tokens": 4173,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 38
+          }
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "reasoning_tokens": 503
+        },
+        "total_tokens": 5130
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "static_creator",
+      "version": 1,
+      "change": "nothing: the original scene",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 2,
+      "change": "one red cuboid is gone",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 3,
+      "change": "one more red and one blue cuboid",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 4,
+      "change": "the cuboids are at other places",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 5,
+      "change": "the crates are at other places, the cuboids lie on the table",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 6,
+      "change": "one red cuboid is now blue",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 7,
+      "change": "a red cube is added",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 8,
+      "change": "a grey crate is added on the far left",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 9,
+      "change": "no brown cuboid",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 10,
+      "change": "the brown cuboid is already in the rightmost crate",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

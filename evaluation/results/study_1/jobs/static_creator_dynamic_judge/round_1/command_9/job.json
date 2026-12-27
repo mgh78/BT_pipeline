@@ -1,0 +1,200 @@
+{
+  "round": 1,
+  "mode": "static_creator_dynamic_judge",
+  "command": 9,
+  "command_text": "Pour every measuring cylinder into the bowl, except the one with the red liquid.",
+  "scene": "scene2_2",
+  "level": "medium",
+  "version": null,
+  "change": null,
+  "table_shown": "tables/scene2_2_version_01.txt",
+  "status": "accepted",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 1,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": "accept",
+      "judge_errors": [],
+      "judge_reason": "",
+      "judge_calls": 1
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 7447,
+    "cached_input_tokens": 4173,
+    "output_tokens": 1899,
+    "reasoning_tokens": 1424
+  },
+  "llm_seconds": 9.657,
+  "wall_seconds": 9.802,
+  "started": "2026-12-27T12:01:37",
+  "finished": "2026-12-27T12:01:46",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4198,
+      "cached_input_tokens": 4173,
+      "output_tokens": 1700,
+      "reasoning_tokens": 1299,
+      "seconds": 7.659,
+      "time": "2026-12-27T12:01:37",
+      "usage": {
+        "input_tokens": 4198,
+        "input_tokens_details": {
+          "cache_write_tokens": 22,
+          "cached_tokens": 4173,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 22
+          }
+        },
+        "output_tokens": 1700,
+        "output_tokens_details": {
+          "reasoning_tokens": 1299
+        },
+        "total_tokens": 5898
+      }
+    },
+    {
+      "tag": "attempts/01/judge/01",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 3249,
+      "cached_input_tokens": 0,
+      "output_tokens": 199,
+      "reasoning_tokens": 125,
+      "seconds": 1.998,
+      "time": "2026-12-27T12:01:44",
+      "usage": {
+        "input_tokens": 3249,
+        "input_tokens_details": {
+          "cache_write_tokens": 3246,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 3246
+          }
+        },
+        "output_tokens": 199,
+        "output_tokens_details": {
+          "reasoning_tokens": 125
+        },
+        "total_tokens": 3448
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 1,
+      "change": "nothing: the original scene",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 2,
+      "change": "the cylinder with the green liquid is gone",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 3,
+      "change": "two more full cylinders (yellow, blue)",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 4,
+      "change": "the cylinders are at other places",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 5,
+      "change": "the bowl is at another place",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 6,
+      "change": "other liquids: red, yellow, black from left to right",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 7,
+      "change": "an open test tube with blue liquid is added",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 8,
+      "change": "a grey mortar is added",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 9,
+      "change": "no green liquid: this cylinder is empty and stands on the far right",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 10,
+      "change": "a fourth cylinder was already poured into the bowl",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

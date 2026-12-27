@@ -1,0 +1,83 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": 25,
+  "command_text": "Put all packages that are on the left side of the table into the blue box.",
+  "scene": "scene6",
+  "level": "medium",
+  "version": 10,
+  "change": "one unmarked package is already in the blue box",
+  "table_shown": "tables/scene6_version_10.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4637,
+    "cached_input_tokens": 0,
+    "output_tokens": 428,
+    "reasoning_tokens": 277
+  },
+  "llm_seconds": 2.675,
+  "wall_seconds": 2.699,
+  "started": "2026-12-27T12:17:57",
+  "finished": "2026-12-27T12:18:00",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4637,
+      "cached_input_tokens": 0,
+      "output_tokens": 428,
+      "reasoning_tokens": 277,
+      "seconds": 2.675,
+      "time": "2026-12-27T12:17:57",
+      "usage": {
+        "input_tokens": 4637,
+        "input_tokens_details": {
+          "cache_write_tokens": 4634,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4634
+          }
+        },
+        "output_tokens": 428,
+        "output_tokens_details": {
+          "reasoning_tokens": 277
+        },
+        "total_tokens": 5065
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 10,
+      "change": "one unmarked package is already in the blue box",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

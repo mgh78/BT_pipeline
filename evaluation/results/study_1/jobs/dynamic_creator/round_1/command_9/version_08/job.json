@@ -1,0 +1,83 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": 9,
+  "command_text": "Pour every measuring cylinder into the bowl, except the one with the red liquid.",
+  "scene": "scene2_2",
+  "level": "medium",
+  "version": 8,
+  "change": "a grey mortar is added",
+  "table_shown": "tables/scene2_2_version_08.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4609,
+    "cached_input_tokens": 0,
+    "output_tokens": 1119,
+    "reasoning_tokens": 832
+  },
+  "llm_seconds": 5.651,
+  "wall_seconds": 5.683,
+  "started": "2026-12-27T12:01:56",
+  "finished": "2026-12-27T12:02:02",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4609,
+      "cached_input_tokens": 0,
+      "output_tokens": 1119,
+      "reasoning_tokens": 832,
+      "seconds": 5.651,
+      "time": "2026-12-27T12:01:56",
+      "usage": {
+        "input_tokens": 4609,
+        "input_tokens_details": {
+          "cache_write_tokens": 4606,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4606
+          }
+        },
+        "output_tokens": 1119,
+        "output_tokens_details": {
+          "reasoning_tokens": 832
+        },
+        "total_tokens": 5728
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 8,
+      "change": "a grey mortar is added",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

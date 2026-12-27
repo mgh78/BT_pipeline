@@ -1,0 +1,210 @@
+{
+  "round": 1,
+  "mode": "static_creator",
+  "command": 7,
+  "command_text": "Empty every measuring cylinder into the bowl, and then shake each of them two times.",
+  "scene": "scene2_1",
+  "level": "hard",
+  "version": null,
+  "change": null,
+  "table_shown": null,
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 2,
+    "syntax_failures": 1,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Objects are described with properties the robot has: line 4: type=\"measuring_cylinder\" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder)",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 2,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 2,
+  "tokens": {
+    "input_tokens": 8786,
+    "cached_input_tokens": 8369,
+    "output_tokens": 1698,
+    "reasoning_tokens": 1107
+  },
+  "llm_seconds": 8.276,
+  "wall_seconds": 8.389,
+  "started": "2026-12-27T11:59:06",
+  "finished": "2026-12-27T11:59:14",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4199,
+      "cached_input_tokens": 4196,
+      "output_tokens": 1055,
+      "reasoning_tokens": 759,
+      "seconds": 5.235,
+      "time": "2026-12-27T11:59:06",
+      "usage": {
+        "input_tokens": 4199,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 4196,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 1055,
+        "output_tokens_details": {
+          "reasoning_tokens": 759
+        },
+        "total_tokens": 5254
+      }
+    },
+    {
+      "tag": "attempts/02/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4587,
+      "cached_input_tokens": 4173,
+      "output_tokens": 643,
+      "reasoning_tokens": 348,
+      "seconds": 3.041,
+      "time": "2026-12-27T11:59:11",
+      "usage": {
+        "input_tokens": 4587,
+        "input_tokens_details": {
+          "cache_write_tokens": 411,
+          "cached_tokens": 4173,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 411
+          }
+        },
+        "output_tokens": 643,
+        "output_tokens_details": {
+          "reasoning_tokens": 348
+        },
+        "total_tokens": 5230
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "static_creator",
+      "version": 1,
+      "change": "nothing: the original scene",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 2,
+      "change": "the cylinder with the black liquid is gone",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 3,
+      "change": "two more full cylinders (red, yellow)",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 4,
+      "change": "the cylinders are at other places",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 5,
+      "change": "the bowl is at another place",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 6,
+      "change": "other liquids: dark green on the left, red on the right",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 7,
+      "change": "an open test tube with red liquid is added",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 8,
+      "change": "a grey mortar is added",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 9,
+      "change": "no black liquid: dark green on the left, the right cylinder is empty",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator",
+      "version": 10,
+      "change": "a third cylinder was already poured into the bowl",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

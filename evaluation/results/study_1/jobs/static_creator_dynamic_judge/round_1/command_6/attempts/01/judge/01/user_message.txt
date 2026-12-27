@@ -1,0 +1,6 @@
+COMMAND: Pour the green liquid into the bowl.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="source", type="liquid_vessel", liquid_color="green", holds_liquid=true, pour_container=true, graspable=true) [FindGreenLiquidSource]
+    FindOne(key="bowl", type="bowl", pour_container=true) [FindBowl]
+    Pour(source="{source}", target="{bowl}") [PourGreenLiquidIntoBowl]

@@ -1,0 +1,1 @@
+COMMAND: If one of the measuring cylinders is empty, pour the red liquid into it. If none is empty, do nothing.

@@ -1,0 +1,17 @@
+<!--
+  Scene:    scene3
+  Mode:     Dynamic creator
+  Command:  Put one blue cube and one green cube into the red box.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindBlueCube" key="blue_cube" type="cube" color="blue" graspable="True"/>
+      <FindOne name="FindGreenCube" key="green_cube" type="cube" color="green" graspable="True"/>
+      <FindOne name="FindRedBox" key="red_box" type="box" color="red"/>
+      <Place name="PlaceBlueCubeInRedBox" obj="{blue_cube}" location="{red_box}"/>
+      <Place name="PlaceGreenCubeInRedBox" obj="{green_cube}" location="{red_box}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

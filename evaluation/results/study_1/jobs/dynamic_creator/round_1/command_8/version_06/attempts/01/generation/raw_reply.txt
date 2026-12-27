@@ -1,0 +1,13 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostFullCylinder" key="source" type="measuring cylinder" graspable="True" holds_liquid="True" position="leftmost"/>
+      <FindOne name="FindBowl" key="bowl" type="bowl"/>
+      <Pour name="PourCylinderIntoBowl" source="{source}" target="{bowl}"/>
+      <FindOne name="FindLeftmostCylinderToShake" key="cylinder_to_shake" type="measuring cylinder" graspable="True" position="leftmost"/>
+      <Shake name="ShakeCylinderThreeTimes" obj="{cylinder_to_shake}" times="3"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

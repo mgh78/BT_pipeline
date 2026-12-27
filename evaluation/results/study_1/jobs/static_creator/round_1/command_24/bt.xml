@@ -1,0 +1,17 @@
+<!--
+  Scene:    scene5
+  Mode:     Static creator
+  Command:  Pour the red liquid into the measuring cylinder with the black liquid. Then shake the cylinder that held the red liquid four times.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRedLiquidCylinder" key="redCylinder" type="measuring cylinder" graspable="True" holds_liquid="True" liquid_color="red"/>
+      <FindOne name="FindBlackLiquidCylinder" key="blackCylinder" type="measuring cylinder" pour_container="True" holds_liquid="True" liquid_color="black"/>
+      <Pour name="PourRedIntoBlackCylinder" source="{redCylinder}" target="{blackCylinder}"/>
+      <FindOne name="FindEmptiedRedCylinder" key="emptiedRedCylinder" type="measuring cylinder" graspable="True" holds_liquid="False"/>
+      <Shake name="ShakeEmptiedRedCylinder" obj="{emptiedRedCylinder}" times="4"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

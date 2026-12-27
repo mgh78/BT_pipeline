@@ -1,0 +1,120 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": 7,
+  "command_text": "Empty every measuring cylinder into the bowl, and then shake each of them two times.",
+  "scene": "scene2_1",
+  "level": "hard",
+  "version": 2,
+  "change": "the cylinder with the black liquid is gone",
+  "table_shown": "tables/scene2_1_version_02.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 2,
+    "syntax_failures": 1,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Objects are described with properties the robot has: line 4: type=\"measuring_cylinder\" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 11: type=\"measuring_cylinder\" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder)",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 2,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 2,
+  "tokens": {
+    "input_tokens": 9510,
+    "cached_input_tokens": 8938,
+    "output_tokens": 3839,
+    "reasoning_tokens": 3133
+  },
+  "llm_seconds": 16.527,
+  "wall_seconds": 16.567,
+  "started": "2026-12-27T11:58:49",
+  "finished": "2026-12-27T11:59:06",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4495,
+      "cached_input_tokens": 4469,
+      "output_tokens": 2162,
+      "reasoning_tokens": 1815,
+      "seconds": 9.387,
+      "time": "2026-12-27T11:58:49",
+      "usage": {
+        "input_tokens": 4495,
+        "input_tokens_details": {
+          "cache_write_tokens": 23,
+          "cached_tokens": 4469,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 23
+          }
+        },
+        "output_tokens": 2162,
+        "output_tokens_details": {
+          "reasoning_tokens": 1815
+        },
+        "total_tokens": 6657
+      }
+    },
+    {
+      "tag": "attempts/02/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5015,
+      "cached_input_tokens": 4469,
+      "output_tokens": 1677,
+      "reasoning_tokens": 1318,
+      "seconds": 7.14,
+      "time": "2026-12-27T11:58:58",
+      "usage": {
+        "input_tokens": 5015,
+        "input_tokens_details": {
+          "cache_write_tokens": 543,
+          "cached_tokens": 4469,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 543
+          }
+        },
+        "output_tokens": 1677,
+        "output_tokens_details": {
+          "reasoning_tokens": 1318
+        },
+        "total_tokens": 6692
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 2,
+      "change": "the cylinder with the black liquid is gone",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

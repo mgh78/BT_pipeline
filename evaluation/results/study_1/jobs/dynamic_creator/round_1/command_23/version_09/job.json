@@ -1,0 +1,83 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": 23,
+  "command_text": "If one of the measuring cylinders is empty, pour the red liquid into it. If none is empty, do nothing.",
+  "scene": "scene5",
+  "level": "medium",
+  "version": 9,
+  "change": "no green liquid: this cylinder is empty and stands on the far right",
+  "table_shown": "tables/scene5_version_09.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4550,
+    "cached_input_tokens": 4517,
+    "output_tokens": 1059,
+    "reasoning_tokens": 775
+  },
+  "llm_seconds": 4.82,
+  "wall_seconds": 4.849,
+  "started": "2026-12-27T12:14:51",
+  "finished": "2026-12-27T12:14:56",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4550,
+      "cached_input_tokens": 4517,
+      "output_tokens": 1059,
+      "reasoning_tokens": 775,
+      "seconds": 4.82,
+      "time": "2026-12-27T12:14:51",
+      "usage": {
+        "input_tokens": 4550,
+        "input_tokens_details": {
+          "cache_write_tokens": 30,
+          "cached_tokens": 4517,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 30
+          }
+        },
+        "output_tokens": 1059,
+        "output_tokens_details": {
+          "reasoning_tokens": 775
+        },
+        "total_tokens": 5609
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 9,
+      "change": "no green liquid: this cylinder is empty and stands on the far right",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

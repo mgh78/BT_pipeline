@@ -1,0 +1,34 @@
+COMMAND: If there is exactly one cube, put it into the red box. Otherwise, put all cubes into the blue box.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllCubes" key="cubes" type="cube"/>
+      <Selector name="ChooseByCubeCount" memory="true">
+        <Sequence name="ExactlyOneCubeCase" memory="true">
+          <HasCount name="ThereIsExactlyOneCube" key="cubes" count="1" comparison="exactly"/>
+          <ForEach name="ForEachCubeToRedBox" source_key="cubes" target_key="cube">
+            <Sequence name="PlaceCubeInRedBox" memory="true">
+              <FindOne name="FindRedBox" key="redBox" type="box" color="red"/>
+              <Place name="PlaceCubeInRedBoxAction" obj="{cube}" location="{redBox}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="OtherwiseCase" memory="true">
+          <Inverter name="ThereIsNotExactlyOneCube">
+            <HasCount name="ThereIsExactlyOneCubeForOtherwise" key="cubes" count="1" comparison="exactly"/>
+          </Inverter>
+          <ForEach name="ForEachCubeToBlueBox" source_key="cubes" target_key="cube">
+            <Sequence name="PlaceCubeInBlueBox" memory="true">
+              <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+              <Place name="PlaceCubeInBlueBoxAction" obj="{cube}" location="{blueBox}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Every key is a plain name that is stored once: line 19: target_key="cube": "cube" is already stored on line 8; every key is stored once
+- Every object is a {key} stored before it is used: line 22: obj="{cube}": "cube" is the target of the ForEach on line 8 and can only be used inside it

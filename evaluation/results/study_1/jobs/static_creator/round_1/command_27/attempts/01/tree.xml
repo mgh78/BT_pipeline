@@ -1,0 +1,26 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindMarkedPackages" key="markedPackages" type="package" marked="True" graspable="True"/>
+      <Selector name="ChoosePackageDestination" memory="true">
+        <Sequence name="ExactlyTwoMarkedBranch" memory="true">
+          <HasCount name="HasExactlyTwoMarkedPackages" key="markedPackages" count="2" comparison="exactly"/>
+          <FindOne name="FindPalette" key="palette" type="palette"/>
+          <ForEach name="PlaceMarkedPackagesOnPalette" source_key="markedPackages" target_key="markedPackage">
+            <Place name="PlaceMarkedPackageOnPalette" obj="{markedPackage}" location="{palette}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="OtherwiseBranch" memory="true">
+          <Inverter name="NotExactlyTwoMarkedPackages">
+            <HasCount name="HasExactlyTwoMarkedPackagesForOtherwise" key="markedPackages" count="2" comparison="exactly"/>
+          </Inverter>
+          <FindAll name="FindAllPackages" key="packages" type="package" graspable="True"/>
+          <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+          <ForEach name="PlacePackagesInBlueBox" source_key="packages" target_key="package">
+            <Place name="PlacePackageInBlueBox" obj="{package}" location="{blueBox}"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,30 @@
+COMMAND: Pour the green liquid into the bowl.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="source", type="liquid_vessel", liquid_color="green", holds_liquid=true, pour_container=true, graspable=true) [FindGreenLiquidSource]
+    FindOne(key="bowl", type="bowl", pour_container=true) [FindBowl]
+    Pour(source="{source}", target="{bowl}") [PourGreenLiquidIntoBowl]
+Verdict: reject
+Errors: The source find misses the dark green liquid because it requires exact liquid_color="green".
+Reason: FindOne key="source" with liquid_color="green" does not find either cylinder: one holds black liquid and the other holds dark green liquid.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="sources", type="liquid_vessel", holds_liquid=true, pour_container=true, graspable=true) [FindPourableLiquidSources]
+    ForEach(source_key="sources", target_key="source") [ForEachLiquidSource]
+        Selector [SelectGreenLiquidSource]
+            Sequence [PourGreenLiquid]
+                HasProperty(obj="{source}", property="liquid_color", value="green") [SourceIsGreen]
+                FindOne(key="greenBowl", type="bowl", pour_container=true) [FindBowlForGreenLiquid]
+                Pour(source="{source}", target="{greenBowl}") [PourGreenLiquidIntoBowl]
+            Sequence [PourDarkGreenLiquid]
+                HasProperty(obj="{source}", property="liquid_color", value="dark green") [SourceIsDarkGreen]
+                FindOne(key="darkGreenBowl", type="bowl", pour_container=true) [FindBowlForDarkGreenLiquid]
+                Pour(source="{source}", target="{darkGreenBowl}") [PourDarkGreenLiquidIntoBowl]
+            Sequence [SkipOtherLiquidColors]
+                Inverter [SourceIsNotGreen]
+                    HasProperty(obj="{source}", property="liquid_color", value="green") [CheckSourceIsGreen]
+                Inverter [SourceIsNotDarkGreen]
+                    HasProperty(obj="{source}", property="liquid_color", value="dark green") [CheckSourceIsDarkGreen]

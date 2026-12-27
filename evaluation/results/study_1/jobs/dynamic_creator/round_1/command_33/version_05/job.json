@@ -1,0 +1,83 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": 33,
+  "command_text": "Close all test tubes that are still open.",
+  "scene": "scene8",
+  "level": "medium",
+  "version": 5,
+  "change": "the foam holder is at another place",
+  "table_shown": "tables/scene8_version_05.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4717,
+    "cached_input_tokens": 0,
+    "output_tokens": 509,
+    "reasoning_tokens": 329
+  },
+  "llm_seconds": 2.831,
+  "wall_seconds": 2.859,
+  "started": "2026-12-27T12:23:37",
+  "finished": "2026-12-27T12:23:39",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4717,
+      "cached_input_tokens": 0,
+      "output_tokens": 509,
+      "reasoning_tokens": 329,
+      "seconds": 2.831,
+      "time": "2026-12-27T12:23:37",
+      "usage": {
+        "input_tokens": 4717,
+        "input_tokens_details": {
+          "cache_write_tokens": 4714,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4714
+          }
+        },
+        "output_tokens": 509,
+        "output_tokens_details": {
+          "reasoning_tokens": 329
+        },
+        "total_tokens": 5226
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 5,
+      "change": "the foam holder is at another place",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

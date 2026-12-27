@@ -1,0 +1,31 @@
+<!--
+  Scene:    scene1
+  Mode:     Dynamic creator
+  Command:  If there is exactly one cube, put it into the red box. Otherwise, put all cubes into the blue box.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <Selector name="ChooseByCubeCount" memory="true">
+        <Sequence name="ExactlyOneCubeBranch" memory="true">
+          <HasCount name="ThereIsExactlyOneCube" key="cubes" count="1" comparison="exactly"/>
+          <FindOne name="FindRedBox" key="red_box" type="box" color="red"/>
+          <ForEach name="PlaceCubeInRedBox" source_key="cubes" target_key="cube">
+            <Place name="PlaceCubeInRedBoxAction" obj="{cube}" location="{red_box}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="OtherwiseBranch" memory="true">
+          <Inverter name="ThereIsNotExactlyOneCube">
+            <HasCount name="ThereIsExactlyOneCubeCheck" key="cubes" count="1" comparison="exactly"/>
+          </Inverter>
+          <FindOne name="FindBlueBox" key="blue_box" type="box" color="blue"/>
+          <ForEach name="PlaceCubeInBlueBox" source_key="cubes" target_key="other_cube">
+            <Place name="PlaceCubeInBlueBoxAction" obj="{other_cube}" location="{blue_box}"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

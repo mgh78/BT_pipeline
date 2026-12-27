@@ -1,0 +1,6 @@
+Sequence [Root]
+    FindAll(key="redCuboids", type="cuboid", color="red", graspable=true, limit=3) [FindThreeRedCuboids]
+    HasCount(key="redCuboids", count=3) [CheckThreeRedCuboids]
+    FindOne(key="crate", type="crate", position="rightmost") [FindRightmostCrate]
+    ForEach(source_key="redCuboids", target_key="cuboid") [ForEachRedCuboid]
+        Place(obj="{cuboid}", location="{crate}") [PlaceCuboidInCrate]

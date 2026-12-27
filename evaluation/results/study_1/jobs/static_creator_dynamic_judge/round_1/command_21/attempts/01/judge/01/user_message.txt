@@ -1,0 +1,6 @@
+COMMAND: Pour the black liquid into the measuring cylinder with the red liquid.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="source", type="liquid_vessel", graspable=true, pour_container=true, holds_liquid=true, liquid_color="black") [FindBlackLiquidSource]
+    FindOne(key="target", type="measuring cylinder", holds_liquid=true, liquid_color="red") [FindRedLiquidMeasuringCylinder]
+    Pour(source="{source}", target="{target}") [PourBlackLiquidIntoCylinder]

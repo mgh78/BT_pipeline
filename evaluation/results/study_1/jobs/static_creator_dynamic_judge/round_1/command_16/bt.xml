@@ -1,0 +1,30 @@
+<!--
+  Scene:    scene3
+  Mode:     Static creator & Dynamic judge
+  Command:  If there are at least two green cubes, put all green cubes into the red box. Otherwise, put all blue cubes into the red box.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindGreenCubesForCount" key="greenCubesForCount" type="cube" color="green" graspable="True"/>
+      <Selector name="ChooseCubesToPlace" memory="true">
+        <Sequence name="PlaceGreenCubesWhenAtLeastTwo" memory="true">
+          <HasCount name="AtLeastTwoGreenCubes" key="greenCubesForCount" count="2" comparison="at least"/>
+          <FindOne name="FindRedBoxForGreenCubes" key="redBoxForGreen" type="box" color="red"/>
+          <ForEach name="ForEachGreenCube" source_key="greenCubesForCount" target_key="greenCube">
+            <Place name="PlaceGreenCubeInRedBox" obj="{greenCube}" location="{redBoxForGreen}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="PlaceBlueCubesOtherwise" memory="true">
+          <HasCount name="AtMostOneGreenCube" key="greenCubesForCount" count="1" comparison="at most"/>
+          <FindAll name="FindBlueCubes" key="blueCubes" type="cube" color="blue" graspable="True"/>
+          <FindOne name="FindRedBoxForBlueCubes" key="redBoxForBlue" type="box" color="red"/>
+          <ForEach name="ForEachBlueCube" source_key="blueCubes" target_key="blueCube">
+            <Place name="PlaceBlueCubeInRedBox" obj="{blueCube}" location="{redBoxForBlue}"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

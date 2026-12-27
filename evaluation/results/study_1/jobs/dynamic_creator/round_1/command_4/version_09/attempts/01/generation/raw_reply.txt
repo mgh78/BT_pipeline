@@ -1,0 +1,31 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <Selector name="ChooseBox" memory="true">
+        <Sequence name="ExactlyOneCube" memory="true">
+          <HasCount name="CountIsOne" key="cubes" count="1" comparison="exactly"/>
+          <ForEach name="ForEachCubeForRedBox" source_key="cubes" target_key="cube">
+            <Sequence name="PutCubeInRedBox" memory="true">
+              <FindOne name="FindRedBox" key="red_box" type="box" color="red"/>
+              <Place name="PlaceCubeInRedBox" obj="{cube}" location="{red_box}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="OtherwiseNotExactlyOne" memory="true">
+          <Inverter name="CountIsNotOne">
+            <HasCount name="CountIsOneOtherwise" key="cubes" count="1" comparison="exactly"/>
+          </Inverter>
+          <ForEach name="ForEachCubeForBlueBox" source_key="cubes" target_key="cube">
+            <Sequence name="PutCubeInBlueBox" memory="true">
+              <FindOne name="FindBlueBox" key="blue_box" type="box" color="blue"/>
+              <Place name="PlaceCubeInBlueBox" obj="{cube}" location="{blue_box}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

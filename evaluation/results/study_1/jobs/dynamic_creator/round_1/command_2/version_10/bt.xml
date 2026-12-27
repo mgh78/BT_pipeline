@@ -1,0 +1,62 @@
+<!--
+  Scene:    scene1
+  Mode:     Dynamic creator
+  Command:  Put every cube into the box that has the same colour as the cube.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="SelectMatchingBox" memory="true">
+          <Sequence name="PlaceBlueCube" memory="true">
+            <HasProperty name="CubeIsBlue" obj="{cube}" property="color" value="blue"/>
+            <FindOne name="FindBlueBox" key="blue_box" type="box" color="blue"/>
+            <Place name="PlaceBlueCubeInBox" obj="{cube}" location="{blue_box}"/>
+          </Sequence>
+          <Sequence name="PlaceRedCube" memory="true">
+            <HasProperty name="CubeIsRed" obj="{cube}" property="color" value="red"/>
+            <FindOne name="FindRedBox" key="red_box" type="box" color="red"/>
+            <Place name="PlaceRedCubeInBox" obj="{cube}" location="{red_box}"/>
+          </Sequence>
+          <Sequence name="PlaceGreenCube" memory="true">
+            <HasProperty name="CubeIsGreen" obj="{cube}" property="color" value="green"/>
+            <FindOne name="FindGreenBox" key="green_box" type="box" color="green"/>
+            <Place name="PlaceGreenCubeInBox" obj="{cube}" location="{green_box}"/>
+          </Sequence>
+          <Sequence name="PlaceDarkGreenCube" memory="true">
+            <HasProperty name="CubeIsDarkGreen" obj="{cube}" property="color" value="dark green"/>
+            <FindOne name="FindDarkGreenBox" key="dark_green_box" type="box" color="dark green"/>
+            <Place name="PlaceDarkGreenCubeInBox" obj="{cube}" location="{dark_green_box}"/>
+          </Sequence>
+          <Sequence name="PlaceYellowCube" memory="true">
+            <HasProperty name="CubeIsYellow" obj="{cube}" property="color" value="yellow"/>
+            <FindOne name="FindYellowBox" key="yellow_box" type="box" color="yellow"/>
+            <Place name="PlaceYellowCubeInBox" obj="{cube}" location="{yellow_box}"/>
+          </Sequence>
+          <Sequence name="PlaceWhiteCube" memory="true">
+            <HasProperty name="CubeIsWhite" obj="{cube}" property="color" value="white"/>
+            <FindOne name="FindWhiteBox" key="white_box" type="box" color="white"/>
+            <Place name="PlaceWhiteCubeInBox" obj="{cube}" location="{white_box}"/>
+          </Sequence>
+          <Sequence name="PlaceGreyCube" memory="true">
+            <HasProperty name="CubeIsGrey" obj="{cube}" property="color" value="grey"/>
+            <FindOne name="FindGreyBox" key="grey_box" type="box" color="grey"/>
+            <Place name="PlaceGreyCubeInBox" obj="{cube}" location="{grey_box}"/>
+          </Sequence>
+          <Sequence name="PlaceBrownCube" memory="true">
+            <HasProperty name="CubeIsBrown" obj="{cube}" property="color" value="brown"/>
+            <FindOne name="FindBrownBox" key="brown_box" type="box" color="brown"/>
+            <Place name="PlaceBrownCubeInBox" obj="{cube}" location="{brown_box}"/>
+          </Sequence>
+          <Sequence name="PlaceTransparentCube" memory="true">
+            <HasProperty name="CubeIsTransparent" obj="{cube}" property="color" value="transparent"/>
+            <FindOne name="FindTransparentBox" key="transparent_box" type="box" color="transparent"/>
+            <Place name="PlaceTransparentCubeInBox" obj="{cube}" location="{transparent_box}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

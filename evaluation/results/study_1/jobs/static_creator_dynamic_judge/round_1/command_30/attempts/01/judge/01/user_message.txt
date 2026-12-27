@@ -1,0 +1,12 @@
+COMMAND: Put every block that is not red into the crate.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="blocks", type="block", graspable=true) [FindBlocks]
+    ForEach(source_key="blocks", target_key="block") [ForEachBlock]
+        Selector [ChooseBlockAction]
+            Sequence [PlaceIfNotRed]
+                Inverter [BlockIsNotRed]
+                    HasProperty(obj="{block}", property="color", value="red") [BlockIsRed]
+                FindOne(key="crate", type="crate") [FindCrate]
+                Place(obj="{block}", location="{crate}") [PlaceBlockInCrate]
+            HasProperty(obj="{block}", property="color", value="red") [BlockIsRedForNoOp]

@@ -1,0 +1,19 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindBlocks" key="blocks" type="block" graspable="True"/>
+      <ForEach name="ForEachBlock" source_key="blocks" target_key="block">
+        <Selector name="PlaceNonRedBlocks" memory="true">
+          <Sequence name="IfBlockIsNotRed" memory="true">
+            <Inverter name="BlockIsNotRed">
+              <HasProperty name="BlockIsRed" obj="{block}" property="color" value="red"/>
+            </Inverter>
+            <FindOne name="FindCrate" key="crate" type="crate" graspable="False"/>
+            <Place name="PlaceBlockInCrate" obj="{block}" location="{crate}"/>
+          </Sequence>
+          <HasProperty name="BlockIsRedOtherwise" obj="{block}" property="color" value="red"/>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

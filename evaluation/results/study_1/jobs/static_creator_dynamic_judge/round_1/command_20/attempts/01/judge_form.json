@@ -1,0 +1,6 @@
+{
+  "analysis": "Brown-cuboid existence check: passes; one brown cuboid is found. Brown cuboid selection: passes; the graspable brown cuboid is found. Rightmost-crate selection: passes; it selects the crate at the higher y position. Placement: passes; the brown cuboid is placed into that fixed crate. The no-brown fallback is not reached.",
+  "verdict": "accept",
+  "errors": [],
+  "reason": ""
+}

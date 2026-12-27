@@ -1,0 +1,200 @@
+{
+  "round": 1,
+  "mode": "static_creator_dynamic_judge",
+  "command": 35,
+  "command_text": "Put all unused caps onto the foam holder.",
+  "scene": "scene8",
+  "level": "medium",
+  "version": null,
+  "change": null,
+  "table_shown": "tables/scene8_version_01.txt",
+  "status": "accepted",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 1,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": "accept",
+      "judge_errors": [],
+      "judge_reason": "",
+      "judge_calls": 1
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 7398,
+    "cached_input_tokens": 7279,
+    "output_tokens": 504,
+    "reasoning_tokens": 260
+  },
+  "llm_seconds": 3.865,
+  "wall_seconds": 3.957,
+  "started": "2026-12-27T12:25:59",
+  "finished": "2026-12-27T12:26:02",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4191,
+      "cached_input_tokens": 4188,
+      "output_tokens": 296,
+      "reasoning_tokens": 129,
+      "seconds": 1.94,
+      "time": "2026-12-27T12:25:59",
+      "usage": {
+        "input_tokens": 4191,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 4188,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 296,
+        "output_tokens_details": {
+          "reasoning_tokens": 129
+        },
+        "total_tokens": 4487
+      }
+    },
+    {
+      "tag": "attempts/01/judge/01",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 3207,
+      "cached_input_tokens": 3091,
+      "output_tokens": 208,
+      "reasoning_tokens": 131,
+      "seconds": 1.925,
+      "time": "2026-12-27T12:26:00",
+      "usage": {
+        "input_tokens": 3207,
+        "input_tokens_details": {
+          "cache_write_tokens": 113,
+          "cached_tokens": 3091,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 113
+          }
+        },
+        "output_tokens": 208,
+        "output_tokens_details": {
+          "reasoning_tokens": 131
+        },
+        "total_tokens": 3415
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 1,
+      "change": "nothing: the original scene",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 2,
+      "change": "one test tube and one cap are gone",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 3,
+      "change": "one more test tube (blue liquid) and one more cap",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 4,
+      "change": "the test tubes and the caps are at other places",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 5,
+      "change": "the foam holder is at another place",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 6,
+      "change": "other liquids (blue, yellow), and all caps are red",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 7,
+      "change": "a measuring cylinder with black liquid is added",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 8,
+      "change": "a white test tube holder is added",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 9,
+      "change": "no open test tube: all three are closed, no cap is unused",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 10,
+      "change": "the leftmost test tube is already closed",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

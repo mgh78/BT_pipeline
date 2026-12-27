@@ -1,0 +1,31 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindMarkedPackagesForCount" key="markedPackagesForCount" type="package" marked="True"/>
+      <Selector name="ChoosePackagePlacement" memory="true">
+        <Sequence name="PlaceMarkedPackagesOnPalette" memory="true">
+          <HasCount name="ExactlyTwoMarkedPackages" key="markedPackagesForCount" count="2" comparison="exactly"/>
+          <FindAll name="FindMarkedPackagesToPlace" key="markedPackagesToPlace" type="package" marked="True" graspable="True"/>
+          <ForEach name="ForEachMarkedPackage" source_key="markedPackagesToPlace" target_key="markedPackage">
+            <Sequence name="PlaceMarkedPackageOnPalette" memory="true">
+              <FindOne name="FindPalette" key="palette" type="palette"/>
+              <Place name="PlaceMarkedPackageOnPaletteAction" obj="{markedPackage}" location="{palette}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="PlaceAllPackagesInBlueBox" memory="true">
+          <Inverter name="NotExactlyTwoMarkedPackages">
+            <HasCount name="ExactlyTwoMarkedPackagesForOtherwise" key="markedPackagesForCount" count="2" comparison="exactly"/>
+          </Inverter>
+          <FindAll name="FindAllPackages" key="allPackages" type="package" graspable="True"/>
+          <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+          <ForEach name="ForEachPackage" source_key="allPackages" target_key="package">
+            <Place name="PlacePackageInBlueBox" obj="{package}" location="{blueBox}"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

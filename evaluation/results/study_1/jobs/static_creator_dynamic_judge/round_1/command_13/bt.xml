@@ -1,0 +1,29 @@
+<!--
+  Scene:    scene3
+  Mode:     Static creator & Dynamic judge
+  Command:  Put all cubes that are not red into the red box.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Sequence name="ProcessCube" memory="true">
+          <FindOne name="FindRedBox" key="redBox" type="box" color="red"/>
+          <Selector name="ChooseCubeAction" memory="true">
+            <Sequence name="PlaceIfNotRed" memory="true">
+              <Inverter name="CubeIsNotRed">
+                <HasProperty name="CubeIsRed" obj="{cube}" property="color" value="red"/>
+              </Inverter>
+              <Place name="PlaceCubeInRedBox" obj="{cube}" location="{redBox}"/>
+            </Sequence>
+            <Sequence name="SkipIfRed" memory="true">
+              <HasProperty name="CubeIsRedForSkip" obj="{cube}" property="color" value="red"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

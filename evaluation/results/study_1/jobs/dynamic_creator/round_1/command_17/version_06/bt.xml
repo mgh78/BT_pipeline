@@ -1,0 +1,29 @@
+<!--
+  Scene:    scene4
+  Mode:     Dynamic creator
+  Command:  Put the red cuboids into the rightmost crate and all other cuboids into the leftmost crate.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllCuboids" key="cuboids" type="cuboid" graspable="True"/>
+      <ForEach name="ForEachCuboid" source_key="cuboids" target_key="cuboid">
+        <Selector name="ChooseCrateForCuboid" memory="true">
+          <Sequence name="PlaceRedCuboidInRightmostCrate" memory="true">
+            <HasProperty name="CuboidIsRed" obj="{cuboid}" property="color" value="red"/>
+            <FindOne name="FindRightmostCrate" key="rightmost_crate" type="crate" position="rightmost"/>
+            <Place name="PlaceRedCuboidInRightmostCrateAction" obj="{cuboid}" location="{rightmost_crate}"/>
+          </Sequence>
+          <Sequence name="PlaceOtherCuboidInLeftmostCrate" memory="true">
+            <Inverter name="CuboidIsNotRed">
+              <HasProperty name="CuboidIsRedForOtherBranch" obj="{cuboid}" property="color" value="red"/>
+            </Inverter>
+            <FindOne name="FindLeftmostCrate" key="leftmost_crate" type="crate" position="leftmost"/>
+            <Place name="PlaceOtherCuboidInLeftmostCrateAction" obj="{cuboid}" location="{leftmost_crate}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

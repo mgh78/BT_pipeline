@@ -1,0 +1,33 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidMeasuringCylindersForCount" key="liquidCylindersForCount" type="measuring cylinder" holds_liquid="True"/>
+      <Selector name="ChoosePouringCase" memory="true">
+        <Sequence name="MoreThanTwoLiquidCylinders" memory="true">
+          <HasCount name="AtLeastThreeLiquidCylinders" key="liquidCylindersForCount" count="3" comparison="at least"/>
+          <FindAll name="FindRedLiquidMeasuringCylinders" key="redLiquidCylinders" type="measuring cylinder" liquid_color="red" holds_liquid="True" graspable="True"/>
+          <ForEach name="PourEachRedCylinder" source_key="redLiquidCylinders" target_key="redCylinder">
+            <Sequence name="PourRedCylinderIntoBowl" memory="true">
+              <FindOne name="FindBowlForRedCylinder" key="redCylinderBowl" type="bowl" pour_container="True"/>
+              <Pour name="PourRedCylinderIntoBowlAction" source="{redCylinder}" target="{redCylinderBowl}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="TwoOrFewerLiquidCylinders" memory="true">
+          <Inverter name="FewerThanThreeLiquidCylinders">
+            <HasCount name="AtLeastThreeLiquidCylindersForOpposite" key="liquidCylindersForCount" count="3" comparison="at least"/>
+          </Inverter>
+          <FindAll name="FindAllLiquidMeasuringCylindersToEmpty" key="cylindersToEmpty" type="measuring cylinder" holds_liquid="True" graspable="True"/>
+          <ForEach name="PourEachLiquidCylinder" source_key="cylindersToEmpty" target_key="cylinderToEmpty">
+            <Sequence name="PourCylinderIntoBowl" memory="true">
+              <FindOne name="FindBowlForCylinder" key="cylinderBowl" type="bowl" pour_container="True"/>
+              <Pour name="PourCylinderIntoBowlAction" source="{cylinderToEmpty}" target="{cylinderBowl}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

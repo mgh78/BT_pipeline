@@ -1,0 +1,200 @@
+{
+  "round": 1,
+  "mode": "static_creator_dynamic_judge",
+  "command": 24,
+  "command_text": "Pour the red liquid into the measuring cylinder with the black liquid. Then shake the cylinder that held the red liquid four times.",
+  "scene": "scene5",
+  "level": "hard",
+  "version": null,
+  "change": null,
+  "table_shown": "tables/scene5_version_01.txt",
+  "status": "accepted",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 1,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": "accept",
+      "judge_errors": [],
+      "judge_reason": "",
+      "judge_calls": 1
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 7313,
+    "cached_input_tokens": 7122,
+    "output_tokens": 2730,
+    "reasoning_tokens": 2393
+  },
+  "llm_seconds": 12.61,
+  "wall_seconds": 12.769,
+  "started": "2026-12-27T12:17:09",
+  "finished": "2026-12-27T12:17:22",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4207,
+      "cached_input_tokens": 4204,
+      "output_tokens": 2211,
+      "reasoning_tokens": 1996,
+      "seconds": 9.48,
+      "time": "2026-12-27T12:17:09",
+      "usage": {
+        "input_tokens": 4207,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 4204,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 2211,
+        "output_tokens_details": {
+          "reasoning_tokens": 1996
+        },
+        "total_tokens": 6418
+      }
+    },
+    {
+      "tag": "attempts/01/judge/01",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 3106,
+      "cached_input_tokens": 2918,
+      "output_tokens": 519,
+      "reasoning_tokens": 397,
+      "seconds": 3.13,
+      "time": "2026-12-27T12:17:19",
+      "usage": {
+        "input_tokens": 3106,
+        "input_tokens_details": {
+          "cache_write_tokens": 185,
+          "cached_tokens": 2918,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 185
+          }
+        },
+        "output_tokens": 519,
+        "output_tokens_details": {
+          "reasoning_tokens": 397
+        },
+        "total_tokens": 3625
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 1,
+      "change": "nothing: the original scene",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 2,
+      "change": "the cylinder with the green liquid is gone",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 3,
+      "change": "two more full cylinders (blue, yellow)",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 4,
+      "change": "the cylinders are at other places",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 5,
+      "change": "only the cylinder with the red liquid is at another place",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 6,
+      "change": "other liquids: red, black, yellow from left to right",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 7,
+      "change": "an open test tube with blue liquid is added",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 8,
+      "change": "an empty cylinder is added on the right",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 9,
+      "change": "no green liquid: this cylinder is empty and stands on the far right",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 10,
+      "change": "a fourth cylinder was already poured into the middle one, which is now mixed",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

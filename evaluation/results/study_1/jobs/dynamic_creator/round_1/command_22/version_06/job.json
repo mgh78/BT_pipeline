@@ -1,0 +1,120 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": 22,
+  "command_text": "Pour the second measuring cylinder from the left into the leftmost one.",
+  "scene": "scene5",
+  "level": "medium",
+  "version": 6,
+  "change": "other liquids: red, black, yellow from left to right",
+  "table_shown": "tables/scene5_version_06.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 2,
+    "syntax_failures": 1,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Objects are described with properties the robot has: line 4: type=\"measuring_cylinder\" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 5: type=\"measuring_cylinder\" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder)",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 2,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 2,
+  "tokens": {
+    "input_tokens": 9421,
+    "cached_input_tokens": 9050,
+    "output_tokens": 970,
+    "reasoning_tokens": 668
+  },
+  "llm_seconds": 7.855,
+  "wall_seconds": 7.89,
+  "started": "2026-12-27T12:14:25",
+  "finished": "2026-12-27T12:14:33",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4548,
+      "cached_input_tokens": 4525,
+      "output_tokens": 653,
+      "reasoning_tokens": 501,
+      "seconds": 5.683,
+      "time": "2026-12-27T12:14:25",
+      "usage": {
+        "input_tokens": 4548,
+        "input_tokens_details": {
+          "cache_write_tokens": 20,
+          "cached_tokens": 4525,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 20
+          }
+        },
+        "output_tokens": 653,
+        "output_tokens_details": {
+          "reasoning_tokens": 501
+        },
+        "total_tokens": 5201
+      }
+    },
+    {
+      "tag": "attempts/02/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4873,
+      "cached_input_tokens": 4525,
+      "output_tokens": 317,
+      "reasoning_tokens": 167,
+      "seconds": 2.172,
+      "time": "2026-12-27T12:14:31",
+      "usage": {
+        "input_tokens": 4873,
+        "input_tokens_details": {
+          "cache_write_tokens": 345,
+          "cached_tokens": 4525,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 345
+          }
+        },
+        "output_tokens": 317,
+        "output_tokens_details": {
+          "reasoning_tokens": 167
+        },
+        "total_tokens": 5190
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 6,
+      "change": "other liquids: red, black, yellow from left to right",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

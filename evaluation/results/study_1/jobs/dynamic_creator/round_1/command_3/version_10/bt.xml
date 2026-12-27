@@ -1,0 +1,15 @@
+<!--
+  Scene:    scene1
+  Mode:     Dynamic creator
+  Command:  Put the rightmost cube into the leftmost box.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRightmostCube" key="cube" type="cube" graspable="True" position="rightmost"/>
+      <FindOne name="FindLeftmostBox" key="box" type="box" graspable="False" position="leftmost"/>
+      <Place name="PutCubeInBox" obj="{cube}" location="{box}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

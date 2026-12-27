@@ -1,0 +1,14 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubesForCount" key="cubesForCount" type="cube" graspable="True"/>
+      <HasCount name="AtLeastTwoCubes" key="cubesForCount" count="2" comparison="at least"/>
+      <FindOne name="FindLeftmostCube" key="leftCube" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindRightmostCube" key="rightCube" type="cube" graspable="True" position="rightmost"/>
+      <FindOne name="FindRedBox" key="redBox" type="box" color="red"/>
+      <Place name="PlaceLeftCubeInRedBox" obj="{leftCube}" location="{redBox}"/>
+      <FindOne name="FindCrate" key="crate" type="crate"/>
+      <Place name="PlaceRightCubeInCrate" obj="{rightCube}" location="{crate}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,11 @@
+COMMAND: Put the leftmost cube into the red box and the rightmost cube into the crate.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="cubesForCount", type="cube", graspable=true) [FindCubesForCount]
+    HasCount(key="cubesForCount", count=2, comparison="at least") [AtLeastTwoCubes]
+    FindOne(key="leftCube", type="cube", graspable=true, position="leftmost") [FindLeftmostCube]
+    FindOne(key="rightCube", type="cube", graspable=true, position="rightmost") [FindRightmostCube]
+    FindOne(key="redBox", type="box", color="red") [FindRedBox]
+    Place(obj="{leftCube}", location="{redBox}") [PlaceLeftCubeInRedBox]
+    FindOne(key="crate", type="crate") [FindCrate]
+    Place(obj="{rightCube}", location="{crate}") [PlaceRightCubeInCrate]

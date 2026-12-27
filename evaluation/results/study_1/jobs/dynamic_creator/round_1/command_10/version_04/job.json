@@ -1,0 +1,83 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": 10,
+  "command_text": "Pour the two leftmost measuring cylinders into the bowl and leave the others alone.",
+  "scene": "scene2_2",
+  "level": "easy",
+  "version": 4,
+  "change": "the cylinders are at other places",
+  "table_shown": "tables/scene2_2_version_04.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4580,
+    "cached_input_tokens": 4555,
+    "output_tokens": 1074,
+    "reasoning_tokens": 890
+  },
+  "llm_seconds": 5.469,
+  "wall_seconds": 5.49,
+  "started": "2026-12-27T12:03:17",
+  "finished": "2026-12-27T12:03:22",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4580,
+      "cached_input_tokens": 4555,
+      "output_tokens": 1074,
+      "reasoning_tokens": 890,
+      "seconds": 5.469,
+      "time": "2026-12-27T12:03:17",
+      "usage": {
+        "input_tokens": 4580,
+        "input_tokens_details": {
+          "cache_write_tokens": 22,
+          "cached_tokens": 4555,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 22
+          }
+        },
+        "output_tokens": 1074,
+        "output_tokens_details": {
+          "reasoning_tokens": 890
+        },
+        "total_tokens": 5654
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 4,
+      "change": "the cylinders are at other places",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

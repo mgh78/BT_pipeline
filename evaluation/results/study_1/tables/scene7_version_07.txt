@@ -1,0 +1,14 @@
+- red_box: box, red, valid location, position x=0.258 y=-0.303 z=0.075
+- dark_green_crate: crate, dark green, valid location, position x=0.496 y=0.304 z=0.028
+- blue_cube_1: cube, blue, graspable, position x=0.401 y=-0.039 z=0.063
+- blue_cube_2: cube, blue, graspable, position x=0.502 y=0.064 z=0.063
+- green_cube_1: cube, green, graspable, position x=0.574 y=-0.052 z=0.063
+- green_cube_2: cube, green, graspable, position x=0.697 y=0.087 z=0.063
+- yellow_cube: cube, yellow, graspable, position x=0.736 y=-0.065 z=0.063
+- red_cuboid_1: cuboid, red, graspable, position x=0.469 y=-0.034 z=0.063
+- red_cuboid_2: cuboid, red, graspable, position x=0.636 y=-0.033 z=0.063
+- red_cuboid_3: cuboid, red, graspable, position x=0.728 y=0.011 z=0.063
+- red_cuboid_4: cuboid, red, graspable, position x=0.395 y=0.065 z=0.063
+- red_cuboid_5: cuboid, red, graspable, position x=0.593 y=0.067 z=0.063
+- white_package: package, white, graspable, position x=0.150 y=-0.500 z=0.030
+- brown_palette: palette, brown, valid location, position x=0.545 y=0.008 z=0.028

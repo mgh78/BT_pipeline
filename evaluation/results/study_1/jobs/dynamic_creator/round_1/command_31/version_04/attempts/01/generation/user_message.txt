@@ -1,0 +1,1 @@
+COMMAND: Put the leftmost cube into the red box and the rightmost cube into the crate.

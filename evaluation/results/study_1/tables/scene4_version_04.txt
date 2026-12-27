@@ -1,0 +1,7 @@
+- dark_green_crate_1: crate, dark green, valid location, position x=0.507 y=0.233 z=0.028
+- dark_green_crate_2: crate, dark green, valid location, position x=0.507 y=0.367 z=0.028
+- brown_cuboid: cuboid, brown, graspable, position x=0.750 y=-0.100 z=0.055
+- red_cuboid_1: cuboid, red, graspable, position x=0.300 y=-0.450 z=0.055
+- red_cuboid_2: cuboid, red, graspable, position x=0.600 y=-0.400 z=0.055
+- red_cuboid_3: cuboid, red, graspable, position x=0.150 y=-0.200 z=0.055
+- red_cuboid_4: cuboid, red, graspable, position x=0.200 y=0.100 z=0.055

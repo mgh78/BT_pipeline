@@ -1,0 +1,183 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": 2,
+  "command_text": "Put every cube into the box that has the same colour as the cube.",
+  "scene": "scene1",
+  "level": "hard",
+  "version": 1,
+  "change": "nothing: the original scene",
+  "table_shown": "tables/scene1_version_01.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4535,
+    "cached_input_tokens": 4511,
+    "output_tokens": 2455,
+    "reasoning_tokens": 1552
+  },
+  "llm_seconds": 9.944,
+  "wall_seconds": 10.161,
+  "started": "2026-12-27T11:53:59",
+  "finished": "2026-12-27T11:54:09",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4535,
+      "cached_input_tokens": 4511,
+      "output_tokens": 2455,
+      "reasoning_tokens": 1552,
+      "seconds": 9.944,
+      "time": "2026-12-27T11:53:59",
+      "usage": {
+        "input_tokens": 4535,
+        "input_tokens_details": {
+          "cache_write_tokens": 21,
+          "cached_tokens": 4511,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 21
+          }
+        },
+        "output_tokens": 2455,
+        "output_tokens_details": {
+          "reasoning_tokens": 1552
+        },
+        "total_tokens": 6990
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 1,
+      "change": "nothing: the original scene",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 1,
+      "change": "nothing: the original scene",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 2,
+      "change": "the blue cube is gone",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 3,
+      "change": "one more blue and one more red cube",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 4,
+      "change": "the cubes are at other places",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 5,
+      "change": "the two boxes are swapped",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 6,
+      "change": "the two cubes have swapped colours",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 7,
+      "change": "a blue cuboid is added",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 8,
+      "change": "a green box is added on the left",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 9,
+      "change": "no red cube: both cubes are blue",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "dynamic_creator_one_tree",
+      "version": 10,
+      "change": "the blue cube is already in the blue box",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

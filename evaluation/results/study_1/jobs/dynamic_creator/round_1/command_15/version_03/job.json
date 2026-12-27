@@ -1,0 +1,83 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": 15,
+  "command_text": "Put the three frontmost cubes into the red box, the frontmost one first.",
+  "scene": "scene3",
+  "level": "medium",
+  "version": 3,
+  "change": "three more cubes (yellow, green, blue)",
+  "table_shown": "tables/scene3_version_03.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4721,
+    "cached_input_tokens": 4695,
+    "output_tokens": 708,
+    "reasoning_tokens": 503
+  },
+  "llm_seconds": 3.47,
+  "wall_seconds": 3.498,
+  "started": "2026-12-27T12:08:23",
+  "finished": "2026-12-27T12:08:27",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4721,
+      "cached_input_tokens": 4695,
+      "output_tokens": 708,
+      "reasoning_tokens": 503,
+      "seconds": 3.47,
+      "time": "2026-12-27T12:08:23",
+      "usage": {
+        "input_tokens": 4721,
+        "input_tokens_details": {
+          "cache_write_tokens": 23,
+          "cached_tokens": 4695,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 23
+          }
+        },
+        "output_tokens": 708,
+        "output_tokens_details": {
+          "reasoning_tokens": 503
+        },
+        "total_tokens": 5429
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 3,
+      "change": "three more cubes (yellow, green, blue)",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+COMMAND: If there is a brown cuboid, put it into the rightmost crate. If there is none, put all red cuboids into the rightmost crate.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="brownCuboidsForCount", type="cuboid", color="brown") [FindBrownCuboidsForCount]
+    Selector [ChooseCuboidAction]
+        Sequence [BrownCuboidExistsBranch]
+            HasCount(key="brownCuboidsForCount", count=1, comparison="at least") [HasAtLeastOneBrownCuboid]
+            FindOne(key="brownCuboid", type="cuboid", color="brown", graspable=true) [FindBrownCuboidToPlace]
+            FindOne(key="brownCuboidCrate", type="crate", position="rightmost") [FindRightmostCrateForBrownCuboid]
+            Place(obj="{brownCuboid}", location="{brownCuboidCrate}") [PlaceBrownCuboidInCrate]
+        Sequence [NoBrownCuboidBranch]
+            HasCount(key="brownCuboidsForCount", count=0) [HasNoBrownCuboids]
+            FindAll(key="redCuboids", type="cuboid", color="red", graspable=true) [FindRedCuboids]
+            ForEach(source_key="redCuboids", target_key="redCuboid") [ForEachRedCuboid]
+                Sequence [PlaceRedCuboidSequence]
+                    FindOne(key="redCuboidCrate", type="crate", position="rightmost") [FindRightmostCrateForRedCuboid]
+                    Place(obj="{redCuboid}", location="{redCuboidCrate}") [PlaceRedCuboidInCrate]

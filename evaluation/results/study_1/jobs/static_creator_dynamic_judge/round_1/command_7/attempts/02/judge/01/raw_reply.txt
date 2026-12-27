@@ -1,0 +1,1 @@
+{"analysis":"Finds all measuring cylinders: passes. Handles each cylinder by pouring liquid into the bowl when present: passes; both cylinders contain liquid and the bowl is a valid target. Shakes each cylinder twice after the pour: passes; the cylinders are empty before shaking.","verdict":"accept","errors":[],"reason":""}

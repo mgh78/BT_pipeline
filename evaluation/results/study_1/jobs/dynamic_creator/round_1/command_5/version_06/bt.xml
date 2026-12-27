@@ -1,0 +1,15 @@
+<!--
+  Scene:    scene2_1
+  Mode:     Dynamic creator
+  Command:  Pour the rightmost measuring cylinder that still holds liquid into the bowl.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRightmostLiquidCylinder" key="source" type="measuring cylinder" graspable="True" holds_liquid="True" position="rightmost"/>
+      <FindOne name="FindPourableBowl" key="bowl" type="bowl" pour_container="True"/>
+      <Pour name="PourCylinderIntoBowl" source="{source}" target="{bowl}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

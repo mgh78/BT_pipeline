@@ -1,0 +1,1 @@
+COMMAND: If exactly two packages are marked, put both of them onto the palette. Otherwise, put all packages into the blue box.

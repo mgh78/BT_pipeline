@@ -1,0 +1,29 @@
+<!--
+  Scene:    scene7
+  Mode:     Dynamic creator
+  Command:  Put the cuboids in the front third of the table into the red box and all other cuboids into the crate.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCuboids" key="cuboids" type="cuboid" graspable="True"/>
+      <ForEach name="ForEachCuboid" source_key="cuboids" target_key="cuboid">
+        <Selector name="ChooseCuboidDestination" memory="true">
+          <Sequence name="FrontCuboidBranch" memory="true">
+            <HasProperty name="CuboidIsInFront" obj="{cuboid}" property="area" value="front"/>
+            <FindOne name="FindRedBox" key="redBox" type="box" color="red" graspable="False"/>
+            <Place name="PlaceFrontCuboidInRedBox" obj="{cuboid}" location="{redBox}"/>
+          </Sequence>
+          <Sequence name="OtherCuboidBranch" memory="true">
+            <Inverter name="CuboidIsNotInFront">
+              <HasProperty name="CuboidIsInFrontForOtherBranch" obj="{cuboid}" property="area" value="front"/>
+            </Inverter>
+            <FindOne name="FindCrate" key="crate" type="crate" graspable="False"/>
+            <Place name="PlaceOtherCuboidInCrate" obj="{cuboid}" location="{crate}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

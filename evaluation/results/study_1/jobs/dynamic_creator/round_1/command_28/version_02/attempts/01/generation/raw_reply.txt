@@ -1,0 +1,22 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindMarkedPackages" key="markedPackages" type="package" marked="True" graspable="True"/>
+      <ForEach name="ForEachMarkedPackage" source_key="markedPackages" target_key="markedPackage">
+        <Sequence name="PlaceMarkedPackage" memory="true">
+          <FindOne name="FindPaletteForMarkedPackage" key="markedPackagePalette" type="palette"/>
+          <Place name="PlaceMarkedPackageOnPalette" obj="{markedPackage}" location="{markedPackagePalette}"/>
+        </Sequence>
+      </ForEach>
+      <FindAll name="FindOtherPackages" key="otherPackages" type="package" marked="False" graspable="True"/>
+      <ForEach name="ForEachOtherPackage" source_key="otherPackages" target_key="otherPackage">
+        <Sequence name="PlaceOtherPackage" memory="true">
+          <FindOne name="FindPaletteForOtherPackage" key="otherPackagePalette" type="palette"/>
+          <Place name="PlaceOtherPackageOnPalette" obj="{otherPackage}" location="{otherPackagePalette}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

@@ -1,0 +1,13 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindThreeRedCuboids" key="redCuboids" type="cuboid" color="red" graspable="True" limit="3"/>
+      <ForEach name="ForEachRedCuboid" source_key="redCuboids" target_key="cuboid">
+        <Sequence name="PlaceCuboidInRightmostCrate" memory="true">
+          <FindOne name="FindRightmostCrate" key="crate" type="crate" position="rightmost"/>
+          <Place name="PlaceCuboidInCrate" obj="{cuboid}" location="{crate}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

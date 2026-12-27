@@ -1,0 +1,20 @@
+<!--
+  Scene:    scene3
+  Mode:     Dynamic creator
+  Command:  Put the three frontmost cubes into the red box, the frontmost one first.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindThreeFrontmostCubes" key="frontCubes" type="cube" graspable="True" position="frontmost" limit="3"/>
+      <HasCount name="CheckThreeCubesFound" key="frontCubes" count="3"/>
+      <ForEach name="ForEachFrontmostCube" source_key="frontCubes" target_key="cube">
+        <Sequence name="PlaceCubeInRedBox" memory="true">
+          <FindOne name="FindRedBox" key="redBox" type="box" color="red" graspable="False"/>
+          <Place name="PlaceCube" obj="{cube}" location="{redBox}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

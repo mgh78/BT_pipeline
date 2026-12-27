@@ -1,0 +1,31 @@
+<!--
+  Scene:    scene2_2
+  Mode:     Dynamic creator
+  Command:  If more than two measuring cylinders hold liquid, pour only the red liquid into the bowl. Otherwise, empty all measuring cylinders into the bowl.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidMeasuringCylindersForCount" key="liquidCylindersForCount" type="measuring cylinder" holds_liquid="True"/>
+      <Selector name="ChoosePouringRule" memory="true">
+        <Sequence name="PourOnlyRedWhenMoreThanTwo" memory="true">
+          <HasCount name="AtLeastThreeLiquidMeasuringCylinders" key="liquidCylindersForCount" count="3" comparison="at least"/>
+          <FindOne name="FindBowlForRedLiquid" key="redLiquidBowl" type="bowl"/>
+          <FindAll name="FindRedLiquidMeasuringCylinders" key="redLiquidCylinders" type="measuring cylinder" graspable="True" holds_liquid="True" liquid_color="red"/>
+          <ForEach name="PourEachRedLiquidCylinder" source_key="redLiquidCylinders" target_key="redLiquidCylinder">
+            <Pour name="PourRedLiquidIntoBowl" source="{redLiquidCylinder}" target="{redLiquidBowl}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="PourAllWhenAtMostTwo" memory="true">
+          <HasCount name="AtMostTwoLiquidMeasuringCylinders" key="liquidCylindersForCount" count="2" comparison="at most"/>
+          <FindOne name="FindBowlForAllLiquid" key="allLiquidBowl" type="bowl"/>
+          <FindAll name="FindAllLiquidMeasuringCylinders" key="allLiquidCylinders" type="measuring cylinder" graspable="True" holds_liquid="True"/>
+          <ForEach name="PourEachLiquidCylinder" source_key="allLiquidCylinders" target_key="liquidCylinder">
+            <Pour name="PourLiquidIntoBowl" source="{liquidCylinder}" target="{allLiquidBowl}"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

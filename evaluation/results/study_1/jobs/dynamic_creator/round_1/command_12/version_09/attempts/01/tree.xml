@@ -1,0 +1,33 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidMeasuringCylinders" key="liquidCylinders" type="measuring cylinder" holds_liquid="True"/>
+      <Selector name="ChoosePourPlan" memory="true">
+        <Sequence name="MoreThanTwoCylindersHoldLiquid" memory="true">
+          <HasCount name="AtLeastThreeLiquidCylinders" key="liquidCylinders" count="3" comparison="at least"/>
+          <ForEach name="ForEachLiquidCylinderCheckRed" source_key="liquidCylinders" target_key="cylinderForRedCheck">
+            <Selector name="PourOnlyRedLiquid" memory="true">
+              <Sequence name="PourRedCylinder" memory="true">
+                <HasProperty name="CylinderContainsRedLiquid" obj="{cylinderForRedCheck}" property="liquid_color" value="red"/>
+                <FindOne name="FindBowlForRedLiquid" key="redLiquidBowl" type="bowl"/>
+                <Pour name="PourRedLiquidIntoBowl" source="{cylinderForRedCheck}" target="{redLiquidBowl}"/>
+              </Sequence>
+              <Inverter name="CylinderDoesNotContainRedLiquid">
+                <HasProperty name="CylinderContainsRedLiquidForNegation" obj="{cylinderForRedCheck}" property="liquid_color" value="red"/>
+              </Inverter>
+            </Selector>
+          </ForEach>
+        </Sequence>
+        <Sequence name="TwoOrFewerCylindersHoldLiquid" memory="true">
+          <HasCount name="AtMostTwoLiquidCylinders" key="liquidCylinders" count="2" comparison="at most"/>
+          <ForEach name="ForEachLiquidCylinderToEmpty" source_key="liquidCylinders" target_key="cylinderToEmpty">
+            <Sequence name="EmptyCylinderIntoBowl" memory="true">
+              <FindOne name="FindBowlForCylinder" key="cylinderBowl" type="bowl"/>
+              <Pour name="PourCylinderIntoBowl" source="{cylinderToEmpty}" target="{cylinderBowl}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

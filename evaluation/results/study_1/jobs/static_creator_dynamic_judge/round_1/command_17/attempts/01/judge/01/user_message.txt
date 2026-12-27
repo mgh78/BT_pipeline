@@ -1,0 +1,15 @@
+COMMAND: Put the red cuboids into the rightmost crate and all other cuboids into the leftmost crate.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="cuboids", type="cuboid", graspable=true) [FindCuboids]
+    ForEach(source_key="cuboids", target_key="cuboid") [ForEachCuboid]
+        Selector [ChooseCrate]
+            Sequence [PlaceRedCuboid]
+                HasProperty(obj="{cuboid}", property="color", value="red") [CuboidIsRed]
+                FindOne(key="rightmostCrate", type="crate") [FindRightmostCrate]
+                Place(obj="{cuboid}", location="{rightmostCrate}") [PlaceRedInRightmostCrate]
+            Sequence [PlaceOtherCuboid]
+                Inverter [CuboidIsNotRed]
+                    HasProperty(obj="{cuboid}", property="color", value="red") [CuboidIsRedForOther]
+                FindOne(key="leftmostCrate", type="crate", position="leftmost") [FindLeftmostCrate]
+                Place(obj="{cuboid}", location="{leftmostCrate}") [PlaceOtherInLeftmostCrate]

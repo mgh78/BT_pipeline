@@ -1,0 +1,8 @@
+COMMAND: Put all packages that are on the left side of the table into the blue box.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="packages", type="package", area="left", graspable=true) [FindLeftPackages]
+    ForEach(source_key="packages", target_key="package") [ForEachPackage]
+        Sequence [PlacePackageInBlueBox]
+            FindOne(key="blue_box", type="box", color="blue") [FindBlueBox]
+            Place(obj="{package}", location="{blue_box}") [PlacePackageInBox]

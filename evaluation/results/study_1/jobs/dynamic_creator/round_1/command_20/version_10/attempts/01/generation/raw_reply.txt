@@ -1,0 +1,27 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindBrownCuboidsForCount" key="brownCuboidsForCount" type="cuboid" color="brown" graspable="True"/>
+      <Selector name="ChooseBrownOrRedCuboids" memory="true">
+        <Sequence name="BrownCuboidExistsCase" memory="true">
+          <HasCount name="AtLeastOneBrownCuboid" key="brownCuboidsForCount" count="1" comparison="at least"/>
+          <FindOne name="FindBrownCuboidToPlace" key="brownCuboid" type="cuboid" color="brown" graspable="True"/>
+          <FindOne name="FindRightmostCrateForBrown" key="brownTargetCrate" type="crate" position="rightmost"/>
+          <Place name="PlaceBrownCuboidInCrate" obj="{brownCuboid}" location="{brownTargetCrate}"/>
+        </Sequence>
+        <Sequence name="NoBrownCuboidCase" memory="true">
+          <HasCount name="NoBrownCuboids" key="brownCuboidsForCount" count="0"/>
+          <FindAll name="FindRedCuboidsToPlace" key="redCuboids" type="cuboid" color="red" graspable="True"/>
+          <ForEach name="ForEachRedCuboid" source_key="redCuboids" target_key="redCuboid">
+            <Sequence name="PlaceRedCuboidInRightmostCrate" memory="true">
+              <FindOne name="FindRightmostCrateForRed" key="redTargetCrate" type="crate" position="rightmost"/>
+              <Place name="PlaceRedCuboidInCrate" obj="{redCuboid}" location="{redTargetCrate}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

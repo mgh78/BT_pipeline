@@ -1,0 +1,1 @@
+COMMAND: Put the three frontmost cubes into the red box, the frontmost one first.

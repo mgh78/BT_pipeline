@@ -1,0 +1,11 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRedBox" key="box" type="box" color="red"/>
+      <FindOne name="FindBlueCube" key="blueCube" type="cube" color="blue" graspable="True"/>
+      <Place name="PlaceBlueCubeInBox" obj="{blueCube}" location="{box}"/>
+      <FindOne name="FindGreenCube" key="greenCube" type="cube" color="green" graspable="True"/>
+      <Place name="PlaceGreenCubeInBox" obj="{greenCube}" location="{box}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

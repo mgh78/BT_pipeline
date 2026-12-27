@@ -1,0 +1,1 @@
+COMMAND: If there is a brown cuboid, put it into the rightmost crate. If there is none, put all red cuboids into the rightmost crate.

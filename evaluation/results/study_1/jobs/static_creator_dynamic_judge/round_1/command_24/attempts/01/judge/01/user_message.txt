@@ -1,0 +1,8 @@
+COMMAND: Pour the red liquid into the measuring cylinder with the black liquid. Then shake the cylinder that held the red liquid four times.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="redCylinder", type="measuring cylinder", liquid_color="red", holds_liquid=true, graspable=true, pour_container=true) [FindRedLiquidCylinder]
+    FindOne(key="blackCylinder", type="measuring cylinder", liquid_color="black", holds_liquid=true, pour_container=true) [FindBlackLiquidCylinder]
+    Pour(source="{redCylinder}", target="{blackCylinder}") [PourRedIntoBlackCylinder]
+    FindOne(key="emptiedRedCylinder", type="measuring cylinder", holds_liquid=false, graspable=true) [FindEmptiedRedCylinder]
+    Shake(obj="{emptiedRedCylinder}", times=4) [ShakeEmptiedRedCylinder]

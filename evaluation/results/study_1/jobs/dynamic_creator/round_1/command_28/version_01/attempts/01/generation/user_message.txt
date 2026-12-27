@@ -1,0 +1,1 @@
+COMMAND: Put all packages onto the palette, first the marked ones and then the others.

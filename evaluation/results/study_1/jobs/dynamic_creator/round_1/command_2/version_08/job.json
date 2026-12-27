@@ -1,0 +1,83 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": 2,
+  "command_text": "Put every cube into the box that has the same colour as the cube.",
+  "scene": "scene1",
+  "level": "hard",
+  "version": 8,
+  "change": "a green box is added on the left",
+  "table_shown": "tables/scene1_version_08.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4563,
+    "cached_input_tokens": 4539,
+    "output_tokens": 2195,
+    "reasoning_tokens": 1238
+  },
+  "llm_seconds": 9.397,
+  "wall_seconds": 9.457,
+  "started": "2026-12-27T11:54:36",
+  "finished": "2026-12-27T11:54:46",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4563,
+      "cached_input_tokens": 4539,
+      "output_tokens": 2195,
+      "reasoning_tokens": 1238,
+      "seconds": 9.397,
+      "time": "2026-12-27T11:54:36",
+      "usage": {
+        "input_tokens": 4563,
+        "input_tokens_details": {
+          "cache_write_tokens": 21,
+          "cached_tokens": 4539,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 21
+          }
+        },
+        "output_tokens": 2195,
+        "output_tokens_details": {
+          "reasoning_tokens": 1238
+        },
+        "total_tokens": 6758
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 8,
+      "change": "a green box is added on the left",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

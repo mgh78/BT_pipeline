@@ -1,0 +1,1 @@
+COMMAND: Put all packages that are on the left side of the table into the blue box.

@@ -1,0 +1,23 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllGraspableCuboids" key="cuboids" type="cuboid" graspable="True"/>
+      <ForEach name="ForEachCuboid" source_key="cuboids" target_key="cuboid">
+        <Selector name="ChooseCrateForCuboid" memory="true">
+          <Sequence name="PlaceRedCuboidInRightmostCrate" memory="true">
+            <HasProperty name="CuboidIsRed" obj="{cuboid}" property="color" value="red"/>
+            <FindOne name="FindRightmostCrate" key="rightmost_crate" type="crate" position="rightmost"/>
+            <Place name="PlaceRedCuboidInRightmostCrate" obj="{cuboid}" location="{rightmost_crate}"/>
+          </Sequence>
+          <Sequence name="PlaceNonRedCuboidInLeftmostCrate" memory="true">
+            <Inverter name="CuboidIsNotRed">
+              <HasProperty name="CuboidIsRedForInverter" obj="{cuboid}" property="color" value="red"/>
+            </Inverter>
+            <FindOne name="FindLeftmostCrate" key="leftmost_crate" type="crate" position="leftmost"/>
+            <Place name="PlaceNonRedCuboidInLeftmostCrate" obj="{cuboid}" location="{leftmost_crate}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

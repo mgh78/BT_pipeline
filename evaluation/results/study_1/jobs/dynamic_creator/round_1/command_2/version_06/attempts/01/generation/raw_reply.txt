@@ -1,0 +1,58 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEveryCube" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="ChooseMatchingColourBox" memory="true">
+          <Sequence name="PlaceCubeInBlueBox" memory="true">
+            <HasProperty name="CubeIsBlue" obj="{cube}" property="color" value="blue"/>
+            <FindOne name="FindBlueBox" key="blue_box" type="box" color="blue"/>
+            <Place name="PlaceCubeInBlueBoxAction" obj="{cube}" location="{blue_box}"/>
+          </Sequence>
+          <Sequence name="PlaceCubeInRedBox" memory="true">
+            <HasProperty name="CubeIsRed" obj="{cube}" property="color" value="red"/>
+            <FindOne name="FindRedBox" key="red_box" type="box" color="red"/>
+            <Place name="PlaceCubeInRedBoxAction" obj="{cube}" location="{red_box}"/>
+          </Sequence>
+          <Sequence name="PlaceCubeInGreenBox" memory="true">
+            <HasProperty name="CubeIsGreen" obj="{cube}" property="color" value="green"/>
+            <FindOne name="FindGreenBox" key="green_box" type="box" color="green"/>
+            <Place name="PlaceCubeInGreenBoxAction" obj="{cube}" location="{green_box}"/>
+          </Sequence>
+          <Sequence name="PlaceCubeInDarkGreenBox" memory="true">
+            <HasProperty name="CubeIsDarkGreen" obj="{cube}" property="color" value="dark green"/>
+            <FindOne name="FindDarkGreenBox" key="dark_green_box" type="box" color="dark green"/>
+            <Place name="PlaceCubeInDarkGreenBoxAction" obj="{cube}" location="{dark_green_box}"/>
+          </Sequence>
+          <Sequence name="PlaceCubeInYellowBox" memory="true">
+            <HasProperty name="CubeIsYellow" obj="{cube}" property="color" value="yellow"/>
+            <FindOne name="FindYellowBox" key="yellow_box" type="box" color="yellow"/>
+            <Place name="PlaceCubeInYellowBoxAction" obj="{cube}" location="{yellow_box}"/>
+          </Sequence>
+          <Sequence name="PlaceCubeInWhiteBox" memory="true">
+            <HasProperty name="CubeIsWhite" obj="{cube}" property="color" value="white"/>
+            <FindOne name="FindWhiteBox" key="white_box" type="box" color="white"/>
+            <Place name="PlaceCubeInWhiteBoxAction" obj="{cube}" location="{white_box}"/>
+          </Sequence>
+          <Sequence name="PlaceCubeInGreyBox" memory="true">
+            <HasProperty name="CubeIsGrey" obj="{cube}" property="color" value="grey"/>
+            <FindOne name="FindGreyBox" key="grey_box" type="box" color="grey"/>
+            <Place name="PlaceCubeInGreyBoxAction" obj="{cube}" location="{grey_box}"/>
+          </Sequence>
+          <Sequence name="PlaceCubeInBrownBox" memory="true">
+            <HasProperty name="CubeIsBrown" obj="{cube}" property="color" value="brown"/>
+            <FindOne name="FindBrownBox" key="brown_box" type="box" color="brown"/>
+            <Place name="PlaceCubeInBrownBoxAction" obj="{cube}" location="{brown_box}"/>
+          </Sequence>
+          <Sequence name="PlaceCubeInTransparentBox" memory="true">
+            <HasProperty name="CubeIsTransparent" obj="{cube}" property="color" value="transparent"/>
+            <FindOne name="FindTransparentBox" key="transparent_box" type="box" color="transparent"/>
+            <Place name="PlaceCubeInTransparentBoxAction" obj="{cube}" location="{transparent_box}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

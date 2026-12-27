@@ -1,0 +1,16 @@
+COMMAND: If there are at least two green cubes, put all green cubes into the red box. Otherwise, put all blue cubes into the red box.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="greenCubesForCount", type="cube", color="green", graspable=true) [FindGreenCubesForCount]
+    Selector [ChooseCubesToPlace]
+        Sequence [PlaceGreenCubesWhenAtLeastTwo]
+            HasCount(key="greenCubesForCount", count=2, comparison="at least") [AtLeastTwoGreenCubes]
+            FindOne(key="redBoxForGreen", type="box", color="red") [FindRedBoxForGreenCubes]
+            ForEach(source_key="greenCubesForCount", target_key="greenCube") [ForEachGreenCube]
+                Place(obj="{greenCube}", location="{redBoxForGreen}") [PlaceGreenCubeInRedBox]
+        Sequence [PlaceBlueCubesOtherwise]
+            HasCount(key="greenCubesForCount", count=1, comparison="at most") [AtMostOneGreenCube]
+            FindAll(key="blueCubes", type="cube", color="blue", graspable=true) [FindBlueCubes]
+            FindOne(key="redBoxForBlue", type="box", color="red") [FindRedBoxForBlueCubes]
+            ForEach(source_key="blueCubes", target_key="blueCube") [ForEachBlueCube]
+                Place(obj="{blueCube}", location="{redBoxForBlue}") [PlaceBlueCubeInRedBox]

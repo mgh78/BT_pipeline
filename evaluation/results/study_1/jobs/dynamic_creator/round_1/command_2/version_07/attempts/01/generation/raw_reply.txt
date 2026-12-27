@@ -1,0 +1,87 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllGraspableCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="ChooseBoxByCubeColor" memory="true">
+          <Sequence name="HandleRedCube" memory="true">
+            <HasProperty name="CubeIsRed" obj="{cube}" property="color" value="red"/>
+            <FindOne name="FindRedBox" key="redBox" type="box" color="red"/>
+            <Place name="PlaceRedCubeInRedBox" obj="{cube}" location="{redBox}"/>
+          </Sequence>
+          <Sequence name="HandleBlueCube" memory="true">
+            <HasProperty name="CubeIsBlue" obj="{cube}" property="color" value="blue"/>
+            <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+            <Place name="PlaceBlueCubeInBlueBox" obj="{cube}" location="{blueBox}"/>
+          </Sequence>
+          <Sequence name="HandleGreenCube" memory="true">
+            <HasProperty name="CubeIsGreen" obj="{cube}" property="color" value="green"/>
+            <FindOne name="FindGreenBox" key="greenBox" type="box" color="green"/>
+            <Place name="PlaceGreenCubeInGreenBox" obj="{cube}" location="{greenBox}"/>
+          </Sequence>
+          <Sequence name="HandleDarkGreenCube" memory="true">
+            <HasProperty name="CubeIsDarkGreen" obj="{cube}" property="color" value="dark green"/>
+            <FindOne name="FindDarkGreenBox" key="darkGreenBox" type="box" color="dark green"/>
+            <Place name="PlaceDarkGreenCubeInDarkGreenBox" obj="{cube}" location="{darkGreenBox}"/>
+          </Sequence>
+          <Sequence name="HandleYellowCube" memory="true">
+            <HasProperty name="CubeIsYellow" obj="{cube}" property="color" value="yellow"/>
+            <FindOne name="FindYellowBox" key="yellowBox" type="box" color="yellow"/>
+            <Place name="PlaceYellowCubeInYellowBox" obj="{cube}" location="{yellowBox}"/>
+          </Sequence>
+          <Sequence name="HandleWhiteCube" memory="true">
+            <HasProperty name="CubeIsWhite" obj="{cube}" property="color" value="white"/>
+            <FindOne name="FindWhiteBox" key="whiteBox" type="box" color="white"/>
+            <Place name="PlaceWhiteCubeInWhiteBox" obj="{cube}" location="{whiteBox}"/>
+          </Sequence>
+          <Sequence name="HandleGreyCube" memory="true">
+            <HasProperty name="CubeIsGrey" obj="{cube}" property="color" value="grey"/>
+            <FindOne name="FindGreyBox" key="greyBox" type="box" color="grey"/>
+            <Place name="PlaceGreyCubeInGreyBox" obj="{cube}" location="{greyBox}"/>
+          </Sequence>
+          <Sequence name="HandleBrownCube" memory="true">
+            <HasProperty name="CubeIsBrown" obj="{cube}" property="color" value="brown"/>
+            <FindOne name="FindBrownBox" key="brownBox" type="box" color="brown"/>
+            <Place name="PlaceBrownCubeInBrownBox" obj="{cube}" location="{brownBox}"/>
+          </Sequence>
+          <Sequence name="HandleTransparentCube" memory="true">
+            <HasProperty name="CubeIsTransparent" obj="{cube}" property="color" value="transparent"/>
+            <FindOne name="FindTransparentBox" key="transparentBox" type="box" color="transparent"/>
+            <Place name="PlaceTransparentCubeInTransparentBox" obj="{cube}" location="{transparentBox}"/>
+          </Sequence>
+          <Sequence name="NoMatchingColorCase" memory="true">
+            <Inverter name="CubeIsNotRed">
+              <HasProperty name="CheckCubeIsRed" obj="{cube}" property="color" value="red"/>
+            </Inverter>
+            <Inverter name="CubeIsNotBlue">
+              <HasProperty name="CheckCubeIsBlue" obj="{cube}" property="color" value="blue"/>
+            </Inverter>
+            <Inverter name="CubeIsNotGreen">
+              <HasProperty name="CheckCubeIsGreen" obj="{cube}" property="color" value="green"/>
+            </Inverter>
+            <Inverter name="CubeIsNotDarkGreen">
+              <HasProperty name="CheckCubeIsDarkGreen" obj="{cube}" property="color" value="dark green"/>
+            </Inverter>
+            <Inverter name="CubeIsNotYellow">
+              <HasProperty name="CheckCubeIsYellow" obj="{cube}" property="color" value="yellow"/>
+            </Inverter>
+            <Inverter name="CubeIsNotWhite">
+              <HasProperty name="CheckCubeIsWhite" obj="{cube}" property="color" value="white"/>
+            </Inverter>
+            <Inverter name="CubeIsNotGrey">
+              <HasProperty name="CheckCubeIsGrey" obj="{cube}" property="color" value="grey"/>
+            </Inverter>
+            <Inverter name="CubeIsNotBrown">
+              <HasProperty name="CheckCubeIsBrown" obj="{cube}" property="color" value="brown"/>
+            </Inverter>
+            <Inverter name="CubeIsNotTransparent">
+              <HasProperty name="CheckCubeIsTransparent" obj="{cube}" property="color" value="transparent"/>
+            </Inverter>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

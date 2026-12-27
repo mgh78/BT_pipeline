@@ -1,0 +1,8 @@
+{
+  "analysis": "Source check: fails; FindOne key=\"source\" requires liquid_color=\"green\", but the available green liquid is dark green. Bowl check: passes; a bowl is present. Pour check: its source and target would be valid if found.",
+  "verdict": "reject",
+  "errors": [
+    "The source find misses the dark green liquid because it requires exact liquid_color=\"green\"."
+  ],
+  "reason": "FindOne key=\"source\" with liquid_color=\"green\" does not find either cylinder: one holds black liquid and the other holds dark green liquid."
+}

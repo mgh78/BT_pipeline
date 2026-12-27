@@ -1,0 +1,1 @@
+COMMAND: Put the red cuboids into the rightmost crate and all other cuboids into the leftmost crate.

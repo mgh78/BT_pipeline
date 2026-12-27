@@ -1,0 +1,15 @@
+<!--
+  Scene:    scene5
+  Mode:     Dynamic creator
+  Command:  Pour the second measuring cylinder from the left into the leftmost one.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindSecondCylinderFromLeft" key="source" type="measuring cylinder" graspable="True" holds_liquid="True" position="leftmost" nth="2"/>
+      <FindOne name="FindLeftmostCylinder" key="target" type="measuring cylinder" pour_container="True" position="leftmost"/>
+      <Pour name="PourSourceIntoTarget" source="{source}" target="{target}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

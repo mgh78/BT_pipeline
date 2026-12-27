@@ -1,0 +1,14 @@
+COMMAND: Pour the green liquid into the bowl.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindGreenLiquidSource" key="source" type="liquid_vessel" liquid_color="green" holds_liquid="True" pour_container="True" graspable="True"/>
+      <FindOne name="FindBowl" key="bowl" type="bowl" pour_container="True"/>
+      <Pour name="PourGreenLiquidIntoBowl" source="{source}" target="{bowl}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The source find misses the dark green liquid because it requires exact liquid_color="green"..
+Reason: FindOne key="source" with liquid_color="green" does not find either cylinder: one holds black liquid and the other holds dark green liquid.

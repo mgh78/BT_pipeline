@@ -1,0 +1,13 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindUnusedCaps" key="caps" type="closure" in_use="False" graspable="True"/>
+      <FindOne name="FindFoamHolder" key="holder" type="foam test tube holder"/>
+      <ForEach name="ForEachUnusedCap" source_key="caps" target_key="cap">
+        <Place name="PlaceCapOnFoamHolder" obj="{cap}" location="{holder}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

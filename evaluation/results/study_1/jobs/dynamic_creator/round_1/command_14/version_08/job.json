@@ -1,0 +1,83 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": 14,
+  "command_text": "Put one blue cube and one green cube into the red box.",
+  "scene": "scene3",
+  "level": "medium",
+  "version": 8,
+  "change": "a blue box is added on the left",
+  "table_shown": "tables/scene3_version_08.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4657,
+    "cached_input_tokens": 4635,
+    "output_tokens": 426,
+    "reasoning_tokens": 249
+  },
+  "llm_seconds": 2.671,
+  "wall_seconds": 2.701,
+  "started": "2026-12-27T12:07:39",
+  "finished": "2026-12-27T12:07:42",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4657,
+      "cached_input_tokens": 4635,
+      "output_tokens": 426,
+      "reasoning_tokens": 249,
+      "seconds": 2.671,
+      "time": "2026-12-27T12:07:39",
+      "usage": {
+        "input_tokens": 4657,
+        "input_tokens_details": {
+          "cache_write_tokens": 19,
+          "cached_tokens": 4635,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 19
+          }
+        },
+        "output_tokens": 426,
+        "output_tokens_details": {
+          "reasoning_tokens": 249
+        },
+        "total_tokens": 5083
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 8,
+      "change": "a blue box is added on the left",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

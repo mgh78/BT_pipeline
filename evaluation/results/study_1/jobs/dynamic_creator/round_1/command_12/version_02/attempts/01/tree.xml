@@ -1,0 +1,29 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidMeasuringCylindersForCount" key="liquidCylindersForCount" type="measuring cylinder" holds_liquid="True" graspable="True"/>
+      <Selector name="ChoosePouringRule" memory="true">
+        <Sequence name="MoreThanTwoLiquidCylinders" memory="true">
+          <HasCount name="AtLeastThreeLiquidCylinders" key="liquidCylindersForCount" count="3" comparison="at least"/>
+          <FindAll name="FindRedLiquidMeasuringCylinders" key="redLiquidCylinders" type="measuring cylinder" liquid_color="red" holds_liquid="True" graspable="True"/>
+          <ForEach name="ForEachRedLiquidCylinder" source_key="redLiquidCylinders" target_key="redCylinder">
+            <Sequence name="PourRedCylinderIntoBowl" memory="true">
+              <FindOne name="FindBowlForRedCylinder" key="redCylinderBowl" type="bowl"/>
+              <Pour name="PourRedLiquidIntoBowl" source="{redCylinder}" target="{redCylinderBowl}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="TwoOrFewerLiquidCylinders" memory="true">
+          <HasCount name="AtMostTwoLiquidCylinders" key="liquidCylindersForCount" count="2" comparison="at most"/>
+          <FindAll name="FindLiquidMeasuringCylindersToEmpty" key="cylindersToEmpty" type="measuring cylinder" holds_liquid="True" graspable="True"/>
+          <ForEach name="ForEachCylinderToEmpty" source_key="cylindersToEmpty" target_key="cylinderToEmpty">
+            <Sequence name="PourCylinderIntoBowl" memory="true">
+              <FindOne name="FindBowlForCylinder" key="cylinderBowl" type="bowl"/>
+              <Pour name="PourLiquidIntoBowl" source="{cylinderToEmpty}" target="{cylinderBowl}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

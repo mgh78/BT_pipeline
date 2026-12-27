@@ -1,0 +1,1 @@
+{"analysis":"Target selection: passes; the frontmost marked package is found using type=\"package\", marked=true, graspable=true, position=\"frontmost\". Destination: passes; the palette is found. Placement: passes; Place puts the graspable package on the fixed palette.","verdict":"accept","errors":[],"reason":""}

@@ -1,0 +1,7 @@
+COMMAND: Pour the leftmost measuring cylinder into the bowl, and then shake that cylinder three times.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="cylinder", type="measuring cylinder", graspable=true, holds_liquid=true, position="leftmost") [FindLeftmostMeasuringCylinder]
+    FindOne(key="bowl", type="bowl", pour_container=true) [FindBowl]
+    Pour(source="{cylinder}", target="{bowl}") [PourCylinderIntoBowl]
+    Shake(obj="{cylinder}", times=3) [ShakeCylinderThreeTimes]

@@ -1,0 +1,39 @@
+<!--
+  Scene:    scene2_2
+  Mode:     Static creator & Dynamic judge
+  Command:  If more than two measuring cylinders hold liquid, pour only the red liquid into the bowl. Otherwise, empty all measuring cylinders into the bowl.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidMeasuringCylinders" key="liquidCylinders" type="measuring cylinder" holds_liquid="True"/>
+      <Selector name="ChoosePouringRule" memory="true">
+        <Sequence name="MoreThanTwoLiquidCylinders" memory="true">
+          <HasCount name="AtLeastThreeLiquidCylinders" key="liquidCylinders" count="3" comparison="at least"/>
+          <ForEach name="ForEachLiquidCylinderForRedPour" source_key="liquidCylinders" target_key="cylinder">
+            <Selector name="PourOnlyRedLiquid" memory="true">
+              <Sequence name="PourRedLiquid" memory="true">
+                <HasProperty name="CylinderContainsRedLiquid" obj="{cylinder}" property="liquid_color" value="red"/>
+                <FindOne name="FindBowlForRedLiquid" key="redLiquidBowl" type="bowl"/>
+                <Pour name="PourRedLiquidIntoBowl" source="{cylinder}" target="{redLiquidBowl}"/>
+              </Sequence>
+              <Sequence name="SkipNonRedLiquid" memory="true">
+                <Inverter name="CylinderDoesNotContainRedLiquid">
+                  <HasProperty name="CylinderIsRed" obj="{cylinder}" property="liquid_color" value="red"/>
+                </Inverter>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+        <Sequence name="TwoOrFewerLiquidCylinders" memory="true">
+          <HasCount name="AtMostTwoLiquidCylinders" key="liquidCylinders" count="2" comparison="at most"/>
+          <FindOne name="FindBowlForAllLiquid" key="allLiquidBowl" type="bowl"/>
+          <ForEach name="ForEachLiquidCylinderToEmpty" source_key="liquidCylinders" target_key="cylinderToEmpty">
+            <Pour name="PourCylinderIntoBowl" source="{cylinderToEmpty}" target="{allLiquidBowl}"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

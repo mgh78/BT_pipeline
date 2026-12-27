@@ -1,0 +1,15 @@
+COMMAND: Pour the leftmost measuring cylinder into the bowl, and then shake that cylinder three times.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostFilledCylinder" key="source" type="measuring_cylinder" graspable="True" holds_liquid="True" position="leftmost"/>
+      <FindOne name="FindPourableBowl" key="bowl" type="bowl" pour_container="True"/>
+      <Pour name="PourCylinderIntoBowl" source="{source}" target="{bowl}"/>
+      <FindOne name="FindLeftmostCylinderAfterPour" key="cylinder_to_shake" type="measuring_cylinder" graspable="True" position="leftmost"/>
+      <Shake name="ShakeCylinderThreeTimes" obj="{cylinder_to_shake}" times="3"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Objects are described with properties the robot has: line 4: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 7: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder)

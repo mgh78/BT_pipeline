@@ -1,0 +1,1 @@
+COMMAND: Put the cuboids in the front third of the table into the red box and all other cuboids into the crate.

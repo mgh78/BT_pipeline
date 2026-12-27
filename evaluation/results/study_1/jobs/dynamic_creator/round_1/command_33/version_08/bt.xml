@@ -1,0 +1,19 @@
+<!--
+  Scene:    scene8
+  Mode:     Dynamic creator
+  Command:  Close all test tubes that are still open.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubes" key="openTubes" type="test tube" closed="False" closable="True" graspable="True"/>
+      <ForEach name="ForEachOpenTestTube" source_key="openTubes" target_key="tube">
+        <Sequence name="CloseTubeSequence" memory="true">
+          <FindOne name="FindAvailableTestTubeCap" key="cap" type="test tube cap" in_use="False" graspable="True"/>
+          <Close name="CloseTestTube" obj="{tube}" closing_obj="{cap}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

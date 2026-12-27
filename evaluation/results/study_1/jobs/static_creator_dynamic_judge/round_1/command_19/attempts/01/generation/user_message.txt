@@ -1,0 +1,1 @@
+COMMAND: Put three of the red cuboids into the rightmost crate.

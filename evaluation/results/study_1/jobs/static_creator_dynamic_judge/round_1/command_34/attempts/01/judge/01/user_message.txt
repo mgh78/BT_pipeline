@@ -1,0 +1,15 @@
+COMMAND: Shake the leftmost test tube three times without spilling anything, and then put it onto the foam holder.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="tube", type="test tube", graspable=true, position="leftmost") [FindLeftmostTestTube]
+    Selector [ChooseTubePreparation]
+        Sequence [ShakeClosedTube]
+            HasProperty(obj="{tube}", property="closed", value=true) [TubeIsClosed]
+            Shake(obj="{tube}", times=3) [ShakeTubeThreeTimes]
+        Sequence [CloseAndShakeOpenTube]
+            HasProperty(obj="{tube}", property="closed", value=false) [TubeIsOpen]
+            FindOne(key="cap", type="test tube cap", in_use=false) [FindUnusedTestTubeCap]
+            Close(obj="{tube}", closing_obj="{cap}") [CloseTubeWithCap]
+            Shake(obj="{tube}", times=3) [ShakeTubeThreeTimesAfterClosing]
+    FindOne(key="holder", type="foam test tube holder") [FindFoamTestTubeHolder]
+    Place(obj="{tube}", location="{holder}") [PlaceTubeInFoamHolder]

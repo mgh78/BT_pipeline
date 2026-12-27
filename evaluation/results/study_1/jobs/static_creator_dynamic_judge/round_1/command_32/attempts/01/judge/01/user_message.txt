@@ -1,0 +1,15 @@
+COMMAND: Put the cuboids in the front third of the table into the red box and all other cuboids into the crate.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="cuboids", type="cuboid", graspable=true) [FindCuboids]
+    ForEach(source_key="cuboids", target_key="cuboid") [ForEachCuboid]
+        Selector [ChooseCuboidDestination]
+            Sequence [PlaceFrontCuboidInRedBox]
+                HasProperty(obj="{cuboid}", property="area", value="front") [CuboidIsInFront]
+                FindOne(key="redBox", type="box", color="red") [FindRedBox]
+                Place(obj="{cuboid}", location="{redBox}") [PlaceCuboidInRedBox]
+            Sequence [PlaceOtherCuboidInCrate]
+                Inverter [CuboidIsNotInFront]
+                    HasProperty(obj="{cuboid}", property="area", value="front") [CuboidIsInFrontForOtherCase]
+                FindOne(key="crate", type="crate") [FindCrate]
+                Place(obj="{cuboid}", location="{crate}") [PlaceCuboidInCrate]

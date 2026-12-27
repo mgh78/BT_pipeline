@@ -1,0 +1,1 @@
+COMMAND: Put every block that is not red into the crate.

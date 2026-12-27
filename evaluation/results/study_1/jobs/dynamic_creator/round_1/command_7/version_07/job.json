@@ -1,0 +1,120 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": 7,
+  "command_text": "Empty every measuring cylinder into the bowl, and then shake each of them two times.",
+  "scene": "scene2_1",
+  "level": "hard",
+  "version": 7,
+  "change": "an open test tube with red liquid is added",
+  "table_shown": "tables/scene2_1_version_07.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 2,
+    "syntax_failures": 1,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Objects are described with properties the robot has: line 4: type=\"measuring_cylinder\" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder)",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 2,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 2,
+  "tokens": {
+    "input_tokens": 9527,
+    "cached_input_tokens": 9104,
+    "output_tokens": 1689,
+    "reasoning_tokens": 1132
+  },
+  "llm_seconds": 8.391,
+  "wall_seconds": 8.432,
+  "started": "2026-12-27T11:59:14",
+  "finished": "2026-12-27T11:59:22",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4578,
+      "cached_input_tokens": 4552,
+      "output_tokens": 1091,
+      "reasoning_tokens": 812,
+      "seconds": 5.331,
+      "time": "2026-12-27T11:59:14",
+      "usage": {
+        "input_tokens": 4578,
+        "input_tokens_details": {
+          "cache_write_tokens": 23,
+          "cached_tokens": 4552,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 23
+          }
+        },
+        "output_tokens": 1091,
+        "output_tokens_details": {
+          "reasoning_tokens": 812
+        },
+        "total_tokens": 5669
+      }
+    },
+    {
+      "tag": "attempts/02/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4949,
+      "cached_input_tokens": 4552,
+      "output_tokens": 598,
+      "reasoning_tokens": 320,
+      "seconds": 3.06,
+      "time": "2026-12-27T11:59:19",
+      "usage": {
+        "input_tokens": 4949,
+        "input_tokens_details": {
+          "cache_write_tokens": 394,
+          "cached_tokens": 4552,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 394
+          }
+        },
+        "output_tokens": 598,
+        "output_tokens_details": {
+          "reasoning_tokens": 320
+        },
+        "total_tokens": 5547
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 7,
+      "change": "an open test tube with red liquid is added",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

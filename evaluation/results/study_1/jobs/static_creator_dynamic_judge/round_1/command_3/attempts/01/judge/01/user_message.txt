@@ -1,0 +1,6 @@
+COMMAND: Put the rightmost cube into the leftmost box.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="cube", type="cube", graspable=true, position="rightmost") [FindRightmostCube]
+    FindOne(key="box", type="box", position="leftmost") [FindLeftmostBox]
+    Place(obj="{cube}", location="{box}") [PlaceCubeInBox]

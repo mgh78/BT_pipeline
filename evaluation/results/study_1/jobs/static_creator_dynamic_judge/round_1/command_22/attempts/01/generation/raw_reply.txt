@@ -1,0 +1,12 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindSecondMeasuringCylinderFromLeft" key="source" type="measuring_cylinder" graspable="True" position="leftmost" nth="2"/>
+      <HasProperty name="CheckSourceHoldsLiquid" obj="{source}" property="holds_liquid" value="True"/>
+      <FindOne name="FindLeftmostMeasuringCylinder" key="target" type="measuring_cylinder" pour_container="True" position="leftmost"/>
+      <Pour name="PourSourceIntoTarget" source="{source}" target="{target}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

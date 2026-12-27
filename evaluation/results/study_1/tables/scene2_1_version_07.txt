@@ -1,0 +1,4 @@
+- yellow_bowl: bowl, yellow, valid location, position x=0.617 y=-0.003 z=0.060
+- transparent_measuring_cylinder_1: measuring cylinder, transparent, contains black liquid (50% full), graspable, position x=0.425 y=0.243 z=0.120
+- transparent_measuring_cylinder_2: measuring cylinder, transparent, contains dark green liquid (50% full), graspable, position x=0.430 y=0.345 z=0.120
+- transparent_test_tube: test tube, transparent, contains red liquid (67% full), graspable, position x=0.300 y=-0.400 z=0.030

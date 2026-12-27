@@ -1,0 +1,23 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindPourableMeasuringCylinders" key="cylinders" type="measuring cylinder" graspable="True" holds_liquid="True"/>
+      <ForEach name="ForEachCylinder" source_key="cylinders" target_key="cylinder">
+        <Selector name="ChooseCylinderAction" memory="true">
+          <Sequence name="PourIfNotRed" memory="true">
+            <Inverter name="CylinderIsNotRed">
+              <HasProperty name="CylinderIsRed" obj="{cylinder}" property="liquid_color" value="red"/>
+            </Inverter>
+            <FindOne name="FindPourTargetBowl" key="bowl" type="bowl" pour_container="True"/>
+            <Pour name="PourCylinderIntoBowl" source="{cylinder}" target="{bowl}"/>
+          </Sequence>
+          <Sequence name="SkipRedCylinder" memory="true">
+            <HasProperty name="CylinderIsRedForSkip" obj="{cylinder}" property="liquid_color" value="red"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

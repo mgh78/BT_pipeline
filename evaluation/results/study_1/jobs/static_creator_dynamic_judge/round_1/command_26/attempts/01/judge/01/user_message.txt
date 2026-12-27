@@ -1,0 +1,6 @@
+COMMAND: Put the frontmost marked package onto the palette.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="package", type="package", marked=true, graspable=true, position="frontmost") [FindFrontmostMarkedPackage]
+    FindOne(key="palette", type="palette") [FindPalette]
+    Place(obj="{package}", location="{palette}") [PlacePackageOnPalette]

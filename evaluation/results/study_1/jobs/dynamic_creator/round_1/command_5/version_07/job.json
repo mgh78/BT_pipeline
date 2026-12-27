@@ -1,0 +1,83 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": 5,
+  "command_text": "Pour the rightmost measuring cylinder that still holds liquid into the bowl.",
+  "scene": "scene2_1",
+  "level": "medium",
+  "version": 7,
+  "change": "an open test tube with red liquid is added",
+  "table_shown": "tables/scene2_1_version_07.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4575,
+    "cached_input_tokens": 0,
+    "output_tokens": 250,
+    "reasoning_tokens": 117
+  },
+  "llm_seconds": 1.857,
+  "wall_seconds": 1.882,
+  "started": "2026-12-27T11:57:07",
+  "finished": "2026-12-27T11:57:09",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4575,
+      "cached_input_tokens": 0,
+      "output_tokens": 250,
+      "reasoning_tokens": 117,
+      "seconds": 1.857,
+      "time": "2026-12-27T11:57:07",
+      "usage": {
+        "input_tokens": 4575,
+        "input_tokens_details": {
+          "cache_write_tokens": 4572,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4572
+          }
+        },
+        "output_tokens": 250,
+        "output_tokens_details": {
+          "reasoning_tokens": 117
+        },
+        "total_tokens": 4825
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 7,
+      "change": "an open test tube with red liquid is added",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

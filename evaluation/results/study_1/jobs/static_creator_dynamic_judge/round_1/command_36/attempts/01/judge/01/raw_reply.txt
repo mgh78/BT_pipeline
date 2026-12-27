@@ -1,0 +1,1 @@
+{"analysis":"Unused-cap count: passes; the tree finds three caps with in_use=false. Branch logic: passes; the at-least-three branch is selected. Open-tube coverage: passes; it finds all three open test tubes. Closing: passes; each tube is closed with a newly found unused cap, so all three tubes can be closed.","verdict":"accept","errors":[],"reason":""}

@@ -1,0 +1,15 @@
+<!--
+  Scene:    scene5
+  Mode:     Dynamic creator
+  Command:  Pour the black liquid into the measuring cylinder with the red liquid.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindBlackLiquidSource" key="source" type="liquid_vessel" liquid_color="black" holds_liquid="True" graspable="True" pour_container="True"/>
+      <FindOne name="FindRedLiquidMeasuringCylinder" key="target" type="measuring cylinder" liquid_color="red" holds_liquid="True" pour_container="True"/>
+      <Pour name="PourBlackLiquidIntoRedLiquid" source="{source}" target="{target}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,1 @@
+COMMAND: Put one blue cube and one green cube into the red box.

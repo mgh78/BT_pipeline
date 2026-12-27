@@ -1,0 +1,83 @@
+{
+  "round": 1,
+  "mode": "dynamic_creator",
+  "command": 31,
+  "command_text": "Put the leftmost cube into the red box and the rightmost cube into the crate.",
+  "scene": "scene7",
+  "level": "hard",
+  "version": 5,
+  "change": "the red box and the crate are swapped",
+  "table_shown": "tables/scene7_version_05.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4826,
+    "cached_input_tokens": 4799,
+    "output_tokens": 825,
+    "reasoning_tokens": 621
+  },
+  "llm_seconds": 4.153,
+  "wall_seconds": 4.168,
+  "started": "2026-12-27T12:22:43",
+  "finished": "2026-12-27T12:22:47",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4826,
+      "cached_input_tokens": 4799,
+      "output_tokens": 825,
+      "reasoning_tokens": 621,
+      "seconds": 4.153,
+      "time": "2026-12-27T12:22:43",
+      "usage": {
+        "input_tokens": 4826,
+        "input_tokens_details": {
+          "cache_write_tokens": 24,
+          "cached_tokens": 4799,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 24
+          }
+        },
+        "output_tokens": 825,
+        "output_tokens_details": {
+          "reasoning_tokens": 621
+        },
+        "total_tokens": 5651
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 5,
+      "change": "the red box and the crate are swapped",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    }
+  ]
+}

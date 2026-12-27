@@ -1,0 +1,31 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindGreenCubesForCount" key="greenCubesForCount" type="cube" color="green" graspable="True"/>
+      <Selector name="ChooseByGreenCubeCount" memory="true">
+        <Sequence name="AtLeastTwoGreenCubesBranch" memory="true">
+          <HasCount name="HasAtLeastTwoGreenCubes" key="greenCubesForCount" count="2" comparison="at least"/>
+          <FindAll name="FindGreenCubesToPlace" key="greenCubesToPlace" type="cube" color="green" graspable="True"/>
+          <ForEach name="ForEachGreenCube" source_key="greenCubesToPlace" target_key="greenCube">
+            <Sequence name="PlaceGreenCubeSequence" memory="true">
+              <FindOne name="FindRedBoxForGreenCube" key="redBoxForGreenCube" type="box" color="red"/>
+              <Place name="PlaceGreenCubeInRedBox" obj="{greenCube}" location="{redBoxForGreenCube}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FewerThanTwoGreenCubesBranch" memory="true">
+          <Inverter name="FewerThanTwoGreenCubes">
+            <HasCount name="HasAtLeastTwoGreenCubesForOpposite" key="greenCubesForCount" count="2" comparison="at least"/>
+          </Inverter>
+          <FindAll name="FindBlueCubesToPlace" key="blueCubesToPlace" type="cube" color="blue" graspable="True"/>
+          <ForEach name="ForEachBlueCube" source_key="blueCubesToPlace" target_key="blueCube">
+            <Sequence name="PlaceBlueCubeSequence" memory="true">
+              <FindOne name="FindRedBoxForBlueCube" key="redBoxForBlueCube" type="box" color="red"/>
+              <Place name="PlaceBlueCubeInRedBox" obj="{blueCube}" location="{redBoxForBlueCube}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

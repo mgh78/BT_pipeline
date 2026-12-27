@@ -1,0 +1,19 @@
+<!--
+  Scene:    scene8
+  Mode:     Dynamic creator
+  Command:  Put all unused caps onto the foam holder.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindUnusedCaps" key="caps" type="test tube cap" in_use="False" graspable="True"/>
+      <ForEach name="ForEachUnusedCap" source_key="caps" target_key="cap">
+        <Sequence name="PlaceCapOnFoamHolder" memory="true">
+          <FindOne name="FindFoamHolder" key="foamHolder" type="foam test tube holder"/>
+          <Place name="PlaceUnusedCapOnHolder" obj="{cap}" location="{foamHolder}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

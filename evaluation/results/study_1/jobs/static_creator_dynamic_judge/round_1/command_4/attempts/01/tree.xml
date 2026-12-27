@@ -1,0 +1,26 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubesForCount" key="cubesForCount" type="cube" graspable="True"/>
+      <Selector name="ChooseByCubeCount" memory="true">
+        <Sequence name="ExactlyOneCube" memory="true">
+          <HasCount name="ThereIsExactlyOneCube" key="cubesForCount" count="1"/>
+          <FindOne name="FindTheCube" key="singleCube" type="cube" graspable="True"/>
+          <FindOne name="FindRedBox" key="redBox" type="box" color="red"/>
+          <Place name="PlaceCubeInRedBox" obj="{singleCube}" location="{redBox}"/>
+        </Sequence>
+        <Sequence name="OtherwisePlaceAllCubesInBlueBox" memory="true">
+          <Inverter name="ThereIsNotExactlyOneCube">
+            <HasCount name="ThereIsExactlyOneCubeForFallback" key="cubesForCount" count="1"/>
+          </Inverter>
+          <ForEach name="ForEachCube" source_key="cubesForCount" target_key="cube">
+            <Sequence name="PlaceCurrentCubeInBlueBox" memory="true">
+              <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+              <Place name="PlaceCubeInBlueBox" obj="{cube}" location="{blueBox}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,8 @@
+COMMAND: Put all unused caps onto the foam holder.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="caps", type="closure", in_use=false, graspable=true) [FindUnusedCaps]
+    ForEach(source_key="caps", target_key="cap") [ForEachUnusedCap]
+        Sequence [PlaceCapOnFoamHolder]
+            FindOne(key="holder", type="foam test tube holder") [FindFoamHolder]
+            Place(obj="{cap}", location="{holder}") [PlaceCapOnHolder]

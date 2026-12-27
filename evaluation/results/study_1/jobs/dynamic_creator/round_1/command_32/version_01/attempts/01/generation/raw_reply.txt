@@ -1,0 +1,25 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCuboids" key="cuboids" type="cuboid" graspable="True"/>
+      <ForEach name="ForEachCuboid" source_key="cuboids" target_key="cuboid">
+        <Selector name="ChooseCuboidDestination" memory="true">
+          <Sequence name="PlaceFrontCuboidInRedBox" memory="true">
+            <HasProperty name="CuboidIsInFront" obj="{cuboid}" property="area" value="front"/>
+            <FindOne name="FindRedBox" key="redbox" type="box" color="red" graspable="False"/>
+            <Place name="PlaceFrontCuboidInBox" obj="{cuboid}" location="{redbox}"/>
+          </Sequence>
+          <Sequence name="PlaceOtherCuboidInCrate" memory="true">
+            <Inverter name="CuboidIsNotInFront">
+              <HasProperty name="CuboidIsInFrontForOtherBranch" obj="{cuboid}" property="area" value="front"/>
+            </Inverter>
+            <FindOne name="FindCrate" key="crate" type="crate" graspable="False"/>
+            <Place name="PlaceOtherCuboidInCrateAction" obj="{cuboid}" location="{crate}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

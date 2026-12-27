@@ -1,0 +1,1 @@
+COMMAND: Put the rightmost cube into the leftmost box.

@@ -1,0 +1,31 @@
+<!--
+  Scene:    scene4
+  Mode:     Dynamic creator
+  Command:  If there is a brown cuboid, put it into the rightmost crate. If there is none, put all red cuboids into the rightmost crate.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindBrownCuboids" key="brownCuboids" type="cuboid" color="brown"/>
+      <Selector name="ChooseBrownOrRed" memory="true">
+        <Sequence name="BrownCuboidExists" memory="true">
+          <HasCount name="HasBrownCuboid" key="brownCuboids" count="1" comparison="at least"/>
+          <FindOne name="FindBrownCuboidToPlace" key="brownCuboid" type="cuboid" color="brown" graspable="True"/>
+          <FindOne name="FindRightmostCrateForBrown" key="brownCrate" type="crate" position="rightmost"/>
+          <Place name="PlaceBrownCuboidInCrate" obj="{brownCuboid}" location="{brownCrate}"/>
+        </Sequence>
+        <Sequence name="NoBrownCuboid" memory="true">
+          <HasCount name="HasNoBrownCuboids" key="brownCuboids" count="0"/>
+          <FindAll name="FindRedCuboids" key="redCuboids" type="cuboid" color="red" graspable="True"/>
+          <ForEach name="ForEachRedCuboid" source_key="redCuboids" target_key="redCuboid">
+            <Sequence name="PlaceEachRedCuboid" memory="true">
+              <FindOne name="FindRightmostCrateForRed" key="redCrate" type="crate" position="rightmost"/>
+              <Place name="PlaceRedCuboidInCrate" obj="{redCuboid}" location="{redCrate}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

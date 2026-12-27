@@ -1,0 +1,14 @@
+COMMAND: Put all cubes that are not red into the red box.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="cubes", type="cube", graspable=true) [FindCubes]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Sequence [ProcessCube]
+            FindOne(key="redBox", type="box", color="red") [FindRedBox]
+            Selector [ChooseCubeAction]
+                Sequence [PlaceIfNotRed]
+                    Inverter [CubeIsNotRed]
+                        HasProperty(obj="{cube}", property="color", value="red") [CubeIsRed]
+                    Place(obj="{cube}", location="{redBox}") [PlaceCubeInRedBox]
+                Sequence [SkipIfRed]
+                    HasProperty(obj="{cube}", property="color", value="red") [CubeIsRedForSkip]

@@ -1,0 +1,15 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLeftPackages" key="leftPackages" type="package" area="left" graspable="True"/>
+      <ForEach name="ForEachLeftPackage" source_key="leftPackages" target_key="package">
+        <Sequence name="PlacePackageInBlueBox" memory="true">
+          <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+          <Place name="PlacePackageInBox" obj="{package}" location="{blueBox}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

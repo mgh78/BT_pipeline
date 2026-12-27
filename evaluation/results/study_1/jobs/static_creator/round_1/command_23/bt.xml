@@ -1,0 +1,24 @@
+<!--
+  Scene:    scene5
+  Mode:     Static creator
+  Command:  If one of the measuring cylinders is empty, pour the red liquid into it. If none is empty, do nothing.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEmptyMeasuringCylinders" key="emptyCylinders" type="measuring cylinder" holds_liquid="False"/>
+      <Selector name="ChooseWhetherToPour" memory="true">
+        <Sequence name="PourIntoAnEmptyCylinder" memory="true">
+          <HasCount name="AtLeastOneEmptyCylinder" key="emptyCylinders" count="1" comparison="at least"/>
+          <FindOne name="FindEmptyCylinderTarget" key="target" type="measuring cylinder" holds_liquid="False"/>
+          <FindOne name="FindRedLiquidSource" key="source" type="liquid_vessel" pour_container="True" graspable="True" holds_liquid="True" liquid_color="red"/>
+          <Pour name="PourRedLiquidIntoCylinder" source="{source}" target="{target}"/>
+        </Sequence>
+        <Sequence name="DoNothingWhenNoCylinderIsEmpty" memory="true">
+          <HasCount name="NoEmptyCylinders" key="emptyCylinders" count="0"/>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

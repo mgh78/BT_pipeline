@@ -1,0 +1,1 @@
+COMMAND: Put all cubes that are not red into the red box.

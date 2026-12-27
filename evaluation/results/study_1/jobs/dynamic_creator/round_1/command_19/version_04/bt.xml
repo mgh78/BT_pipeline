@@ -1,0 +1,19 @@
+<!--
+  Scene:    scene4
+  Mode:     Dynamic creator
+  Command:  Put three of the red cuboids into the rightmost crate.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindThreeRedCuboids" key="redCuboids" type="cuboid" color="red" graspable="True" limit="3"/>
+      <ForEach name="ForEachRedCuboid" source_key="redCuboids" target_key="cuboid">
+        <Sequence name="PlaceCuboidInRightmostCrate" memory="true">
+          <FindOne name="FindRightmostCrate" key="rightmostCrate" type="crate" position="rightmost"/>
+          <Place name="PlaceCuboidInCrate" obj="{cuboid}" location="{rightmostCrate}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,26 @@
+<!--
+  Scene:    scene7
+  Mode:     Dynamic creator
+  Command:  Put the cubes into the red box and the cuboids into the crate.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Sequence name="PlaceCubeSequence" memory="true">
+          <FindOne name="FindRedBox" key="redbox" type="box" color="red"/>
+          <Place name="PlaceCubeInRedBox" obj="{cube}" location="{redbox}"/>
+        </Sequence>
+      </ForEach>
+      <FindAll name="FindCuboids" key="cuboids" type="cuboid" graspable="True"/>
+      <ForEach name="ForEachCuboid" source_key="cuboids" target_key="cuboid">
+        <Sequence name="PlaceCuboidSequence" memory="true">
+          <FindOne name="FindCrate" key="crate" type="crate"/>
+          <Place name="PlaceCuboidInCrate" obj="{cuboid}" location="{crate}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

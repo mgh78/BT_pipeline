@@ -1,0 +1,30 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllMeasuringCylinders" key="cylinders" type="measuring cylinder" graspable="True"/>
+      <ForEach name="ForEachCylinder" source_key="cylinders" target_key="cylinder">
+        <Selector name="ChooseCylinderAction" memory="true">
+          <Sequence name="SkipRedLiquidCylinder" memory="true">
+            <HasProperty name="CylinderHasRedLiquid" obj="{cylinder}" property="liquid_color" value="red"/>
+          </Sequence>
+          <Sequence name="PourNonRedLiquidCylinder" memory="true">
+            <Inverter name="CylinderDoesNotHaveRedLiquid">
+              <HasProperty name="CylinderHasRedLiquidForPour" obj="{cylinder}" property="liquid_color" value="red"/>
+            </Inverter>
+            <HasProperty name="CylinderHoldsLiquid" obj="{cylinder}" property="holds_liquid" value="True"/>
+            <FindOne name="FindBowlForPour" key="bowl" type="bowl"/>
+            <Pour name="PourCylinderIntoBowl" source="{cylinder}" target="{bowl}"/>
+          </Sequence>
+          <Sequence name="SkipEmptyNonRedCylinder" memory="true">
+            <Inverter name="EmptyCylinderDoesNotHaveRedLiquid">
+              <HasProperty name="CylinderHasRedLiquidForEmptyCheck" obj="{cylinder}" property="liquid_color" value="red"/>
+            </Inverter>
+            <HasProperty name="CylinderDoesNotHoldLiquid" obj="{cylinder}" property="holds_liquid" value="False"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

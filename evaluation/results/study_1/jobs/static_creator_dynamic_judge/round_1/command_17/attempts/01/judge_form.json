@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: FindAll selects the table’s graspable cuboids — passes. Red cuboids are routed to the rightmost crate — fails: the crate lookup uses scan order. Other cuboids are routed to the leftmost crate — passes: the lookup specifies leftmost.",
+  "verdict": "reject",
+  "errors": [
+    "Red cuboids are placed in the wrong crate."
+  ],
+  "reason": "FindRightmostCrate stores the first scan-order object under rightmostCrate because it asks for type=crate without position=rightmost, so it selects the lower-y crate rather than the rightmost one."
+}

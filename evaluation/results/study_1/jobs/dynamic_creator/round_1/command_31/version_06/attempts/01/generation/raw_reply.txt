@@ -1,0 +1,14 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCube" key="left_cube" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindRedBox" key="red_box" type="box" color="red"/>
+      <FindOne name="FindRightmostCube" key="right_cube" type="cube" graspable="True" position="rightmost"/>
+      <Place name="PlaceLeftmostCubeInRedBox" obj="{left_cube}" location="{red_box}"/>
+      <FindOne name="FindCrate" key="crate" type="crate"/>
+      <Place name="PlaceRightmostCubeInCrate" obj="{right_cube}" location="{crate}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

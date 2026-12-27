@@ -1,0 +1,9 @@
+COMMAND: Pour the red liquid into the cylinder with the black liquid. Then pour that cylinder into the bowl.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="redSource", graspable=true, pour_container=true, holds_liquid=true, liquid_color="red") [FindRedLiquidSource]
+    FindOne(key="blackCylinder", type="measuring cylinder", holds_liquid=true, liquid_color="black") [FindBlackLiquidCylinder]
+    Pour(source="{redSource}", target="{blackCylinder}") [PourRedLiquidIntoCylinder]
+    FindOne(key="filledCylinder", type="measuring cylinder", holds_liquid=true) [FindFilledCylinder]
+    FindOne(key="bowl", type="bowl", pour_container=true) [FindBowl]
+    Pour(source="{filledCylinder}", target="{bowl}") [PourCylinderIntoBowl]

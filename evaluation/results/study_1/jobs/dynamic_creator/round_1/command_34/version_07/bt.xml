@@ -1,0 +1,26 @@
+<!--
+  Scene:    scene8
+  Mode:     Dynamic creator
+  Command:  Shake the leftmost test tube three times without spilling anything, and then put it onto the foam holder.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostTestTube" key="tube" type="test tube" graspable="True" position="leftmost"/>
+      <Selector name="EnsureTubeIsClosed" memory="true">
+        <Sequence name="TubeAlreadyClosed" memory="true">
+          <HasProperty name="CheckTubeClosed" obj="{tube}" property="closed" value="True"/>
+        </Sequence>
+        <Sequence name="CloseOpenTube" memory="true">
+          <HasProperty name="CheckTubeOpen" obj="{tube}" property="closed" value="False"/>
+          <FindOne name="FindUnusedTestTubeCap" key="cap" type="test tube cap" graspable="True" in_use="False"/>
+          <Close name="CloseTestTube" obj="{tube}" closing_obj="{cap}"/>
+        </Sequence>
+      </Selector>
+      <Shake name="ShakeTestTubeThreeTimes" obj="{tube}" times="3"/>
+      <FindOne name="FindFoamTestTubeHolder" key="holder" type="foam test tube holder"/>
+      <Place name="PlaceTestTubeOnFoamHolder" obj="{tube}" location="{holder}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

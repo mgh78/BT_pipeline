@@ -1,0 +1,32 @@
+<!--
+  Scene:    scene6
+  Mode:     Dynamic creator
+  Command:  If exactly two packages are marked, put both of them onto the palette. Otherwise, put all packages into the blue box.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindMarkedPackagesForCount" key="marked_packages" type="package" marked="True" graspable="True"/>
+      <Selector name="ChoosePackagePlacement" memory="true">
+        <Sequence name="PlaceMarkedPackagesOnPalette" memory="true">
+          <HasCount name="ExactlyTwoMarkedPackages" key="marked_packages" count="2" comparison="exactly"/>
+          <FindOne name="FindPalette" key="palette" type="palette"/>
+          <ForEach name="ForEachMarkedPackage" source_key="marked_packages" target_key="marked_package">
+            <Place name="PlaceMarkedPackageOnPalette" obj="{marked_package}" location="{palette}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="PlaceAllPackagesInBox" memory="true">
+          <Inverter name="NotExactlyTwoMarkedPackages">
+            <HasCount name="CheckMarkedPackageCount" key="marked_packages" count="2" comparison="exactly"/>
+          </Inverter>
+          <FindAll name="FindAllPackages" key="packages" type="package" graspable="True"/>
+          <FindOne name="FindBlueBox" key="blue_box" type="box" color="blue"/>
+          <ForEach name="ForEachPackage" source_key="packages" target_key="package">
+            <Place name="PlacePackageInBox" obj="{package}" location="{blue_box}"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

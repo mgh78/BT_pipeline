@@ -1,0 +1,18 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEmptyMeasuringCylinders" key="emptyCylinders" type="measuring cylinder" holds_liquid="False"/>
+      <Selector name="PourIfCylinderIsEmpty" memory="true">
+        <Sequence name="EmptyCylinderCase" memory="true">
+          <HasCount name="HasAtLeastOneEmptyCylinder" key="emptyCylinders" count="1" comparison="at least"/>
+          <FindOne name="FindEmptyCylinderTarget" key="target" type="measuring cylinder" holds_liquid="False"/>
+          <FindOne name="FindRedLiquidSource" key="source" type="measuring cylinder" pour_container="True" graspable="True" holds_liquid="True" liquid_color="red"/>
+          <Pour name="PourRedLiquidIntoEmptyCylinder" source="{source}" target="{target}"/>
+        </Sequence>
+        <Sequence name="NoEmptyCylinderCase" memory="true">
+          <HasCount name="HasNoEmptyCylinders" key="emptyCylinders" count="0"/>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

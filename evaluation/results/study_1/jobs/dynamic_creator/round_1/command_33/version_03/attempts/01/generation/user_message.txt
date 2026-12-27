@@ -1,0 +1,1 @@
+COMMAND: Close all test tubes that are still open.

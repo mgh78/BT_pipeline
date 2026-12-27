@@ -1,0 +1,12 @@
+COMMAND: If one of the measuring cylinders is empty, pour the red liquid into it. If none is empty, do nothing.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="emptyCylinders", type="measuring cylinder", holds_liquid=false) [FindEmptyMeasuringCylinders]
+    Selector [ChooseWhetherToPour]
+        Sequence [PourIntoAnEmptyCylinder]
+            HasCount(key="emptyCylinders", count=1, comparison="at least") [HasAnEmptyCylinder]
+            FindOne(key="targetCylinder", type="measuring cylinder", holds_liquid=false) [FindEmptyCylinderTarget]
+            FindOne(key="redLiquidSource", type="liquid_vessel", pour_container=true, graspable=true, holds_liquid=true, liquid_color="red") [FindRedLiquidSource]
+            Pour(source="{redLiquidSource}", target="{targetCylinder}") [PourRedLiquidIntoCylinder]
+        Sequence [DoNothingWhenNoCylinderIsEmpty]
+            HasCount(key="emptyCylinders", count=0) [HasNoEmptyCylinders]

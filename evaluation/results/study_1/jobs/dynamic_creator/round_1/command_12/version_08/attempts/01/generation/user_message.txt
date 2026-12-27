@@ -1,0 +1,1 @@
+COMMAND: If more than two measuring cylinders hold liquid, pour only the red liquid into the bowl. Otherwise, empty all measuring cylinders into the bowl.

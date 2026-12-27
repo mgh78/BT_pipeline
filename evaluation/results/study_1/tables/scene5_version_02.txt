@@ -1,0 +1,2 @@
+- transparent_measuring_cylinder_1: measuring cylinder, transparent, contains black liquid (50% full), graspable, position x=0.604 y=-0.076 z=0.123
+- transparent_measuring_cylinder_2: measuring cylinder, transparent, contains red liquid (50% full), graspable, position x=0.604 y=0.076 z=0.123

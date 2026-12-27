@@ -1,0 +1,1 @@
+COMMAND: Put the cubes into the red box and the cuboids into the crate.

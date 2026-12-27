@@ -1,0 +1,21 @@
+<!--
+  Scene:    scene6
+  Mode:     Static creator
+  Command:  Put all packages onto the palette, first the marked ones and then the others.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindPalette" key="palette" type="palette"/>
+      <FindAll name="FindMarkedPackages" key="markedPackages" type="package" marked="True" graspable="True"/>
+      <ForEach name="ForEachMarkedPackage" source_key="markedPackages" target_key="markedPackage">
+        <Place name="PlaceMarkedPackageOnPalette" obj="{markedPackage}" location="{palette}"/>
+      </ForEach>
+      <FindAll name="FindOtherPackages" key="otherPackages" type="package" marked="False" graspable="True"/>
+      <ForEach name="ForEachOtherPackage" source_key="otherPackages" target_key="otherPackage">
+        <Place name="PlaceOtherPackageOnPalette" obj="{otherPackage}" location="{palette}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

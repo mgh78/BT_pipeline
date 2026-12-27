@@ -1,0 +1,19 @@
+<!--
+  Scene:    scene2_2
+  Mode:     Dynamic creator
+  Command:  Pour the two leftmost measuring cylinders into the bowl and leave the others alone.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindTwoLeftmostLiquidMeasuringCylinders" key="cylinders" type="measuring cylinder" holds_liquid="True" position="leftmost" limit="2"/>
+      <ForEach name="ForEachCylinder" source_key="cylinders" target_key="cylinder">
+        <Sequence name="PourCylinderIntoBowl" memory="true">
+          <FindOne name="FindBowl" key="bowl" type="bowl"/>
+          <Pour name="PourCylinderIntoBowlAction" source="{cylinder}" target="{bowl}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
