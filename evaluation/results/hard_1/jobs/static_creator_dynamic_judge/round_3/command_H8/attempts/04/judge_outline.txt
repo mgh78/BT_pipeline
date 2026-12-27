@@ -1,0 +1,7 @@
+Sequence [Root]
+    FindOne(key="leftmost_cube", type="cube", position="leftmost") [FindLeftmostCube]
+    HasProperty(obj="{leftmost_cube}", property="color", value="green") [CheckLeftmostCubeColor]
+    FindAll(key="green_cubes", type="cube", color="green") [FindGreenCubes]
+    FindOne(key="crate", type="crate") [FindCrate]
+    ForEach(source_key="green_cubes", target_key="cube") [ForEachGreenCube]
+        Place(obj="{cube}", location="{crate}") [PlaceGreenCubeInCrate]

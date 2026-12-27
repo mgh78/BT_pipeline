@@ -1,0 +1,24 @@
+<!--
+  Scene:    cylinders
+  Mode:     Dynamic creator
+  Command:  Pour the leftmost measuring cylinder into the next one on its right, then that one into the next one, and so on, until all the liquid is in the rightmost measuring cylinder.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostLiquidCylinder" key="firstSource" type="measuring cylinder" graspable="True" holds_liquid="True" position="leftmost"/>
+      <FindOne name="FindSecondCylinder" key="secondCylinder" type="measuring cylinder" position="leftmost" nth="2"/>
+      <Pour name="PourFirstIntoSecond" source="{firstSource}" target="{secondCylinder}"/>
+      <FindOne name="FindNextLiquidCylinder" key="secondSource" type="measuring cylinder" graspable="True" holds_liquid="True" position="leftmost"/>
+      <FindOne name="FindThirdCylinder" key="thirdCylinder" type="measuring cylinder" position="leftmost" nth="3"/>
+      <Pour name="PourSecondIntoThird" source="{secondSource}" target="{thirdCylinder}"/>
+      <FindOne name="FindNextLiquidCylinderAgain" key="thirdSource" type="measuring cylinder" graspable="True" holds_liquid="True" position="leftmost"/>
+      <FindOne name="FindFourthCylinder" key="fourthCylinder" type="measuring cylinder" position="leftmost" nth="4"/>
+      <Pour name="PourThirdIntoFourth" source="{thirdSource}" target="{fourthCylinder}"/>
+      <FindOne name="FindFinalLiquidCylinder" key="fourthSource" type="measuring cylinder" graspable="True" holds_liquid="True" position="leftmost"/>
+      <FindOne name="FindRightmostCylinder" key="fifthCylinder" type="measuring cylinder" position="leftmost" nth="5"/>
+      <Pour name="PourFourthIntoFifth" source="{fourthSource}" target="{fifthCylinder}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

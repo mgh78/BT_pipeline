@@ -1,0 +1,83 @@
+{
+  "round": 3,
+  "mode": "dynamic_creator",
+  "command": "H19",
+  "command_text": "If at least twice as many measuring cylinders hold liquid as are empty, pour all that hold liquid into the bowl. Otherwise, shake every empty one two times.",
+  "scene": "liquids",
+  "level": "numbers",
+  "version": 2,
+  "change": "two cylinders are gone, one with blue and one with red liquid",
+  "table_shown": "tables/liquids_version_02.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4621,
+    "cached_input_tokens": 4580,
+    "output_tokens": 2838,
+    "reasoning_tokens": 2339
+  },
+  "llm_seconds": 13.566,
+  "wall_seconds": 13.604,
+  "started": "2026-12-27T20:15:10",
+  "finished": "2026-12-27T20:15:24",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4621,
+      "cached_input_tokens": 4580,
+      "output_tokens": 2838,
+      "reasoning_tokens": 2339,
+      "seconds": 13.566,
+      "time": "2026-12-27T20:15:10",
+      "usage": {
+        "input_tokens": 4621,
+        "input_tokens_details": {
+          "cache_write_tokens": 38,
+          "cached_tokens": 4580,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 38
+          }
+        },
+        "output_tokens": 2838,
+        "output_tokens_details": {
+          "reasoning_tokens": 2339
+        },
+        "total_tokens": 7459
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 2,
+      "change": "two cylinders are gone, one with blue and one with red liquid",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

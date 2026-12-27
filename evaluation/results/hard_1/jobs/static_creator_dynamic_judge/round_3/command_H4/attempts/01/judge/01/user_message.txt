@@ -1,0 +1,6 @@
+COMMAND: Put half of the cubes into the left crate. If the number of cubes is odd, round down.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="cube", type="cube", graspable=true, position="leftmost") [FindLeftmostCube]
+    FindOne(key="crate", type="crate", position="leftmost") [FindLeftCrate]
+    Place(obj="{cube}", location="{crate}") [PlaceCubeInCrate]

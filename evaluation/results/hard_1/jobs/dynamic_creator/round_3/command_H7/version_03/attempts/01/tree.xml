@@ -1,0 +1,7 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

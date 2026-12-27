@@ -1,0 +1,26 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTubes" key="openTubes" type="test tube" closed="False" graspable="True"/>
+      <FindAll name="FindUnusedCaps" key="unusedCaps" type="closure" in_use="False" graspable="True"/>
+      <Selector name="CloseIfEnough" memory="true">
+        <Sequence name="CloseTwoOpenTubesWhenCapsAvailable" memory="true">
+          <HasCount name="ExactlyTwoOpenTubes" key="openTubes" count="2"/>
+          <HasCount name="AtLeastTwoUnusedCaps" key="unusedCaps" count="2" comparison="at least"/>
+          <ForEach name="ForEachOpenTube" source_key="openTubes" target_key="tube">
+            <Sequence name="CloseTubeWithUnusedCap" memory="true">
+              <FindOne name="FindUnusedCapForTube" key="cap" type="closure" in_use="False" graspable="True"/>
+              <Close name="CloseTube" obj="{tube}" closing_obj="{cap}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Selector name="DoNothingWhenConditionIsFalse" memory="true">
+          <Inverter name="OpenTubeCountIsNotTwo">
+            <HasCount name="OpenTubeCountIsTwo" key="openTubes" count="2"/>
+          </Inverter>
+          <HasCount name="FewerThanTwoUnusedCaps" key="unusedCaps" count="1" comparison="at most"/>
+        </Selector>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,21 @@
+<!--
+  Scene:    liquids
+  Mode:     Dynamic creator
+  Command:  Pour one measuring cylinder that holds liquid into each empty measuring cylinder, and never use the same one twice.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidMeasuringCylinders" key="liquidSources" type="measuring cylinder" holds_liquid="True" graspable="True"/>
+      <ForEach name="ForEachLiquidSource" source_key="liquidSources" target_key="source">
+        <Sequence name="PourSourceIntoEmptyCylinder" memory="true">
+          <FindOne name="FindEmptyMeasuringCylinder" key="emptyTarget" type="measuring cylinder" holds_liquid="False"/>
+          <Pour name="PourIntoEmptyCylinder" source="{source}" target="{emptyTarget}"/>
+        </Sequence>
+      </ForEach>
+      <FindAll name="FindRemainingEmptyMeasuringCylinders" key="remainingEmptyTargets" type="measuring cylinder" holds_liquid="False"/>
+      <HasCount name="CheckNoEmptyMeasuringCylindersRemain" key="remainingEmptyTargets" count="0"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

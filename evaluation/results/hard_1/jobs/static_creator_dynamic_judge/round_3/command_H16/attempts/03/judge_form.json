@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: Pour the leftmost liquid into the bowl — passes. Pour the second liquid into the leftmost cylinder — passes. Pour the third liquid into the second cylinder — passes. Move the remaining liquid into the third cylinder — fails: the final source search selects the red liquid now in the leftmost cylinder, not the black liquid.",
+  "verdict": "reject",
+  "errors": [
+    "The final pour reselects the red liquid instead of moving the remaining black liquid."
+  ],
+  "reason": "FindOne key=\"fourthSource\" searches for a measuring cylinder with holds_liquid=True and position=\"leftmost\", so after the prior pours it finds the red-filled leftmost cylinder rather than the black-filled cylinder; PourFourthCylinderIntoThird therefore moves the wrong liquid."
+}

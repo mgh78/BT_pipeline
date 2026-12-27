@@ -1,0 +1,41 @@
+<!--
+  Scene:    mixed
+  Mode:     Dynamic creator
+  Command:  Pour all measuring cylinders into the bowl. Then shake the one that held the red liquid three times, and put all the others onto the palette.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindMeasuringCylinders" key="cylinders" type="measuring cylinder" graspable="True"/>
+      <ForEach name="ForEachCylinder" source_key="cylinders" target_key="cylinder">
+        <Selector name="ChooseCylinderSteps" memory="true">
+          <Sequence name="PourAndShakeRedCylinder" memory="true">
+            <HasProperty name="CylinderHeldRedLiquid" obj="{cylinder}" property="liquid_color" value="red"/>
+            <FindOne name="FindBowlForRedCylinder" key="redCylinderBowl" type="bowl" pour_container="True"/>
+            <Pour name="PourRedCylinder" source="{cylinder}" target="{redCylinderBowl}"/>
+            <Shake name="ShakeRedCylinderThreeTimes" obj="{cylinder}" times="3"/>
+          </Sequence>
+          <Sequence name="PourAndPlaceOtherLiquidCylinder" memory="true">
+            <Inverter name="CylinderDidNotHoldRedLiquid">
+              <HasProperty name="CylinderHeldRedLiquidForOther" obj="{cylinder}" property="liquid_color" value="red"/>
+            </Inverter>
+            <HasProperty name="OtherCylinderHoldsLiquid" obj="{cylinder}" property="holds_liquid" value="True"/>
+            <FindOne name="FindBowlForOtherCylinder" key="otherCylinderBowl" type="bowl" pour_container="True"/>
+            <Pour name="PourOtherCylinder" source="{cylinder}" target="{otherCylinderBowl}"/>
+            <FindOne name="FindPaletteForOtherCylinder" key="otherCylinderPalette" type="palette"/>
+            <Place name="PlaceOtherCylinderOnPalette" obj="{cylinder}" location="{otherCylinderPalette}"/>
+          </Sequence>
+          <Sequence name="PlaceEmptyOtherCylinder" memory="true">
+            <Inverter name="EmptyCylinderDidNotHoldRedLiquid">
+              <HasProperty name="EmptyCylinderHeldRedLiquid" obj="{cylinder}" property="liquid_color" value="red"/>
+            </Inverter>
+            <HasProperty name="OtherCylinderIsEmpty" obj="{cylinder}" property="holds_liquid" value="False"/>
+            <FindOne name="FindPaletteForEmptyCylinder" key="emptyCylinderPalette" type="palette"/>
+            <Place name="PlaceEmptyCylinderOnPalette" obj="{cylinder}" location="{emptyCylinderPalette}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

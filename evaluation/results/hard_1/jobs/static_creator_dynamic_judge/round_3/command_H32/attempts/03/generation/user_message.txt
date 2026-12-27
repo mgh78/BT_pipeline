@@ -1,0 +1,21 @@
+COMMAND: Put exactly two cubes into each box.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindBoxes" key="boxes" type="box"/>
+      <ForEach name="ForEachBox" source_key="boxes" target_key="box">
+        <Sequence name="PlaceTwoCubesInBox" memory="true">
+          <FindAll name="FindTwoRightmostCubes" key="cubes" type="cube" graspable="True" position="rightmost" limit="2"/>
+          <HasCount name="ConfirmTwoCubesFound" key="cubes" count="2"/>
+          <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+            <Place name="PlaceCubeInBox" obj="{cube}" location="{box}"/>
+          </ForEach>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The rightmost-cube search can select cubes already placed in a box, leaving that box with fewer than two cubes..
+Reason: FindTwoRightmostCubes writes to key "cubes" using type="cube", graspable=true and position="rightmost", but does not exclude cubes already in boxes; on the final box it can select cubes placed in the blue box and move them, so not every box ends with exactly two cubes.

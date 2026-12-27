@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: visits every box — passes. Places exactly one cube in each box — fails, because FindOne reselects cubes already placed in earlier boxes and can move them out.",
+  "verdict": "reject",
+  "errors": [
+    "The cube search can select and move a cube already placed in an earlier box."
+  ],
+  "reason": "FindOne key=\"cube\" filters only for type=\"cube\" and graspable=true, so it can select a cube already in a box and Place it into a later box, leaving an earlier box empty."
+}

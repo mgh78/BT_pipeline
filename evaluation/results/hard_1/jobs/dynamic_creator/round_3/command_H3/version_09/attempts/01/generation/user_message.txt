@@ -1,0 +1,1 @@
+COMMAND: Put the cubes into the two crates in turn, from left to right: the first cube into the left crate, the second cube into the right crate, the third cube into the left crate, and so on.

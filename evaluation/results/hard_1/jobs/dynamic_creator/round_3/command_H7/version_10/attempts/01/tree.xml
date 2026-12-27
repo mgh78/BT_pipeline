@@ -1,0 +1,19 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindCrate" key="crate" type="crate" graspable="False"/>
+      <FindOne name="FindExtraBlueCube" key="extraBlueCube" type="cube" color="blue" graspable="True" position="leftmost" nth="2"/>
+      <Place name="PlaceExtraBlueCubeInCrate" obj="{extraBlueCube}" location="{crate}"/>
+      <FindOne name="FindExtraGreenCubeOne" key="extraGreenCubeOne" type="cube" color="green" graspable="True" position="leftmost" nth="2"/>
+      <Place name="PlaceExtraGreenCubeOneInCrate" obj="{extraGreenCubeOne}" location="{crate}"/>
+      <FindOne name="FindExtraGreenCubeTwo" key="extraGreenCubeTwo" type="cube" color="green" graspable="True" position="leftmost" nth="2"/>
+      <Place name="PlaceExtraGreenCubeTwoInCrate" obj="{extraGreenCubeTwo}" location="{crate}"/>
+      <FindOne name="FindExtraGreenCubeThree" key="extraGreenCubeThree" type="cube" color="green" graspable="True" position="leftmost" nth="2"/>
+      <Place name="PlaceExtraGreenCubeThreeInCrate" obj="{extraGreenCubeThree}" location="{crate}"/>
+      <FindOne name="FindExtraRedCubeOne" key="extraRedCubeOne" type="cube" color="red" graspable="True" position="leftmost" nth="2"/>
+      <Place name="PlaceExtraRedCubeOneInCrate" obj="{extraRedCubeOne}" location="{crate}"/>
+      <FindOne name="FindExtraRedCubeTwo" key="extraRedCubeTwo" type="cube" color="red" graspable="True" position="leftmost" nth="2"/>
+      <Place name="PlaceExtraRedCubeTwoInCrate" obj="{extraRedCubeTwo}" location="{crate}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

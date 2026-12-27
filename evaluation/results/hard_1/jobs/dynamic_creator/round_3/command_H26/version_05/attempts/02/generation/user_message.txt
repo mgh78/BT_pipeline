@@ -1,0 +1,22 @@
+COMMAND: Keep one unused cap for every open test tube, and put all other unused caps into the box.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubes" key="openTubes" type="test tube" closed="False" graspable="True"/>
+      <ForEach name="ForEachOpenTube" source_key="openTubes" target_key="tube">
+        <Sequence name="CapOpenTube" memory="true">
+          <FindOne name="FindUnusedCapForTube" key="cap" type="closure" in_use="False" graspable="True"/>
+          <Close name="CloseOpenTube" obj="{tube}" closing_obj="{cap}"/>
+        </Sequence>
+      </ForEach>
+      <FindAll name="FindRemainingUnusedCaps" key="remainingCaps" type="closure" in_use="False" graspable="True"/>
+      <FindOne name="FindBox" key="box" type="box" graspable="False"/>
+      <ForEach name="ForEachRemainingCap" source_key="remainingCaps" target_key="cap">
+        <Place name="PlaceRemainingCapInBox" obj="{cap}" location="{box}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Every key is a plain name that is stored once: line 13: target_key="cap": "cap" is already stored on line 7; every key is stored once

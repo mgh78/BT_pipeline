@@ -1,0 +1,29 @@
+COMMAND: Move every liquid one measuring cylinder to the left: pour the leftmost one into the bowl, then the second one into the leftmost one, then the third one into the second one, and so on.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="firstSource", type="measuring cylinder", holds_liquid=true, graspable=true, position="leftmost") [FindLeftmostLiquidCylinder]
+    FindOne(key="bowl", type="bowl", pour_container=true) [FindBowl]
+    Pour(source="{firstSource}", target="{bowl}") [PourFirstCylinderIntoBowl]
+    FindOne(key="secondSource", type="measuring cylinder", holds_liquid=true, graspable=true, position="leftmost") [FindNextLiquidCylinder]
+    FindOne(key="firstTarget", type="measuring cylinder", position="leftmost") [FindLeftmostCylinder]
+    Pour(source="{secondSource}", target="{firstTarget}") [PourSecondCylinderIntoFirst]
+    FindOne(key="thirdSource", type="measuring cylinder", holds_liquid=true, graspable=true, position="leftmost") [FindNextLiquidCylinderAgain]
+    FindOne(key="secondTarget", type="measuring cylinder", position="leftmost", nth=2) [FindSecondLeftmostCylinder]
+    Pour(source="{thirdSource}", target="{secondTarget}") [PourThirdCylinderIntoSecond]
+Verdict: reject
+Errors: The third source search reselects the cylinder just filled, reversing the previous pour instead of moving the next liquid left.; The tree stops after three pours, leaving the black liquid unmoved.
+Reason: After the second pour, FindOne key="thirdSource" with holds_liquid=true and position="leftmost" finds the now-filled first cylinder again, so PourThirdCylinderIntoSecond transfers that liquid back instead of pouring from the blue cylinder; the sequence also has no pour for the black liquid.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="firstSource", type="measuring cylinder", holds_liquid=true, graspable=true, position="leftmost") [FindLeftmostLiquidCylinder]
+    FindOne(key="bowl", type="bowl", pour_container=true) [FindBowl]
+    Pour(source="{firstSource}", target="{bowl}") [PourFirstCylinderIntoBowl]
+    FindOne(key="secondSource", type="measuring cylinder", holds_liquid=true, graspable=true, position="leftmost") [FindNextLiquidCylinder]
+    FindOne(key="firstTarget", type="measuring cylinder", position="leftmost") [FindLeftmostCylinder]
+    Pour(source="{secondSource}", target="{firstTarget}") [PourSecondCylinderIntoFirst]
+    FindOne(key="thirdSource", type="measuring cylinder", holds_liquid=true, graspable=true, position="leftmost", nth=2) [FindThirdLiquidCylinder]
+    FindOne(key="secondTarget", type="measuring cylinder", position="leftmost", nth=2) [FindSecondLeftmostCylinder]
+    Pour(source="{thirdSource}", target="{secondTarget}") [PourThirdCylinderIntoSecond]

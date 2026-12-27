@@ -1,0 +1,8 @@
+{
+  "analysis": "Cubes: passes; white cubes are left in place and other cubes go into the red box. Cuboids: fails; the tree moves every nonwhite cuboid, including the leftmost one. Packages: passes; white packages stay put, marked nonwhite packages go onto the palette, and other nonwhite packages go into the blue box.",
+  "verdict": "reject",
+  "errors": [
+    "The leftmost cuboid is moved instead of being left where it is."
+  ],
+  "reason": "FindAll key=\"cuboids\" gathers the cuboids without excluding the leftmost by position, so ForEach moves the nonwhite leftmost green cuboid into the crate."
+}

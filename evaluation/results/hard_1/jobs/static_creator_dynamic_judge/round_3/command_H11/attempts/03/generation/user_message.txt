@@ -1,0 +1,14 @@
+COMMAND: Put everything that stands between the red box and the blue box into the crate.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindCrate" key="crate" type="crate"/>
+      <FindOne name="FindRedBox" key="redBox" type="box" color="red"/>
+      <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree does not find or place objects standing between the boxes..
+Reason: FindOne key="crate" with type="crate" and FindOne keys="redBox" and "blueBox" with type="box" and their color properties identify the landmarks, but no node selects objects between them or places those objects in the crate.

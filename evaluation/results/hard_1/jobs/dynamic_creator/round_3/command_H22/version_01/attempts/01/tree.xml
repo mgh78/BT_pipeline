@@ -1,0 +1,97 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostTube" key="tube1" type="test tube" graspable="True" position="leftmost"/>
+      <Selector name="PrepareAndShakeLeftmostTube" memory="true">
+        <Sequence name="ShakeLeftmostLiquidTube" memory="true">
+          <HasProperty name="LeftmostTubeHoldsLiquid" obj="{tube1}" property="holds_liquid" value="True"/>
+          <Selector name="CheckLeftmostTubeClosure" memory="true">
+            <Sequence name="ShakeAlreadyClosedLeftmostTube" memory="true">
+              <HasProperty name="LeftmostTubeIsClosed" obj="{tube1}" property="closed" value="True"/>
+              <Shake name="ShakeLeftmostTubeOnce" obj="{tube1}" times="1"/>
+            </Sequence>
+            <Sequence name="CloseAndShakeLeftmostTube" memory="true">
+              <HasProperty name="LeftmostTubeIsOpen" obj="{tube1}" property="closed" value="False"/>
+              <FindOne name="FindLeftmostTubeCap" key="cap1" type="test tube cap" graspable="True" in_use="False"/>
+              <Close name="CloseLeftmostTube" obj="{tube1}" closing_obj="{cap1}"/>
+              <Shake name="ShakeLeftmostTubeOnceAfterClosing" obj="{tube1}" times="1"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="ShakeLeftmostTubeWithoutLiquid" memory="true">
+          <HasProperty name="LeftmostTubeHasNoLiquid" obj="{tube1}" property="holds_liquid" value="False"/>
+          <Shake name="ShakeLeftmostTubeOnceWithoutLiquid" obj="{tube1}" times="1"/>
+        </Sequence>
+      </Selector>
+
+      <FindOne name="FindSecondTubeFromLeft" key="tube2" type="test tube" graspable="True" position="leftmost" nth="2"/>
+      <Selector name="PrepareAndShakeSecondTube" memory="true">
+        <Sequence name="ShakeSecondLiquidTube" memory="true">
+          <HasProperty name="SecondTubeHoldsLiquid" obj="{tube2}" property="holds_liquid" value="True"/>
+          <Selector name="CheckSecondTubeClosure" memory="true">
+            <Sequence name="ShakeAlreadyClosedSecondTube" memory="true">
+              <HasProperty name="SecondTubeIsClosed" obj="{tube2}" property="closed" value="True"/>
+              <Shake name="ShakeSecondTubeTwice" obj="{tube2}" times="2"/>
+            </Sequence>
+            <Sequence name="CloseAndShakeSecondTube" memory="true">
+              <HasProperty name="SecondTubeIsOpen" obj="{tube2}" property="closed" value="False"/>
+              <FindOne name="FindSecondTubeCap" key="cap2" type="test tube cap" graspable="True" in_use="False"/>
+              <Close name="CloseSecondTube" obj="{tube2}" closing_obj="{cap2}"/>
+              <Shake name="ShakeSecondTubeTwiceAfterClosing" obj="{tube2}" times="2"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="ShakeSecondTubeWithoutLiquid" memory="true">
+          <HasProperty name="SecondTubeHasNoLiquid" obj="{tube2}" property="holds_liquid" value="False"/>
+          <Shake name="ShakeSecondTubeTwiceWithoutLiquid" obj="{tube2}" times="2"/>
+        </Sequence>
+      </Selector>
+
+      <FindOne name="FindThirdTubeFromLeft" key="tube3" type="test tube" graspable="True" position="leftmost" nth="3"/>
+      <Selector name="PrepareAndShakeThirdTube" memory="true">
+        <Sequence name="ShakeThirdLiquidTube" memory="true">
+          <HasProperty name="ThirdTubeHoldsLiquid" obj="{tube3}" property="holds_liquid" value="True"/>
+          <Selector name="CheckThirdTubeClosure" memory="true">
+            <Sequence name="ShakeAlreadyClosedThirdTube" memory="true">
+              <HasProperty name="ThirdTubeIsClosed" obj="{tube3}" property="closed" value="True"/>
+              <Shake name="ShakeThirdTubeThreeTimes" obj="{tube3}" times="3"/>
+            </Sequence>
+            <Sequence name="CloseAndShakeThirdTube" memory="true">
+              <HasProperty name="ThirdTubeIsOpen" obj="{tube3}" property="closed" value="False"/>
+              <FindOne name="FindThirdTubeCap" key="cap3" type="test tube cap" graspable="True" in_use="False"/>
+              <Close name="CloseThirdTube" obj="{tube3}" closing_obj="{cap3}"/>
+              <Shake name="ShakeThirdTubeThreeTimesAfterClosing" obj="{tube3}" times="3"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="ShakeThirdTubeWithoutLiquid" memory="true">
+          <HasProperty name="ThirdTubeHasNoLiquid" obj="{tube3}" property="holds_liquid" value="False"/>
+          <Shake name="ShakeThirdTubeThreeTimesWithoutLiquid" obj="{tube3}" times="3"/>
+        </Sequence>
+      </Selector>
+
+      <FindOne name="FindFourthTubeFromLeft" key="tube4" type="test tube" graspable="True" position="leftmost" nth="4"/>
+      <Selector name="PrepareAndShakeFourthTube" memory="true">
+        <Sequence name="ShakeFourthLiquidTube" memory="true">
+          <HasProperty name="FourthTubeHoldsLiquid" obj="{tube4}" property="holds_liquid" value="True"/>
+          <Selector name="CheckFourthTubeClosure" memory="true">
+            <Sequence name="ShakeAlreadyClosedFourthTube" memory="true">
+              <HasProperty name="FourthTubeIsClosed" obj="{tube4}" property="closed" value="True"/>
+              <Shake name="ShakeFourthTubeFourTimes" obj="{tube4}" times="4"/>
+            </Sequence>
+            <Sequence name="CloseAndShakeFourthTube" memory="true">
+              <HasProperty name="FourthTubeIsOpen" obj="{tube4}" property="closed" value="False"/>
+              <FindOne name="FindFourthTubeCap" key="cap4" type="test tube cap" graspable="True" in_use="False"/>
+              <Close name="CloseFourthTube" obj="{tube4}" closing_obj="{cap4}"/>
+              <Shake name="ShakeFourthTubeFourTimesAfterClosing" obj="{tube4}" times="4"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="ShakeFourthTubeWithoutLiquid" memory="true">
+          <HasProperty name="FourthTubeHasNoLiquid" obj="{tube4}" property="holds_liquid" value="False"/>
+          <Shake name="ShakeFourthTubeFourTimesWithoutLiquid" obj="{tube4}" times="4"/>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

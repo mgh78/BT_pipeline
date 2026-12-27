@@ -1,0 +1,83 @@
+{
+  "round": 3,
+  "mode": "dynamic_creator",
+  "command": "H17",
+  "command_text": "Pour one measuring cylinder that holds liquid into each empty measuring cylinder, and never use the same one twice.",
+  "scene": "liquids",
+  "level": "in turn",
+  "version": 2,
+  "change": "two cylinders are gone, one with blue and one with red liquid",
+  "table_shown": "tables/liquids_version_02.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4610,
+    "cached_input_tokens": 0,
+    "output_tokens": 2954,
+    "reasoning_tokens": 2615
+  },
+  "llm_seconds": 13.336,
+  "wall_seconds": 13.377,
+  "started": "2026-12-27T20:08:09",
+  "finished": "2026-12-27T20:08:22",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4610,
+      "cached_input_tokens": 0,
+      "output_tokens": 2954,
+      "reasoning_tokens": 2615,
+      "seconds": 13.336,
+      "time": "2026-12-27T20:08:09",
+      "usage": {
+        "input_tokens": 4610,
+        "input_tokens_details": {
+          "cache_write_tokens": 4607,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4607
+          }
+        },
+        "output_tokens": 2954,
+        "output_tokens_details": {
+          "reasoning_tokens": 2615
+        },
+        "total_tokens": 7564
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 2,
+      "change": "two cylinders are gone, one with blue and one with red liquid",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    }
+  ]
+}

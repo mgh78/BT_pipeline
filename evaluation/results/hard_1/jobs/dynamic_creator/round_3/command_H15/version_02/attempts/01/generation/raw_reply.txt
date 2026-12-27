@@ -1,0 +1,17 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCylinder" key="leftmostCylinder" type="measuring cylinder" graspable="True" position="leftmost"/>
+      <FindOne name="FindSecondCylinder" key="secondCylinder" type="measuring cylinder" graspable="True" position="leftmost" nth="2"/>
+      <Pour name="PourFirstIntoSecond" source="{leftmostCylinder}" target="{secondCylinder}"/>
+      <FindOne name="FindSecondCylinderWithLiquid" key="secondCylinderWithLiquid" type="measuring cylinder" graspable="True" holds_liquid="True" position="leftmost" nth="2"/>
+      <FindOne name="FindThirdCylinder" key="thirdCylinder" type="measuring cylinder" graspable="True" position="leftmost" nth="3"/>
+      <Pour name="PourSecondIntoThird" source="{secondCylinderWithLiquid}" target="{thirdCylinder}"/>
+      <FindOne name="FindThirdCylinderWithLiquid" key="thirdCylinderWithLiquid" type="measuring cylinder" graspable="True" holds_liquid="True" position="leftmost" nth="3"/>
+      <FindOne name="FindRightmostCylinder" key="rightmostCylinder" type="measuring cylinder" graspable="True" position="rightmost"/>
+      <Pour name="PourThirdIntoRightmost" source="{thirdCylinderWithLiquid}" target="{rightmostCylinder}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

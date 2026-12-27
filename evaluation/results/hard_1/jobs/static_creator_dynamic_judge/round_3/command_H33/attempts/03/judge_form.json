@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: cubes are found and nonwhite cubes go into the red box while white cubes stay put — passes. Cuboids go into the crate while white cuboids stay put — fails because the leftmost cuboid is also moved. Packages are sorted by marked status into the palette or blue box, with white packages left in place — passes.",
+  "verdict": "reject",
+  "errors": [
+    "The leftmost cuboid is moved instead of being left where it is."
+  ],
+  "reason": "FindAll key=\"cuboids\" includes the nonwhite leftmost green cuboid, and ForEach moves it into the crate without excluding it by position."
+}

@@ -1,0 +1,1 @@
+COMMAND: Put all cubes that stand to the left of the red box into the red box.

@@ -1,0 +1,56 @@
+COMMAND: If at least twice as many measuring cylinders hold liquid as are empty, pour all that hold liquid into the bowl. Otherwise, shake every empty one two times.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidMeasuringCylinders" key="liquidCylinders" type="measuring cylinder" graspable="True" holds_liquid="True"/>
+      <FindAll name="FindEmptyMeasuringCylinders" key="emptyCylinders" type="measuring cylinder" graspable="True" holds_liquid="False"/>
+      <Selector name="ChooseByCylinderCounts" memory="true">
+        <Sequence name="NoEmptyCylindersCase" memory="true">
+          <HasCount name="NoEmptyCylinders" key="emptyCylinders" count="0"/>
+          <HasCount name="AnyNumberOfLiquidCylinders" key="liquidCylinders" count="0" comparison="at least"/>
+          <ForEach name="PourEachLiquidCylinderWhenNoneAreEmpty" source_key="liquidCylinders" target_key="liquidCylinder">
+            <Sequence name="PourCylinderIntoBowl" memory="true">
+              <FindOne name="FindBowlForPouring" key="bowl" type="bowl"/>
+              <Pour name="PourLiquidCylinderIntoBowl" source="{liquidCylinder}" target="{bowl}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="OneEmptyCylinderCase" memory="true">
+          <HasCount name="ExactlyOneEmptyCylinder" key="emptyCylinders" count="1"/>
+          <HasCount name="AtLeastTwoLiquidCylinders" key="liquidCylinders" count="2" comparison="at least"/>
+          <ForEach name="PourEachLiquidCylinderWithOneEmpty" source_key="liquidCylinders" target_key="liquidCylinder">
+            <Sequence name="PourCylinderIntoBowlWithOneEmpty" memory="true">
+              <FindOne name="FindBowlForPouringWithOneEmpty" key="bowlWithOneEmpty" type="bowl"/>
+              <Pour name="PourLiquidCylinderIntoBowlWithOneEmpty" source="{liquidCylinder}" target="{bowlWithOneEmpty}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="OtherwiseShakeEmptyCylinders" memory="true">
+          <Inverter name="NotZeroEmptyCylinders">
+            <HasCount name="CheckZeroEmptyCylinders" key="emptyCylinders" count="0"/>
+          </Inverter>
+          <Selector name="CheckNotOneEmptyWithInsufficientLiquid" memory="true">
+            <Sequence name="NotOneEmptyCylinderCase" memory="true">
+              <Inverter name="NotExactlyOneEmptyCylinder">
+                <HasCount name="CheckExactlyOneEmptyCylinder" key="emptyCylinders" count="1"/>
+              </Inverter>
+            </Sequence>
+            <Sequence name="OneEmptyButFewerThanTwoLiquid" memory="true">
+              <HasCount name="CheckExactlyOneEmptyForShake" key="emptyCylinders" count="1"/>
+              <Inverter name="FewerThanTwoLiquidCylinders">
+                <HasCount name="CheckAtLeastTwoLiquidForShake" key="liquidCylinders" count="2" comparison="at least"/>
+              </Inverter>
+            </Sequence>
+          </Selector>
+          <ForEach name="ShakeEachEmptyCylinder" source_key="emptyCylinders" target_key="emptyCylinder">
+            <Shake name="ShakeEmptyCylinderTwice" obj="{emptyCylinder}" times="2"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Every key is a plain name that is stored once: line 20: target_key="liquidCylinder": "liquidCylinder" is already stored on line 10; every key is stored once
+- Every object is a {key} stored before it is used: line 23: source="{liquidCylinder}": "liquidCylinder" is the target of the ForEach on line 10 and can only be used inside it

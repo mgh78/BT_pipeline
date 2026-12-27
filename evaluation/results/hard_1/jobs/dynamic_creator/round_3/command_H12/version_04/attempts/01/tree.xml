@@ -1,0 +1,19 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEveryCube" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="ChooseCubeAction" memory="true">
+          <Sequence name="PlaceCenterAreaCube" memory="true">
+            <HasProperty name="CubeIsInCenterArea" obj="{cube}" property="area" value="center"/>
+            <FindOne name="FindRightmostBox" key="rightmost_box" type="box" position="rightmost"/>
+            <Place name="PlaceCubeInRightmostBox" obj="{cube}" location="{rightmost_box}"/>
+          </Sequence>
+          <Inverter name="LeaveCubeOutsideCenterAreaUnchanged">
+            <HasProperty name="CubeIsInCenterAreaForNoOp" obj="{cube}" property="area" value="center"/>
+          </Inverter>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,10 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <!-- The available nodes cannot compare the counts of cubes by color or retrieve a cube's color as a value, so they cannot identify the most common color safely. -->
+      <FindAll name="FindCubes" key="cubes" type="cube"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

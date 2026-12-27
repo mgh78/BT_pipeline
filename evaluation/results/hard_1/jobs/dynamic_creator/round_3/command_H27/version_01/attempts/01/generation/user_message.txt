@@ -1,0 +1,1 @@
+COMMAND: Close as many open test tubes as possible, beginning on the left.

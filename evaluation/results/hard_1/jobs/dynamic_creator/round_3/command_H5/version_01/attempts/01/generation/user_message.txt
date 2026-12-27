@@ -1,0 +1,1 @@
+COMMAND: Put as many red cubes into the crate as there are blue cubes. If there are fewer red cubes than blue ones, put all red cubes into the crate.

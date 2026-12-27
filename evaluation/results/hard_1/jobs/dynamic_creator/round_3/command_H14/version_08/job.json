@@ -1,0 +1,83 @@
+{
+  "round": 3,
+  "mode": "dynamic_creator",
+  "command": "H14",
+  "command_text": "Swap the red and the black liquid, so that each of them ends up in the measuring cylinder where the other one was. Use the empty cup as a helper.",
+  "scene": "cylinders",
+  "level": "remember",
+  "version": 8,
+  "change": "one more empty cylinder on the right",
+  "table_shown": "tables/cylinders_version_08.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4735,
+    "cached_input_tokens": 4693,
+    "output_tokens": 618,
+    "reasoning_tokens": 397
+  },
+  "llm_seconds": 3.028,
+  "wall_seconds": 3.057,
+  "started": "2026-12-27T19:59:45",
+  "finished": "2026-12-27T19:59:48",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4735,
+      "cached_input_tokens": 4693,
+      "output_tokens": 618,
+      "reasoning_tokens": 397,
+      "seconds": 3.028,
+      "time": "2026-12-27T19:59:45",
+      "usage": {
+        "input_tokens": 4735,
+        "input_tokens_details": {
+          "cache_write_tokens": 39,
+          "cached_tokens": 4693,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 39
+          }
+        },
+        "output_tokens": 618,
+        "output_tokens_details": {
+          "reasoning_tokens": 397
+        },
+        "total_tokens": 5353
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 8,
+      "change": "one more empty cylinder on the right",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+<!--
+  Scene:    mixed
+  Mode:     Dynamic creator
+  Command:  If at least three blocks are not red, put all blocks that are not red into the blue box. Otherwise, put them onto the palette. The red blocks go into the crate in both cases.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindBlocks" key="blocks" type="block" graspable="True"/>
+      <Selector name="ChooseDestinationForNonRedBlocks" memory="true">
+        <Sequence name="AtLeastThreeBlocks" memory="true">
+          <HasCount name="AtLeastThreeBlocksCondition" key="blocks" count="3" comparison="at least"/>
+          <ForEach name="ForEachBlockWhenAtLeastThree" source_key="blocks" target_key="blockAtLeastThree">
+            <Selector name="RouteBlockWhenAtLeastThree" memory="true">
+              <Sequence name="PutRedBlockInCrateWhenAtLeastThree" memory="true">
+                <HasProperty name="BlockAtLeastThreeIsRed" obj="{blockAtLeastThree}" property="color" value="red"/>
+                <FindOne name="FindCrateWhenAtLeastThree" key="crateAtLeastThree" type="crate"/>
+                <Place name="PlaceRedBlockInCrateWhenAtLeastThree" obj="{blockAtLeastThree}" location="{crateAtLeastThree}"/>
+              </Sequence>
+              <Sequence name="PutNonRedBlockInBlueBox" memory="true">
+                <Inverter name="BlockAtLeastThreeIsNotRed">
+                  <HasProperty name="BlockAtLeastThreeIsRedForInverter" obj="{blockAtLeastThree}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+                <Place name="PlaceNonRedBlockInBlueBox" obj="{blockAtLeastThree}" location="{blueBox}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FewerThanThreeBlocks" memory="true">
+          <HasCount name="FewerThanThreeBlocksCondition" key="blocks" count="2" comparison="at most"/>
+          <ForEach name="ForEachBlockWhenFewerThanThree" source_key="blocks" target_key="blockFewerThanThree">
+            <Selector name="RouteBlockWhenFewerThanThree" memory="true">
+              <Sequence name="PutRedBlockInCrateWhenFewerThanThree" memory="true">
+                <HasProperty name="BlockFewerThanThreeIsRed" obj="{blockFewerThanThree}" property="color" value="red"/>
+                <FindOne name="FindCrateWhenFewerThanThree" key="crateFewerThanThree" type="crate"/>
+                <Place name="PlaceRedBlockInCrateWhenFewerThanThree" obj="{blockFewerThanThree}" location="{crateFewerThanThree}"/>
+              </Sequence>
+              <Sequence name="PutNonRedBlockOnPalette" memory="true">
+                <Inverter name="BlockFewerThanThreeIsNotRed">
+                  <HasProperty name="BlockFewerThanThreeIsRedForInverter" obj="{blockFewerThanThree}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindPalette" key="palette" type="palette"/>
+                <Place name="PlaceNonRedBlockOnPalette" obj="{blockFewerThanThree}" location="{palette}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

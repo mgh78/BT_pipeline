@@ -1,0 +1,133 @@
+<!--
+  Scene:    tubes
+  Mode:     Static creator & Dynamic judge
+  Command:  Shake the leftmost test tube once, the second one from the left two times, the third one three times, and so on. Nothing may spill.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllTestTubes" key="test_tubes" type="test tube"/>
+      <Selector name="ProcessFirstTestTube" memory="true">
+        <Sequence name="FirstTubeExists" memory="true">
+          <HasCount name="AtLeastOneTestTube" key="test_tubes" count="1" comparison="at least"/>
+          <FindOne name="FindLeftmostTestTube" key="tube_one" type="test tube" position="leftmost"/>
+          <Selector name="SafelyShakeFirstTestTube" memory="true">
+            <Sequence name="FirstTubeHasLiquid" memory="true">
+              <HasProperty name="FirstTubeHoldsLiquid" obj="{tube_one}" property="holds_liquid" value="True"/>
+              <Selector name="CheckFirstTubeClosed" memory="true">
+                <Sequence name="FirstTubeAlreadyClosed" memory="true">
+                  <HasProperty name="FirstTubeIsClosed" obj="{tube_one}" property="closed" value="True"/>
+                  <Shake name="ShakeFirstTestTubeOnce" obj="{tube_one}" times="1"/>
+                </Sequence>
+                <Sequence name="CloseFirstTubeBeforeShaking" memory="true">
+                  <HasProperty name="FirstTubeIsOpen" obj="{tube_one}" property="closed" value="False"/>
+                  <FindOne name="FindUnusedCapForFirstTube" key="cap_one" type="test tube cap" in_use="False"/>
+                  <Close name="CloseFirstTestTube" obj="{tube_one}" closing_obj="{cap_one}"/>
+                  <Shake name="ShakeFirstTestTubeOnceAfterClosing" obj="{tube_one}" times="1"/>
+                </Sequence>
+              </Selector>
+            </Sequence>
+            <Sequence name="FirstTubeHasNoLiquid" memory="true">
+              <HasProperty name="FirstTubeDoesNotHoldLiquid" obj="{tube_one}" property="holds_liquid" value="False"/>
+              <Shake name="ShakeFirstTestTubeOnceWithoutLiquid" obj="{tube_one}" times="1"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Inverter name="NoFirstTestTube">
+          <HasCount name="AtLeastOneTestTubeForFallback" key="test_tubes" count="1" comparison="at least"/>
+        </Inverter>
+      </Selector>
+      <Selector name="ProcessSecondTestTube" memory="true">
+        <Sequence name="SecondTubeExists" memory="true">
+          <HasCount name="AtLeastTwoTestTubes" key="test_tubes" count="2" comparison="at least"/>
+          <FindOne name="FindSecondTestTubeFromLeft" key="tube_two" type="test tube" position="leftmost" nth="2"/>
+          <Selector name="SafelyShakeSecondTestTube" memory="true">
+            <Sequence name="SecondTubeHasLiquid" memory="true">
+              <HasProperty name="SecondTubeHoldsLiquid" obj="{tube_two}" property="holds_liquid" value="True"/>
+              <Selector name="CheckSecondTubeClosed" memory="true">
+                <Sequence name="SecondTubeAlreadyClosed" memory="true">
+                  <HasProperty name="SecondTubeIsClosed" obj="{tube_two}" property="closed" value="True"/>
+                  <Shake name="ShakeSecondTestTubeTwice" obj="{tube_two}" times="2"/>
+                </Sequence>
+                <Sequence name="CloseSecondTubeBeforeShaking" memory="true">
+                  <HasProperty name="SecondTubeIsOpen" obj="{tube_two}" property="closed" value="False"/>
+                  <FindOne name="FindUnusedCapForSecondTube" key="cap_two" type="test tube cap" in_use="False"/>
+                  <Close name="CloseSecondTestTube" obj="{tube_two}" closing_obj="{cap_two}"/>
+                  <Shake name="ShakeSecondTestTubeTwiceAfterClosing" obj="{tube_two}" times="2"/>
+                </Sequence>
+              </Selector>
+            </Sequence>
+            <Sequence name="SecondTubeHasNoLiquid" memory="true">
+              <HasProperty name="SecondTubeDoesNotHoldLiquid" obj="{tube_two}" property="holds_liquid" value="False"/>
+              <Shake name="ShakeSecondTestTubeTwiceWithoutLiquid" obj="{tube_two}" times="2"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Inverter name="NoSecondTestTube">
+          <HasCount name="AtLeastTwoTestTubesForFallback" key="test_tubes" count="2" comparison="at least"/>
+        </Inverter>
+      </Selector>
+      <Selector name="ProcessThirdTestTube" memory="true">
+        <Sequence name="ThirdTubeExists" memory="true">
+          <HasCount name="AtLeastThreeTestTubes" key="test_tubes" count="3" comparison="at least"/>
+          <FindOne name="FindThirdTestTubeFromLeft" key="tube_three" type="test tube" position="leftmost" nth="3"/>
+          <Selector name="SafelyShakeThirdTestTube" memory="true">
+            <Sequence name="ThirdTubeHasLiquid" memory="true">
+              <HasProperty name="ThirdTubeHoldsLiquid" obj="{tube_three}" property="holds_liquid" value="True"/>
+              <Selector name="CheckThirdTubeClosed" memory="true">
+                <Sequence name="ThirdTubeAlreadyClosed" memory="true">
+                  <HasProperty name="ThirdTubeIsClosed" obj="{tube_three}" property="closed" value="True"/>
+                  <Shake name="ShakeThirdTestTubeThrice" obj="{tube_three}" times="3"/>
+                </Sequence>
+                <Sequence name="CloseThirdTubeBeforeShaking" memory="true">
+                  <HasProperty name="ThirdTubeIsOpen" obj="{tube_three}" property="closed" value="False"/>
+                  <FindOne name="FindUnusedCapForThirdTube" key="cap_three" type="test tube cap" in_use="False"/>
+                  <Close name="CloseThirdTestTube" obj="{tube_three}" closing_obj="{cap_three}"/>
+                  <Shake name="ShakeThirdTestTubeThriceAfterClosing" obj="{tube_three}" times="3"/>
+                </Sequence>
+              </Selector>
+            </Sequence>
+            <Sequence name="ThirdTubeHasNoLiquid" memory="true">
+              <HasProperty name="ThirdTubeDoesNotHoldLiquid" obj="{tube_three}" property="holds_liquid" value="False"/>
+              <Shake name="ShakeThirdTestTubeThriceWithoutLiquid" obj="{tube_three}" times="3"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Inverter name="NoThirdTestTube">
+          <HasCount name="AtLeastThreeTestTubesForFallback" key="test_tubes" count="3" comparison="at least"/>
+        </Inverter>
+      </Selector>
+      <Selector name="ProcessFourthTestTube" memory="true">
+        <Sequence name="FourthTubeExists" memory="true">
+          <HasCount name="AtLeastFourTestTubes" key="test_tubes" count="4" comparison="at least"/>
+          <FindOne name="FindFourthTestTubeFromLeft" key="tube_four" type="test tube" position="leftmost" nth="4"/>
+          <Selector name="SafelyShakeFourthTestTube" memory="true">
+            <Sequence name="FourthTubeHasLiquid" memory="true">
+              <HasProperty name="FourthTubeHoldsLiquid" obj="{tube_four}" property="holds_liquid" value="True"/>
+              <Selector name="CheckFourthTubeClosed" memory="true">
+                <Sequence name="FourthTubeAlreadyClosed" memory="true">
+                  <HasProperty name="FourthTubeIsClosed" obj="{tube_four}" property="closed" value="True"/>
+                  <Shake name="ShakeFourthTestTubeFourTimes" obj="{tube_four}" times="4"/>
+                </Sequence>
+                <Sequence name="CloseFourthTubeBeforeShaking" memory="true">
+                  <HasProperty name="FourthTubeIsOpen" obj="{tube_four}" property="closed" value="False"/>
+                  <FindOne name="FindUnusedCapForFourthTube" key="cap_four" type="test tube cap" in_use="False"/>
+                  <Close name="CloseFourthTestTube" obj="{tube_four}" closing_obj="{cap_four}"/>
+                  <Shake name="ShakeFourthTestTubeFourTimesAfterClosing" obj="{tube_four}" times="4"/>
+                </Sequence>
+              </Selector>
+            </Sequence>
+            <Sequence name="FourthTubeHasNoLiquid" memory="true">
+              <HasProperty name="FourthTubeDoesNotHoldLiquid" obj="{tube_four}" property="holds_liquid" value="False"/>
+              <Shake name="ShakeFourthTestTubeFourTimesWithoutLiquid" obj="{tube_four}" times="4"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Inverter name="NoFourthTestTube">
+          <HasCount name="AtLeastFourTestTubesForFallback" key="test_tubes" count="4" comparison="at least"/>
+        </Inverter>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

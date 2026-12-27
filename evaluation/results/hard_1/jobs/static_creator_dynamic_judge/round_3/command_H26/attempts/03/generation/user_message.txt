@@ -1,0 +1,28 @@
+COMMAND: Keep one unused cap for every open test tube, and put all other unused caps into the box.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubes" key="openTubes" type="test tube" closed="False"/>
+      <FindAll name="FindUnusedCaps" key="unusedCaps" type="closure" in_use="False"/>
+      <Selector name="HandleUnusedCaps" memory="true">
+        <Sequence name="ReserveCapsForOpenTubes" memory="true">
+          <HasCount name="HasOpenTestTubes" key="openTubes" count="1" comparison="at least"/>
+          <ForEach name="ForEachOpenTube" source_key="openTubes" target_key="tube">
+            <FindOne name="FindCapToKeepForTube" key="capForTube" type="closure" in_use="False"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="BoxCapsWhenNoTubesAreOpen" memory="true">
+          <HasCount name="HasNoOpenTestTubes" key="openTubes" count="0"/>
+          <FindOne name="FindBox" key="box" type="box"/>
+          <ForEach name="ForEachUnusedCap" source_key="unusedCaps" target_key="cap">
+            <Place name="PlaceUnusedCapInBox" obj="{cap}" location="{box}"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The open-tubes branch repeatedly finds the same cap and does not place the remaining unused caps in the box..
+Reason: ForEach `ForEachOpenTube` runs `FindOne` `FindCapToKeepForTube` with key `capForTube` and properties `type="closure"`, `in_use=false`, so it can select the same cap for all three open tubes; this branch never places the other unused caps in the box.

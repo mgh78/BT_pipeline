@@ -1,0 +1,27 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubes" key="openTubes" type="test tube" closed="False"/>
+      <Selector name="HandleOpenTestTubes" memory="true">
+        <Sequence name="CloseSingleTubeWhenCapAvailable" memory="true">
+          <HasCount name="ThereIsOneOpenTube" key="openTubes" count="1"/>
+          <FindAll name="FindUnusedCapsForSingleTube" key="unusedCaps" type="test tube cap" in_use="False"/>
+          <HasCount name="ThereIsAtLeastOneUnusedCap" key="unusedCaps" count="1" comparison="at least"/>
+          <FindOne name="FindTubeToClose" key="tubeToClose" type="test tube" closed="False"/>
+          <FindOne name="FindCapForTube" key="capForTube" type="test tube cap" in_use="False"/>
+          <Close name="CloseTube" obj="{tubeToClose}" closing_obj="{capForTube}"/>
+        </Sequence>
+        <Sequence name="LeaveSingleTubeOpenWithoutCaps" memory="true">
+          <HasCount name="ThereIsOneOpenTubeWithoutCaps" key="openTubes" count="1"/>
+          <FindAll name="FindUnusedCapsWhenNoneAreAvailable" key="noCapsAvailable" type="test tube cap" in_use="False"/>
+          <HasCount name="ThereAreNoUnusedCaps" key="noCapsAvailable" count="0"/>
+        </Sequence>
+        <Sequence name="LeaveWhenTubeCountIsNotOne" memory="true">
+          <Inverter name="OpenTubeCountIsNotOne">
+            <HasCount name="ThereIsOneOpenTubeForOpposite" key="openTubes" count="1"/>
+          </Inverter>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

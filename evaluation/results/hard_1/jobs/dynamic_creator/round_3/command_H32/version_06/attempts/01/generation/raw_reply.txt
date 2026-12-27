@@ -1,0 +1,18 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBoxes" key="boxes" type="box"/>
+      <ForEach name="ForEachBox" source_key="boxes" target_key="box">
+        <Sequence name="FillCurrentBox" memory="true">
+          <FindAll name="FindTwoCubes" key="cubesForBox" type="cube" graspable="True" limit="2"/>
+          <HasCount name="CheckTwoCubesAvailable" key="cubesForBox" count="2" comparison="exactly"/>
+          <ForEach name="ForEachCubeForBox" source_key="cubesForBox" target_key="cube">
+            <Place name="PlaceCubeInBox" obj="{cube}" location="{box}"/>
+          </ForEach>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

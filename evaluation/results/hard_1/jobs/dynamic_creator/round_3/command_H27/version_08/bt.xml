@@ -1,0 +1,28 @@
+<!--
+  Scene:    caps
+  Mode:     Dynamic creator
+  Command:  Close as many open test tubes as possible, beginning on the left.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTubesFromLeft" key="open_tubes" type="test tube" closable="True" graspable="True" closed="False" position="leftmost"/>
+      <ForEach name="ForEachOpenTube" source_key="open_tubes" target_key="tube">
+        <Sequence name="CheckCapsAndCloseTube" memory="true">
+          <FindAll name="FindAvailableCaps" key="available_caps" type="test tube cap" graspable="True" in_use="False"/>
+          <Selector name="CloseIfCapAvailable" memory="true">
+            <Sequence name="CloseTubeWhenCapAvailable" memory="true">
+              <HasCount name="AtLeastOneCapAvailable" key="available_caps" count="1" comparison="at least"/>
+              <FindOne name="FindCapForTube" key="cap" type="test tube cap" graspable="True" in_use="False"/>
+              <Close name="CloseCurrentTube" obj="{tube}" closing_obj="{cap}"/>
+            </Sequence>
+            <Sequence name="ContinueWhenNoCapsRemain" memory="true">
+              <HasCount name="NoCapsAvailable" key="available_caps" count="0"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

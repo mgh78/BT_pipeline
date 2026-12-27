@@ -1,0 +1,38 @@
+COMMAND: If at least twice as many measuring cylinders hold liquid as are empty, pour all that hold liquid into the bowl. Otherwise, shake every empty one two times.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidMeasuringCylinders" key="liquidCylinders" type="measuring cylinder" holds_liquid="True" graspable="True"/>
+      <FindAll name="FindEmptyMeasuringCylinders" key="emptyCylinders" type="measuring cylinder" holds_liquid="False" graspable="True"/>
+      <Selector name="ChooseByCylinderCounts" memory="true">
+        <Sequence name="LiquidCountAtLeastFourAndEmptyCountAtMostTwo" memory="true">
+          <HasCount name="AtLeastFourLiquidCylinders" key="liquidCylinders" count="4" comparison="at least"/>
+          <HasCount name="AtMostTwoEmptyCylinders" key="emptyCylinders" count="2" comparison="at most"/>
+          <ForEach name="PourEachLiquidCylinder" source_key="liquidCylinders" target_key="liquidCylinder">
+            <Sequence name="FindBowlAndPour" memory="true">
+              <FindOne name="FindPourTargetBowl" key="bowl" type="bowl" pour_container="True"/>
+              <Pour name="PourLiquidCylinderIntoBowl" source="{liquidCylinder}" target="{bowl}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="AtMostThreeLiquidCylinders" memory="true">
+          <HasCount name="AtMostThreeLiquidCylinders" key="liquidCylinders" count="3" comparison="at most"/>
+          <ForEach name="ShakeEachEmptyCylinderAfterAtMostThreeLiquid" source_key="emptyCylinders" target_key="emptyCylinder">
+            <Shake name="ShakeEmptyCylinderAfterAtMostThreeLiquid" obj="{emptyCylinder}" times="2"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="AtLeastThreeEmptyCylinders" memory="true">
+          <HasCount name="AtLeastThreeEmptyCylinders" key="emptyCylinders" count="3" comparison="at least"/>
+          <ForEach name="ShakeEachEmptyCylinderAfterAtLeastThreeEmpty" source_key="emptyCylinders" target_key="emptyCylinder">
+            <Shake name="ShakeEmptyCylinderAfterAtLeastThreeEmpty" obj="{emptyCylinder}" times="2"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Every node name is unique: used more than once: AtLeastThreeEmptyCylinders, AtMostThreeLiquidCylinders
+- Every key is a plain name that is stored once: line 25: target_key="emptyCylinder": "emptyCylinder" is already stored on line 19; every key is stored once
+- Every object is a {key} stored before it is used: line 26: obj="{emptyCylinder}": "emptyCylinder" is the target of the ForEach on line 19 and can only be used inside it

@@ -1,0 +1,77 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindCylinder1" key="cylinder1" type="measuring cylinder" graspable="True" position="leftmost" nth="1"/>
+      <FindOne name="FindCylinder2" key="cylinder2" type="measuring cylinder" graspable="True" position="leftmost" nth="2"/>
+      <Selector name="PourCylinder1IfHoldingLiquid" memory="true">
+        <Sequence name="Cylinder1HoldsLiquid" memory="true">
+          <HasProperty name="CheckCylinder1HoldsLiquid" obj="{cylinder1}" property="holds_liquid" value="True"/>
+          <Pour name="PourCylinder1IntoCylinder2" source="{cylinder1}" target="{cylinder2}"/>
+        </Sequence>
+        <HasProperty name="CheckCylinder1IsEmpty" obj="{cylinder1}" property="holds_liquid" value="False"/>
+      </Selector>
+
+      <FindOne name="FindCylinder2Again" key="cylinder2Again" type="measuring cylinder" graspable="True" position="leftmost" nth="2"/>
+      <FindOne name="FindCylinder3" key="cylinder3" type="measuring cylinder" graspable="True" position="leftmost" nth="3"/>
+      <Selector name="PourCylinder2IfHoldingLiquid" memory="true">
+        <Sequence name="Cylinder2HoldsLiquid" memory="true">
+          <HasProperty name="CheckCylinder2HoldsLiquid" obj="{cylinder2Again}" property="holds_liquid" value="True"/>
+          <Pour name="PourCylinder2IntoCylinder3" source="{cylinder2Again}" target="{cylinder3}"/>
+        </Sequence>
+        <HasProperty name="CheckCylinder2IsEmpty" obj="{cylinder2Again}" property="holds_liquid" value="False"/>
+      </Selector>
+
+      <FindOne name="FindCylinder3Again" key="cylinder3Again" type="measuring cylinder" graspable="True" position="leftmost" nth="3"/>
+      <FindOne name="FindCylinder4" key="cylinder4" type="measuring cylinder" graspable="True" position="leftmost" nth="4"/>
+      <Selector name="PourCylinder3IfHoldingLiquid" memory="true">
+        <Sequence name="Cylinder3HoldsLiquid" memory="true">
+          <HasProperty name="CheckCylinder3HoldsLiquid" obj="{cylinder3Again}" property="holds_liquid" value="True"/>
+          <Pour name="PourCylinder3IntoCylinder4" source="{cylinder3Again}" target="{cylinder4}"/>
+        </Sequence>
+        <HasProperty name="CheckCylinder3IsEmpty" obj="{cylinder3Again}" property="holds_liquid" value="False"/>
+      </Selector>
+
+      <FindOne name="FindCylinder4Again" key="cylinder4Again" type="measuring cylinder" graspable="True" position="leftmost" nth="4"/>
+      <FindOne name="FindCylinder5" key="cylinder5" type="measuring cylinder" graspable="True" position="leftmost" nth="5"/>
+      <Selector name="PourCylinder4IfHoldingLiquid" memory="true">
+        <Sequence name="Cylinder4HoldsLiquid" memory="true">
+          <HasProperty name="CheckCylinder4HoldsLiquid" obj="{cylinder4Again}" property="holds_liquid" value="True"/>
+          <Pour name="PourCylinder4IntoCylinder5" source="{cylinder4Again}" target="{cylinder5}"/>
+        </Sequence>
+        <HasProperty name="CheckCylinder4IsEmpty" obj="{cylinder4Again}" property="holds_liquid" value="False"/>
+      </Selector>
+
+      <FindOne name="FindCylinder5Again" key="cylinder5Again" type="measuring cylinder" graspable="True" position="leftmost" nth="5"/>
+      <FindOne name="FindCylinder6" key="cylinder6" type="measuring cylinder" graspable="True" position="leftmost" nth="6"/>
+      <Selector name="PourCylinder5IfHoldingLiquid" memory="true">
+        <Sequence name="Cylinder5HoldsLiquid" memory="true">
+          <HasProperty name="CheckCylinder5HoldsLiquid" obj="{cylinder5Again}" property="holds_liquid" value="True"/>
+          <Pour name="PourCylinder5IntoCylinder6" source="{cylinder5Again}" target="{cylinder6}"/>
+        </Sequence>
+        <HasProperty name="CheckCylinder5IsEmpty" obj="{cylinder5Again}" property="holds_liquid" value="False"/>
+      </Selector>
+
+      <FindOne name="FindCylinder6Again" key="cylinder6Again" type="measuring cylinder" graspable="True" position="leftmost" nth="6"/>
+      <FindOne name="FindCylinder7" key="cylinder7" type="measuring cylinder" graspable="True" position="leftmost" nth="7"/>
+      <Selector name="PourCylinder6IfHoldingLiquid" memory="true">
+        <Sequence name="Cylinder6HoldsLiquid" memory="true">
+          <HasProperty name="CheckCylinder6HoldsLiquid" obj="{cylinder6Again}" property="holds_liquid" value="True"/>
+          <Pour name="PourCylinder6IntoCylinder7" source="{cylinder6Again}" target="{cylinder7}"/>
+        </Sequence>
+        <HasProperty name="CheckCylinder6IsEmpty" obj="{cylinder6Again}" property="holds_liquid" value="False"/>
+      </Selector>
+
+      <FindOne name="FindCylinder7Again" key="cylinder7Again" type="measuring cylinder" graspable="True" position="leftmost" nth="7"/>
+      <FindOne name="FindCylinder8" key="cylinder8" type="measuring cylinder" graspable="True" position="leftmost" nth="8"/>
+      <Selector name="PourCylinder7IfHoldingLiquid" memory="true">
+        <Sequence name="Cylinder7HoldsLiquid" memory="true">
+          <HasProperty name="CheckCylinder7HoldsLiquid" obj="{cylinder7Again}" property="holds_liquid" value="True"/>
+          <Pour name="PourCylinder7IntoCylinder8" source="{cylinder7Again}" target="{cylinder8}"/>
+        </Sequence>
+        <HasProperty name="CheckCylinder7IsEmpty" obj="{cylinder7Again}" property="holds_liquid" value="False"/>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

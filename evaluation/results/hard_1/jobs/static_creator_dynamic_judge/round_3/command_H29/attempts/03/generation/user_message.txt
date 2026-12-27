@@ -1,0 +1,18 @@
+COMMAND: Put exactly one cube into each box.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindBoxes" key="boxes" type="box"/>
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachBox" source_key="boxes" target_key="box">
+        <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+          <Place name="PlaceCubeInBox" obj="{cube}" location="{box}"/>
+        </ForEach>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The nested loops place every cube into every box instead of exactly one cube per box..
+Reason: FindAll key="cubes" collects all objects with type="cube" and graspable=true, and the nested ForEach nodes place that entire list into each box, so the tree does not leave exactly one cube in each box.

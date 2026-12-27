@@ -1,0 +1,32 @@
+COMMAND: Shake every test tube two times, except the leftmost one with red liquid. Nothing may spill.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostRedLiquidTube" key="leftmostRedTube" type="test tube" liquid_color="red" position="leftmost"/>
+      <FindAll name="FindAllTestTubes" key="tubes" type="test tube"/>
+      <ForEach name="ForEachTestTube" source_key="tubes" target_key="tube">
+        <Selector name="SkipOnlyLeftmostRedTube" memory="true">
+          <HasProperty name="TubeIsLeftmostRedTube" obj="{tube}" property="liquid_color" value="red"/>
+          <Sequence name="ShakeOtherTubes" memory="true">
+            <Selector name="CloseIfNeededThenShake" memory="true">
+              <Sequence name="ShakeClosedTube" memory="true">
+                <HasProperty name="TubeIsClosed" obj="{tube}" property="closed" value="True"/>
+                <Shake name="ShakeClosedTubeTwice" obj="{tube}" times="2"/>
+              </Sequence>
+              <Sequence name="CloseOpenTubeThenShake" memory="true">
+                <HasProperty name="TubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                <FindOne name="FindAvailableTubeCap" key="cap" type="test tube cap" in_use="False" graspable="True"/>
+                <Close name="CloseTubeBeforeShaking" obj="{tube}" closing_obj="{cap}"/>
+                <Shake name="ShakeClosedTubeTwiceAfterClosing" obj="{tube}" times="2"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree skips every red-liquid tube, not just the leftmost one..
+Reason: At TubeIsLeftmostRedTube on {tube}, the liquid_color=red check skips transparent_test_tube_4 as well as the tube stored under leftmostRedTube, so tube4 is not shaken.

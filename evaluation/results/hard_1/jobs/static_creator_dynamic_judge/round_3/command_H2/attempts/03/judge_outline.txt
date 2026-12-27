@@ -1,0 +1,6 @@
+Sequence [Root]
+    FindOne(key="leftmostCube", type="cube", graspable=true, position="leftmost") [FindLeftmostCube]
+    FindOne(key="rightCrate", type="crate", area="right") [FindRightCrate]
+    FindAll(key="cubes", type="cube", graspable=true, position="rightmost") [FindAllCubes]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Place(obj="{cube}", location="{rightCrate}") [PlaceCubeInCrate]

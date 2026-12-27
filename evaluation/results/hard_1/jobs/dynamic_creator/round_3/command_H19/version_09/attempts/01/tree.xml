@@ -1,0 +1,29 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidCylinders" key="liquidCylinders" type="measuring cylinder" holds_liquid="True"/>
+      <FindAll name="FindEmptyCylinders" key="emptyCylinders" type="measuring cylinder" holds_liquid="False"/>
+      <Selector name="ChooseByCylinderCounts" memory="true">
+        <Sequence name="LiquidCountConditionAndPour" memory="true">
+          <HasCount name="AtLeastTwoLiquidCylinders" key="liquidCylinders" count="2" comparison="at least"/>
+          <HasCount name="AtMostOneEmptyCylinder" key="emptyCylinders" count="1" comparison="at most"/>
+          <ForEach name="ForEachLiquidCylinderToPour" source_key="liquidCylinders" target_key="liquidCylinder">
+            <Sequence name="FindBowlAndPour" memory="true">
+              <FindOne name="FindBowlForPour" key="bowl" type="bowl" pour_container="True"/>
+              <Pour name="PourLiquidCylinderIntoBowl" source="{liquidCylinder}" target="{bowl}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="OppositeConditionAndShake" memory="true">
+          <Selector name="CheckOppositeCountConditions" memory="true">
+            <HasCount name="FewerThanTwoLiquidCylinders" key="liquidCylinders" count="1" comparison="at most"/>
+            <HasCount name="AtLeastTwoEmptyCylinders" key="emptyCylinders" count="2" comparison="at least"/>
+          </Selector>
+          <ForEach name="ForEachEmptyCylinderToShake" source_key="emptyCylinders" target_key="emptyCylinder">
+            <Shake name="ShakeEmptyCylinderTwice" obj="{emptyCylinder}" times="2"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

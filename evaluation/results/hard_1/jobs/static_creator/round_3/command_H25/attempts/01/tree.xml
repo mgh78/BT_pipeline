@@ -1,0 +1,27 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubes" key="openTubes" type="test tube" closed="False"/>
+      <Selector name="CloseIfThereIsExactlyOneOpenTube" memory="true">
+        <Sequence name="CloseSingleOpenTubeWhenCapIsAvailable" memory="true">
+          <HasCount name="ThereIsExactlyOneOpenTube" key="openTubes" count="1"/>
+          <FindAll name="FindUnusedTestTubeCaps" key="unusedCaps" type="test tube cap" in_use="False"/>
+          <Selector name="CloseTubeIfCapIsAvailable" memory="true">
+            <Sequence name="CloseTubeWithAvailableCap" memory="true">
+              <HasCount name="AtLeastOneUnusedCapExists" key="unusedCaps" count="1" comparison="at least"/>
+              <FindOne name="FindOpenTestTubeToClose" key="tube" type="test tube" closed="False"/>
+              <FindOne name="FindUnusedCapToCloseTube" key="cap" type="test tube cap" in_use="False"/>
+              <Close name="CloseOpenTestTube" obj="{tube}" closing_obj="{cap}"/>
+            </Sequence>
+            <Sequence name="NoUnusedCapSoCloseNone" memory="true">
+              <HasCount name="NoUnusedCapsExist" key="unusedCaps" count="0"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Inverter name="ThereIsNotExactlyOneOpenTube">
+          <HasCount name="ThereIsExactlyOneOpenTubeForNoAction" key="openTubes" count="1"/>
+        </Inverter>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

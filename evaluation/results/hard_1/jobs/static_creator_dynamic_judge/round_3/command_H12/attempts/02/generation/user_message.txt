@@ -1,0 +1,12 @@
+COMMAND: Put every cube into the next box on its right. Cubes that have no box on their right stay where they are.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree finds cubes but never finds a box or places any cube..
+Reason: FindAll [cubes] selects objects with type="cube", but there is no find node for boxes to the right and no Place action, so the requested moves are not carried out.

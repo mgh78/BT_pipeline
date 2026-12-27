@@ -1,0 +1,16 @@
+COMMAND: Put the test tubes onto the foam holder, but leave one open and one closed test tube where they are.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindTestTubes" key="testTubes" type="test tube"/>
+      <FindOne name="FindFoamHolder" key="foamHolder" type="foam test tube holder"/>
+      <ForEach name="ForEachTestTube" source_key="testTubes" target_key="testTube">
+        <Place name="PlaceTestTubeOnFoamHolder" obj="{testTube}" location="{foamHolder}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: Moves every test tube instead of leaving one open and one closed tube in place..
+Reason: The ForEach over key "testTubes" uses all objects found with type="test tube" and places each on the foam holder, so it moves the open and closed test tubes rather than leaving one of each where they are.

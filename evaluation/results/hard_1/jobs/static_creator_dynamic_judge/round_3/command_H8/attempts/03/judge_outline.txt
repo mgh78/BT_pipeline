@@ -1,0 +1,3 @@
+Sequence [Root]
+    FindOne(key="leftmost_cube", type="cube", position="leftmost") [FindLeftmostCube]
+    HasProperty(obj="{leftmost_cube}", property="color", value="green") [CheckLeftmostCubeColor]

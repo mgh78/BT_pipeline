@@ -1,0 +1,40 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllGraspableTestTubes" key="tubes" type="test tube" graspable="True"/>
+      <ForEach name="ForEachTestTube" source_key="tubes" target_key="tube">
+        <Selector name="SkipRedTubesOrShake" memory="true">
+          <HasProperty name="TubeHasRedLiquid" obj="{tube}" property="liquid_color" value="red"/>
+          <Sequence name="ShakeNonRedTube" memory="true">
+            <Inverter name="TubeDoesNotHaveRedLiquid">
+              <HasProperty name="TubeHasRedLiquidForInversion" obj="{tube}" property="liquid_color" value="red"/>
+            </Inverter>
+            <Selector name="HandleTubeClosure" memory="true">
+              <Sequence name="ShakeClosedTube" memory="true">
+                <HasProperty name="TubeIsClosed" obj="{tube}" property="closed" value="True"/>
+                <Shake name="ShakeClosedTubeTwice" obj="{tube}" times="2"/>
+              </Sequence>
+              <Sequence name="HandleOpenTube" memory="true">
+                <HasProperty name="TubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                <Selector name="CloseIfTubeContainsLiquid" memory="true">
+                  <Sequence name="CloseAndShakeLiquidTube" memory="true">
+                    <HasProperty name="OpenTubeContainsLiquid" obj="{tube}" property="holds_liquid" value="True"/>
+                    <FindOne name="FindAvailableTestTubeCap" key="cap" type="test tube cap" graspable="True" in_use="False"/>
+                    <Close name="CloseTubeBeforeShaking" obj="{tube}" closing_obj="{cap}"/>
+                    <Shake name="ShakeClosedLiquidTubeTwice" obj="{tube}" times="2"/>
+                  </Sequence>
+                  <Sequence name="ShakeEmptyOpenTube" memory="true">
+                    <HasProperty name="OpenTubeIsEmpty" obj="{tube}" property="holds_liquid" value="False"/>
+                    <Shake name="ShakeEmptyTubeTwice" obj="{tube}" times="2"/>
+                  </Sequence>
+                </Selector>
+              </Sequence>
+            </Selector>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

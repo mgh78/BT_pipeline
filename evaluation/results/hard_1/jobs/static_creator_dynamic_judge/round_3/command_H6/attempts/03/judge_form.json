@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: identify the most common cube colour — fails (green is most common, with four cubes); select only cubes of that colour — fails; put those cubes in the crate — crate exists and placement is possible, but the tree instead places every cube.",
+  "verdict": "reject",
+  "errors": [
+    "The tree places cubes of every colour instead of only the most common colour."
+  ],
+  "reason": "FindCubes stores all objects with type=\"cube\" under key \"cubes\" without filtering by color, so ForEachCube places blue, red, and yellow cubes as well as the most common green cubes."
+}

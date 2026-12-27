@@ -1,0 +1,16 @@
+COMMAND: Put all cubes that stand to the left of the red box into the red box.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRedBox" key="redBox" type="box" color="red" graspable="False"/>
+      <FindAll name="FindCubesOnLeftSide" key="cubes" type="cube" area="left" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Place name="PlaceCubeInRedBox" obj="{cube}" location="{redBox}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: FindAll omits a cube that is left of the red box..
+Reason: FindCubesOnLeftSide stores cubes under key "cubes" with area="left", which requires y<-0.2 and misses the red cube at y=-0.160, even though it is left of the red box at y=-0.040.

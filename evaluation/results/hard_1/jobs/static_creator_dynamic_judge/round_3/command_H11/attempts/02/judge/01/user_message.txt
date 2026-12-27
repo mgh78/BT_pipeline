@@ -1,0 +1,18 @@
+COMMAND: Put everything that stands between the red box and the blue box into the crate.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="crate", type="crate") [FindCrate]
+    FindAll(key="objects", graspable=true) [FindGraspableObjects]
+    ForEach(source_key="objects", target_key="object") [ForEachGraspableObject]
+        Place(obj="{object}", location="{crate}") [PlaceObjectInCrate]
+Verdict: reject
+Errors: The graspable-object list includes objects outside the space between the boxes.
+Reason: FindAll key="objects" selects every object with graspable=true, rather than only objects positioned between the red box and blue box, so the ForEach places objects that do not meet the command.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="crate", type="crate") [FindCrate]
+    FindOne(key="redBox", type="box", color="red") [FindRedBox]
+    FindOne(key="blueBox", type="box", color="blue") [FindBlueBox]

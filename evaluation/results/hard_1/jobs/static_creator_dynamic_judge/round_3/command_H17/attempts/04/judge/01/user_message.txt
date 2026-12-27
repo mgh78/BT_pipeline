@@ -1,0 +1,40 @@
+COMMAND: Pour one measuring cylinder that holds liquid into each empty measuring cylinder, and never use the same one twice.
+EARLIER JUDGEMENTS:
+Attempt 2
+Tree:
+Sequence [Root]
+    FindOne(key="source", type="measuring cylinder", pour_container=true, graspable=true, holds_liquid=true) [FindLiquidMeasuringCylinder]
+    FindAll(key="targets", type="measuring cylinder", pour_container=true, holds_liquid=false) [FindEmptyMeasuringCylinders]
+    ForEach(source_key="targets", target_key="target") [ForEachEmptyMeasuringCylinder]
+        Pour(source="{source}", target="{target}") [PourIntoEmptyMeasuringCylinder]
+Verdict: reject
+Errors: The same source cylinder is used for multiple targets.
+Reason: The ForEachEmptyMeasuringCylinder node pours from {source} in key="source" (a measuring cylinder with holds_liquid=true) into every {target} in key="targets" (measuring cylinders with holds_liquid=false), so it reuses that source instead of using each cylinder at most once.
+
+Attempt 3
+Tree:
+Sequence [Root]
+    FindAll(key="sources", type="measuring cylinder", pour_container=true, graspable=true, holds_liquid=true) [FindLiquidMeasuringCylinders]
+    ForEach(source_key="sources", target_key="source") [ForEachLiquidMeasuringCylinder]
+        Sequence [PourIntoNextEmptyCylinder]
+            FindAll(key="empty_targets", type="measuring cylinder", pour_container=true, holds_liquid=false) [FindRemainingEmptyMeasuringCylinders]
+            Selector [PourIfAnEmptyCylinderRemains]
+                Sequence [PourIntoAnEmptyCylinder]
+                    HasCount(key="empty_targets", count=1, comparison="at least") [HasEmptyCylinder]
+                    FindOne(key="target", type="measuring cylinder", pour_container=true, holds_liquid=false) [FindNextEmptyMeasuringCylinder]
+                    Pour(source="{source}", target="{target}") [PourIntoEmptyMeasuringCylinder]
+                Sequence [NoEmptyCylinderRemains]
+                    HasCount(key="empty_targets", count=0, comparison="at most") [NoEmptyCylindersRemain]
+    FindAll(key="remaining_empty_targets", type="measuring cylinder", pour_container=true, holds_liquid=false) [FindUnfilledMeasuringCylinders]
+    HasCount(key="remaining_empty_targets", count=0) [AllEmptyCylindersWereFilled]
+Verdict: reject
+Errors: Re-finding empty targets includes emptied source cylinders and leaves an initially empty cylinder unfilled.
+Reason: FindRemainingEmptyMeasuringCylinders stores every measuring cylinder with holds_liquid=false in key="empty_targets", including sources emptied by earlier pours, so FindNextEmptyMeasuringCylinder can choose those instead of the initially empty targets and the final AllEmptyCylindersWereFilled check fails.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="empty_targets", type="measuring cylinder", holds_liquid=false) [FindInitiallyEmptyMeasuringCylinders]
+    ForEach(source_key="empty_targets", target_key="target") [ForEachInitiallyEmptyCylinder]
+        Sequence [PourIntoEachEmptyCylinder]
+            FindOne(key="source", type="measuring cylinder", graspable=true, holds_liquid=true) [FindUnusedLiquidMeasuringCylinder]
+            Pour(source="{source}", target="{target}") [PourIntoEmptyMeasuringCylinder]

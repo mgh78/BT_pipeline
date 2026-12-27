@@ -1,0 +1,31 @@
+COMMAND: Put the cubes into the two crates in turn, from left to right: the first cube into the left crate, the second cube into the right crate, the third cube into the left crate, and so on.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="firstCube", type="cube", graspable=true, position="leftmost") [FindFirstCube]
+    FindOne(key="leftCrate", type="crate", position="leftmost") [FindLeftCrate]
+    Place(obj="{firstCube}", location="{leftCrate}") [PlaceFirstCubeInLeftCrate]
+    FindOne(key="secondCube", type="cube", graspable=true, position="leftmost", nth=2) [FindSecondCube]
+    FindOne(key="rightCrate", type="crate", position="rightmost") [FindRightCrate]
+    Place(obj="{secondCube}", location="{rightCrate}") [PlaceSecondCubeInRightCrate]
+Verdict: reject
+Errors: Only two cubes are placed; the remaining cubes are not handled.
+Reason: The tree stops after PlaceSecondCubeInRightCrate, so the firstCube and secondCube selections and their properties cover only two of the six cubes, leaving the rest out of the requested alternating sequence.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="cube1", type="cube", graspable=true, position="leftmost", nth=1) [FindFirstCube]
+    FindOne(key="cube2", type="cube", graspable=true, position="leftmost", nth=2) [FindSecondCube]
+    FindOne(key="cube3", type="cube", graspable=true, position="leftmost", nth=3) [FindThirdCube]
+    FindOne(key="cube4", type="cube", graspable=true, position="leftmost", nth=4) [FindFourthCube]
+    FindOne(key="cube5", type="cube", graspable=true, position="leftmost", nth=5) [FindFifthCube]
+    FindOne(key="cube6", type="cube", graspable=true, position="leftmost", nth=6) [FindSixthCube]
+    FindOne(key="leftCrate", type="crate", position="leftmost") [FindLeftCrate]
+    FindOne(key="rightCrate", type="crate", position="rightmost") [FindRightCrate]
+    Place(obj="{cube1}", location="{leftCrate}") [PlaceFirstCubeInLeftCrate]
+    Place(obj="{cube2}", location="{rightCrate}") [PlaceSecondCubeInRightCrate]
+    Place(obj="{cube3}", location="{leftCrate}") [PlaceThirdCubeInLeftCrate]
+    Place(obj="{cube4}", location="{rightCrate}") [PlaceFourthCubeInRightCrate]
+    Place(obj="{cube5}", location="{leftCrate}") [PlaceFifthCubeInLeftCrate]
+    Place(obj="{cube6}", location="{rightCrate}") [PlaceSixthCubeInRightCrate]

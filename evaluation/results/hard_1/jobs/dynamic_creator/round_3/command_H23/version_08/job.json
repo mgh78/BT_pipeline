@@ -1,0 +1,120 @@
+{
+  "round": 3,
+  "mode": "dynamic_creator",
+  "command": "H23",
+  "command_text": "Shake every test tube two times, except the leftmost one with red liquid. Nothing may spill.",
+  "scene": "tubes",
+  "level": "all but",
+  "version": 8,
+  "change": "a white test tube holder is added",
+  "table_shown": "tables/tubes_version_08.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 2,
+    "syntax_failures": 1,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Objects are described with properties the robot has: line 4: type=\"test_tube\" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder)",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 2,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 2,
+  "tokens": {
+    "input_tokens": 10485,
+    "cached_input_tokens": 9826,
+    "output_tokens": 6781,
+    "reasoning_tokens": 5762
+  },
+  "llm_seconds": 30.011,
+  "wall_seconds": 30.07,
+  "started": "2026-12-27T20:24:05",
+  "finished": "2026-12-27T20:24:35",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4942,
+      "cached_input_tokens": 4913,
+      "output_tokens": 3298,
+      "reasoning_tokens": 2788,
+      "seconds": 15.107,
+      "time": "2026-12-27T20:24:05",
+      "usage": {
+        "input_tokens": 4942,
+        "input_tokens_details": {
+          "cache_write_tokens": 26,
+          "cached_tokens": 4913,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 26
+          }
+        },
+        "output_tokens": 3298,
+        "output_tokens_details": {
+          "reasoning_tokens": 2788
+        },
+        "total_tokens": 8240
+      }
+    },
+    {
+      "tag": "attempts/02/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5543,
+      "cached_input_tokens": 4913,
+      "output_tokens": 3483,
+      "reasoning_tokens": 2974,
+      "seconds": 14.904,
+      "time": "2026-12-27T20:24:20",
+      "usage": {
+        "input_tokens": 5543,
+        "input_tokens_details": {
+          "cache_write_tokens": 627,
+          "cached_tokens": 4913,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 627
+          }
+        },
+        "output_tokens": 3483,
+        "output_tokens_details": {
+          "reasoning_tokens": 2974
+        },
+        "total_tokens": 9026
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 8,
+      "change": "a white test tube holder is added",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    }
+  ]
+}

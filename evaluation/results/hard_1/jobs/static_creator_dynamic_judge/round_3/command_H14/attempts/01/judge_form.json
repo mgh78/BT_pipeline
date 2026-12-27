@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: Finds the red and black measuring cylinders and the empty helper cup — pass. Pours red into the cup and black into the emptied red cylinder — pass. Returns red to the cylinder where black originally was — fail: after the black pour, FindOne(key=\"emptyBlackCylinder\", holds_liquid=false) selects the earlier empty third measuring cylinder, not the original black cylinder.",
+  "verdict": "reject",
+  "errors": [
+    "Red ends up in the wrong measuring cylinder."
+  ],
+  "reason": "FindOne [FindBlackEmptyCylinder] stores the first measuring cylinder with holds_liquid=false under key emptyBlackCylinder, which is the third cylinder rather than the original black cylinder, so the final pour does not swap the liquids into each other's original cylinders."
+}

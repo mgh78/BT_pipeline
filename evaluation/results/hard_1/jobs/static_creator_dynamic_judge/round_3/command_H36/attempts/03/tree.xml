@@ -1,0 +1,32 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindMeasuringCylinders" key="cylinders" type="measuring cylinder" graspable="True"/>
+      <ForEach name="HandleEachMeasuringCylinder" source_key="cylinders" target_key="cylinder">
+        <Selector name="HandleCylinderByLiquidColor" memory="true">
+          <Sequence name="PourAndShakeRedCylinder" memory="true">
+            <HasProperty name="CylinderHoldsRedLiquid" obj="{cylinder}" property="liquid_color" value="red"/>
+            <FindOne name="FindBowlForRedCylinder" key="redCylinderBowl" type="bowl" pour_container="True"/>
+            <Pour name="PourRedCylinderIntoBowl" source="{cylinder}" target="{redCylinderBowl}"/>
+            <Shake name="ShakeRedCylinderThreeTimes" obj="{cylinder}" times="3"/>
+          </Sequence>
+          <Sequence name="PourAndPlaceOtherCylinder" memory="true">
+            <Inverter name="CylinderDoesNotHoldRedLiquid">
+              <HasProperty name="CylinderHoldsRedLiquidForOtherBranch" obj="{cylinder}" property="liquid_color" value="red"/>
+            </Inverter>
+            <Selector name="PourOtherCylinderIfItHoldsLiquid" memory="true">
+              <Sequence name="PourLiquidFromOtherCylinder" memory="true">
+                <HasProperty name="OtherCylinderHoldsLiquid" obj="{cylinder}" property="holds_liquid" value="True"/>
+                <FindOne name="FindBowlForOtherCylinder" key="otherCylinderBowl" type="bowl" pour_container="True"/>
+                <Pour name="PourOtherCylinderIntoBowl" source="{cylinder}" target="{otherCylinderBowl}"/>
+              </Sequence>
+              <HasProperty name="OtherCylinderIsEmpty" obj="{cylinder}" property="holds_liquid" value="False"/>
+            </Selector>
+            <FindOne name="FindPalette" key="palette" type="palette"/>
+            <Place name="PlaceOtherCylinderOnPalette" obj="{cylinder}" location="{palette}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

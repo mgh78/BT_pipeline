@@ -1,0 +1,41 @@
+COMMAND: If there are enough unused caps to close every open test tube, close all of them. Otherwise, close none.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="openTubes", type="test tube", closed=false) [FindOpenTestTubes]
+    Selector [HandleOpenTestTubes]
+        Sequence [CloseSingleTubeWhenCapAvailable]
+            HasCount(key="openTubes", count=1) [ThereIsOneOpenTube]
+            FindAll(key="unusedCaps", type="test tube cap", in_use=false) [FindUnusedCapsForSingleTube]
+            HasCount(key="unusedCaps", count=1, comparison="at least") [ThereIsAtLeastOneUnusedCap]
+            FindOne(key="tubeToClose", type="test tube", closed=false) [FindTubeToClose]
+            FindOne(key="capForTube", type="test tube cap", in_use=false) [FindCapForTube]
+            Close(obj="{tubeToClose}", closing_obj="{capForTube}") [CloseTube]
+        Sequence [LeaveSingleTubeOpenWithoutCaps]
+            HasCount(key="openTubes", count=1) [ThereIsOneOpenTubeWithoutCaps]
+            FindAll(key="noCapsAvailable", type="test tube cap", in_use=false) [FindUnusedCapsWhenNoneAreAvailable]
+            HasCount(key="noCapsAvailable", count=0) [ThereAreNoUnusedCaps]
+        Sequence [LeaveWhenTubeCountIsNotOne]
+            Inverter [OpenTubeCountIsNotOne]
+                HasCount(key="openTubes", count=1) [ThereIsOneOpenTubeForOpposite]
+Verdict: reject
+Errors: Does not close the three open tubes despite enough unused caps.
+Reason: The HasCount node [ThereIsOneOpenTube] checks whether the openTubes list has exactly 1 item, but this table has 3 test tubes with closed=false and 5 caps with in_use=false, so the tree skips its only closing action and leaves them open.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="openTubes", type="test tube", closed=false) [FindOpenTestTubes]
+    FindAll(key="unusedCaps", type="test tube cap", in_use=false) [FindUnusedTestTubeCaps]
+    Selector [CloseAllOnlyWhenEnoughCaps]
+        Sequence [CloseAllTubesWhenEnoughCaps]
+            HasCount(key="openTubes", count=3) [ThereAreThreeOpenTubes]
+            HasCount(key="unusedCaps", count=3, comparison="at least") [ThereAreAtLeastThreeUnusedCaps]
+            ForEach(source_key="openTubes", target_key="tube") [ForEachOpenTube]
+                Sequence [FindCapAndCloseTube]
+                    FindOne(key="capForTube", type="test tube cap", in_use=false) [FindUnusedCapForTube]
+                    Close(obj="{tube}", closing_obj="{capForTube}") [CloseTubeWithCap]
+        Sequence [LeaveTubesOpenWhenCapsAreInsufficient]
+            HasCount(key="openTubes", count=3) [ThereAreThreeOpenTubesForInsufficientCase]
+            Inverter [ThereAreFewerThanThreeUnusedCaps]
+                HasCount(key="unusedCaps", count=3, comparison="at least") [ThereAreAtLeastThreeUnusedCapsForOpposite]

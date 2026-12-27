@@ -1,0 +1,13 @@
+COMMAND: Put all cubes that have the same colour as the leftmost cube into the crate, but leave the leftmost cube itself where it is.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCube" key="leftmost_cube" type="cube" position="leftmost"/>
+      <HasProperty name="CheckLeftmostCubeColor" obj="{leftmost_cube}" property="color" value="green"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree checks the leftmost cube's color but never moves the other green cubes into the crate..
+Reason: FindOne [FindLeftmostCube] stores the leftmost type="cube" in key="leftmost_cube", and CheckLeftmostCubeColor confirms color="green", but the tree ends without finding or placing the other green cubes in the crate.

@@ -1,0 +1,1 @@
+COMMAND: Put half of the cubes into the left crate. If the number of cubes is odd, round down.

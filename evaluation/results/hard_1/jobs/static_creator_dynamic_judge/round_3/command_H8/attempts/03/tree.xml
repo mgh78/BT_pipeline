@@ -1,0 +1,8 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCube" key="leftmost_cube" type="cube" position="leftmost"/>
+      <HasProperty name="CheckLeftmostCubeColor" obj="{leftmost_cube}" property="color" value="green"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

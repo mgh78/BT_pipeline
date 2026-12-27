@@ -1,0 +1,24 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCylinder" key="firstCylinder" type="measuring cylinder" pour_container="True" position="leftmost"/>
+      <HasProperty name="CheckFirstCylinderHasLiquid" obj="{firstCylinder}" property="holds_liquid" value="True"/>
+      <FindOne name="FindSecondCylinder" key="secondCylinder" type="measuring cylinder" pour_container="True" position="leftmost" nth="2"/>
+      <Pour name="PourFirstIntoSecond" source="{firstCylinder}" target="{secondCylinder}"/>
+      <FindOne name="FindSecondCylinderAsSource" key="secondSource" type="measuring cylinder" pour_container="True" position="leftmost" nth="2"/>
+      <HasProperty name="CheckSecondSourceHasLiquid" obj="{secondSource}" property="holds_liquid" value="True"/>
+      <FindOne name="FindThirdCylinder" key="thirdCylinder" type="measuring cylinder" pour_container="True" position="leftmost" nth="3"/>
+      <Pour name="PourSecondIntoThird" source="{secondSource}" target="{thirdCylinder}"/>
+      <FindOne name="FindThirdCylinderAsSource" key="thirdSource" type="measuring cylinder" pour_container="True" position="leftmost" nth="3"/>
+      <HasProperty name="CheckThirdSourceHasLiquid" obj="{thirdSource}" property="holds_liquid" value="True"/>
+      <FindOne name="FindFourthCylinder" key="fourthCylinder" type="measuring cylinder" pour_container="True" position="leftmost" nth="4"/>
+      <Pour name="PourThirdIntoFourth" source="{thirdSource}" target="{fourthCylinder}"/>
+      <FindOne name="FindFourthCylinderAsSource" key="fourthSource" type="measuring cylinder" pour_container="True" position="leftmost" nth="4"/>
+      <HasProperty name="CheckFourthSourceHasLiquid" obj="{fourthSource}" property="holds_liquid" value="True"/>
+      <FindOne name="FindRightmostCylinder" key="rightmostCylinder" type="measuring cylinder" pour_container="True" position="rightmost"/>
+      <Pour name="PourFourthIntoRightmost" source="{fourthSource}" target="{rightmostCylinder}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

@@ -1,0 +1,110 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCube" key="leftmost_cube" type="cube" graspable="True" position="leftmost"/>
+      <Selector name="SelectLeftmostCubeColor" memory="true">
+        <Sequence name="HandleRed" memory="true">
+          <HasProperty name="LeftmostCubeIsRed" obj="{leftmost_cube}" property="color" value="red"/>
+          <FindOne name="FindRedCrate" key="red_crate" type="crate"/>
+          <FindAll name="FindRedCubes" key="red_cubes" type="cube" color="red" graspable="True"/>
+          <ForEach name="ForEachRedCube" source_key="red_cubes" target_key="red_cube">
+            <Place name="PlaceRedCubeInCrate" obj="{red_cube}" location="{red_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HandleBlue" memory="true">
+          <HasProperty name="LeftmostCubeIsBlue" obj="{leftmost_cube}" property="color" value="blue"/>
+          <FindOne name="FindBlueCrate" key="blue_crate" type="crate"/>
+          <FindAll name="FindBlueCubes" key="blue_cubes" type="cube" color="blue" graspable="True"/>
+          <ForEach name="ForEachBlueCube" source_key="blue_cubes" target_key="blue_cube">
+            <Place name="PlaceBlueCubeInCrate" obj="{blue_cube}" location="{blue_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HandleGreen" memory="true">
+          <HasProperty name="LeftmostCubeIsGreen" obj="{leftmost_cube}" property="color" value="green"/>
+          <FindOne name="FindGreenCrate" key="green_crate" type="crate"/>
+          <FindAll name="FindGreenCubes" key="green_cubes" type="cube" color="green" graspable="True"/>
+          <ForEach name="ForEachGreenCube" source_key="green_cubes" target_key="green_cube">
+            <Place name="PlaceGreenCubeInCrate" obj="{green_cube}" location="{green_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HandleDarkGreen" memory="true">
+          <HasProperty name="LeftmostCubeIsDarkGreen" obj="{leftmost_cube}" property="color" value="dark green"/>
+          <FindOne name="FindDarkGreenCrate" key="dark_green_crate" type="crate"/>
+          <FindAll name="FindDarkGreenCubes" key="dark_green_cubes" type="cube" color="dark green" graspable="True"/>
+          <ForEach name="ForEachDarkGreenCube" source_key="dark_green_cubes" target_key="dark_green_cube">
+            <Place name="PlaceDarkGreenCubeInCrate" obj="{dark_green_cube}" location="{dark_green_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HandleYellow" memory="true">
+          <HasProperty name="LeftmostCubeIsYellow" obj="{leftmost_cube}" property="color" value="yellow"/>
+          <FindOne name="FindYellowCrate" key="yellow_crate" type="crate"/>
+          <FindAll name="FindYellowCubes" key="yellow_cubes" type="cube" color="yellow" graspable="True"/>
+          <ForEach name="ForEachYellowCube" source_key="yellow_cubes" target_key="yellow_cube">
+            <Place name="PlaceYellowCubeInCrate" obj="{yellow_cube}" location="{yellow_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HandleWhite" memory="true">
+          <HasProperty name="LeftmostCubeIsWhite" obj="{leftmost_cube}" property="color" value="white"/>
+          <FindOne name="FindWhiteCrate" key="white_crate" type="crate"/>
+          <FindAll name="FindWhiteCubes" key="white_cubes" type="cube" color="white" graspable="True"/>
+          <ForEach name="ForEachWhiteCube" source_key="white_cubes" target_key="white_cube">
+            <Place name="PlaceWhiteCubeInCrate" obj="{white_cube}" location="{white_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HandleGrey" memory="true">
+          <HasProperty name="LeftmostCubeIsGrey" obj="{leftmost_cube}" property="color" value="grey"/>
+          <FindOne name="FindGreyCrate" key="grey_crate" type="crate"/>
+          <FindAll name="FindGreyCubes" key="grey_cubes" type="cube" color="grey" graspable="True"/>
+          <ForEach name="ForEachGreyCube" source_key="grey_cubes" target_key="grey_cube">
+            <Place name="PlaceGreyCubeInCrate" obj="{grey_cube}" location="{grey_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HandleBrown" memory="true">
+          <HasProperty name="LeftmostCubeIsBrown" obj="{leftmost_cube}" property="color" value="brown"/>
+          <FindOne name="FindBrownCrate" key="brown_crate" type="crate"/>
+          <FindAll name="FindBrownCubes" key="brown_cubes" type="cube" color="brown" graspable="True"/>
+          <ForEach name="ForEachBrownCube" source_key="brown_cubes" target_key="brown_cube">
+            <Place name="PlaceBrownCubeInCrate" obj="{brown_cube}" location="{brown_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HandleTransparent" memory="true">
+          <HasProperty name="LeftmostCubeIsTransparent" obj="{leftmost_cube}" property="color" value="transparent"/>
+          <FindOne name="FindTransparentCrate" key="transparent_crate" type="crate"/>
+          <FindAll name="FindTransparentCubes" key="transparent_cubes" type="cube" color="transparent" graspable="True"/>
+          <ForEach name="ForEachTransparentCube" source_key="transparent_cubes" target_key="transparent_cube">
+            <Place name="PlaceTransparentCubeInCrate" obj="{transparent_cube}" location="{transparent_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="OtherCubeColor" memory="true">
+          <Inverter name="LeftmostCubeIsNotRed">
+            <HasProperty name="CheckLeftmostCubeIsRed" obj="{leftmost_cube}" property="color" value="red"/>
+          </Inverter>
+          <Inverter name="LeftmostCubeIsNotBlue">
+            <HasProperty name="CheckLeftmostCubeIsBlue" obj="{leftmost_cube}" property="color" value="blue"/>
+          </Inverter>
+          <Inverter name="LeftmostCubeIsNotGreen">
+            <HasProperty name="CheckLeftmostCubeIsGreen" obj="{leftmost_cube}" property="color" value="green"/>
+          </Inverter>
+          <Inverter name="LeftmostCubeIsNotDarkGreen">
+            <HasProperty name="CheckLeftmostCubeIsDarkGreen" obj="{leftmost_cube}" property="color" value="dark green"/>
+          </Inverter>
+          <Inverter name="LeftmostCubeIsNotYellow">
+            <HasProperty name="CheckLeftmostCubeIsYellow" obj="{leftmost_cube}" property="color" value="yellow"/>
+          </Inverter>
+          <Inverter name="LeftmostCubeIsNotWhite">
+            <HasProperty name="CheckLeftmostCubeIsWhite" obj="{leftmost_cube}" property="color" value="white"/>
+          </Inverter>
+          <Inverter name="LeftmostCubeIsNotGrey">
+            <HasProperty name="CheckLeftmostCubeIsGrey" obj="{leftmost_cube}" property="color" value="grey"/>
+          </Inverter>
+          <Inverter name="LeftmostCubeIsNotBrown">
+            <HasProperty name="CheckLeftmostCubeIsBrown" obj="{leftmost_cube}" property="color" value="brown"/>
+          </Inverter>
+          <Inverter name="LeftmostCubeIsNotTransparent">
+            <HasProperty name="CheckLeftmostCubeIsTransparent" obj="{leftmost_cube}" property="color" value="transparent"/>
+          </Inverter>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: First liquid to bowl—passes. Second liquid into the leftmost cylinder—passes. Third liquid into the second cylinder—passes. Move every remaining liquid—fails; the black liquid is left untouched.",
+  "verdict": "reject",
+  "errors": [
+    "The tree stops before moving the black liquid."
+  ],
+  "reason": "The sequence ends after FindOne key=\"thirdSource\" (type=\"measuring cylinder\", holds_liquid=True, position=\"leftmost\", nth=2) selects the blue liquid and PourThirdCylinderIntoSecond; it has no later find or pour for the remaining black liquid."
+}

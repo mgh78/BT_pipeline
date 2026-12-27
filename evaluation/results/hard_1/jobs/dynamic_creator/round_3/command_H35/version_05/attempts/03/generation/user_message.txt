@@ -1,0 +1,51 @@
+COMMAND: If at least three blocks are not red, put all blocks that are not red into the blue box. Otherwise, put them onto the palette. The red blocks go into the crate in both cases.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBlocks" key="blocks" type="block"/>
+      <Selector name="ChooseDestinationForNonRedBlocks" memory="true">
+        <Sequence name="AtLeastThreeBlocks" memory="true">
+          <HasCount name="AtLeastThreeBlocksCondition" key="blocks" count="3" comparison="at least"/>
+          <ForEach name="ForEachBlockWhenCountIsAtLeastThree" source_key="blocks" target_key="blockhigh">
+            <Selector name="PlaceBlockWhenCountIsAtLeastThree" memory="true">
+              <Sequence name="PlaceRedBlockInCrateWhenCountIsAtLeastThree" memory="true">
+                <HasProperty name="BlockIsRedWhenCountIsAtLeastThree" obj="{blockhigh}" property="color" value="red"/>
+                <FindOne name="FindCrateWhenCountIsAtLeastThree" key="cratehigh" type="crate"/>
+                <Place name="PlaceRedBlockInCrateWhenCountIsAtLeastThree" obj="{blockhigh}" location="{cratehigh}"/>
+              </Sequence>
+              <Sequence name="PlaceNonRedBlockInBlueBox" memory="true">
+                <Inverter name="BlockIsNotRedWhenCountIsAtLeastThree">
+                  <HasProperty name="BlockIsRedForInverterWhenCountIsAtLeastThree" obj="{blockhigh}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindBlueBox" key="bluebox" type="box" color="blue"/>
+                <Place name="PlaceNonRedBlockInBlueBox" obj="{blockhigh}" location="{bluebox}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+        <Sequence name="AtMostTwoBlocks" memory="true">
+          <HasCount name="AtMostTwoBlocksCondition" key="blocks" count="2" comparison="at most"/>
+          <ForEach name="ForEachBlockWhenCountIsAtMostTwo" source_key="blocks" target_key="blocklow">
+            <Selector name="PlaceBlockWhenCountIsAtMostTwo" memory="true">
+              <Sequence name="PlaceRedBlockInCrateWhenCountIsAtMostTwo" memory="true">
+                <HasProperty name="BlockIsRedWhenCountIsAtMostTwo" obj="{blocklow}" property="color" value="red"/>
+                <FindOne name="FindCrateWhenCountIsAtMostTwo" key="cratelow" type="crate"/>
+                <Place name="PlaceRedBlockInCrateWhenCountIsAtMostTwo" obj="{blocklow}" location="{cratelow}"/>
+              </Sequence>
+              <Sequence name="PlaceNonRedBlockOnPalette" memory="true">
+                <Inverter name="BlockIsNotRedWhenCountIsAtMostTwo">
+                  <HasProperty name="BlockIsRedForInverterWhenCountIsAtMostTwo" obj="{blocklow}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindPalette" key="palette" type="palette"/>
+                <Place name="PlaceNonRedBlockOnPalette" obj="{blocklow}" location="{palette}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Every node name is unique: used more than once: PlaceNonRedBlockInBlueBox, PlaceNonRedBlockOnPalette, PlaceRedBlockInCrateWhenCountIsAtLeastThree, PlaceRedBlockInCrateWhenCountIsAtMostTwo

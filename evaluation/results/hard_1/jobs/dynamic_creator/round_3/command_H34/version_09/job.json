@@ -1,0 +1,83 @@
+{
+  "round": 3,
+  "mode": "dynamic_creator",
+  "command": "H34",
+  "command_text": "If there are two or more marked packages, put the two frontmost ones of them onto the palette and all other packages into the blue box. If there is exactly one marked package, put only this one into the red box. If there is none, leave the packages alone. After that, close all open test tubes.",
+  "scene": "mixed",
+  "level": "long",
+  "version": 9,
+  "change": "no marked packages and no red blocks",
+  "table_shown": "tables/mixed_version_09.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 5086,
+    "cached_input_tokens": 5012,
+    "output_tokens": 2597,
+    "reasoning_tokens": 1927
+  },
+  "llm_seconds": 11.362,
+  "wall_seconds": 11.408,
+  "started": "2026-12-27T20:54:03",
+  "finished": "2026-12-27T20:54:15",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5086,
+      "cached_input_tokens": 5012,
+      "output_tokens": 2597,
+      "reasoning_tokens": 1927,
+      "seconds": 11.362,
+      "time": "2026-12-27T20:54:03",
+      "usage": {
+        "input_tokens": 5086,
+        "input_tokens_details": {
+          "cache_write_tokens": 71,
+          "cached_tokens": 5012,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 71
+          }
+        },
+        "output_tokens": 2597,
+        "output_tokens_details": {
+          "reasoning_tokens": 1927
+        },
+        "total_tokens": 7683
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 9,
+      "change": "no marked packages and no red blocks",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

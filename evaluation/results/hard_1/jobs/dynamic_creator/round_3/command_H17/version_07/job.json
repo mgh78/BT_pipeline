@@ -1,0 +1,83 @@
+{
+  "round": 3,
+  "mode": "dynamic_creator",
+  "command": "H17",
+  "command_text": "Pour one measuring cylinder that holds liquid into each empty measuring cylinder, and never use the same one twice.",
+  "scene": "liquids",
+  "level": "in turn",
+  "version": 7,
+  "change": "an open test tube with blue liquid and an empty cup are added",
+  "table_shown": "tables/liquids_version_07.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4762,
+    "cached_input_tokens": 0,
+    "output_tokens": 925,
+    "reasoning_tokens": 730
+  },
+  "llm_seconds": 4.717,
+  "wall_seconds": 4.743,
+  "started": "2026-12-27T20:08:33",
+  "finished": "2026-12-27T20:08:38",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4762,
+      "cached_input_tokens": 0,
+      "output_tokens": 925,
+      "reasoning_tokens": 730,
+      "seconds": 4.717,
+      "time": "2026-12-27T20:08:33",
+      "usage": {
+        "input_tokens": 4762,
+        "input_tokens_details": {
+          "cache_write_tokens": 4759,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4759
+          }
+        },
+        "output_tokens": 925,
+        "output_tokens_details": {
+          "reasoning_tokens": 730
+        },
+        "total_tokens": 5687
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 7,
+      "change": "an open test tube with blue liquid and an empty cup are added",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    }
+  ]
+}

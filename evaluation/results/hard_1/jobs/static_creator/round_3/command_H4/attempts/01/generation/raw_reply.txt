@@ -1,0 +1,73 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllCubesForCount" key="all_cubes" type="cube"/>
+      <Selector name="SelectCubeCount" memory="true">
+        <Sequence name="ZeroCubes" memory="true">
+          <HasCount name="CubeCountIsZero" key="all_cubes" count="0"/>
+        </Sequence>
+        <Sequence name="OneCube" memory="true">
+          <HasCount name="CubeCountIsOne" key="all_cubes" count="1"/>
+        </Sequence>
+        <Sequence name="TwoCubes" memory="true">
+          <HasCount name="CubeCountIsTwo" key="all_cubes" count="2"/>
+          <FindAll name="FindOneCubeFromTwo" key="cubes_to_place" type="cube" limit="1" position="leftmost"/>
+          <FindOne name="FindLeftCrateForTwo" key="left_crate" type="crate" area="left"/>
+          <ForEach name="ForEachCubeFromTwo" source_key="cubes_to_place" target_key="cube">
+            <Place name="PlaceCubeFromTwoInLeftCrate" obj="{cube}" location="{left_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ThreeCubes" memory="true">
+          <HasCount name="CubeCountIsThree" key="all_cubes" count="3"/>
+          <FindAll name="FindOneCubeFromThree" key="cubes_to_place" type="cube" limit="1" position="leftmost"/>
+          <FindOne name="FindLeftCrateForThree" key="left_crate" type="crate" area="left"/>
+          <ForEach name="ForEachCubeFromThree" source_key="cubes_to_place" target_key="cube">
+            <Place name="PlaceCubeFromThreeInLeftCrate" obj="{cube}" location="{left_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FourCubes" memory="true">
+          <HasCount name="CubeCountIsFour" key="all_cubes" count="4"/>
+          <FindAll name="FindTwoCubesFromFour" key="cubes_to_place" type="cube" limit="2" position="leftmost"/>
+          <FindOne name="FindLeftCrateForFour" key="left_crate" type="crate" area="left"/>
+          <ForEach name="ForEachCubesFromFour" source_key="cubes_to_place" target_key="cube">
+            <Place name="PlaceCubeFromFourInLeftCrate" obj="{cube}" location="{left_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FiveCubes" memory="true">
+          <HasCount name="CubeCountIsFive" key="all_cubes" count="5"/>
+          <FindAll name="FindTwoCubesFromFive" key="cubes_to_place" type="cube" limit="2" position="leftmost"/>
+          <FindOne name="FindLeftCrateForFive" key="left_crate" type="crate" area="left"/>
+          <ForEach name="ForEachCubesFromFive" source_key="cubes_to_place" target_key="cube">
+            <Place name="PlaceCubeFromFiveInLeftCrate" obj="{cube}" location="{left_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="SixCubes" memory="true">
+          <HasCount name="CubeCountIsSix" key="all_cubes" count="6"/>
+          <FindAll name="FindThreeCubesFromSix" key="cubes_to_place" type="cube" limit="3" position="leftmost"/>
+          <FindOne name="FindLeftCrateForSix" key="left_crate" type="crate" area="left"/>
+          <ForEach name="ForEachCubesFromSix" source_key="cubes_to_place" target_key="cube">
+            <Place name="PlaceCubeFromSixInLeftCrate" obj="{cube}" location="{left_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="SevenCubes" memory="true">
+          <HasCount name="CubeCountIsSeven" key="all_cubes" count="7"/>
+          <FindAll name="FindThreeCubesFromSeven" key="cubes_to_place" type="cube" limit="3" position="leftmost"/>
+          <FindOne name="FindLeftCrateForSeven" key="left_crate" type="crate" area="left"/>
+          <ForEach name="ForEachCubesFromSeven" source_key="cubes_to_place" target_key="cube">
+            <Place name="PlaceCubeFromSevenInLeftCrate" obj="{cube}" location="{left_crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="EightCubes" memory="true">
+          <HasCount name="CubeCountIsEight" key="all_cubes" count="8"/>
+          <FindAll name="FindFourCubesFromEight" key="cubes_to_place" type="cube" limit="4" position="leftmost"/>
+          <FindOne name="FindLeftCrateForEight" key="left_crate" type="crate" area="left"/>
+          <ForEach name="ForEachCubesFromEight" source_key="cubes_to_place" target_key="cube">
+            <Place name="PlaceCubeFromEightInLeftCrate" obj="{cube}" location="{left_crate}"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

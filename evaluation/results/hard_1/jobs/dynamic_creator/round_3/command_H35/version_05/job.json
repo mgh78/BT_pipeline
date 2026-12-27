@@ -1,0 +1,157 @@
+{
+  "round": 3,
+  "mode": "dynamic_creator",
+  "command": "H35",
+  "command_text": "If at least three blocks are not red, put all blocks that are not red into the blue box. Otherwise, put them onto the palette. The red blocks go into the crate in both cases.",
+  "scene": "mixed",
+  "level": "long",
+  "version": 5,
+  "change": "the two boxes are swapped, and the crate and the palette too",
+  "table_shown": "tables/mixed_version_05.txt",
+  "status": "failed_syntax_cap",
+  "counts": {
+    "generator_calls": 3,
+    "syntax_failures": 3,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Every node name is unique: used more than once: PlaceNonRedBlockInBlueBox, PlaceNonRedBlockOnPalette, PlaceRedBlockInCrateWhenCountIsAtLeastThree, PlaceRedBlockInCrateWhenCountIsAtMostTwo\n- Every key is a plain name that is stored once: line 27: target_key=\"block\": \"block\" is already stored on line 8; every key is stored once; line 31: key=\"crate\": \"crate\" is already stored on line 12; every key is stored once\n- Every object is a {key} stored before it is used: line 30: obj=\"{block}\": \"block\" is the target of the ForEach on line 8 and can only be used inside it; line 32: obj=\"{block}\": \"block\" is the target of the ForEach on line 8 and can only be used inside it; line 36: obj=\"{block}\": \"block\" is the target of the ForEach on line 8 and can only be used inside it; line 39: obj=\"{block}\": \"block\" is the target of the ForEach on line 8 and can only be used inside it",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 2,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Every node name is unique: used more than once: PlaceNonRedBlockInBlueBox, PlaceNonRedBlockOnPalette, PlaceRedBlockInCrateWhenCountIsAtLeastThree, PlaceRedBlockInCrateWhenCountIsAtMostTwo",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 3,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Every node name is unique: used more than once: PlaceNonRedBlockInBlueBox, PlaceNonRedBlockOnPalette, PlaceRedBlockInCrateWhenCountIsAtLeastThree, PlaceRedBlockInCrateWhenCountIsAtMostTwo",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": null,
+  "tokens": {
+    "input_tokens": 17621,
+    "cached_input_tokens": 15705,
+    "output_tokens": 8889,
+    "reasoning_tokens": 6688
+  },
+  "llm_seconds": 39.699,
+  "wall_seconds": 39.729,
+  "started": "2026-12-27T20:57:44",
+  "finished": "2026-12-27T20:58:23",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5284,
+      "cached_input_tokens": 5235,
+      "output_tokens": 2793,
+      "reasoning_tokens": 2070,
+      "seconds": 12.545,
+      "time": "2026-12-27T20:57:44",
+      "usage": {
+        "input_tokens": 5284,
+        "input_tokens_details": {
+          "cache_write_tokens": 46,
+          "cached_tokens": 5235,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 46
+          }
+        },
+        "output_tokens": 2793,
+        "output_tokens_details": {
+          "reasoning_tokens": 2070
+        },
+        "total_tokens": 8077
+      }
+    },
+    {
+      "tag": "attempts/02/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 6261,
+      "cached_input_tokens": 5235,
+      "output_tokens": 3192,
+      "reasoning_tokens": 2453,
+      "seconds": 14.167,
+      "time": "2026-12-27T20:57:56",
+      "usage": {
+        "input_tokens": 6261,
+        "input_tokens_details": {
+          "cache_write_tokens": 1023,
+          "cached_tokens": 5235,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1023
+          }
+        },
+        "output_tokens": 3192,
+        "output_tokens_details": {
+          "reasoning_tokens": 2453
+        },
+        "total_tokens": 9453
+      }
+    },
+    {
+      "tag": "attempts/03/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 6076,
+      "cached_input_tokens": 5235,
+      "output_tokens": 2904,
+      "reasoning_tokens": 2165,
+      "seconds": 12.987,
+      "time": "2026-12-27T20:58:11",
+      "usage": {
+        "input_tokens": 6076,
+        "input_tokens_details": {
+          "cache_write_tokens": 838,
+          "cached_tokens": 5235,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 838
+          }
+        },
+        "output_tokens": 2904,
+        "output_tokens_details": {
+          "reasoning_tokens": 2165
+        },
+        "total_tokens": 8980
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 5,
+      "change": "the two boxes are swapped, and the crate and the palette too",
+      "attempt": null,
+      "is_final": true,
+      "tree_status": "NO_TREE",
+      "table_right": null,
+      "outcome": "no_tree"
+    }
+  ]
+}

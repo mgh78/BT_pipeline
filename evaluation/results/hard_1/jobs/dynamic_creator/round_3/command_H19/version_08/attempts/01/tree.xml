@@ -1,0 +1,36 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidCylinders" key="liquidCylinders" type="measuring cylinder" holds_liquid="True" graspable="True"/>
+      <FindAll name="FindEmptyCylindersForCheck" key="emptyCylindersForCheck" type="measuring cylinder" holds_liquid="False" graspable="True"/>
+      <Selector name="ChooseCylinderAction" memory="true">
+        <Sequence name="PourWhenCountCheckPasses" memory="true">
+          <HasCount name="AtLeastTwoLiquidCylinders" key="liquidCylinders" count="2" comparison="at least"/>
+          <HasCount name="AtMostOneEmptyCylinder" key="emptyCylindersForCheck" count="1" comparison="at most"/>
+          <FindOne name="FindBowl" key="bowl" type="bowl"/>
+          <ForEach name="PourEachLiquidCylinder" source_key="liquidCylinders" target_key="liquidCylinder">
+            <Pour name="PourCylinderIntoBowl" source="{liquidCylinder}" target="{bowl}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ShakeWhenLiquidCountIsLow" memory="true">
+          <Inverter name="LiquidCylinderCountIsBelowTwo">
+            <HasCount name="CheckAtLeastTwoLiquidCylinders" key="liquidCylinders" count="2" comparison="at least"/>
+          </Inverter>
+          <FindAll name="FindEmptyCylindersForLowCountCase" key="emptyCylindersForLowCount" type="measuring cylinder" holds_liquid="False" graspable="True"/>
+          <ForEach name="ShakeEachEmptyCylinderForLowCountCase" source_key="emptyCylindersForLowCount" target_key="emptyCylinderLowCount">
+            <Shake name="ShakeEmptyCylinderForLowCountCase" obj="{emptyCylinderLowCount}" times="2"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ShakeWhenEmptyCountIsHigh" memory="true">
+          <Inverter name="EmptyCylinderCountIsAboveOne">
+            <HasCount name="CheckAtMostOneEmptyCylinder" key="emptyCylindersForCheck" count="1" comparison="at most"/>
+          </Inverter>
+          <FindAll name="FindEmptyCylindersForHighCountCase" key="emptyCylindersForHighCount" type="measuring cylinder" holds_liquid="False" graspable="True"/>
+          <ForEach name="ShakeEachEmptyCylinderForHighCountCase" source_key="emptyCylindersForHighCount" target_key="emptyCylinderHighCount">
+            <Shake name="ShakeEmptyCylinderForHighCountCase" obj="{emptyCylinderHighCount}" times="2"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

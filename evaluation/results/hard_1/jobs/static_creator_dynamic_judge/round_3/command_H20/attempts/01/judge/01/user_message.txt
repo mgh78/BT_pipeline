@@ -1,0 +1,12 @@
+COMMAND: Pour the two leftmost measuring cylinders that hold liquid into the bowl. Then shake every measuring cylinder two times that was already empty at the start.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="initiallyEmptyCylinders", type="measuring cylinder", holds_liquid=false, graspable=true) [FindInitiallyEmptyCylinders]
+    FindAll(key="fullCylinders", type="measuring cylinder", holds_liquid=true, graspable=true, position="leftmost", limit=2) [FindTwoLeftmostFullCylinders]
+    HasCount(key="fullCylinders", count=2, comparison="exactly") [CheckForTwoFullCylinders]
+    ForEach(source_key="fullCylinders", target_key="fullCylinder") [PourEachFullCylinder]
+        Sequence [PourCylinderIntoBowl]
+            FindOne(key="bowl", type="bowl") [FindBowl]
+            Pour(source="{fullCylinder}", target="{bowl}") [PourCylinder]
+    ForEach(source_key="initiallyEmptyCylinders", target_key="emptyCylinder") [ShakeEachInitiallyEmptyCylinder]
+        Shake(obj="{emptyCylinder}", times=2) [ShakeEmptyCylinder]

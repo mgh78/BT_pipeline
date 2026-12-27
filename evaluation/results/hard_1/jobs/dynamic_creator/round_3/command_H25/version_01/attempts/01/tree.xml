@@ -1,0 +1,33 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubes" key="openTubes" type="test tube" closed="False"/>
+      <FindAll name="FindUnusedCaps" key="unusedCaps" type="closure" in_use="False"/>
+      <Selector name="CloseAllOrNone" memory="true">
+        <Sequence name="CloseAllWhenEnoughCaps" memory="true">
+          <HasCount name="ExactlyThreeOpenTubes" key="openTubes" count="3"/>
+          <HasCount name="AtLeastThreeUnusedCaps" key="unusedCaps" count="3" comparison="at least"/>
+          <ForEach name="ForEachOpenTube" source_key="openTubes" target_key="tube">
+            <Sequence name="FindCapAndCloseTube" memory="true">
+              <FindOne name="FindUnusedCapForTube" key="cap" type="closure" in_use="False"/>
+              <Close name="CloseTubeWithCap" obj="{tube}" closing_obj="{cap}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Selector name="DoNothingWhenNotEnoughCaps" memory="true">
+          <Sequence name="DoNothingWhenNotThreeOpenTubes" memory="true">
+            <Inverter name="OpenTubeCountIsNotThree">
+              <HasCount name="ExactlyThreeOpenTubesForFallback" key="openTubes" count="3"/>
+            </Inverter>
+          </Sequence>
+          <Sequence name="DoNothingWhenCapsAreInsufficient" memory="true">
+            <HasCount name="ExactlyThreeOpenTubesForInsufficientCaps" key="openTubes" count="3"/>
+            <Inverter name="FewerThanThreeUnusedCaps">
+              <HasCount name="AtLeastThreeUnusedCapsForFallback" key="unusedCaps" count="3" comparison="at least"/>
+            </Inverter>
+          </Sequence>
+        </Selector>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

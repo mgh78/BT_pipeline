@@ -1,0 +1,2 @@
+Sequence [Root]
+    FindAll(key="cubes", type="cube") [FindCubes]

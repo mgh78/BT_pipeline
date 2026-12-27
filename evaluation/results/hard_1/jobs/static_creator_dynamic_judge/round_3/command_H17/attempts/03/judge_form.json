@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: FindLiquidMeasuringCylinders selects the four liquid-holding measuring cylinders (passes); the fixed ForEach source list uses each source only once (passes); destinations must be the two cylinders that were initially empty and both must be filled (fails, because the tree re-finds empty cylinders after each pour, including sources emptied by earlier pours).",
+  "verdict": "reject",
+  "errors": [
+    "Re-finding empty targets includes emptied source cylinders and leaves an initially empty cylinder unfilled."
+  ],
+  "reason": "FindRemainingEmptyMeasuringCylinders stores every measuring cylinder with holds_liquid=false in key=\"empty_targets\", including sources emptied by earlier pours, so FindNextEmptyMeasuringCylinder can choose those instead of the initially empty targets and the final AllEmptyCylindersWereFilled check fails."
+}

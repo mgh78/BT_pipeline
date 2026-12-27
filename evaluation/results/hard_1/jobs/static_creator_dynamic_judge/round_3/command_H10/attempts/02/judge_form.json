@@ -1,0 +1,8 @@
+{
+  "analysis": "Object selection: fails; the second rightmost graspable object is not the object directly to the red box's right. Crate selection: passes. Placement: the selected graspable object can be placed in the fixed crate.",
+  "verdict": "reject",
+  "errors": [
+    "The object find selects by overall rightmost order rather than the object's position relative to the red box."
+  ],
+  "reason": "FindOne [FindObjectToRight] stores the second rightmost graspable object in key \"object\" (the blue cube at y=0.260), but the object directly to the red box's right is the green cube at y=0.080."
+}

@@ -1,0 +1,32 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostRedLiquidTube" key="leftmostRedTube" type="test tube" liquid_color="red" position="leftmost"/>
+      <FindAll name="FindAllTestTubes" key="tubes" type="test tube"/>
+      <ForEach name="ForEachTestTube" source_key="tubes" target_key="tube">
+        <Selector name="SkipLeftmostRedTube" memory="true">
+          <Sequence name="SkipRedLiquidTubes" memory="true">
+            <HasProperty name="TubeHasRedLiquid" obj="{tube}" property="liquid_color" value="red"/>
+            <HasProperty name="LeftmostRedTubeHasRedLiquid" obj="{leftmostRedTube}" property="liquid_color" value="red"/>
+          </Sequence>
+          <Sequence name="CloseIfNeededThenShake" memory="true">
+            <Selector name="ShakeClosedOrCloseOpenTube" memory="true">
+              <Sequence name="ShakeClosedTube" memory="true">
+                <HasProperty name="TubeIsClosed" obj="{tube}" property="closed" value="True"/>
+                <Shake name="ShakeClosedTubeTwice" obj="{tube}" times="2"/>
+              </Sequence>
+              <Sequence name="CloseOpenTubeThenShake" memory="true">
+                <HasProperty name="TubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                <FindOne name="FindAvailableTubeCap" key="cap" type="test tube cap" in_use="False" graspable="True"/>
+                <Close name="CloseTubeBeforeShaking" obj="{tube}" closing_obj="{cap}"/>
+                <Shake name="ShakeClosedTubeTwiceAfterClosing" obj="{tube}" times="2"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

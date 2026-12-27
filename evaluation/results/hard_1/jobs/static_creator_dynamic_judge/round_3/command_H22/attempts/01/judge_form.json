@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: identifies and orders all test tubes left-to-right — passes; shakes the first tube once, second twice, and third three times — passes; prevents spills by closing open liquid-filled tubes before shaking — passes, with unused caps available; handles every tube and applies the required count to each — fails, because the fourth tube is not processed.",
+  "verdict": "reject",
+  "errors": [
+    "The tree does not process the fourth test tube or shake it four times."
+  ],
+  "reason": "FindAll(key=\"test_tubes\", type=\"test tube\") finds four tubes, but the tree only processes the first three; the fourth has holds_liquid=true and closed=true, and is never shaken four times."
+}

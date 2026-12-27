@@ -1,0 +1,28 @@
+<!--
+  Scene:    tubes
+  Mode:     Static creator & Dynamic judge
+  Command:  Close the open test tubes and shake them two times. Put the other test tubes onto the foam holder.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindTestTubes" key="testTubes" type="test tube"/>
+      <ForEach name="ForEachTestTube" source_key="testTubes" target_key="testTube">
+        <Selector name="ChooseTestTubeSteps" memory="true">
+          <Sequence name="CloseAndShakeOpenTube" memory="true">
+            <HasProperty name="TestTubeIsOpen" obj="{testTube}" property="closed" value="False"/>
+            <FindOne name="FindAvailableTestTubeCap" key="testTubeCap" type="test tube cap" in_use="False"/>
+            <Close name="CloseTestTube" obj="{testTube}" closing_obj="{testTubeCap}"/>
+            <Shake name="ShakeTestTube" obj="{testTube}" times="2"/>
+          </Sequence>
+          <Sequence name="PlaceOtherTestTubeOnFoamHolder" memory="true">
+            <HasProperty name="TestTubeIsClosed" obj="{testTube}" property="closed" value="True"/>
+            <FindOne name="FindFoamTestTubeHolder" key="foamHolder" type="foam test tube holder"/>
+            <Place name="PlaceTestTubeOnFoamHolder" obj="{testTube}" location="{foamHolder}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

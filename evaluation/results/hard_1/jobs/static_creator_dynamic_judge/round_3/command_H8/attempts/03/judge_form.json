@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: Find the leftmost cube — passes; it is green on this table. Check its color — passes. Put every other green cube into the crate while leaving the leftmost cube in place — fails; there are no find or placement actions.",
+  "verdict": "reject",
+  "errors": [
+    "The tree checks the leftmost cube's color but never moves the other green cubes into the crate."
+  ],
+  "reason": "FindOne [FindLeftmostCube] stores the leftmost type=\"cube\" in key=\"leftmost_cube\", and CheckLeftmostCubeColor confirms color=\"green\", but the tree ends without finding or placing the other green cubes in the crate."
+}

@@ -1,0 +1,6 @@
+{
+  "analysis": "Checks: Identify the test tubes and which were open at the start — passes; the tree records both lists before actions. Prevent spills while shaking — passes; it closes each open liquid-filled tube before shaking, and leaves already-closed tubes closed. Shake red-liquid tubes three times and all others once — passes; the per-tube selector applies the requested counts. Put every initially open tube on the foam holder — passes; it places each tube from the saved initial-open list there. Put all caps still unused into the box — passes; it finds caps with in_use=false after closing and places each in the box.",
+  "verdict": "accept",
+  "errors": [],
+  "reason": ""
+}

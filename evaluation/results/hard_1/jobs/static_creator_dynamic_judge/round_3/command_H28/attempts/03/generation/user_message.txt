@@ -1,0 +1,15 @@
+COMMAND: Put the test tubes onto the foam holder, but leave one open and one closed test tube where they are.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindOpenTubeToLeave" key="openTubeToLeave" type="test tube" closed="False"/>
+      <FindOne name="FindClosedTubeToLeave" key="closedTubeToLeave" type="test tube" closed="True"/>
+      <FindAll name="FindTestTubes" key="testTubes" type="test tube"/>
+      <FindOne name="FindFoamHolder" key="foamHolder" type="foam test tube holder"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree finds the tubes and holder but never places any test tubes on the holder..
+Reason: FindAll key "testTubes" finds all test tubes, including those selected by the closed-property FindOne nodes, but the tree has no Place node to move the other tubes to the foam holder while leaving one open and one closed tube in place.

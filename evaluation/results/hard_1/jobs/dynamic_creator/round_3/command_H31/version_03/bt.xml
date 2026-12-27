@@ -1,0 +1,211 @@
+<!--
+  Scene:    boxes
+  Mode:     Dynamic creator
+  Command:  Put every cube into the box that has the same colour. Cubes that have no box of their own colour go into the crate.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEveryCube" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="ChooseCubeDestination" memory="true">
+          <Sequence name="BlueCubeBranch" memory="true">
+            <HasProperty name="CubeIsBlue" obj="{cube}" property="color" value="blue"/>
+            <FindAll name="FindBlueBoxes" key="blueBoxes" type="box" color="blue"/>
+            <Selector name="ChooseBlueBoxOrCrate" memory="true">
+              <Sequence name="PlaceInBlueBoxBranch" memory="true">
+                <HasCount name="HasBlueBox" key="blueBoxes" count="1" comparison="at least"/>
+                <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+                <Place name="PlaceBlueCubeInBlueBox" obj="{cube}" location="{blueBox}"/>
+              </Sequence>
+              <Sequence name="PlaceInCrateWhenNoBlueBoxBranch" memory="true">
+                <HasCount name="HasNoBlueBox" key="blueBoxes" count="0"/>
+                <FindOne name="FindCrateForBlueCube" key="blueCubeCrate" type="crate"/>
+                <Place name="PlaceBlueCubeInCrate" obj="{cube}" location="{blueCubeCrate}"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <Sequence name="GreenCubeBranch" memory="true">
+            <HasProperty name="CubeIsGreen" obj="{cube}" property="color" value="green"/>
+            <FindAll name="FindGreenBoxes" key="greenBoxes" type="box" color="green"/>
+            <Selector name="ChooseGreenBoxOrCrate" memory="true">
+              <Sequence name="PlaceInGreenBoxBranch" memory="true">
+                <HasCount name="HasGreenBox" key="greenBoxes" count="1" comparison="at least"/>
+                <FindOne name="FindGreenBox" key="greenBox" type="box" color="green"/>
+                <Place name="PlaceGreenCubeInGreenBox" obj="{cube}" location="{greenBox}"/>
+              </Sequence>
+              <Sequence name="PlaceInCrateWhenNoGreenBoxBranch" memory="true">
+                <HasCount name="HasNoGreenBox" key="greenBoxes" count="0"/>
+                <FindOne name="FindCrateForGreenCube" key="greenCubeCrate" type="crate"/>
+                <Place name="PlaceGreenCubeInCrate" obj="{cube}" location="{greenCubeCrate}"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <Sequence name="RedCubeBranch" memory="true">
+            <HasProperty name="CubeIsRed" obj="{cube}" property="color" value="red"/>
+            <FindAll name="FindRedBoxes" key="redBoxes" type="box" color="red"/>
+            <Selector name="ChooseRedBoxOrCrate" memory="true">
+              <Sequence name="PlaceInRedBoxBranch" memory="true">
+                <HasCount name="HasRedBox" key="redBoxes" count="1" comparison="at least"/>
+                <FindOne name="FindRedBox" key="redBox" type="box" color="red"/>
+                <Place name="PlaceRedCubeInRedBox" obj="{cube}" location="{redBox}"/>
+              </Sequence>
+              <Sequence name="PlaceInCrateWhenNoRedBoxBranch" memory="true">
+                <HasCount name="HasNoRedBox" key="redBoxes" count="0"/>
+                <FindOne name="FindCrateForRedCube" key="redCubeCrate" type="crate"/>
+                <Place name="PlaceRedCubeInCrate" obj="{cube}" location="{redCubeCrate}"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <Sequence name="YellowCubeBranch" memory="true">
+            <HasProperty name="CubeIsYellow" obj="{cube}" property="color" value="yellow"/>
+            <FindAll name="FindYellowBoxes" key="yellowBoxes" type="box" color="yellow"/>
+            <Selector name="ChooseYellowBoxOrCrate" memory="true">
+              <Sequence name="PlaceInYellowBoxBranch" memory="true">
+                <HasCount name="HasYellowBox" key="yellowBoxes" count="1" comparison="at least"/>
+                <FindOne name="FindYellowBox" key="yellowBox" type="box" color="yellow"/>
+                <Place name="PlaceYellowCubeInYellowBox" obj="{cube}" location="{yellowBox}"/>
+              </Sequence>
+              <Sequence name="PlaceInCrateWhenNoYellowBoxBranch" memory="true">
+                <HasCount name="HasNoYellowBox" key="yellowBoxes" count="0"/>
+                <FindOne name="FindCrateForYellowCube" key="yellowCubeCrate" type="crate"/>
+                <Place name="PlaceYellowCubeInCrate" obj="{cube}" location="{yellowCubeCrate}"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <Sequence name="WhiteCubeBranch" memory="true">
+            <HasProperty name="CubeIsWhite" obj="{cube}" property="color" value="white"/>
+            <FindAll name="FindWhiteBoxes" key="whiteBoxes" type="box" color="white"/>
+            <Selector name="ChooseWhiteBoxOrCrate" memory="true">
+              <Sequence name="PlaceInWhiteBoxBranch" memory="true">
+                <HasCount name="HasWhiteBox" key="whiteBoxes" count="1" comparison="at least"/>
+                <FindOne name="FindWhiteBox" key="whiteBox" type="box" color="white"/>
+                <Place name="PlaceWhiteCubeInWhiteBox" obj="{cube}" location="{whiteBox}"/>
+              </Sequence>
+              <Sequence name="PlaceInCrateWhenNoWhiteBoxBranch" memory="true">
+                <HasCount name="HasNoWhiteBox" key="whiteBoxes" count="0"/>
+                <FindOne name="FindCrateForWhiteCube" key="whiteCubeCrate" type="crate"/>
+                <Place name="PlaceWhiteCubeInCrate" obj="{cube}" location="{whiteCubeCrate}"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <Sequence name="BrownCubeBranch" memory="true">
+            <HasProperty name="CubeIsBrown" obj="{cube}" property="color" value="brown"/>
+            <FindAll name="FindBrownBoxes" key="brownBoxes" type="box" color="brown"/>
+            <Selector name="ChooseBrownBoxOrCrate" memory="true">
+              <Sequence name="PlaceInBrownBoxBranch" memory="true">
+                <HasCount name="HasBrownBox" key="brownBoxes" count="1" comparison="at least"/>
+                <FindOne name="FindBrownBox" key="brownBox" type="box" color="brown"/>
+                <Place name="PlaceBrownCubeInBrownBox" obj="{cube}" location="{brownBox}"/>
+              </Sequence>
+              <Sequence name="PlaceInCrateWhenNoBrownBoxBranch" memory="true">
+                <HasCount name="HasNoBrownBox" key="brownBoxes" count="0"/>
+                <FindOne name="FindCrateForBrownCube" key="brownCubeCrate" type="crate"/>
+                <Place name="PlaceBrownCubeInCrate" obj="{cube}" location="{brownCubeCrate}"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <Sequence name="GreyCubeBranch" memory="true">
+            <HasProperty name="CubeIsGrey" obj="{cube}" property="color" value="grey"/>
+            <FindAll name="FindGreyBoxes" key="greyBoxes" type="box" color="grey"/>
+            <Selector name="ChooseGreyBoxOrCrate" memory="true">
+              <Sequence name="PlaceInGreyBoxBranch" memory="true">
+                <HasCount name="HasGreyBox" key="greyBoxes" count="1" comparison="at least"/>
+                <FindOne name="FindGreyBox" key="greyBox" type="box" color="grey"/>
+                <Place name="PlaceGreyCubeInGreyBox" obj="{cube}" location="{greyBox}"/>
+              </Sequence>
+              <Sequence name="PlaceInCrateWhenNoGreyBoxBranch" memory="true">
+                <HasCount name="HasNoGreyBox" key="greyBoxes" count="0"/>
+                <FindOne name="FindCrateForGreyCube" key="greyCubeCrate" type="crate"/>
+                <Place name="PlaceGreyCubeInCrate" obj="{cube}" location="{greyCubeCrate}"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <Sequence name="DarkGreenCubeBranch" memory="true">
+            <HasProperty name="CubeIsDarkGreen" obj="{cube}" property="color" value="dark green"/>
+            <FindAll name="FindDarkGreenBoxes" key="darkGreenBoxes" type="box" color="dark green"/>
+            <Selector name="ChooseDarkGreenBoxOrCrate" memory="true">
+              <Sequence name="PlaceInDarkGreenBoxBranch" memory="true">
+                <HasCount name="HasDarkGreenBox" key="darkGreenBoxes" count="1" comparison="at least"/>
+                <FindOne name="FindDarkGreenBox" key="darkGreenBox" type="box" color="dark green"/>
+                <Place name="PlaceDarkGreenCubeInDarkGreenBox" obj="{cube}" location="{darkGreenBox}"/>
+              </Sequence>
+              <Sequence name="PlaceInCrateWhenNoDarkGreenBoxBranch" memory="true">
+                <HasCount name="HasNoDarkGreenBox" key="darkGreenBoxes" count="0"/>
+                <FindOne name="FindCrateForDarkGreenCube" key="darkGreenCubeCrate" type="crate"/>
+                <Place name="PlaceDarkGreenCubeInCrate" obj="{cube}" location="{darkGreenCubeCrate}"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <Sequence name="BlackCubeBranch" memory="true">
+            <HasProperty name="CubeIsBlack" obj="{cube}" property="color" value="black"/>
+            <FindAll name="FindBlackBoxes" key="blackBoxes" type="box" color="black"/>
+            <Selector name="ChooseBlackBoxOrCrate" memory="true">
+              <Sequence name="PlaceInBlackBoxBranch" memory="true">
+                <HasCount name="HasBlackBox" key="blackBoxes" count="1" comparison="at least"/>
+                <FindOne name="FindBlackBox" key="blackBox" type="box" color="black"/>
+                <Place name="PlaceBlackCubeInBlackBox" obj="{cube}" location="{blackBox}"/>
+              </Sequence>
+              <Sequence name="PlaceInCrateWhenNoBlackBoxBranch" memory="true">
+                <HasCount name="HasNoBlackBox" key="blackBoxes" count="0"/>
+                <FindOne name="FindCrateForBlackCube" key="blackCubeCrate" type="crate"/>
+                <Place name="PlaceBlackCubeInCrate" obj="{cube}" location="{blackCubeCrate}"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <Sequence name="TransparentCubeBranch" memory="true">
+            <HasProperty name="CubeIsTransparent" obj="{cube}" property="color" value="transparent"/>
+            <FindAll name="FindTransparentBoxes" key="transparentBoxes" type="box" color="transparent"/>
+            <Selector name="ChooseTransparentBoxOrCrate" memory="true">
+              <Sequence name="PlaceInTransparentBoxBranch" memory="true">
+                <HasCount name="HasTransparentBox" key="transparentBoxes" count="1" comparison="at least"/>
+                <FindOne name="FindTransparentBox" key="transparentBox" type="box" color="transparent"/>
+                <Place name="PlaceTransparentCubeInTransparentBox" obj="{cube}" location="{transparentBox}"/>
+              </Sequence>
+              <Sequence name="PlaceInCrateWhenNoTransparentBoxBranch" memory="true">
+                <HasCount name="HasNoTransparentBox" key="transparentBoxes" count="0"/>
+                <FindOne name="FindCrateForTransparentCube" key="transparentCubeCrate" type="crate"/>
+                <Place name="PlaceTransparentCubeInCrate" obj="{cube}" location="{transparentCubeCrate}"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <Sequence name="OtherColorCubeBranch" memory="true">
+            <Inverter name="CubeIsNotBlue">
+              <HasProperty name="OtherCubeIsBlue" obj="{cube}" property="color" value="blue"/>
+            </Inverter>
+            <Inverter name="CubeIsNotGreen">
+              <HasProperty name="OtherCubeIsGreen" obj="{cube}" property="color" value="green"/>
+            </Inverter>
+            <Inverter name="CubeIsNotRed">
+              <HasProperty name="OtherCubeIsRed" obj="{cube}" property="color" value="red"/>
+            </Inverter>
+            <Inverter name="CubeIsNotYellow">
+              <HasProperty name="OtherCubeIsYellow" obj="{cube}" property="color" value="yellow"/>
+            </Inverter>
+            <Inverter name="CubeIsNotWhite">
+              <HasProperty name="OtherCubeIsWhite" obj="{cube}" property="color" value="white"/>
+            </Inverter>
+            <Inverter name="CubeIsNotBrown">
+              <HasProperty name="OtherCubeIsBrown" obj="{cube}" property="color" value="brown"/>
+            </Inverter>
+            <Inverter name="CubeIsNotGrey">
+              <HasProperty name="OtherCubeIsGrey" obj="{cube}" property="color" value="grey"/>
+            </Inverter>
+            <Inverter name="CubeIsNotDarkGreen">
+              <HasProperty name="OtherCubeIsDarkGreen" obj="{cube}" property="color" value="dark green"/>
+            </Inverter>
+            <Inverter name="CubeIsNotBlack">
+              <HasProperty name="OtherCubeIsBlack" obj="{cube}" property="color" value="black"/>
+            </Inverter>
+            <Inverter name="CubeIsNotTransparent">
+              <HasProperty name="OtherCubeIsTransparent" obj="{cube}" property="color" value="transparent"/>
+            </Inverter>
+            <FindOne name="FindCrateForOtherColorCube" key="otherColorCubeCrate" type="crate"/>
+            <Place name="PlaceOtherColorCubeInCrate" obj="{cube}" location="{otherColorCubeCrate}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

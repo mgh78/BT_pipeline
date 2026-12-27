@@ -1,0 +1,18 @@
+COMMAND: Put every cube into the next box on its right. Cubes that have no box on their right stay where they are.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Sequence name="MoveCubeToBox" memory="true">
+          <FindOne name="FindRightmostBox" key="box" type="box" position="rightmost"/>
+          <Place name="PlaceCubeInBox" obj="{cube}" location="{box}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: FindOne [box] always selects the globally rightmost box, so cubes are put in the wrong box or moved when they should stay..
+Reason: FindOne [box] uses type="box" and position="rightmost", so it always finds the blue box rather than the next box right of {cube}; it sends cubes whose next box is the red box to the blue box and moves the cube right of both boxes, which should stay where it is.

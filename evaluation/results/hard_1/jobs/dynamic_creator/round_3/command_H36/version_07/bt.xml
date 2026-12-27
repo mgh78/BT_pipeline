@@ -1,0 +1,23 @@
+<!--
+  Scene:    mixed
+  Mode:     Dynamic creator
+  Command:  Pour all measuring cylinders into the bowl. Then shake the one that held the red liquid three times, and put all the others onto the palette.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRedLiquidCylinder" key="redCylinder" type="measuring cylinder" liquid_color="red" graspable="True"/>
+      <FindAll name="FindAllMeasuringCylinders" key="cylinders" type="measuring cylinder" graspable="True"/>
+      <FindOne name="FindBowl" key="bowl" type="bowl"/>
+      <ForEach name="PourEachCylinder" source_key="cylinders" target_key="cylinderToPour">
+        <Pour name="PourCylinderIntoBowl" source="{cylinderToPour}" target="{bowl}"/>
+      </ForEach>
+      <Shake name="ShakeFormerRedCylinder" obj="{redCylinder}" times="3"/>
+      <FindOne name="FindPalette" key="palette" type="palette"/>
+      <ForEach name="PlaceOtherCylindersOnPalette" source_key="cylinders" target_key="cylinderToPlace">
+        <Place name="PlaceCylinderOnPalette" obj="{cylinderToPlace}" location="{palette}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

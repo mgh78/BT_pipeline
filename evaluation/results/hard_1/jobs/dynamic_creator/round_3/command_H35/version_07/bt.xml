@@ -1,0 +1,53 @@
+<!--
+  Scene:    mixed
+  Mode:     Dynamic creator
+  Command:  If at least three blocks are not red, put all blocks that are not red into the blue box. Otherwise, put them onto the palette. The red blocks go into the crate in both cases.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBlocks" key="blocks" type="block"/>
+      <Selector name="ChooseDestination" memory="true">
+        <Sequence name="AtLeastThreeBlocksCase" memory="true">
+          <HasCount name="AtLeastThreeBlocks" key="blocks" count="3" comparison="at least"/>
+          <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+          <FindOne name="FindCrateForManyCase" key="crateMany" type="crate"/>
+          <ForEach name="ForEachBlockInManyCase" source_key="blocks" target_key="blockMany">
+            <Selector name="RouteBlockInManyCase" memory="true">
+              <Sequence name="PlaceRedBlockInCrateManyCase" memory="true">
+                <HasProperty name="BlockIsRedManyCase" obj="{blockMany}" property="color" value="red"/>
+                <Place name="PlaceRedBlockInCrateManyCaseAction" obj="{blockMany}" location="{crateMany}"/>
+              </Sequence>
+              <Sequence name="PlaceNonRedBlockInBlueBox" memory="true">
+                <Inverter name="BlockIsNotRedManyCase">
+                  <HasProperty name="BlockIsRedManyCaseCheck" obj="{blockMany}" property="color" value="red"/>
+                </Inverter>
+                <Place name="PlaceNonRedBlockInBlueBoxAction" obj="{blockMany}" location="{blueBox}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FewerThanThreeBlocksCase" memory="true">
+          <HasCount name="AtMostTwoBlocks" key="blocks" count="2" comparison="at most"/>
+          <FindOne name="FindPalette" key="palette" type="palette"/>
+          <FindOne name="FindCrateForFewCase" key="crateFew" type="crate"/>
+          <ForEach name="ForEachBlockInFewCase" source_key="blocks" target_key="blockFew">
+            <Selector name="RouteBlockInFewCase" memory="true">
+              <Sequence name="PlaceRedBlockInCrateFewCase" memory="true">
+                <HasProperty name="BlockIsRedFewCase" obj="{blockFew}" property="color" value="red"/>
+                <Place name="PlaceRedBlockInCrateFewCaseAction" obj="{blockFew}" location="{crateFew}"/>
+              </Sequence>
+              <Sequence name="PlaceNonRedBlockOnPalette" memory="true">
+                <Inverter name="BlockIsNotRedFewCase">
+                  <HasProperty name="BlockIsRedFewCaseCheck" obj="{blockFew}" property="color" value="red"/>
+                </Inverter>
+                <Place name="PlaceNonRedBlockOnPaletteAction" obj="{blockFew}" location="{palette}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

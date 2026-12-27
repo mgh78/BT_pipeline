@@ -1,0 +1,48 @@
+<!--
+  Scene:    mixed
+  Mode:     Dynamic creator
+  Command:  If there are two or more marked packages, put the two frontmost ones of them onto the palette and all other packages into the blue box. If there is exactly one marked package, put only this one into the red box. If there is none, leave the packages alone. After that, close all open test tubes.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindMarkedPackagesForCount" key="markedPackagesForCount" type="package" marked="True" graspable="True"/>
+      <Selector name="ChoosePackageHandling" memory="true">
+        <Sequence name="HandleTwoOrMoreMarkedPackages" memory="true">
+          <HasCount name="AtLeastTwoMarkedPackages" key="markedPackagesForCount" count="2" comparison="at least"/>
+          <FindAll name="FindTwoFrontmostMarkedPackages" key="frontmostMarkedPackages" type="package" marked="True" graspable="True" position="frontmost" limit="2"/>
+          <FindAll name="FindAllPackagesForBox" key="allPackagesForBox" type="package" graspable="True"/>
+          <ForEach name="ForEachPackageToBox" source_key="allPackagesForBox" target_key="packageToBox">
+            <Sequence name="PlacePackageInBox" memory="true">
+              <FindOne name="FindBlueBoxForPackage" key="blueBoxForPackage" type="box" color="blue"/>
+              <Place name="PlacePackageInBlueBox" obj="{packageToBox}" location="{blueBoxForPackage}"/>
+            </Sequence>
+          </ForEach>
+          <ForEach name="ForEachFrontmostPackageToPalette" source_key="frontmostMarkedPackages" target_key="frontmostPackage">
+            <Sequence name="PlaceFrontmostPackageOnPalette" memory="true">
+              <FindOne name="FindPaletteForPackage" key="paletteForPackage" type="palette"/>
+              <Place name="PlaceSelectedPackageOnPalette" obj="{frontmostPackage}" location="{paletteForPackage}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HandleExactlyOneMarkedPackage" memory="true">
+          <HasCount name="ExactlyOneMarkedPackage" key="markedPackagesForCount" count="1"/>
+          <FindOne name="FindMarkedPackageForRedBox" key="markedPackageForRedBox" type="package" marked="True" graspable="True"/>
+          <FindOne name="FindRedBox" key="redBox" type="box" color="red"/>
+          <Place name="PlaceMarkedPackageInRedBox" obj="{markedPackageForRedBox}" location="{redBox}"/>
+        </Sequence>
+        <Sequence name="LeavePackagesAloneWhenNoneAreMarked" memory="true">
+          <HasCount name="NoMarkedPackages" key="markedPackagesForCount" count="0"/>
+        </Sequence>
+      </Selector>
+      <FindAll name="FindOpenTestTubes" key="openTestTubes" type="test tube" closed="False" graspable="True"/>
+      <ForEach name="ForEachOpenTestTube" source_key="openTestTubes" target_key="openTube">
+        <Sequence name="CloseOpenTestTube" memory="true">
+          <FindOne name="FindUnusedCapForTube" key="unusedCapForTube" type="test tube cap" in_use="False" graspable="True"/>
+          <Close name="CloseTestTube" obj="{openTube}" closing_obj="{unusedCapForTube}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,26 @@
+<!--
+  Scene:    row
+  Mode:     Dynamic creator
+  Command:  Put every cube into the next box on its right. Cubes that have no box on their right stay where they are.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEveryCube" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Sequence name="HandleCube" memory="true">
+          <FindAll name="FindBoxes" key="boxes" type="box" graspable="False"/>
+          <Selector name="PlaceCubeIfBoxExists" memory="true">
+            <Sequence name="PlaceCubeInRightmostBox" memory="true">
+              <HasCount name="AtLeastOneBox" key="boxes" count="1" comparison="at least"/>
+              <FindOne name="FindRightmostBox" key="target_box" type="box" graspable="False" position="rightmost"/>
+              <Place name="PlaceCubeInBox" obj="{cube}" location="{target_box}"/>
+            </Sequence>
+            <HasCount name="NoBoxes" key="boxes" count="0"/>
+          </Selector>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

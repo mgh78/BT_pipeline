@@ -1,0 +1,63 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidMeasuringCylinders" key="liquidCylinders" type="measuring cylinder" graspable="True" holds_liquid="True"/>
+      <FindAll name="FindEmptyMeasuringCylinders" key="emptyCylinders" type="measuring cylinder" graspable="True" holds_liquid="False"/>
+      <Selector name="ChooseByCylinderCounts" memory="true">
+        <Sequence name="NoEmptyCylindersCase" memory="true">
+          <HasCount name="NoEmptyCylinders" key="emptyCylinders" count="0"/>
+          <ForEach name="PourEachLiquidCylinderWhenNoneAreEmpty" source_key="liquidCylinders" target_key="liquidCylinder">
+            <Sequence name="PourCylinderIntoBowlWhenNoneAreEmpty" memory="true">
+              <FindOne name="FindBowlWhenNoneAreEmpty" key="bowlWhenNoneAreEmpty" type="bowl"/>
+              <Pour name="PourLiquidCylinderWhenNoneAreEmpty" source="{liquidCylinder}" target="{bowlWhenNoneAreEmpty}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="OneEmptyCylinderCase" memory="true">
+          <HasCount name="ExactlyOneEmptyCylinder" key="emptyCylinders" count="1"/>
+          <HasCount name="AtLeastTwoLiquidCylinders" key="liquidCylinders" count="2" comparison="at least"/>
+          <ForEach name="PourEachLiquidCylinderWithOneEmpty" source_key="liquidCylinders" target_key="liquidCylinderOneEmpty">
+            <Sequence name="PourCylinderIntoBowlWithOneEmpty" memory="true">
+              <FindOne name="FindBowlWithOneEmpty" key="bowlWithOneEmpty" type="bowl"/>
+              <Pour name="PourLiquidCylinderWithOneEmpty" source="{liquidCylinderOneEmpty}" target="{bowlWithOneEmpty}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="TwoEmptyCylindersCase" memory="true">
+          <HasCount name="ExactlyTwoEmptyCylinders" key="emptyCylinders" count="2"/>
+          <HasCount name="AtLeastFourLiquidCylinders" key="liquidCylinders" count="4" comparison="at least"/>
+          <ForEach name="PourEachLiquidCylinderWithTwoEmpty" source_key="liquidCylinders" target_key="liquidCylinderTwoEmpty">
+            <Sequence name="PourCylinderIntoBowlWithTwoEmpty" memory="true">
+              <FindOne name="FindBowlWithTwoEmpty" key="bowlWithTwoEmpty" type="bowl"/>
+              <Pour name="PourLiquidCylinderWithTwoEmpty" source="{liquidCylinderTwoEmpty}" target="{bowlWithTwoEmpty}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="OtherwiseShakeEmptyCylinders" memory="true">
+          <Inverter name="NotZeroEmptyCylinders">
+            <HasCount name="CheckZeroEmptyCylinders" key="emptyCylinders" count="0"/>
+          </Inverter>
+          <Selector name="NotOneEmptyWithAtLeastTwoLiquid" memory="true">
+            <Inverter name="NotExactlyOneEmptyForOtherwise">
+              <HasCount name="CheckExactlyOneEmptyForOtherwise" key="emptyCylinders" count="1"/>
+            </Inverter>
+            <Inverter name="NotAtLeastTwoLiquidForOtherwise">
+              <HasCount name="CheckAtLeastTwoLiquidForOtherwise" key="liquidCylinders" count="2" comparison="at least"/>
+            </Inverter>
+          </Selector>
+          <Selector name="NotTwoEmptyWithAtLeastFourLiquid" memory="true">
+            <Inverter name="NotExactlyTwoEmptyForOtherwise">
+              <HasCount name="CheckExactlyTwoEmptyForOtherwise" key="emptyCylinders" count="2"/>
+            </Inverter>
+            <Inverter name="NotAtLeastFourLiquidForOtherwise">
+              <HasCount name="CheckAtLeastFourLiquidForOtherwise" key="liquidCylinders" count="4" comparison="at least"/>
+            </Inverter>
+          </Selector>
+          <ForEach name="ShakeEachEmptyCylinder" source_key="emptyCylinders" target_key="emptyCylinder">
+            <Shake name="ShakeEmptyCylinderTwice" obj="{emptyCylinder}" times="2"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

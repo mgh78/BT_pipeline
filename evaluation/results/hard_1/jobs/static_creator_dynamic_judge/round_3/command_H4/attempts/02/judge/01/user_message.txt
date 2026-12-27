@@ -1,0 +1,18 @@
+COMMAND: Put half of the cubes into the left crate. If the number of cubes is odd, round down.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="cube", type="cube", graspable=true, position="leftmost") [FindLeftmostCube]
+    FindOne(key="crate", type="crate", position="leftmost") [FindLeftCrate]
+    Place(obj="{cube}", location="{crate}") [PlaceCubeInCrate]
+Verdict: reject
+Errors: Only one cube is placed instead of three.
+Reason: FindOne stores just the leftmost matching cube under key "cube", and Place [PlaceCubeInCrate] places it only once, so the tree does not place the required 3 of the 6 cubes.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="cubes", type="cube", graspable=true, position="leftmost", limit=3) [FindThreeLeftmostCubes]
+    FindOne(key="crate", type="crate", position="leftmost") [FindLeftmostCrate]
+    ForEach(source_key="cubes", target_key="cube") [ForEachSelectedCube]
+        Place(obj="{cube}", location="{crate}") [PlaceCubeInCrate]

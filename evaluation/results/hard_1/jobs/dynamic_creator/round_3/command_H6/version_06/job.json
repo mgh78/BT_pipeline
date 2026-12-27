@@ -1,0 +1,83 @@
+{
+  "round": 3,
+  "mode": "dynamic_creator",
+  "command": "H6",
+  "command_text": "Find the most common colour of the cubes, and put all cubes with this colour into the crate.",
+  "scene": "colours",
+  "level": "numbers",
+  "version": 6,
+  "change": "new colours: orange, purple, white, black",
+  "table_shown": "tables/colours_version_06.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4782,
+    "cached_input_tokens": 4753,
+    "output_tokens": 1551,
+    "reasoning_tokens": 1376
+  },
+  "llm_seconds": 7.434,
+  "wall_seconds": 7.458,
+  "started": "2026-12-27T19:39:39",
+  "finished": "2026-12-27T19:39:47",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4782,
+      "cached_input_tokens": 4753,
+      "output_tokens": 1551,
+      "reasoning_tokens": 1376,
+      "seconds": 7.434,
+      "time": "2026-12-27T19:39:39",
+      "usage": {
+        "input_tokens": 4782,
+        "input_tokens_details": {
+          "cache_write_tokens": 26,
+          "cached_tokens": 4753,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 26
+          }
+        },
+        "output_tokens": 1551,
+        "output_tokens_details": {
+          "reasoning_tokens": 1376
+        },
+        "total_tokens": 6333
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 6,
+      "change": "new colours: orange, purple, white, black",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

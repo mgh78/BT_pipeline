@@ -1,0 +1,39 @@
+COMMAND: Put exactly two cubes into each box.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="boxes", type="box") [FindBoxes]
+    ForEach(source_key="boxes", target_key="box") [ForEachBox]
+        Sequence [PlaceTwoCubesInBox]
+            FindAll(key="cubes", type="cube", graspable=true, limit=2) [FindTwoCubes]
+            HasCount(key="cubes", count=2) [ConfirmTwoCubesFound]
+            ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+                Place(obj="{cube}", location="{box}") [PlaceCubeInBox]
+Verdict: reject
+Errors: The tree can reuse cubes already placed in another box, so it does not put two cubes in each box.
+Reason: FindTwoCubes writes to key "cubes" using type="cube" and graspable=true, limit=2, but does not exclude cubes already placed in a box, so later iterations can move those same cubes instead of filling every box.
+
+Attempt 2
+Tree:
+Sequence [Root]
+    FindAll(key="boxes", type="box") [FindBoxes]
+    ForEach(source_key="boxes", target_key="box") [ForEachBox]
+        Sequence [PlaceTwoCubesInBox]
+            FindAll(key="cubes", type="cube", graspable=true, position="rightmost", limit=2) [FindTwoRightmostCubes]
+            HasCount(key="cubes", count=2) [ConfirmTwoCubesFound]
+            ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+                Place(obj="{cube}", location="{box}") [PlaceCubeInBox]
+Verdict: reject
+Errors: The rightmost-cube search can select cubes already placed in a box, leaving that box with fewer than two cubes.
+Reason: FindTwoRightmostCubes writes to key "cubes" using type="cube", graspable=true and position="rightmost", but does not exclude cubes already in boxes; on the final box it can select cubes placed in the blue box and move them, so not every box ends with exactly two cubes.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="boxes", type="box") [FindBoxes]
+    ForEach(source_key="boxes", target_key="box") [ForEachBox]
+        Sequence [PlaceTwoCubesInBox]
+            FindOne(key="first_cube", type="cube", graspable=true, position="leftmost") [FindLeftmostCube]
+            Place(obj="{first_cube}", location="{box}") [PlaceFirstCubeInBox]
+            FindOne(key="second_cube", type="cube", graspable=true, position="leftmost") [FindLeftmostRemainingCube]
+            Place(obj="{second_cube}", location="{box}") [PlaceSecondCubeInBox]

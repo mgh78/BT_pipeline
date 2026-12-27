@@ -1,0 +1,154 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostTube" key="tube1" type="test tube" graspable="True" position="leftmost" nth="1"/>
+      <Selector name="SecureFirstTube" memory="true">
+        <Sequence name="SecureFirstLiquidTube" memory="true">
+          <HasProperty name="FirstTubeHoldsLiquid" obj="{tube1}" property="holds_liquid" value="True"/>
+          <Selector name="CloseFirstTubeIfOpen" memory="true">
+            <Sequence name="FirstTubeAlreadyClosed" memory="true">
+              <HasProperty name="FirstTubeClosed" obj="{tube1}" property="closed" value="True"/>
+            </Sequence>
+            <Sequence name="CloseFirstOpenTube" memory="true">
+              <HasProperty name="FirstTubeOpen" obj="{tube1}" property="closed" value="False"/>
+              <FindOne name="FindFirstUnusedCap" key="cap1" type="test tube cap" graspable="True" in_use="False"/>
+              <Close name="CloseFirstTube" obj="{tube1}" closing_obj="{cap1}"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="FirstTubeHasNoLiquid" memory="true">
+          <HasProperty name="FirstTubeEmpty" obj="{tube1}" property="holds_liquid" value="False"/>
+        </Sequence>
+      </Selector>
+      <Shake name="ShakeFirstTubeOnce" obj="{tube1}" times="1"/>
+
+      <FindOne name="FindSecondTubeFromLeft" key="tube2" type="test tube" graspable="True" position="leftmost" nth="2"/>
+      <Selector name="SecureSecondTube" memory="true">
+        <Sequence name="SecureSecondLiquidTube" memory="true">
+          <HasProperty name="SecondTubeHoldsLiquid" obj="{tube2}" property="holds_liquid" value="True"/>
+          <Selector name="CloseSecondTubeIfOpen" memory="true">
+            <Sequence name="SecondTubeAlreadyClosed" memory="true">
+              <HasProperty name="SecondTubeClosed" obj="{tube2}" property="closed" value="True"/>
+            </Sequence>
+            <Sequence name="CloseSecondOpenTube" memory="true">
+              <HasProperty name="SecondTubeOpen" obj="{tube2}" property="closed" value="False"/>
+              <FindOne name="FindSecondUnusedCap" key="cap2" type="test tube cap" graspable="True" in_use="False"/>
+              <Close name="CloseSecondTube" obj="{tube2}" closing_obj="{cap2}"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="SecondTubeHasNoLiquid" memory="true">
+          <HasProperty name="SecondTubeEmpty" obj="{tube2}" property="holds_liquid" value="False"/>
+        </Sequence>
+      </Selector>
+      <Shake name="ShakeSecondTubeTwice" obj="{tube2}" times="2"/>
+
+      <FindOne name="FindThirdTubeFromLeft" key="tube3" type="test tube" graspable="True" position="leftmost" nth="3"/>
+      <Selector name="SecureThirdTube" memory="true">
+        <Sequence name="SecureThirdLiquidTube" memory="true">
+          <HasProperty name="ThirdTubeHoldsLiquid" obj="{tube3}" property="holds_liquid" value="True"/>
+          <Selector name="CloseThirdTubeIfOpen" memory="true">
+            <Sequence name="ThirdTubeAlreadyClosed" memory="true">
+              <HasProperty name="ThirdTubeClosed" obj="{tube3}" property="closed" value="True"/>
+            </Sequence>
+            <Sequence name="CloseThirdOpenTube" memory="true">
+              <HasProperty name="ThirdTubeOpen" obj="{tube3}" property="closed" value="False"/>
+              <FindOne name="FindThirdUnusedCap" key="cap3" type="test tube cap" graspable="True" in_use="False"/>
+              <Close name="CloseThirdTube" obj="{tube3}" closing_obj="{cap3}"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="ThirdTubeHasNoLiquid" memory="true">
+          <HasProperty name="ThirdTubeEmpty" obj="{tube3}" property="holds_liquid" value="False"/>
+        </Sequence>
+      </Selector>
+      <Shake name="ShakeThirdTubeThreeTimes" obj="{tube3}" times="3"/>
+
+      <FindOne name="FindFourthTubeFromLeft" key="tube4" type="test tube" graspable="True" position="leftmost" nth="4"/>
+      <Selector name="SecureFourthTube" memory="true">
+        <Sequence name="SecureFourthLiquidTube" memory="true">
+          <HasProperty name="FourthTubeHoldsLiquid" obj="{tube4}" property="holds_liquid" value="True"/>
+          <Selector name="CloseFourthTubeIfOpen" memory="true">
+            <Sequence name="FourthTubeAlreadyClosed" memory="true">
+              <HasProperty name="FourthTubeClosed" obj="{tube4}" property="closed" value="True"/>
+            </Sequence>
+            <Sequence name="CloseFourthOpenTube" memory="true">
+              <HasProperty name="FourthTubeOpen" obj="{tube4}" property="closed" value="False"/>
+              <FindOne name="FindFourthUnusedCap" key="cap4" type="test tube cap" graspable="True" in_use="False"/>
+              <Close name="CloseFourthTube" obj="{tube4}" closing_obj="{cap4}"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="FourthTubeHasNoLiquid" memory="true">
+          <HasProperty name="FourthTubeEmpty" obj="{tube4}" property="holds_liquid" value="False"/>
+        </Sequence>
+      </Selector>
+      <Shake name="ShakeFourthTubeFourTimes" obj="{tube4}" times="4"/>
+
+      <FindOne name="FindFifthTubeFromLeft" key="tube5" type="test tube" graspable="True" position="leftmost" nth="5"/>
+      <Selector name="SecureFifthTube" memory="true">
+        <Sequence name="SecureFifthLiquidTube" memory="true">
+          <HasProperty name="FifthTubeHoldsLiquid" obj="{tube5}" property="holds_liquid" value="True"/>
+          <Selector name="CloseFifthTubeIfOpen" memory="true">
+            <Sequence name="FifthTubeAlreadyClosed" memory="true">
+              <HasProperty name="FifthTubeClosed" obj="{tube5}" property="closed" value="True"/>
+            </Sequence>
+            <Sequence name="CloseFifthOpenTube" memory="true">
+              <HasProperty name="FifthTubeOpen" obj="{tube5}" property="closed" value="False"/>
+              <FindOne name="FindFifthUnusedCap" key="cap5" type="test tube cap" graspable="True" in_use="False"/>
+              <Close name="CloseFifthTube" obj="{tube5}" closing_obj="{cap5}"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="FifthTubeHasNoLiquid" memory="true">
+          <HasProperty name="FifthTubeEmpty" obj="{tube5}" property="holds_liquid" value="False"/>
+        </Sequence>
+      </Selector>
+      <Shake name="ShakeFifthTubeFiveTimes" obj="{tube5}" times="5"/>
+
+      <FindOne name="FindSixthTubeFromLeft" key="tube6" type="test tube" graspable="True" position="leftmost" nth="6"/>
+      <Selector name="SecureSixthTube" memory="true">
+        <Sequence name="SecureSixthLiquidTube" memory="true">
+          <HasProperty name="SixthTubeHoldsLiquid" obj="{tube6}" property="holds_liquid" value="True"/>
+          <Selector name="CloseSixthTubeIfOpen" memory="true">
+            <Sequence name="SixthTubeAlreadyClosed" memory="true">
+              <HasProperty name="SixthTubeClosed" obj="{tube6}" property="closed" value="True"/>
+            </Sequence>
+            <Sequence name="CloseSixthOpenTube" memory="true">
+              <HasProperty name="SixthTubeOpen" obj="{tube6}" property="closed" value="False"/>
+              <FindOne name="FindSixthUnusedCap" key="cap6" type="test tube cap" graspable="True" in_use="False"/>
+              <Close name="CloseSixthTube" obj="{tube6}" closing_obj="{cap6}"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="SixthTubeHasNoLiquid" memory="true">
+          <HasProperty name="SixthTubeEmpty" obj="{tube6}" property="holds_liquid" value="False"/>
+        </Sequence>
+      </Selector>
+      <Shake name="ShakeSixthTubeSixTimes" obj="{tube6}" times="6"/>
+
+      <FindOne name="FindSeventhTubeFromLeft" key="tube7" type="test tube" graspable="True" position="leftmost" nth="7"/>
+      <Selector name="SecureSeventhTube" memory="true">
+        <Sequence name="SecureSeventhLiquidTube" memory="true">
+          <HasProperty name="SeventhTubeHoldsLiquid" obj="{tube7}" property="holds_liquid" value="True"/>
+          <Selector name="CloseSeventhTubeIfOpen" memory="true">
+            <Sequence name="SeventhTubeAlreadyClosed" memory="true">
+              <HasProperty name="SeventhTubeClosed" obj="{tube7}" property="closed" value="True"/>
+            </Sequence>
+            <Sequence name="CloseSeventhOpenTube" memory="true">
+              <HasProperty name="SeventhTubeOpen" obj="{tube7}" property="closed" value="False"/>
+              <FindOne name="FindSeventhUnusedCap" key="cap7" type="test tube cap" graspable="True" in_use="False"/>
+              <Close name="CloseSeventhTube" obj="{tube7}" closing_obj="{cap7}"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="SeventhTubeHasNoLiquid" memory="true">
+          <HasProperty name="SeventhTubeEmpty" obj="{tube7}" property="holds_liquid" value="False"/>
+        </Sequence>
+      </Selector>
+      <Shake name="ShakeSeventhTubeSevenTimes" obj="{tube7}" times="7"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

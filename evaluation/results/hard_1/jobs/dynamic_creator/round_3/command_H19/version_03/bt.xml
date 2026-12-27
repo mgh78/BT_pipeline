@@ -1,0 +1,37 @@
+<!--
+  Scene:    liquids
+  Mode:     Dynamic creator
+  Command:  If at least twice as many measuring cylinders hold liquid as are empty, pour all that hold liquid into the bowl. Otherwise, shake every empty one two times.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidCylinders" key="liquidCylinders" type="measuring cylinder" graspable="True" holds_liquid="True"/>
+      <FindAll name="FindEmptyCylinders" key="emptyCylinders" type="measuring cylinder" graspable="True" holds_liquid="False"/>
+      <Selector name="ChooseByCounts" memory="true">
+        <Sequence name="PourWhenCountThresholdsHold" memory="true">
+          <HasCount name="AtLeastTwoLiquidCylinders" key="liquidCylinders" count="2" comparison="at least"/>
+          <HasCount name="AtMostOneEmptyCylinder" key="emptyCylinders" count="1" comparison="at most"/>
+          <FindOne name="FindBowl" key="bowl" type="bowl"/>
+          <ForEach name="PourEachLiquidCylinder" source_key="liquidCylinders" target_key="liquidCylinder">
+            <Pour name="PourCylinderIntoBowl" source="{liquidCylinder}" target="{bowl}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ShakeOtherwise" memory="true">
+          <Selector name="CheckOppositeCountThresholds" memory="true">
+            <Inverter name="FewerThanTwoLiquidCylinders">
+              <HasCount name="AtLeastTwoLiquidCylindersCheck" key="liquidCylinders" count="2" comparison="at least"/>
+            </Inverter>
+            <Inverter name="MoreThanOneEmptyCylinder">
+              <HasCount name="AtMostOneEmptyCylinderCheck" key="emptyCylinders" count="1" comparison="at most"/>
+            </Inverter>
+          </Selector>
+          <ForEach name="ShakeEachEmptyCylinder" source_key="emptyCylinders" target_key="emptyCylinder">
+            <Shake name="ShakeEmptyCylinderTwice" obj="{emptyCylinder}" times="2"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

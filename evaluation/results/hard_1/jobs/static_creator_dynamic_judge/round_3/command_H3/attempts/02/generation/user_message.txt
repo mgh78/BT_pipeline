@@ -1,0 +1,17 @@
+COMMAND: Put the cubes into the two crates in turn, from left to right: the first cube into the left crate, the second cube into the right crate, the third cube into the left crate, and so on.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindFirstCube" key="firstCube" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindLeftCrate" key="leftCrate" type="crate" position="leftmost"/>
+      <Place name="PlaceFirstCubeInLeftCrate" obj="{firstCube}" location="{leftCrate}"/>
+      <FindOne name="FindSecondCube" key="secondCube" type="cube" graspable="True" position="leftmost" nth="2"/>
+      <FindOne name="FindRightCrate" key="rightCrate" type="crate" position="rightmost"/>
+      <Place name="PlaceSecondCubeInRightCrate" obj="{secondCube}" location="{rightCrate}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: Only two cubes are placed; the remaining cubes are not handled..
+Reason: The tree stops after PlaceSecondCubeInRightCrate, so the firstCube and secondCube selections and their properties cover only two of the six cubes, leaving the rest out of the requested alternating sequence.

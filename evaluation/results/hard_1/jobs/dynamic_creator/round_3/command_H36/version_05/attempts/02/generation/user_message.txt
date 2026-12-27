@@ -1,0 +1,21 @@
+COMMAND: Pour all measuring cylinders into the bowl. Then shake the one that held the red liquid three times, and put all the others onto the palette.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindBowl" key="bowl" type="bowl"/>
+      <FindOne name="FindRedLiquidCylinder" key="redCylinder" type="measuring_cylinder" liquid_color="red" graspable="True"/>
+      <FindAll name="FindAllMeasuringCylinders" key="cylinders" type="measuring_cylinder" graspable="True"/>
+      <ForEach name="ForEachCylinderToPour" source_key="cylinders" target_key="cylinderToPour">
+        <Pour name="PourCylinderIntoBowl" source="{cylinderToPour}" target="{bowl}"/>
+      </ForEach>
+      <Shake name="ShakeFormerRedLiquidCylinder" obj="{redCylinder}" times="3"/>
+      <FindOne name="FindPalette" key="palette" type="palette"/>
+      <ForEach name="ForEachCylinderToPlace" source_key="cylinders" target_key="cylinderToPlace">
+        <Place name="PlaceCylinderOnPalette" obj="{cylinderToPlace}" location="{palette}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Objects are described with properties the robot has: line 5: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 6: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder)

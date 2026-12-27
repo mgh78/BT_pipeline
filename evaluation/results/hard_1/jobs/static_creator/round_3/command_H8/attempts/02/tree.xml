@@ -1,0 +1,63 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCube" key="leftmost_cube" type="cube" graspable="True" position="leftmost"/>
+      <Selector name="SelectLeftmostCubeColor" memory="true">
+        <Sequence name="RedCubeCase" memory="true">
+          <HasProperty name="LeftmostCubeIsRed" obj="{leftmost_cube}" property="color" value="red"/>
+          <FindOne name="FindRedCubeCrate" key="red_cube_crate" type="crate"/>
+          <FindOne name="FindSecondRedCube" key="second_red_cube" type="cube" color="red" graspable="True" position="leftmost" nth="2"/>
+          <Place name="PlaceSecondRedCubeInCrate" obj="{second_red_cube}" location="{red_cube_crate}"/>
+        </Sequence>
+        <Sequence name="BlueCubeCase" memory="true">
+          <HasProperty name="LeftmostCubeIsBlue" obj="{leftmost_cube}" property="color" value="blue"/>
+          <FindOne name="FindBlueCubeCrate" key="blue_cube_crate" type="crate"/>
+          <FindOne name="FindSecondBlueCube" key="second_blue_cube" type="cube" color="blue" graspable="True" position="leftmost" nth="2"/>
+          <Place name="PlaceSecondBlueCubeInCrate" obj="{second_blue_cube}" location="{blue_cube_crate}"/>
+        </Sequence>
+        <Sequence name="GreenCubeCase" memory="true">
+          <HasProperty name="LeftmostCubeIsGreen" obj="{leftmost_cube}" property="color" value="green"/>
+          <FindOne name="FindGreenCubeCrate" key="green_cube_crate" type="crate"/>
+          <FindOne name="FindSecondGreenCube" key="second_green_cube" type="cube" color="green" graspable="True" position="leftmost" nth="2"/>
+          <Place name="PlaceSecondGreenCubeInCrate" obj="{second_green_cube}" location="{green_cube_crate}"/>
+        </Sequence>
+        <Sequence name="DarkGreenCubeCase" memory="true">
+          <HasProperty name="LeftmostCubeIsDarkGreen" obj="{leftmost_cube}" property="color" value="dark green"/>
+          <FindOne name="FindDarkGreenCubeCrate" key="dark_green_cube_crate" type="crate"/>
+          <FindOne name="FindSecondDarkGreenCube" key="second_dark_green_cube" type="cube" color="dark green" graspable="True" position="leftmost" nth="2"/>
+          <Place name="PlaceSecondDarkGreenCubeInCrate" obj="{second_dark_green_cube}" location="{dark_green_cube_crate}"/>
+        </Sequence>
+        <Sequence name="YellowCubeCase" memory="true">
+          <HasProperty name="LeftmostCubeIsYellow" obj="{leftmost_cube}" property="color" value="yellow"/>
+          <FindOne name="FindYellowCubeCrate" key="yellow_cube_crate" type="crate"/>
+          <FindOne name="FindSecondYellowCube" key="second_yellow_cube" type="cube" color="yellow" graspable="True" position="leftmost" nth="2"/>
+          <Place name="PlaceSecondYellowCubeInCrate" obj="{second_yellow_cube}" location="{yellow_cube_crate}"/>
+        </Sequence>
+        <Sequence name="WhiteCubeCase" memory="true">
+          <HasProperty name="LeftmostCubeIsWhite" obj="{leftmost_cube}" property="color" value="white"/>
+          <FindOne name="FindWhiteCubeCrate" key="white_cube_crate" type="crate"/>
+          <FindOne name="FindSecondWhiteCube" key="second_white_cube" type="cube" color="white" graspable="True" position="leftmost" nth="2"/>
+          <Place name="PlaceSecondWhiteCubeInCrate" obj="{second_white_cube}" location="{white_cube_crate}"/>
+        </Sequence>
+        <Sequence name="GreyCubeCase" memory="true">
+          <HasProperty name="LeftmostCubeIsGrey" obj="{leftmost_cube}" property="color" value="grey"/>
+          <FindOne name="FindGreyCubeCrate" key="grey_cube_crate" type="crate"/>
+          <FindOne name="FindSecondGreyCube" key="second_grey_cube" type="cube" color="grey" graspable="True" position="leftmost" nth="2"/>
+          <Place name="PlaceSecondGreyCubeInCrate" obj="{second_grey_cube}" location="{grey_cube_crate}"/>
+        </Sequence>
+        <Sequence name="BrownCubeCase" memory="true">
+          <HasProperty name="LeftmostCubeIsBrown" obj="{leftmost_cube}" property="color" value="brown"/>
+          <FindOne name="FindBrownCubeCrate" key="brown_cube_crate" type="crate"/>
+          <FindOne name="FindSecondBrownCube" key="second_brown_cube" type="cube" color="brown" graspable="True" position="leftmost" nth="2"/>
+          <Place name="PlaceSecondBrownCubeInCrate" obj="{second_brown_cube}" location="{brown_cube_crate}"/>
+        </Sequence>
+        <Sequence name="TransparentCubeCase" memory="true">
+          <HasProperty name="LeftmostCubeIsTransparent" obj="{leftmost_cube}" property="color" value="transparent"/>
+          <FindOne name="FindTransparentCubeCrate" key="transparent_cube_crate" type="crate"/>
+          <FindOne name="FindSecondTransparentCube" key="second_transparent_cube" type="cube" color="transparent" graspable="True" position="leftmost" nth="2"/>
+          <Place name="PlaceSecondTransparentCubeInCrate" obj="{second_transparent_cube}" location="{transparent_cube_crate}"/>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

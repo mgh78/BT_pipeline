@@ -1,0 +1,19 @@
+COMMAND: Put as many red cubes into the crate as there are blue cubes. If there are fewer red cubes than blue ones, put all red cubes into the crate.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="crate", type="crate") [FindCrate]
+    FindAll(key="redCubes", type="cube", color="red", graspable=true) [FindRedCubes]
+    ForEach(source_key="redCubes", target_key="redCube") [ForEachRedCube]
+        Place(obj="{redCube}", location="{crate}") [PlaceRedCubeInCrate]
+Verdict: reject
+Errors: The tree places all 3 red cubes instead of only 2.
+Reason: FindAll key="redCubes" with type="cube", color="red", and graspable=true finds all 3 red cubes, and ForEach places them all, although there are only 2 blue cubes.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="crate", type="crate") [FindCrate]
+    FindAll(key="redCubes", type="cube", color="red", graspable=true, limit=2) [FindRedCubes]
+    ForEach(source_key="redCubes", target_key="redCube") [ForEachRedCube]
+        Place(obj="{redCube}", location="{crate}") [PlaceRedCubeInCrate]

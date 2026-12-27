@@ -1,0 +1,19 @@
+<!--
+  Scene:    cylinders
+  Mode:     Dynamic creator
+  Command:  Pour the leftmost measuring cylinder into the next one on its right, then that one into the next one, and so on, until all the liquid is in the rightmost measuring cylinder.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidMeasuringCylinders" key="liquidCylinders" type="measuring cylinder" graspable="True" holds_liquid="True" position="leftmost"/>
+      <ForEach name="ForEachLiquidCylinder" source_key="liquidCylinders" target_key="source">
+        <Sequence name="PourIntoRightmostCylinder" memory="true">
+          <FindOne name="FindRightmostMeasuringCylinder" key="rightmostCylinder" type="measuring cylinder" graspable="True" position="rightmost"/>
+          <Pour name="PourCylinderIntoRightmost" source="{source}" target="{rightmostCylinder}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

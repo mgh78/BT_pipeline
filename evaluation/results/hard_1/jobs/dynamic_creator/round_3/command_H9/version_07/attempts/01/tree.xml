@@ -1,0 +1,11 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRedBox" key="redbox" type="box" color="red"/>
+      <FindAll name="FindThreeLeftmostCubes" key="leftcubes" type="cube" graspable="True" position="leftmost" limit="3"/>
+      <ForEach name="ForEachLeftCube" source_key="leftcubes" target_key="cube">
+        <Place name="PlaceLeftCubeInRedBox" obj="{cube}" location="{redbox}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,8 @@
+Sequence [Root]
+    FindAll(key="boxes", type="box") [FindBoxes]
+    ForEach(source_key="boxes", target_key="box") [ForEachBox]
+        Sequence [PlaceTwoCubesInBox]
+            FindOne(key="first_cube", type="cube", graspable=true, position="leftmost") [FindLeftmostCube]
+            Place(obj="{first_cube}", location="{box}") [PlaceFirstCubeInBox]
+            FindOne(key="second_cube", type="cube", graspable=true, position="leftmost") [FindLeftmostRemainingCube]
+            Place(obj="{second_cube}", location="{box}") [PlaceSecondCubeInBox]

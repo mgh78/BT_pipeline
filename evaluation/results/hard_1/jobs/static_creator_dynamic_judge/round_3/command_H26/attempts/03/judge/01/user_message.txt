@@ -1,0 +1,53 @@
+COMMAND: Keep one unused cap for every open test tube, and put all other unused caps into the box.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="openTubes", type="test tube", closed=false) [FindOpenTestTubes]
+    Selector [HandleUnusedCaps]
+        Sequence [OpenTubesExist]
+            HasCount(key="openTubes", count=1, comparison="at least") [HasOpenTestTubes]
+        Sequence [NoOpenTubes]
+            HasCount(key="openTubes", count=0) [HasNoOpenTestTubes]
+            FindAll(key="unusedCaps", type="closure", in_use=false) [FindUnusedCaps]
+            FindOne(key="box", type="box") [FindBox]
+            ForEach(source_key="unusedCaps", target_key="cap") [ForEachUnusedCap]
+                Place(obj="{cap}", location="{box}") [PlaceUnusedCapInBox]
+Verdict: reject
+Errors: The open-tubes branch performs no cap allocation or placement.
+Reason: FindAll `openTubes` with `type="test tube"` and `closed=false` finds three tubes, so HasCount on `openTubes` succeeds and the Selector never reaches the branch that finds `unusedCaps` (`type="closure"`, `in_use=false`) or the box; no caps are kept for the tubes or placed in the box.
+
+Attempt 2
+Tree:
+Sequence [Root]
+    FindAll(key="openTubes", type="test tube", closed=false) [FindOpenTestTubes]
+    FindAll(key="unusedCaps", type="closure", in_use=false) [FindUnusedCaps]
+    Selector [HandleUnusedCaps]
+        Sequence [ReserveCapsForOpenTubes]
+            HasCount(key="openTubes", count=1, comparison="at least") [HasOpenTestTubes]
+            ForEach(source_key="openTubes", target_key="tube") [ForEachOpenTube]
+                FindOne(key="capForTube", type="closure", in_use=false) [FindCapToKeepForTube]
+        Sequence [BoxCapsWhenNoTubesAreOpen]
+            HasCount(key="openTubes", count=0) [HasNoOpenTestTubes]
+            FindOne(key="box", type="box") [FindBox]
+            ForEach(source_key="unusedCaps", target_key="cap") [ForEachUnusedCap]
+                Place(obj="{cap}", location="{box}") [PlaceUnusedCapInBox]
+Verdict: reject
+Errors: The open-tubes branch repeatedly finds the same cap and does not place the remaining unused caps in the box.
+Reason: ForEach `ForEachOpenTube` runs `FindOne` `FindCapToKeepForTube` with key `capForTube` and properties `type="closure"`, `in_use=false`, so it can select the same cap for all three open tubes; this branch never places the other unused caps in the box.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="openTubes", type="test tube", closed=false) [FindOpenTestTubes]
+    FindAll(key="unusedCaps", type="closure", in_use=false) [FindUnusedCaps]
+    FindOne(key="box", type="box") [FindBox]
+    Selector [HandleUnusedCaps]
+        Sequence [BoxCapsWhenNoTubesAreOpen]
+            HasCount(key="openTubes", count=0) [HasNoOpenTestTubes]
+            ForEach(source_key="unusedCaps", target_key="cap") [ForEachUnusedCapWithNoOpenTubes]
+                Place(obj="{cap}", location="{box}") [PlaceUnusedCapInBoxWithNoOpenTubes]
+        Sequence [KeepCapsForOpenTubes]
+            HasCount(key="openTubes", count=1, comparison="at least") [HasOpenTestTubes]
+            FindAll(key="capsToKeep", type="closure", in_use=false, limit=1) [FindCapsToKeep]
+            ForEach(source_key="openTubes", target_key="tube") [ForEachOpenTube]
+                FindOne(key="capForTube", type="closure", in_use=false) [FindUnusedCapForTube]

@@ -1,0 +1,32 @@
+COMMAND: If there are enough unused caps to close every open test tube, close all of them. Otherwise, close none.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubes" key="openTubes" type="test tube" closed="False"/>
+      <Selector name="HandleOpenTestTubes" memory="true">
+        <Sequence name="CloseSingleTubeWhenCapAvailable" memory="true">
+          <HasCount name="ThereIsOneOpenTube" key="openTubes" count="1"/>
+          <FindAll name="FindUnusedCapsForSingleTube" key="unusedCaps" type="test tube cap" in_use="False"/>
+          <HasCount name="ThereIsAtLeastOneUnusedCap" key="unusedCaps" count="1" comparison="at least"/>
+          <FindOne name="FindTubeToClose" key="tubeToClose" type="test tube" closed="False"/>
+          <FindOne name="FindCapForTube" key="capForTube" type="test tube cap" in_use="False"/>
+          <Close name="CloseTube" obj="{tubeToClose}" closing_obj="{capForTube}"/>
+        </Sequence>
+        <Sequence name="LeaveSingleTubeOpenWithoutCaps" memory="true">
+          <HasCount name="ThereIsOneOpenTubeWithoutCaps" key="openTubes" count="1"/>
+          <FindAll name="FindUnusedCapsWhenNoneAreAvailable" key="noCapsAvailable" type="test tube cap" in_use="False"/>
+          <HasCount name="ThereAreNoUnusedCaps" key="noCapsAvailable" count="0"/>
+        </Sequence>
+        <Sequence name="LeaveWhenTubeCountIsNotOne" memory="true">
+          <Inverter name="OpenTubeCountIsNotOne">
+            <HasCount name="ThereIsOneOpenTubeForOpposite" key="openTubes" count="1"/>
+          </Inverter>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: Does not close the three open tubes despite enough unused caps..
+Reason: The HasCount node [ThereIsOneOpenTube] checks whether the openTubes list has exactly 1 item, but this table has 3 test tubes with closed=false and 5 caps with in_use=false, so the tree skips its only closing action and leaves them open.

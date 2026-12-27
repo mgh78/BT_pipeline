@@ -1,0 +1,6 @@
+{
+  "analysis": "Open-tube count: passes; there are exactly 3 open test tubes. Unused-cap sufficiency: passes; there are 5 unused caps, at least 3. Closing each tube: passes; the loop finds a currently unused cap for each tube, and each close uses one cap. Insufficient-cap behavior: the fallback would leave tubes open without closing any, as requested.",
+  "verdict": "accept",
+  "errors": [],
+  "reason": ""
+}

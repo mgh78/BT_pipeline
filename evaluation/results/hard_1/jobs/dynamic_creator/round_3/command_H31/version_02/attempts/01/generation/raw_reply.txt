@@ -1,0 +1,43 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEveryCube" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="ChooseCubeDestination" memory="true">
+          <Sequence name="BlueCubeBranch" memory="true">
+            <HasProperty name="CubeIsBlue" obj="{cube}" property="color" value="blue"/>
+            <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+            <Place name="PlaceBlueCubeInBlueBox" obj="{cube}" location="{blueBox}"/>
+          </Sequence>
+          <Sequence name="GreenCubeBranch" memory="true">
+            <HasProperty name="CubeIsGreen" obj="{cube}" property="color" value="green"/>
+            <FindOne name="FindGreenBox" key="greenBox" type="box" color="green"/>
+            <Place name="PlaceGreenCubeInGreenBox" obj="{cube}" location="{greenBox}"/>
+          </Sequence>
+          <Sequence name="RedCubeBranch" memory="true">
+            <HasProperty name="CubeIsRed" obj="{cube}" property="color" value="red"/>
+            <FindOne name="FindRedBox" key="redBox" type="box" color="red"/>
+            <Place name="PlaceRedCubeInRedBox" obj="{cube}" location="{redBox}"/>
+          </Sequence>
+          <Sequence name="CubeHasNoMatchingBoxBranch" memory="true">
+            <Sequence name="CubeIsNotBlueGreenOrRed" memory="true">
+              <Inverter name="CubeIsNotBlue">
+                <HasProperty name="CubeIsBlueForFallback" obj="{cube}" property="color" value="blue"/>
+              </Inverter>
+              <Inverter name="CubeIsNotGreen">
+                <HasProperty name="CubeIsGreenForFallback" obj="{cube}" property="color" value="green"/>
+              </Inverter>
+              <Inverter name="CubeIsNotRed">
+                <HasProperty name="CubeIsRedForFallback" obj="{cube}" property="color" value="red"/>
+              </Inverter>
+            </Sequence>
+            <FindOne name="FindCrate" key="crate" type="crate"/>
+            <Place name="PlaceCubeInCrate" obj="{cube}" location="{crate}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

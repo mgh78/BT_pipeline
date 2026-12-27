@@ -1,0 +1,32 @@
+COMMAND: Put the test tubes onto the foam holder, but leave one open and one closed test tube where they are.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="testTubes", type="test tube") [FindTestTubes]
+    FindOne(key="foamHolder", type="foam test tube holder") [FindFoamHolder]
+    ForEach(source_key="testTubes", target_key="testTube") [ForEachTestTube]
+        Place(obj="{testTube}", location="{foamHolder}") [PlaceTestTubeOnFoamHolder]
+Verdict: reject
+Errors: Moves every test tube instead of leaving one open and one closed tube in place.
+Reason: The ForEach over key "testTubes" uses all objects found with type="test tube" and places each on the foam holder, so it moves the open and closed test tubes rather than leaving one of each where they are.
+
+Attempt 2
+Tree:
+Sequence [Root]
+    FindOne(key="openTubeToLeave", type="test tube", closed=false) [FindOpenTubeToLeave]
+    FindOne(key="closedTubeToLeave", type="test tube", closed=true) [FindClosedTubeToLeave]
+    FindAll(key="testTubes", type="test tube") [FindTestTubes]
+    FindOne(key="foamHolder", type="foam test tube holder") [FindFoamHolder]
+Verdict: reject
+Errors: The tree finds the tubes and holder but never places any test tubes on the holder.
+Reason: FindAll key "testTubes" finds all test tubes, including those selected by the closed-property FindOne nodes, but the tree has no Place node to move the other tubes to the foam holder while leaving one open and one closed tube in place.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="openTubeToLeave", type="test tube", closed=false) [FindOpenTubeToLeave]
+    FindOne(key="closedTubeToLeave", type="test tube", closed=true) [FindClosedTubeToLeave]
+    FindAll(key="testTubes", type="test tube") [FindTestTubes]
+    FindOne(key="foamHolder", type="foam test tube holder") [FindFoamHolder]
+    ForEach(source_key="testTubes", target_key="tube") [ForEachTestTube]
+        Place(obj="{tube}", location="{foamHolder}") [PlaceTestTubeOnFoamHolder]

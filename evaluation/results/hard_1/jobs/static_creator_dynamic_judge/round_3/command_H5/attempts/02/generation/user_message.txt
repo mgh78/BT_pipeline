@@ -1,0 +1,16 @@
+COMMAND: Put as many red cubes into the crate as there are blue cubes. If there are fewer red cubes than blue ones, put all red cubes into the crate.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindCrate" key="crate" type="crate"/>
+      <FindAll name="FindRedCubes" key="redCubes" type="cube" color="red" graspable="True"/>
+      <ForEach name="ForEachRedCube" source_key="redCubes" target_key="redCube">
+        <Place name="PlaceRedCubeInCrate" obj="{redCube}" location="{crate}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree places all 3 red cubes instead of only 2..
+Reason: FindAll key="redCubes" with type="cube", color="red", and graspable=true finds all 3 red cubes, and ForEach places them all, although there are only 2 blue cubes.

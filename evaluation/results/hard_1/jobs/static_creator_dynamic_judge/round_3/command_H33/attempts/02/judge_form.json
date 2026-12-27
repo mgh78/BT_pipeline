@@ -1,0 +1,8 @@
+{
+  "analysis": "Cubes: pass; white cubes stay put and nonwhite cubes go to the red box. Cuboids: fail; the tree finds only the leftmost cuboid and never places the other cuboids in the crate. Packages: pass; white packages stay put, marked packages go to the palette, and unmarked packages go to the blue box.",
+  "verdict": "reject",
+  "errors": [
+    "Non-leftmost cuboids are not moved into the crate."
+  ],
+  "reason": "FindOne key=\"leftmost_cuboid\" selects the leftmost graspable cuboid, but the tree has no find or Place action for the other graspable cuboids, so they are not put in the crate."
+}

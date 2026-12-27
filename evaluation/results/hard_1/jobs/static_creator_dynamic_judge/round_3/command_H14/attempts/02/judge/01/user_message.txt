@@ -1,0 +1,27 @@
+COMMAND: Swap the red and the black liquid, so that each of them ends up in the measuring cylinder where the other one was. Use the empty cup as a helper.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="redCylinder", type="measuring cylinder", graspable=true, holds_liquid=true, liquid_color="red") [FindRedCylinder]
+    FindOne(key="blackCylinder", type="measuring cylinder", graspable=true, holds_liquid=true, liquid_color="black") [FindBlackCylinder]
+    FindOne(key="helperCup", type="cup", graspable=true, holds_liquid=false) [FindEmptyCup]
+    Pour(source="{redCylinder}", target="{helperCup}") [PourRedIntoCup]
+    FindOne(key="emptyRedCylinder", type="measuring cylinder", graspable=true, holds_liquid=false) [FindEmptyRedCylinder]
+    Pour(source="{blackCylinder}", target="{emptyRedCylinder}") [PourBlackIntoRedCylinder]
+    FindOne(key="emptyBlackCylinder", type="measuring cylinder", graspable=true, holds_liquid=false) [FindBlackEmptyCylinder]
+    FindOne(key="cupHoldingRed", type="cup", graspable=true, holds_liquid=true, liquid_color="red") [FindCupHoldingRed]
+    Pour(source="{cupHoldingRed}", target="{emptyBlackCylinder}") [PourRedIntoBlackCylinder]
+Verdict: reject
+Errors: Red ends up in the wrong measuring cylinder.
+Reason: FindOne [FindBlackEmptyCylinder] stores the first measuring cylinder with holds_liquid=false under key emptyBlackCylinder, which is the third cylinder rather than the original black cylinder, so the final pour does not swap the liquids into each other's original cylinders.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="redCylinder", type="measuring cylinder", graspable=true, holds_liquid=true, liquid_color="red") [FindRedCylinder]
+    FindOne(key="blackCylinder", type="measuring cylinder", graspable=true, holds_liquid=true, liquid_color="black") [FindBlackCylinder]
+    FindOne(key="helperCup", type="cup", graspable=true, holds_liquid=false) [FindEmptyCup]
+    Pour(source="{redCylinder}", target="{helperCup}") [PourRedIntoCup]
+    Pour(source="{blackCylinder}", target="{redCylinder}") [PourBlackIntoRedCylinder]
+    FindOne(key="cupHoldingRed", type="cup", graspable=true, holds_liquid=true, liquid_color="red") [FindCupHoldingRed]
+    Pour(source="{cupHoldingRed}", target="{blackCylinder}") [PourRedIntoBlackCylinder]

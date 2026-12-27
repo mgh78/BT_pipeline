@@ -1,0 +1,13 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRightCrate" key="right_crate" type="crate" graspable="False" position="rightmost"/>
+      <FindAll name="FindCubesExceptLeftmost" key="cubes_to_move" type="cube" graspable="True" position="rightmost" limit="5"/>
+      <ForEach name="ForEachCubeToMove" source_key="cubes_to_move" target_key="cube">
+        <Place name="PlaceCubeInRightCrate" obj="{cube}" location="{right_crate}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

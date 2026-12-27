@@ -1,0 +1,7 @@
+Sequence [Root]
+    FindOne(key="openTubeToLeave", type="test tube", closed=false) [FindOpenTubeToLeave]
+    FindOne(key="closedTubeToLeave", type="test tube", closed=true) [FindClosedTubeToLeave]
+    FindAll(key="testTubes", type="test tube") [FindTestTubes]
+    FindOne(key="foamHolder", type="foam test tube holder") [FindFoamHolder]
+    ForEach(source_key="testTubes", target_key="tube") [ForEachTestTube]
+        Place(obj="{tube}", location="{foamHolder}") [PlaceTestTubeOnFoamHolder]

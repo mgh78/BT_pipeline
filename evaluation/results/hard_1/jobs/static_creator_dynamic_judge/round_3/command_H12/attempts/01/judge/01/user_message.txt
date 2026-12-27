@@ -1,0 +1,4 @@
+COMMAND: Put every cube into the next box on its right. Cubes that have no box on their right stay where they are.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="cubes", type="cube") [FindCubes]

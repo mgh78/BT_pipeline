@@ -1,0 +1,28 @@
+COMMAND: Pour the leftmost measuring cylinder into the next one on its right, then that one into the next one, and so on, until all the liquid is in the rightmost measuring cylinder.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="liquidCylinders", type="measuring cylinder", graspable=true, holds_liquid=true, position="leftmost") [FindLiquidMeasuringCylinders]
+    ForEach(source_key="liquidCylinders", target_key="sourceCylinder") [PourEachLiquidCylinderIntoRightmost]
+        Sequence [PourCylinderIntoRightmost]
+            FindOne(key="rightmostCylinder", type="measuring cylinder", pour_container=true, position="rightmost") [FindRightmostMeasuringCylinder]
+            Pour(source="{sourceCylinder}", target="{rightmostCylinder}") [PourIntoRightmostCylinder]
+Verdict: reject
+Errors: Targets the rightmost cylinder directly instead of cascading each pour to the next cylinder.; Attempts a self-pour on the final iteration.
+Reason: The ForEach over {liquidCylinders} includes all four cylinders with holds_liquid=true, while FindOne {rightmostCylinder} with type="measuring cylinder" and pour_container=true selects the black rightmost cylinder every time, so the tree skips the requested next-cylinder sequence and ultimately attempts to pour that cylinder into itself.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="firstCylinder", type="measuring cylinder", pour_container=true, position="leftmost") [FindLeftmostCylinder]
+    HasProperty(obj="{firstCylinder}", property="holds_liquid", value=true) [CheckFirstCylinderHasLiquid]
+    FindOne(key="secondCylinder", type="measuring cylinder", pour_container=true, position="leftmost", nth=2) [FindSecondCylinder]
+    Pour(source="{firstCylinder}", target="{secondCylinder}") [PourFirstIntoSecond]
+    FindOne(key="secondSource", type="measuring cylinder", pour_container=true, position="leftmost", nth=2) [FindSecondCylinderAsSource]
+    HasProperty(obj="{secondSource}", property="holds_liquid", value=true) [CheckSecondSourceHasLiquid]
+    FindOne(key="thirdCylinder", type="measuring cylinder", pour_container=true, position="leftmost", nth=3) [FindThirdCylinder]
+    Pour(source="{secondSource}", target="{thirdCylinder}") [PourSecondIntoThird]
+    FindOne(key="thirdSource", type="measuring cylinder", pour_container=true, position="leftmost", nth=3) [FindThirdCylinderAsSource]
+    HasProperty(obj="{thirdSource}", property="holds_liquid", value=true) [CheckThirdSourceHasLiquid]
+    FindOne(key="rightmostCylinder", type="measuring cylinder", pour_container=true, position="rightmost") [FindRightmostCylinder]
+    Pour(source="{thirdSource}", target="{rightmostCylinder}") [PourThirdIntoRightmost]

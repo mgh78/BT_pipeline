@@ -1,0 +1,8 @@
+{
+  "analysis": "Red box lookup: passes, it finds the red box. Cube selection: fails, FindAll key \"cubes\" selects every cube rather than only cubes left of the box. Placement: action is physically valid but moves cubes that were not requested.",
+  "verdict": "reject",
+  "errors": [
+    "FindAll selects cubes on both sides of the red box, so the tree places extra cubes into it."
+  ],
+  "reason": "FindAll [FindCubes] stores every graspable cube under key \"cubes\"; it does not filter by position relative to the red box at y=-0.040, so it also selects cubes with higher y values that are not to its left."
+}

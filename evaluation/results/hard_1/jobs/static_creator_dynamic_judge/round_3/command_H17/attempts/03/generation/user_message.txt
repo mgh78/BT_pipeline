@@ -1,0 +1,16 @@
+COMMAND: Pour one measuring cylinder that holds liquid into each empty measuring cylinder, and never use the same one twice.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLiquidMeasuringCylinder" key="source" type="measuring cylinder" pour_container="True" graspable="True" holds_liquid="True"/>
+      <FindAll name="FindEmptyMeasuringCylinders" key="targets" type="measuring cylinder" pour_container="True" holds_liquid="False"/>
+      <ForEach name="ForEachEmptyMeasuringCylinder" source_key="targets" target_key="target">
+        <Pour name="PourIntoEmptyMeasuringCylinder" source="{source}" target="{target}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The same source cylinder is used for multiple targets..
+Reason: The ForEachEmptyMeasuringCylinder node pours from {source} in key="source" (a measuring cylinder with holds_liquid=true) into every {target} in key="targets" (measuring cylinders with holds_liquid=false), so it reuses that source instead of using each cylinder at most once.

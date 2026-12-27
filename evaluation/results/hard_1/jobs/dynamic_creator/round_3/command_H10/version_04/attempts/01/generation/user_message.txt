@@ -1,0 +1,1 @@
+COMMAND: Put the object that stands directly to the right of the red box into the crate.

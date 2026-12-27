@@ -1,0 +1,51 @@
+COMMAND: If at least three blocks are not red, put all blocks that are not red into the blue box. Otherwise, put them onto the palette. The red blocks go into the crate in both cases.
+EARLIER JUDGEMENTS:
+Attempt 2
+Tree:
+Sequence [Root]
+    FindAll(key="blocks", type="block") [FindBlocks]
+    Selector [ChooseDestination]
+        Sequence [AtLeastThreeBlocks]
+            HasCount(key="blocks", count=3, comparison="at least") [HasAtLeastThreeBlocks]
+            ForEach(source_key="blocks", target_key="blockAtLeastThree") [ForEachBlockWhenCountIsAtLeastThree]
+                Selector [RouteBlockWhenCountIsAtLeastThree]
+                    Sequence [RouteNonRedBlockToBlueBox]
+                        Inverter [BlockAtLeastThreeIsNotRed]
+                            HasProperty(obj="{blockAtLeastThree}", property="color", value="red") [BlockAtLeastThreeIsRed]
+                        FindOne(key="blueBox", type="box", color="blue") [FindBlueBox]
+                        Place(obj="{blockAtLeastThree}", location="{blueBox}") [PlaceNonRedBlockInBlueBox]
+                    Sequence [RouteRedBlockToCrateWhenCountIsAtLeastThree]
+                        HasProperty(obj="{blockAtLeastThree}", property="color", value="red") [BlockAtLeastThreeIsRedForCrate]
+                        FindOne(key="crateForRedBlockAtLeastThree", type="crate") [FindCrateForRedBlockWhenCountIsAtLeastThree]
+                        Place(obj="{blockAtLeastThree}", location="{crateForRedBlockAtLeastThree}") [PlaceRedBlockInCrateWhenCountIsAtLeastThree]
+        Sequence [AtMostTwoBlocks]
+            HasCount(key="blocks", count=2, comparison="at most") [HasAtMostTwoBlocks]
+            ForEach(source_key="blocks", target_key="blockAtMostTwo") [ForEachBlockWhenCountIsAtMostTwo]
+                Selector [RouteBlockWhenCountIsAtMostTwo]
+                    Sequence [RouteNonRedBlockToPalette]
+                        Inverter [BlockAtMostTwoIsNotRed]
+                            HasProperty(obj="{blockAtMostTwo}", property="color", value="red") [BlockAtMostTwoIsRed]
+                        FindOne(key="palette", type="palette") [FindPalette]
+                        Place(obj="{blockAtMostTwo}", location="{palette}") [PlaceNonRedBlockOnPalette]
+                    Sequence [RouteRedBlockToCrateWhenCountIsAtMostTwo]
+                        HasProperty(obj="{blockAtMostTwo}", property="color", value="red") [BlockAtMostTwoIsRedForCrate]
+                        FindOne(key="crateForRedBlockAtMostTwo", type="crate") [FindCrateForRedBlockWhenCountIsAtMostTwo]
+                        Place(obj="{blockAtMostTwo}", location="{crateForRedBlockAtMostTwo}") [PlaceRedBlockInCrateWhenCountIsAtMostTwo]
+Verdict: reject
+Errors: The branch condition counts all blocks instead of blocks that are not red, so the non-red blocks go to the wrong destination.
+Reason: HasCount [HasAtLeastThreeBlocks] checks key "blocks" without filtering for color, so the 6 total blocks make it select the blue-box branch even though only 2 blocks have color other than red; those non-red blocks should go onto the palette.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="blocks", type="block") [FindBlocks]
+    ForEach(source_key="blocks", target_key="block") [ForEachBlock]
+        Selector [RouteBlockByColor]
+            Sequence [RouteRedBlockToCrate]
+                HasProperty(obj="{block}", property="color", value="red") [BlockIsRed]
+                FindOne(key="crateForRedBlock", type="crate") [FindCrateForRedBlock]
+                Place(obj="{block}", location="{crateForRedBlock}") [PlaceRedBlockInCrate]
+            Sequence [RouteNonRedBlockToPalette]
+                Inverter [BlockIsNotRed]
+                    HasProperty(obj="{block}", property="color", value="red") [BlockIsRedForPalette]
+                FindOne(key="palette", type="palette") [FindPalette]
+                Place(obj="{block}", location="{palette}") [PlaceNonRedBlockOnPalette]

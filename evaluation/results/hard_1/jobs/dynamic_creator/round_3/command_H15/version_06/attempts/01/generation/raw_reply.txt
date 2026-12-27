@@ -1,0 +1,24 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCylinder" key="CylinderOne" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost"/>
+      <FindOne name="FindSecondCylinder" key="CylinderTwo" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="2"/>
+      <HasProperty name="CheckFirstCylinderHasLiquid" obj="{CylinderOne}" property="holds_liquid" value="True"/>
+      <Pour name="PourFirstIntoSecond" source="{CylinderOne}" target="{CylinderTwo}"/>
+      <FindOne name="FindSecondCylinderAgain" key="CylinderTwoSource" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="2"/>
+      <FindOne name="FindThirdCylinder" key="CylinderThree" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="3"/>
+      <HasProperty name="CheckSecondCylinderHasLiquid" obj="{CylinderTwoSource}" property="holds_liquid" value="True"/>
+      <Pour name="PourSecondIntoThird" source="{CylinderTwoSource}" target="{CylinderThree}"/>
+      <FindOne name="FindThirdCylinderAgain" key="CylinderThreeSource" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="3"/>
+      <FindOne name="FindFourthCylinder" key="CylinderFour" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="4"/>
+      <HasProperty name="CheckThirdCylinderHasLiquid" obj="{CylinderThreeSource}" property="holds_liquid" value="True"/>
+      <Pour name="PourThirdIntoFourth" source="{CylinderThreeSource}" target="{CylinderFour}"/>
+      <FindOne name="FindFourthCylinderAgain" key="CylinderFourSource" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="4"/>
+      <FindOne name="FindRightmostCylinder" key="CylinderFive" type="measuring cylinder" graspable="True" pour_container="True" position="rightmost"/>
+      <HasProperty name="CheckFourthCylinderHasLiquid" obj="{CylinderFourSource}" property="holds_liquid" value="True"/>
+      <Pour name="PourFourthIntoRightmost" source="{CylinderFourSource}" target="{CylinderFive}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

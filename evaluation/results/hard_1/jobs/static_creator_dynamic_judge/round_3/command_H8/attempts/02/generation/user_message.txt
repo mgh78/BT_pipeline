@@ -1,0 +1,78 @@
+COMMAND: Put all cubes that have the same colour as the leftmost cube into the crate, but leave the leftmost cube itself where it is.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCube" key="leftmost_cube" type="cube" position="leftmost"/>
+      <Selector name="SelectLeftmostCubeColor" memory="true">
+        <Sequence name="IfRed" memory="true">
+          <HasProperty name="LeftmostCubeIsRed" obj="{leftmost_cube}" property="color" value="red"/>
+          <FindAll name="FindRedCubes" key="matching_cubes" type="cube" color="red"/>
+          <FindOne name="FindCrateForRedCubes" key="crate" type="crate"/>
+          <ForEach name="PlaceRedCubes" source_key="matching_cubes" target_key="cube">
+            <Place name="PlaceRedCubeInCrate" obj="{cube}" location="{crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="IfBlue" memory="true">
+          <HasProperty name="LeftmostCubeIsBlue" obj="{leftmost_cube}" property="color" value="blue"/>
+          <FindAll name="FindBlueCubes" key="matching_cubes" type="cube" color="blue"/>
+          <FindOne name="FindCrateForBlueCubes" key="crate" type="crate"/>
+          <ForEach name="PlaceBlueCubes" source_key="matching_cubes" target_key="cube">
+            <Place name="PlaceBlueCubeInCrate" obj="{cube}" location="{crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="IfGreen" memory="true">
+          <HasProperty name="LeftmostCubeIsGreen" obj="{leftmost_cube}" property="color" value="green"/>
+          <FindAll name="FindGreenCubes" key="matching_cubes" type="cube" color="green"/>
+          <FindOne name="FindCrateForGreenCubes" key="crate" type="crate"/>
+          <ForEach name="PlaceGreenCubes" source_key="matching_cubes" target_key="cube">
+            <Place name="PlaceGreenCubeInCrate" obj="{cube}" location="{crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="IfDarkGreen" memory="true">
+          <HasProperty name="LeftmostCubeIsDarkGreen" obj="{leftmost_cube}" property="color" value="dark green"/>
+          <FindAll name="FindDarkGreenCubes" key="matching_cubes" type="cube" color="dark green"/>
+          <FindOne name="FindCrateForDarkGreenCubes" key="crate" type="crate"/>
+          <ForEach name="PlaceDarkGreenCubes" source_key="matching_cubes" target_key="cube">
+            <Place name="PlaceDarkGreenCubeInCrate" obj="{cube}" location="{crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="IfYellow" memory="true">
+          <HasProperty name="LeftmostCubeIsYellow" obj="{leftmost_cube}" property="color" value="yellow"/>
+          <FindAll name="FindYellowCubes" key="matching_cubes" type="cube" color="yellow"/>
+          <FindOne name="FindCrateForYellowCubes" key="crate" type="crate"/>
+          <ForEach name="PlaceYellowCubes" source_key="matching_cubes" target_key="cube">
+            <Place name="PlaceYellowCubeInCrate" obj="{cube}" location="{crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="IfWhite" memory="true">
+          <HasProperty name="LeftmostCubeIsWhite" obj="{leftmost_cube}" property="color" value="white"/>
+          <FindAll name="FindWhiteCubes" key="matching_cubes" type="cube" color="white"/>
+          <FindOne name="FindCrateForWhiteCubes" key="crate" type="crate"/>
+          <ForEach name="PlaceWhiteCubes" source_key="matching_cubes" target_key="cube">
+            <Place name="PlaceWhiteCubeInCrate" obj="{cube}" location="{crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="IfGrey" memory="true">
+          <HasProperty name="LeftmostCubeIsGrey" obj="{leftmost_cube}" property="color" value="grey"/>
+          <FindAll name="FindGreyCubes" key="matching_cubes" type="cube" color="grey"/>
+          <FindOne name="FindCrateForGreyCubes" key="crate" type="crate"/>
+          <ForEach name="PlaceGreyCubes" source_key="matching_cubes" target_key="cube">
+            <Place name="PlaceGreyCubeInCrate" obj="{cube}" location="{crate}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="IfBrown" memory="true">
+          <HasProperty name="LeftmostCubeIsBrown" obj="{leftmost_cube}" property="color" value="brown"/>
+          <FindAll name="FindBrownCubes" key="matching_cubes" type="cube" color="brown"/>
+          <FindOne name="FindCrateForBrownCubes" key="crate" type="crate"/>
+          <ForEach name="PlaceBrownCubes" source_key="matching_cubes" target_key="cube">
+            <Place name="PlaceBrownCubeInCrate" obj="{cube}" location="{crate}"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Every key is a plain name that is stored once: line 16: key="matching_cubes": "matching_cubes" is already stored on line 8; every key is stored once; line 17: key="crate": "crate" is already stored on line 9; every key is stored once; line 18: target_key="cube": "cube" is already stored on line 10; every key is stored once; line 24: key="matching_cubes": "matching_cubes" is already stored on line 8; every key is stored once; line 25: key="crate": "crate" is already stored on line 9; every key is stored once; line 26: target_key="cube": "cube" is already stored on line 10; every key is stored once; line 32: key="matching_cubes": "matching_cubes" is already stored on line 8; every key is stored once; line 33: key="crate": "crate" is already stored on line 9; every key is stored once; line 34: target_key="cube": "cube" is already stored on line 10; every key is stored once; line 40: key="matching_cubes": "matching_cubes" is already stored on line 8; every key is stored once; line 41: key="crate": "crate" is already stored on line 9; every key is stored once; line 42: target_key="cube": "cube" is already stored on line 10; every key is stored once; line 48: key="matching_cubes": "matching_cubes" is already stored on line 8; every key is stored once; line 49: key="crate": "crate" is already stored on line 9; every key is stored once; line 50: target_key="cube": "cube" is already stored on line 10; every key is stored once; line 56: key="matching_cubes": "matching_cubes" is already stored on line 8; every key is stored once; line 57: key="crate": "crate" is already stored on line 9; every key is stored once; line 58: target_key="cube": "cube" is already stored on line 10; every key is stored once; line 64: key="matching_cubes": "matching_cubes" is already stored on line 8; every key is stored once; line 65: key="crate": "crate" is already stored on line 9; every key is stored once; line 66: target_key="cube": "cube" is already stored on line 10; every key is stored once
+- Every object is a {key} stored before it is used: line 19: obj="{cube}": "cube" is the target of the ForEach on line 10 and can only be used inside it; line 27: obj="{cube}": "cube" is the target of the ForEach on line 10 and can only be used inside it; line 35: obj="{cube}": "cube" is the target of the ForEach on line 10 and can only be used inside it; line 43: obj="{cube}": "cube" is the target of the ForEach on line 10 and can only be used inside it; line 51: obj="{cube}": "cube" is the target of the ForEach on line 10 and can only be used inside it; line 59: obj="{cube}": "cube" is the target of the ForEach on line 10 and can only be used inside it; line 67: obj="{cube}": "cube" is the target of the ForEach on line 10 and can only be used inside it

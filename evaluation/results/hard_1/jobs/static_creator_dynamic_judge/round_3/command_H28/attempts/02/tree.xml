@@ -1,0 +1,10 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindOpenTubeToLeave" key="openTubeToLeave" type="test tube" closed="False"/>
+      <FindOne name="FindClosedTubeToLeave" key="closedTubeToLeave" type="test tube" closed="True"/>
+      <FindAll name="FindTestTubes" key="testTubes" type="test tube"/>
+      <FindOne name="FindFoamHolder" key="foamHolder" type="foam test tube holder"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

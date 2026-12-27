@@ -1,0 +1,6 @@
+{
+  "analysis": "Open test tubes: FindAll selects the three open tubes and orders them left-to-right by y; passes. Available caps: each iteration finds unused caps, and the scene has five for three open tubes; passes. Closure: each selected tube is closed with an unused cap, which becomes unavailable for later iterations; passes. As-many-as-possible behavior: the selector also succeeds when no caps remain, so iteration can continue; passes.",
+  "verdict": "accept",
+  "errors": [],
+  "reason": ""
+}

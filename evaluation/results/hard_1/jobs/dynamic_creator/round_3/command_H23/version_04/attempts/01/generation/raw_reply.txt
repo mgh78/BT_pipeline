@@ -1,0 +1,51 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindRedTubes" key="redTubes" type="test tube" graspable="True" liquid_color="red"/>
+      <FindAll name="FindAllTubes" key="tubes" type="test tube" graspable="True"/>
+      <ForEach name="ForEachTube" source_key="tubes" target_key="tube">
+        <Selector name="ShakeNonRedTube" memory="true">
+          <Sequence name="ProcessNonRedTube" memory="true">
+            <Inverter name="TubeIsNotRed">
+              <HasProperty name="TubeIsRed" obj="{tube}" property="liquid_color" value="red"/>
+            </Inverter>
+            <Selector name="CloseTubeIfOpen" memory="true">
+              <Sequence name="TubeAlreadyClosed" memory="true">
+                <HasProperty name="TubeIsClosed" obj="{tube}" property="closed" value="True"/>
+              </Sequence>
+              <Sequence name="CloseOpenTube" memory="true">
+                <HasProperty name="TubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                <FindOne name="FindFreeTubeCap" key="freeCap" type="closure" in_use="False" graspable="True"/>
+                <Close name="CloseTube" obj="{tube}" closing_obj="{freeCap}"/>
+              </Sequence>
+            </Selector>
+            <Shake name="ShakeTubeTwice" obj="{tube}" times="2"/>
+          </Sequence>
+          <HasProperty name="TubeIsRedForSkip" obj="{tube}" property="liquid_color" value="red"/>
+        </Selector>
+      </ForEach>
+      <Selector name="ShakeRightmostRedWhenNeeded" memory="true">
+        <Sequence name="ProcessRightmostRedTube" memory="true">
+          <HasCount name="AtLeastTwoRedTubes" key="redTubes" count="2" comparison="at least"/>
+          <FindOne name="FindRightmostRedTube" key="rightmostRedTube" type="test tube" graspable="True" liquid_color="red" position="rightmost"/>
+          <Selector name="CloseRightmostRedTubeIfOpen" memory="true">
+            <Sequence name="RightmostRedTubeAlreadyClosed" memory="true">
+              <HasProperty name="RightmostRedTubeIsClosed" obj="{rightmostRedTube}" property="closed" value="True"/>
+            </Sequence>
+            <Sequence name="CloseOpenRightmostRedTube" memory="true">
+              <HasProperty name="RightmostRedTubeIsOpen" obj="{rightmostRedTube}" property="closed" value="False"/>
+              <FindOne name="FindFreeCapForRightmostRedTube" key="freeCapForRightmostRedTube" type="closure" in_use="False" graspable="True"/>
+              <Close name="CloseRightmostRedTube" obj="{rightmostRedTube}" closing_obj="{freeCapForRightmostRedTube}"/>
+            </Sequence>
+          </Selector>
+          <Shake name="ShakeRightmostRedTubeTwice" obj="{rightmostRedTube}" times="2"/>
+        </Sequence>
+        <Inverter name="FewerThanTwoRedTubes">
+          <HasCount name="AtLeastTwoRedTubesForOpposite" key="redTubes" count="2" comparison="at least"/>
+        </Inverter>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

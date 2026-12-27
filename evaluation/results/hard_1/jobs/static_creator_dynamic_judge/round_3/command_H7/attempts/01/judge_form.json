@@ -1,0 +1,8 @@
+{
+  "analysis": "Check that cubes are found: passes; the table has cubes. Check that the crate is found: passes; the grey crate is a fixed crate. Check that one cube of each colour stays on the table while all others go into the crate: fails; the loop places every found cube in the crate.",
+  "verdict": "reject",
+  "errors": [
+    "The loop puts every cube into the crate, leaving none of any colour on the table."
+  ],
+  "reason": "ForEachCube iterates over every object in key \"cubes\" found with type=\"cube\" and graspable=true, and PlaceCubeInCrate places each one in the crate instead of leaving one cube of every colour on the table."
+}

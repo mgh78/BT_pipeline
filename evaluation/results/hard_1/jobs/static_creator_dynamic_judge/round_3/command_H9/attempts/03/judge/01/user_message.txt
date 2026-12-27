@@ -1,0 +1,30 @@
+COMMAND: Put all cubes that stand to the left of the red box into the red box.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="redBox", type="box", color="red", graspable=false) [FindRedBox]
+    FindAll(key="cubes", type="cube", graspable=true, position="leftmost") [FindCubes]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Place(obj="{cube}", location="{redBox}") [PlaceCubeInRedBox]
+Verdict: reject
+Errors: FindAll selects cubes on both sides of the red box, so the tree places extra cubes into it.
+Reason: FindAll [FindCubes] stores every graspable cube under key "cubes"; it does not filter by position relative to the red box at y=-0.040, so it also selects cubes with higher y values that are not to its left.
+
+Attempt 2
+Tree:
+Sequence [Root]
+    FindOne(key="redBox", type="box", color="red", graspable=false) [FindRedBox]
+    FindAll(key="cubes", type="cube", area="left", graspable=true) [FindCubesOnLeftSide]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Place(obj="{cube}", location="{redBox}") [PlaceCubeInRedBox]
+Verdict: reject
+Errors: FindAll omits a cube that is left of the red box.
+Reason: FindCubesOnLeftSide stores cubes under key "cubes" with area="left", which requires y<-0.2 and misses the red cube at y=-0.160, even though it is left of the red box at y=-0.040.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="redBox", type="box", color="red", graspable=false) [FindRedBox]
+    FindAll(key="cubes", type="cube", graspable=true) [FindCubes]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Place(obj="{cube}", location="{redBox}") [PlaceCubeInRedBox]
