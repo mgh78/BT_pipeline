@@ -1,0 +1,97 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidCylinders" key="liquidCylinders" type="measuring cylinder" graspable="True" holds_liquid="True"/>
+      <FindAll name="FindEmptyCylinders" key="emptyCylinders" type="measuring cylinder" graspable="True" holds_liquid="False"/>
+      <Selector name="ChooseByLiquidToEmptyRatio" memory="true">
+        <Sequence name="PourWhenRatioMet" memory="true">
+          <Selector name="RatioIsMet" memory="true">
+            <Sequence name="RatioWithZeroEmpty" memory="true">
+              <HasCount name="NoEmptyCylinders" key="emptyCylinders" count="0"/>
+              <HasCount name="AnyLiquidCylinders" key="liquidCylinders" count="0" comparison="at least"/>
+            </Sequence>
+            <Sequence name="RatioWithOneEmpty" memory="true">
+              <HasCount name="OneEmptyCylinder" key="emptyCylinders" count="1"/>
+              <HasCount name="AtLeastTwoLiquidCylinders" key="liquidCylinders" count="2" comparison="at least"/>
+            </Sequence>
+            <Sequence name="RatioWithTwoEmpty" memory="true">
+              <HasCount name="TwoEmptyCylinders" key="emptyCylinders" count="2"/>
+              <HasCount name="AtLeastFourLiquidCylinders" key="liquidCylinders" count="4" comparison="at least"/>
+            </Sequence>
+            <Sequence name="RatioWithThreeEmpty" memory="true">
+              <HasCount name="ThreeEmptyCylinders" key="emptyCylinders" count="3"/>
+              <HasCount name="AtLeastSixLiquidCylinders" key="liquidCylinders" count="6" comparison="at least"/>
+            </Sequence>
+            <Sequence name="RatioWithFourEmpty" memory="true">
+              <HasCount name="FourEmptyCylinders" key="emptyCylinders" count="4"/>
+              <HasCount name="AtLeastEightLiquidCylinders" key="liquidCylinders" count="8" comparison="at least"/>
+            </Sequence>
+            <Sequence name="RatioWithFiveEmpty" memory="true">
+              <HasCount name="FiveEmptyCylinders" key="emptyCylinders" count="5"/>
+              <HasCount name="AtLeastTenLiquidCylinders" key="liquidCylinders" count="10" comparison="at least"/>
+            </Sequence>
+            <Sequence name="RatioWithSixEmpty" memory="true">
+              <HasCount name="SixEmptyCylinders" key="emptyCylinders" count="6"/>
+              <HasCount name="AtLeastTwelveLiquidCylinders" key="liquidCylinders" count="12" comparison="at least"/>
+            </Sequence>
+            <Sequence name="RatioWithSevenEmpty" memory="true">
+              <HasCount name="SevenEmptyCylinders" key="emptyCylinders" count="7"/>
+              <HasCount name="AtLeastFourteenLiquidCylinders" key="liquidCylinders" count="14" comparison="at least"/>
+            </Sequence>
+            <Sequence name="RatioWithEightEmpty" memory="true">
+              <HasCount name="EightEmptyCylinders" key="emptyCylinders" count="8"/>
+              <HasCount name="AtLeastSixteenLiquidCylinders" key="liquidCylinders" count="16" comparison="at least"/>
+            </Sequence>
+          </Selector>
+          <ForEach name="ForEachLiquidCylinder" source_key="liquidCylinders" target_key="liquidCylinder">
+            <Sequence name="PourCylinderIntoBowl" memory="true">
+              <FindOne name="FindPourTargetBowl" key="pourTargetBowl" type="bowl" pour_container="True"/>
+              <Pour name="PourLiquidCylinder" source="{liquidCylinder}" target="{pourTargetBowl}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ShakeWhenRatioNotMet" memory="true">
+          <Selector name="RatioIsNotMet" memory="true">
+            <Sequence name="NotRatioWithOneEmpty" memory="true">
+              <HasCount name="OneEmptyForNotMet" key="emptyCylinders" count="1"/>
+              <HasCount name="FewerThanTwoLiquidCylinders" key="liquidCylinders" count="1" comparison="at most"/>
+            </Sequence>
+            <Sequence name="NotRatioWithTwoEmpty" memory="true">
+              <HasCount name="TwoEmptyForNotMet" key="emptyCylinders" count="2"/>
+              <HasCount name="FewerThanFourLiquidCylinders" key="liquidCylinders" count="3" comparison="at most"/>
+            </Sequence>
+            <Sequence name="NotRatioWithThreeEmpty" memory="true">
+              <HasCount name="ThreeEmptyForNotMet" key="emptyCylinders" count="3"/>
+              <HasCount name="FewerThanSixLiquidCylinders" key="liquidCylinders" count="5" comparison="at most"/>
+            </Sequence>
+            <Sequence name="NotRatioWithFourEmpty" memory="true">
+              <HasCount name="FourEmptyForNotMet" key="emptyCylinders" count="4"/>
+              <HasCount name="FewerThanEightLiquidCylinders" key="liquidCylinders" count="7" comparison="at most"/>
+            </Sequence>
+            <Sequence name="NotRatioWithFiveEmpty" memory="true">
+              <HasCount name="FiveEmptyForNotMet" key="emptyCylinders" count="5"/>
+              <HasCount name="FewerThanTenLiquidCylinders" key="liquidCylinders" count="9" comparison="at most"/>
+            </Sequence>
+            <Sequence name="NotRatioWithSixEmpty" memory="true">
+              <HasCount name="SixEmptyForNotMet" key="emptyCylinders" count="6"/>
+              <HasCount name="FewerThanTwelveLiquidCylinders" key="liquidCylinders" count="11" comparison="at most"/>
+            </Sequence>
+            <Sequence name="NotRatioWithSevenEmpty" memory="true">
+              <HasCount name="SevenEmptyForNotMet" key="emptyCylinders" count="7"/>
+              <HasCount name="FewerThanFourteenLiquidCylinders" key="liquidCylinders" count="13" comparison="at most"/>
+            </Sequence>
+            <Sequence name="NotRatioWithEightEmpty" memory="true">
+              <HasCount name="EightEmptyForNotMet" key="emptyCylinders" count="8"/>
+              <HasCount name="FewerThanSixteenLiquidCylinders" key="liquidCylinders" count="15" comparison="at most"/>
+            </Sequence>
+          </Selector>
+          <ForEach name="ForEachEmptyCylinder" source_key="emptyCylinders" target_key="emptyCylinder">
+            <Shake name="ShakeEmptyCylinderTwice" obj="{emptyCylinder}" times="2"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

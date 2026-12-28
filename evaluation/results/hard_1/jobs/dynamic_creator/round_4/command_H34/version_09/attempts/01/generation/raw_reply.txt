@@ -1,0 +1,40 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindMarkedPackagesForCount" key="markedPackages" type="package" marked="True"/>
+      <Selector name="ChooseMarkedPackageCase" memory="true">
+        <Sequence name="AtLeastTwoMarkedPackages" memory="true">
+          <HasCount name="AtLeastTwoMarkedPackagesCheck" key="markedPackages" count="2" comparison="at least"/>
+          <FindAll name="FindTwoFrontmostMarkedPackages" key="frontmostMarkedPackages" type="package" marked="True" position="frontmost" limit="2"/>
+          <FindAll name="FindAllPackagesForBlueBox" key="allPackagesForBlueBox" type="package" graspable="True"/>
+          <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+          <ForEach name="ForEachPackageToBlueBox" source_key="allPackagesForBlueBox" target_key="packageToBlueBox">
+            <Place name="PlacePackageInBlueBox" obj="{packageToBlueBox}" location="{blueBox}"/>
+          </ForEach>
+          <FindOne name="FindPalette" key="palette" type="palette"/>
+          <ForEach name="ForEachFrontmostMarkedPackageToPalette" source_key="frontmostMarkedPackages" target_key="frontmostMarkedPackage">
+            <Place name="PlaceFrontmostMarkedPackageOnPalette" obj="{frontmostMarkedPackage}" location="{palette}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ExactlyOneMarkedPackage" memory="true">
+          <HasCount name="ExactlyOneMarkedPackageCheck" key="markedPackages" count="1"/>
+          <FindOne name="FindSoleMarkedPackage" key="soleMarkedPackage" type="package" marked="True"/>
+          <FindOne name="FindRedBox" key="redBox" type="box" color="red"/>
+          <Place name="PlaceSoleMarkedPackageInRedBox" obj="{soleMarkedPackage}" location="{redBox}"/>
+        </Sequence>
+        <Sequence name="NoMarkedPackages" memory="true">
+          <HasCount name="NoMarkedPackagesCheck" key="markedPackages" count="0"/>
+        </Sequence>
+      </Selector>
+      <FindAll name="FindOpenTestTubes" key="openTestTubes" type="test tube" closed="False" graspable="True"/>
+      <ForEach name="ForEachOpenTestTube" source_key="openTestTubes" target_key="openTestTube">
+        <Sequence name="CloseOpenTestTube" memory="true">
+          <FindOne name="FindUnusedTestTubeCap" key="unusedTestTubeCap" type="closure" in_use="False" graspable="True"/>
+          <Close name="CloseTestTube" obj="{openTestTube}" closing_obj="{unusedTestTubeCap}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

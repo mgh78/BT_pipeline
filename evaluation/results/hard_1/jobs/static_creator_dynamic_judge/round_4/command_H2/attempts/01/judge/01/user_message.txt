@@ -1,0 +1,7 @@
+COMMAND: Put all cubes into the right crate, except the leftmost cube.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="cubes", type="cube") [FindCubes]
+    FindOne(key="crate", type="crate") [FindRightCrate]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Place(obj="{cube}", location="{crate}") [PlaceCubeInCrate]

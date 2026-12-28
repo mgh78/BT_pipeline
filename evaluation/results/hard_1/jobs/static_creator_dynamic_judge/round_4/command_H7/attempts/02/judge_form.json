@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: identify all cubes — passes; leave one cube of each colour on the table — fails; put all other cubes into the crate — fails because the tree performs no placement.",
+  "verdict": "reject",
+  "errors": [
+    "The tree only finds cubes and does not leave one of each colour while placing the extras in the crate."
+  ],
+  "reason": "FindAllCubes stores every object with type=\"cube\" and graspable=true in {cubes}, but no node keeps one per colour on the table or places the other cubes in the crate."
+}

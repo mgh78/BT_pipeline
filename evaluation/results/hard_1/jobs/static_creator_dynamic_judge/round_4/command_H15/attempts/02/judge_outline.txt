@@ -1,0 +1,7 @@
+Sequence [Root]
+    FindOne(key="cylinder1", type="measuring cylinder", graspable=true, holds_liquid=true, position="leftmost") [FindLeftmostCylinder]
+    FindOne(key="cylinder2", type="measuring cylinder", graspable=true, pour_container=true, position="leftmost", nth=2) [FindSecondCylinder]
+    Pour(source="{cylinder1}", target="{cylinder2}") [PourFirstIntoSecond]
+    FindOne(key="cylinder2WithLiquid", type="measuring cylinder", graspable=true, holds_liquid=true, position="leftmost", nth=2) [FindSecondCylinderWithLiquid]
+    FindOne(key="cylinder3", type="measuring cylinder", graspable=true, pour_container=true, position="leftmost", nth=3) [FindThirdCylinder]
+    Pour(source="{cylinder2WithLiquid}", target="{cylinder3}") [PourSecondIntoThird]

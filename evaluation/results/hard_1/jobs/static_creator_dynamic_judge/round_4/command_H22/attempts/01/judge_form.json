@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: identify and order all graspable, closable test tubes — passes; the FindAll list contains four tubes ordered left to right. Shake each tube the required number of times — fails; the tree has steps only for the first, second, and third tubes. Prevent spills — passes for the tubes it handles, since open tubes are closed before shaking and already-closed tubes are shaken closed.",
+  "verdict": "reject",
+  "errors": [
+    "The fourth tube is never shaken."
+  ],
+  "reason": "FindAllTestTubes stores four objects in key tubes with type=test tube, closable=true, and graspable=true, but the tree has no fourth-tube branch, so the fourth tube is not shaken four times."
+}

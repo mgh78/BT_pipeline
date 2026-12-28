@@ -1,0 +1,8 @@
+Sequence [Root]
+    FindOne(key="target", type="measuring cylinder", liquid_color="red", holds_liquid=true, position="leftmost") [FindLeftmostRedMeasuringCylinder]
+    FindAll(key="red_bottles", type="bottle", liquid_color="red", holds_liquid=true, graspable=true, pour_container=true) [FindRedBottles]
+    ForEach(source_key="red_bottles", target_key="bottle_source") [ForEachRedBottle]
+        Pour(source="{bottle_source}", target="{target}") [PourRedBottleIntoCylinder]
+    FindAll(key="red_cups", type="cup", liquid_color="red", holds_liquid=true, graspable=true, pour_container=true) [FindRedCups]
+    ForEach(source_key="red_cups", target_key="cup_source") [ForEachRedCup]
+        Pour(source="{cup_source}", target="{target}") [PourRedCupIntoCylinder]

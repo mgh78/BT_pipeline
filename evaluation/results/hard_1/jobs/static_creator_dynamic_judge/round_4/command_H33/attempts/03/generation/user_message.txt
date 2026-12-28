@@ -1,0 +1,64 @@
+COMMAND: Tidy up the table: put the cubes into the red box, the cuboids into the crate, the marked packages onto the palette and the other packages into the blue box. But leave everything that is white where it is, and also the leftmost cuboid.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="ChooseCubeAction" memory="true">
+          <Sequence name="LeaveWhiteCube" memory="true">
+            <HasProperty name="CubeIsWhite" obj="{cube}" property="color" value="white"/>
+          </Sequence>
+          <Sequence name="PlaceNonWhiteCube" memory="true">
+            <Inverter name="CubeIsNotWhite">
+              <HasProperty name="CubeIsWhiteForInverter" obj="{cube}" property="color" value="white"/>
+            </Inverter>
+            <FindOne name="FindRedBox" key="redBox" type="box" color="red"/>
+            <Place name="PlaceCubeInRedBox" obj="{cube}" location="{redBox}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+      <FindOne name="FindFirstMovableCuboid" key="movableCuboid" type="cuboid" graspable="True" position="leftmost" nth="2"/>
+      <Selector name="ChooseCuboidAction" memory="true">
+        <Sequence name="LeaveWhiteCuboid" memory="true">
+          <HasProperty name="CuboidIsWhite" obj="{movableCuboid}" property="color" value="white"/>
+        </Sequence>
+        <Sequence name="PlaceNonWhiteCuboidInCrate" memory="true">
+          <Inverter name="CuboidIsNotWhite">
+            <HasProperty name="CuboidIsWhiteForInverter" obj="{movableCuboid}" property="color" value="white"/>
+          </Inverter>
+          <FindOne name="FindCrate" key="crate" type="crate"/>
+          <Place name="PlaceCuboidInCrate" obj="{movableCuboid}" location="{crate}"/>
+        </Sequence>
+      </Selector>
+      <FindAll name="FindPackages" key="packages" type="package" graspable="True"/>
+      <ForEach name="ForEachPackage" source_key="packages" target_key="package">
+        <Selector name="ChoosePackageAction" memory="true">
+          <Sequence name="LeaveWhitePackage" memory="true">
+            <HasProperty name="PackageIsWhite" obj="{package}" property="color" value="white"/>
+          </Sequence>
+          <Sequence name="HandleNonWhitePackage" memory="true">
+            <Inverter name="PackageIsNotWhite">
+              <HasProperty name="PackageIsWhiteForInverter" obj="{package}" property="color" value="white"/>
+            </Inverter>
+            <Selector name="ChoosePackageDestination" memory="true">
+              <Sequence name="PlaceMarkedPackageOnPalette" memory="true">
+                <HasProperty name="PackageIsMarked" obj="{package}" property="marked" value="True"/>
+                <FindOne name="FindPalette" key="palette" type="palette"/>
+                <Place name="PlaceMarkedPackageOnPaletteAction" obj="{package}" location="{palette}"/>
+              </Sequence>
+              <Sequence name="PlaceUnmarkedPackageInBlueBox" memory="true">
+                <HasProperty name="PackageIsUnmarked" obj="{package}" property="marked" value="False"/>
+                <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+                <Place name="PlaceUnmarkedPackageInBlueBoxAction" obj="{package}" location="{blueBox}"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree handles only the second-leftmost cuboid and leaves the other eligible cuboids unmoved..
+Reason: FindFirstMovableCuboid stores only the second object matching key {movableCuboid} with type=cuboid, graspable=true, position=leftmost, nth=2, and no iteration handles the remaining cuboids, so red_cuboid_2 is not placed in the crate.

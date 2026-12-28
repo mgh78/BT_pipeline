@@ -1,0 +1,4 @@
+Sequence [Root]
+    FindOne(key="cube", type="cube", position="leftmost", nth=2) [FindSecondCubeFromLeft]
+    FindOne(key="crate", type="crate", position="rightmost") [FindRightmostCrate]
+    Place(obj="{cube}", location="{crate}") [PlaceSecondCubeInCrate]

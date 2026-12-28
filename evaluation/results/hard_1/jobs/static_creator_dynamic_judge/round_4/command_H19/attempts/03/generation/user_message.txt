@@ -1,0 +1,28 @@
+COMMAND: If at least twice as many measuring cylinders hold liquid as are empty, pour all that hold liquid into the bowl. Otherwise, shake every empty one two times.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEmptyCylinders" key="emptyCylinders" type="measuring cylinder" holds_liquid="False"/>
+      <FindAll name="FindLiquidCylinders" key="liquidCylinders" type="measuring cylinder" holds_liquid="True"/>
+      <Selector name="ChooseAction" memory="true">
+        <Sequence name="EnoughLiquidForTwoEmpty" memory="true">
+          <HasCount name="HasTwoEmptyCylinders" key="emptyCylinders" count="2"/>
+          <HasCount name="HasAtLeastFourLiquidCylinders" key="liquidCylinders" count="4" comparison="at least"/>
+          <ForEach name="ForEachLiquidCylinderToPour" source_key="liquidCylinders" target_key="liquidCylinder">
+            <Sequence name="PourLiquidCylinderIntoBowl" memory="true">
+              <FindOne name="FindBowl" key="bowl" type="bowl"/>
+              <Pour name="PourLiquidCylinder" source="{liquidCylinder}" target="{bowl}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <ForEach name="ForEachEmptyCylinderToShake" source_key="emptyCylinders" target_key="emptyCylinder">
+          <Shake name="ShakeEmptyCylinder" obj="{emptyCylinder}" times="2"/>
+        </ForEach>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The branch condition hard-codes counts instead of checking the required two-to-one ratio..
+Reason: HasCount key="emptyCylinders" requires exactly 2 and HasCount key="liquidCylinders" requires at least 4, so the tree does not implement the ratio condition for these properties on other tables (for example, 3 empty and 6 liquid-holding cylinders would incorrectly select shaking).

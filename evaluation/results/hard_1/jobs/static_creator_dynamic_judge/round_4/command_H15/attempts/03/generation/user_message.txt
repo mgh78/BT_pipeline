@@ -1,0 +1,17 @@
+COMMAND: Pour the leftmost measuring cylinder into the next one on its right, then that one into the next one, and so on, until all the liquid is in the rightmost measuring cylinder.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCylinder" key="cylinder1" type="measuring cylinder" graspable="True" holds_liquid="True" position="leftmost"/>
+      <FindOne name="FindSecondCylinder" key="cylinder2" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="2"/>
+      <Pour name="PourFirstIntoSecond" source="{cylinder1}" target="{cylinder2}"/>
+      <FindOne name="FindSecondCylinderWithLiquid" key="cylinder2WithLiquid" type="measuring cylinder" graspable="True" holds_liquid="True" position="leftmost" nth="2"/>
+      <FindOne name="FindThirdCylinder" key="cylinder3" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="3"/>
+      <Pour name="PourSecondIntoThird" source="{cylinder2WithLiquid}" target="{cylinder3}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The second pour selects the wrong source and does not continue the cascade to the rightmost cylinder..
+Reason: FindOne key="cylinder2WithLiquid" with type="measuring cylinder", graspable=true, holds_liquid=true, position="leftmost", nth=2 finds the blue-liquid fourth cylinder after the first pour empties the leftmost one, so the following Pour sends that liquid into the third cylinder and leaves liquid outside the rightmost cylinder.

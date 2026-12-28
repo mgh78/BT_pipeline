@@ -1,0 +1,211 @@
+<!--
+  Scene:    liquids
+  Mode:     Dynamic creator
+  Command:  If at least twice as many measuring cylinders hold liquid as are empty, pour all that hold liquid into the bowl. Otherwise, shake every empty one two times.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidCylinders" key="liquidCylinders" type="measuring cylinder" holds_liquid="True"/>
+      <FindAll name="FindEmptyCylinders" key="emptyCylinders" type="measuring cylinder" holds_liquid="False"/>
+      <Selector name="ChooseByCounts" memory="true">
+        <Sequence name="ZeroEmptyCylinders" memory="true">
+          <HasCount name="NoEmptyCylinders" key="emptyCylinders" count="0"/>
+          <HasCount name="AtLeastZeroLiquidCylinders" key="liquidCylinders" count="0" comparison="at least"/>
+          <FindOne name="FindBowlForZero" key="bowlForZero" type="bowl"/>
+          <ForEach name="PourEachLiquidForZero" source_key="liquidCylinders" target_key="liquidZero">
+            <Pour name="PourLiquidZero" source="{liquidZero}" target="{bowlForZero}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="OneEmptyAndEnoughLiquid" memory="true">
+          <HasCount name="ExactlyOneEmpty" key="emptyCylinders" count="1"/>
+          <HasCount name="AtLeastTwoLiquid" key="liquidCylinders" count="2" comparison="at least"/>
+          <FindOne name="FindBowlForOne" key="bowlForOne" type="bowl"/>
+          <ForEach name="PourEachLiquidForOne" source_key="liquidCylinders" target_key="liquidOne">
+            <Pour name="PourLiquidOne" source="{liquidOne}" target="{bowlForOne}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="OneEmptyAndNotEnoughLiquid" memory="true">
+          <HasCount name="ExactlyOneEmptyForShake" key="emptyCylinders" count="1"/>
+          <Inverter name="FewerThanTwoLiquid">
+            <HasCount name="AtLeastTwoLiquidForCheck" key="liquidCylinders" count="2" comparison="at least"/>
+          </Inverter>
+          <ForEach name="ShakeEachEmptyForOne" source_key="emptyCylinders" target_key="emptyOne">
+            <Shake name="ShakeEmptyOne" obj="{emptyOne}" times="2"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="TwoEmptyAndEnoughLiquid" memory="true">
+          <HasCount name="ExactlyTwoEmpty" key="emptyCylinders" count="2"/>
+          <HasCount name="AtLeastFourLiquid" key="liquidCylinders" count="4" comparison="at least"/>
+          <FindOne name="FindBowlForTwo" key="bowlForTwo" type="bowl"/>
+          <ForEach name="PourEachLiquidForTwo" source_key="liquidCylinders" target_key="liquidTwo">
+            <Pour name="PourLiquidTwo" source="{liquidTwo}" target="{bowlForTwo}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="TwoEmptyAndNotEnoughLiquid" memory="true">
+          <HasCount name="ExactlyTwoEmptyForShake" key="emptyCylinders" count="2"/>
+          <Inverter name="FewerThanFourLiquid">
+            <HasCount name="AtLeastFourLiquidForCheck" key="liquidCylinders" count="4" comparison="at least"/>
+          </Inverter>
+          <ForEach name="ShakeEachEmptyForTwo" source_key="emptyCylinders" target_key="emptyTwo">
+            <Shake name="ShakeEmptyTwo" obj="{emptyTwo}" times="2"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ThreeEmptyAndEnoughLiquid" memory="true">
+          <HasCount name="ExactlyThreeEmpty" key="emptyCylinders" count="3"/>
+          <HasCount name="AtLeastSixLiquid" key="liquidCylinders" count="6" comparison="at least"/>
+          <FindOne name="FindBowlForThree" key="bowlForThree" type="bowl"/>
+          <ForEach name="PourEachLiquidForThree" source_key="liquidCylinders" target_key="liquidThree">
+            <Pour name="PourLiquidThree" source="{liquidThree}" target="{bowlForThree}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ThreeEmptyAndNotEnoughLiquid" memory="true">
+          <HasCount name="ExactlyThreeEmptyForShake" key="emptyCylinders" count="3"/>
+          <Inverter name="FewerThanSixLiquid">
+            <HasCount name="AtLeastSixLiquidForCheck" key="liquidCylinders" count="6" comparison="at least"/>
+          </Inverter>
+          <ForEach name="ShakeEachEmptyForThree" source_key="emptyCylinders" target_key="emptyThree">
+            <Shake name="ShakeEmptyThree" obj="{emptyThree}" times="2"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FourEmptyAndEnoughLiquid" memory="true">
+          <HasCount name="ExactlyFourEmpty" key="emptyCylinders" count="4"/>
+          <HasCount name="AtLeastEightLiquid" key="liquidCylinders" count="8" comparison="at least"/>
+          <FindOne name="FindBowlForFour" key="bowlForFour" type="bowl"/>
+          <ForEach name="PourEachLiquidForFour" source_key="liquidCylinders" target_key="liquidFour">
+            <Pour name="PourLiquidFour" source="{liquidFour}" target="{bowlForFour}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FourEmptyAndNotEnoughLiquid" memory="true">
+          <HasCount name="ExactlyFourEmptyForShake" key="emptyCylinders" count="4"/>
+          <Inverter name="FewerThanEightLiquid">
+            <HasCount name="AtLeastEightLiquidForCheck" key="liquidCylinders" count="8" comparison="at least"/>
+          </Inverter>
+          <ForEach name="ShakeEachEmptyForFour" source_key="emptyCylinders" target_key="emptyFour">
+            <Shake name="ShakeEmptyFour" obj="{emptyFour}" times="2"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FiveEmptyAndEnoughLiquid" memory="true">
+          <HasCount name="ExactlyFiveEmpty" key="emptyCylinders" count="5"/>
+          <HasCount name="AtLeastTenLiquid" key="liquidCylinders" count="10" comparison="at least"/>
+          <FindOne name="FindBowlForFive" key="bowlForFive" type="bowl"/>
+          <ForEach name="PourEachLiquidForFive" source_key="liquidCylinders" target_key="liquidFive">
+            <Pour name="PourLiquidFive" source="{liquidFive}" target="{bowlForFive}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FiveEmptyAndNotEnoughLiquid" memory="true">
+          <HasCount name="ExactlyFiveEmptyForShake" key="emptyCylinders" count="5"/>
+          <Inverter name="FewerThanTenLiquid">
+            <HasCount name="AtLeastTenLiquidForCheck" key="liquidCylinders" count="10" comparison="at least"/>
+          </Inverter>
+          <ForEach name="ShakeEachEmptyForFive" source_key="emptyCylinders" target_key="emptyFive">
+            <Shake name="ShakeEmptyFive" obj="{emptyFive}" times="2"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="SixEmptyAndEnoughLiquid" memory="true">
+          <HasCount name="ExactlySixEmpty" key="emptyCylinders" count="6"/>
+          <HasCount name="AtLeastTwelveLiquid" key="liquidCylinders" count="12" comparison="at least"/>
+          <FindOne name="FindBowlForSix" key="bowlForSix" type="bowl"/>
+          <ForEach name="PourEachLiquidForSix" source_key="liquidCylinders" target_key="liquidSix">
+            <Pour name="PourLiquidSix" source="{liquidSix}" target="{bowlForSix}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="SixEmptyAndNotEnoughLiquid" memory="true">
+          <HasCount name="ExactlySixEmptyForShake" key="emptyCylinders" count="6"/>
+          <Inverter name="FewerThanTwelveLiquid">
+            <HasCount name="AtLeastTwelveLiquidForCheck" key="liquidCylinders" count="12" comparison="at least"/>
+          </Inverter>
+          <ForEach name="ShakeEachEmptyForSix" source_key="emptyCylinders" target_key="emptySix">
+            <Shake name="ShakeEmptySix" obj="{emptySix}" times="2"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="SevenEmptyAndEnoughLiquid" memory="true">
+          <HasCount name="ExactlySevenEmpty" key="emptyCylinders" count="7"/>
+          <HasCount name="AtLeastFourteenLiquid" key="liquidCylinders" count="14" comparison="at least"/>
+          <FindOne name="FindBowlForSeven" key="bowlForSeven" type="bowl"/>
+          <ForEach name="PourEachLiquidForSeven" source_key="liquidCylinders" target_key="liquidSeven">
+            <Pour name="PourLiquidSeven" source="{liquidSeven}" target="{bowlForSeven}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="SevenEmptyAndNotEnoughLiquid" memory="true">
+          <HasCount name="ExactlySevenEmptyForShake" key="emptyCylinders" count="7"/>
+          <Inverter name="FewerThanFourteenLiquid">
+            <HasCount name="AtLeastFourteenLiquidForCheck" key="liquidCylinders" count="14" comparison="at least"/>
+          </Inverter>
+          <ForEach name="ShakeEachEmptyForSeven" source_key="emptyCylinders" target_key="emptySeven">
+            <Shake name="ShakeEmptySeven" obj="{emptySeven}" times="2"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="EightEmptyAndEnoughLiquid" memory="true">
+          <HasCount name="ExactlyEightEmpty" key="emptyCylinders" count="8"/>
+          <HasCount name="AtLeastSixteenLiquid" key="liquidCylinders" count="16" comparison="at least"/>
+          <FindOne name="FindBowlForEight" key="bowlForEight" type="bowl"/>
+          <ForEach name="PourEachLiquidForEight" source_key="liquidCylinders" target_key="liquidEight">
+            <Pour name="PourLiquidEight" source="{liquidEight}" target="{bowlForEight}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="EightEmptyAndNotEnoughLiquid" memory="true">
+          <HasCount name="ExactlyEightEmptyForShake" key="emptyCylinders" count="8"/>
+          <Inverter name="FewerThanSixteenLiquid">
+            <HasCount name="AtLeastSixteenLiquidForCheck" key="liquidCylinders" count="16" comparison="at least"/>
+          </Inverter>
+          <ForEach name="ShakeEachEmptyForEight" source_key="emptyCylinders" target_key="emptyEight">
+            <Shake name="ShakeEmptyEight" obj="{emptyEight}" times="2"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="NineEmptyAndEnoughLiquid" memory="true">
+          <HasCount name="ExactlyNineEmpty" key="emptyCylinders" count="9"/>
+          <HasCount name="AtLeastEighteenLiquid" key="liquidCylinders" count="18" comparison="at least"/>
+          <FindOne name="FindBowlForNine" key="bowlForNine" type="bowl"/>
+          <ForEach name="PourEachLiquidForNine" source_key="liquidCylinders" target_key="liquidNine">
+            <Pour name="PourLiquidNine" source="{liquidNine}" target="{bowlForNine}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="NineEmptyAndNotEnoughLiquid" memory="true">
+          <HasCount name="ExactlyNineEmptyForShake" key="emptyCylinders" count="9"/>
+          <Inverter name="FewerThanEighteenLiquid">
+            <HasCount name="AtLeastEighteenLiquidForCheck" key="liquidCylinders" count="18" comparison="at least"/>
+          </Inverter>
+          <ForEach name="ShakeEachEmptyForNine" source_key="emptyCylinders" target_key="emptyNine">
+            <Shake name="ShakeEmptyNine" obj="{emptyNine}" times="2"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="TenEmptyAndEnoughLiquid" memory="true">
+          <HasCount name="ExactlyTenEmpty" key="emptyCylinders" count="10"/>
+          <HasCount name="AtLeastTwentyLiquid" key="liquidCylinders" count="20" comparison="at least"/>
+          <FindOne name="FindBowlForTen" key="bowlForTen" type="bowl"/>
+          <ForEach name="PourEachLiquidForTen" source_key="liquidCylinders" target_key="liquidTen">
+            <Pour name="PourLiquidTen" source="{liquidTen}" target="{bowlForTen}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="TenEmptyAndNotEnoughLiquid" memory="true">
+          <HasCount name="ExactlyTenEmptyForShake" key="emptyCylinders" count="10"/>
+          <Inverter name="FewerThanTwentyLiquid">
+            <HasCount name="AtLeastTwentyLiquidForCheck" key="liquidCylinders" count="20" comparison="at least"/>
+          </Inverter>
+          <ForEach name="ShakeEachEmptyForTen" source_key="emptyCylinders" target_key="emptyTen">
+            <Shake name="ShakeEmptyTen" obj="{emptyTen}" times="2"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ElevenEmptyAndEnoughLiquid" memory="true">
+          <HasCount name="ExactlyElevenEmpty" key="emptyCylinders" count="11"/>
+          <HasCount name="AtLeastTwentyTwoLiquid" key="liquidCylinders" count="22" comparison="at least"/>
+          <FindOne name="FindBowlForEleven" key="bowlForEleven" type="bowl"/>
+          <ForEach name="PourEachLiquidForEleven" source_key="liquidCylinders" target_key="liquidEleven">
+            <Pour name="PourLiquidEleven" source="{liquidEleven}" target="{bowlForEleven}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ElevenEmptyAndNotEnoughLiquid" memory="true">
+          <HasCount name="ExactlyElevenEmptyForShake" key="emptyCylinders" count="11"/>
+          <Inverter name="FewerThanTwentyTwoLiquid">
+            <HasCount name="AtLeastTwentyTwoLiquidForCheck" key="liquidCylinders" count="22" comparison="at least"/>
+          </Inverter>
+          <ForEach name="ShakeEachEmptyForEleven" source_key="emptyCylinders" target_key="emptyEleven">
+            <Shake name="ShakeEmptyEleven" obj="{emptyEleven}" times="2"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

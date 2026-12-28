@@ -1,0 +1,61 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostTubeForClosing" key="tubeToClose1" type="test tube" graspable="True" position="leftmost" nth="1"/>
+      <Selector name="EnsureLeftmostTubeClosed" memory="true">
+        <Sequence name="CloseLeftmostTubeIfOpen" memory="true">
+          <HasProperty name="LeftmostTubeIsOpen" obj="{tubeToClose1}" property="closed" value="False"/>
+          <FindOne name="FindFreeCapForLeftmostTube" key="cap1" type="test tube cap" graspable="True" in_use="False"/>
+          <Close name="CloseLeftmostTube" obj="{tubeToClose1}" closing_obj="{cap1}"/>
+        </Sequence>
+        <Sequence name="LeftmostTubeAlreadyClosed" memory="true">
+          <HasProperty name="LeftmostTubeIsClosed" obj="{tubeToClose1}" property="closed" value="True"/>
+        </Sequence>
+      </Selector>
+      <FindOne name="FindClosedLeftmostTube" key="tube1" type="test tube" graspable="True" closed="True" position="leftmost" nth="1"/>
+      <Shake name="ShakeLeftmostTubeOnce" obj="{tube1}" times="1"/>
+
+      <FindOne name="FindSecondTubeForClosing" key="tubeToClose2" type="test tube" graspable="True" position="leftmost" nth="2"/>
+      <Selector name="EnsureSecondTubeClosed" memory="true">
+        <Sequence name="CloseSecondTubeIfOpen" memory="true">
+          <HasProperty name="SecondTubeIsOpen" obj="{tubeToClose2}" property="closed" value="False"/>
+          <FindOne name="FindFreeCapForSecondTube" key="cap2" type="test tube cap" graspable="True" in_use="False"/>
+          <Close name="CloseSecondTube" obj="{tubeToClose2}" closing_obj="{cap2}"/>
+        </Sequence>
+        <Sequence name="SecondTubeAlreadyClosed" memory="true">
+          <HasProperty name="SecondTubeIsClosed" obj="{tubeToClose2}" property="closed" value="True"/>
+        </Sequence>
+      </Selector>
+      <FindOne name="FindClosedSecondTube" key="tube2" type="test tube" graspable="True" closed="True" position="leftmost" nth="2"/>
+      <Shake name="ShakeSecondTubeTwice" obj="{tube2}" times="2"/>
+
+      <FindOne name="FindThirdTubeForClosing" key="tubeToClose3" type="test tube" graspable="True" position="leftmost" nth="3"/>
+      <Selector name="EnsureThirdTubeClosed" memory="true">
+        <Sequence name="CloseThirdTubeIfOpen" memory="true">
+          <HasProperty name="ThirdTubeIsOpen" obj="{tubeToClose3}" property="closed" value="False"/>
+          <FindOne name="FindFreeCapForThirdTube" key="cap3" type="test tube cap" graspable="True" in_use="False"/>
+          <Close name="CloseThirdTube" obj="{tubeToClose3}" closing_obj="{cap3}"/>
+        </Sequence>
+        <Sequence name="ThirdTubeAlreadyClosed" memory="true">
+          <HasProperty name="ThirdTubeIsClosed" obj="{tubeToClose3}" property="closed" value="True"/>
+        </Sequence>
+      </Selector>
+      <FindOne name="FindClosedThirdTube" key="tube3" type="test tube" graspable="True" closed="True" position="leftmost" nth="3"/>
+      <Shake name="ShakeThirdTubeThreeTimes" obj="{tube3}" times="3"/>
+
+      <FindOne name="FindFourthTubeForClosing" key="tubeToClose4" type="test tube" graspable="True" position="leftmost" nth="4"/>
+      <Selector name="EnsureFourthTubeClosed" memory="true">
+        <Sequence name="CloseFourthTubeIfOpen" memory="true">
+          <HasProperty name="FourthTubeIsOpen" obj="{tubeToClose4}" property="closed" value="False"/>
+          <FindOne name="FindFreeCapForFourthTube" key="cap4" type="test tube cap" graspable="True" in_use="False"/>
+          <Close name="CloseFourthTube" obj="{tubeToClose4}" closing_obj="{cap4}"/>
+        </Sequence>
+        <Sequence name="FourthTubeAlreadyClosed" memory="true">
+          <HasProperty name="FourthTubeIsClosed" obj="{tubeToClose4}" property="closed" value="True"/>
+        </Sequence>
+      </Selector>
+      <FindOne name="FindClosedFourthTube" key="tube4" type="test tube" graspable="True" closed="True" position="leftmost" nth="4"/>
+      <Shake name="ShakeFourthTubeFourTimes" obj="{tube4}" times="4"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

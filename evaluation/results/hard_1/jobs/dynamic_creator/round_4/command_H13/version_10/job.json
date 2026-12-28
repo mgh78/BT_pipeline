@@ -1,0 +1,83 @@
+{
+  "round": 4,
+  "mode": "dynamic_creator",
+  "command": "H13",
+  "command_text": "Pour the red liquid into the measuring cylinder with the black liquid. Then pour this mixture into the measuring cylinder with the green liquid, and then pour that cylinder into the bowl.",
+  "scene": "cylinders",
+  "level": "remember",
+  "version": 10,
+  "change": "a cylinder on the far left was already poured into the bowl",
+  "table_shown": "tables/cylinders_version_10.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4745,
+    "cached_input_tokens": 0,
+    "output_tokens": 2335,
+    "reasoning_tokens": 1998
+  },
+  "llm_seconds": 10.117,
+  "wall_seconds": 10.146,
+  "started": "2026-12-28T00:40:24",
+  "finished": "2026-12-28T00:40:34",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4745,
+      "cached_input_tokens": 0,
+      "output_tokens": 2335,
+      "reasoning_tokens": 1998,
+      "seconds": 10.117,
+      "time": "2026-12-28T00:40:24",
+      "usage": {
+        "input_tokens": 4745,
+        "input_tokens_details": {
+          "cache_write_tokens": 4742,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4742
+          }
+        },
+        "output_tokens": 2335,
+        "output_tokens_details": {
+          "reasoning_tokens": 1998
+        },
+        "total_tokens": 7080
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 10,
+      "change": "a cylinder on the far left was already poured into the bowl",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "FAILURE",
+      "table_right": false,
+      "outcome": "failure"
+    }
+  ]
+}

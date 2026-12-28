@@ -1,0 +1,31 @@
+<!--
+  Scene:    tubes
+  Mode:     Dynamic creator
+  Command:  Shake the leftmost test tube once, the second one from the left two times, the third one three times, and so on. Nothing may spill.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllTestTubes" key="tubes" type="test tube" graspable="True"/>
+      <ForEach name="ForEachTubeToClose" source_key="tubes" target_key="tube">
+        <Selector name="ChooseTubeCloseStep" memory="true">
+          <HasProperty name="TubeIsAlreadyClosed" obj="{tube}" property="closed" value="True"/>
+          <Sequence name="CloseOpenTube" memory="true">
+            <HasProperty name="TubeIsOpen" obj="{tube}" property="closed" value="False"/>
+            <FindOne name="FindFreeTubeCap" key="cap" type="closure" graspable="True" in_use="False"/>
+            <Close name="CloseTubeWithCap" obj="{tube}" closing_obj="{cap}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+      <FindOne name="FindLeftmostTube" key="leftmostTube" type="test tube" graspable="True" position="leftmost" nth="1"/>
+      <Shake name="ShakeLeftmostTubeOnce" obj="{leftmostTube}" times="1"/>
+      <FindOne name="FindSecondTubeFromLeft" key="secondTube" type="test tube" graspable="True" position="leftmost" nth="2"/>
+      <Shake name="ShakeSecondTubeTwice" obj="{secondTube}" times="2"/>
+      <FindOne name="FindThirdTubeFromLeft" key="thirdTube" type="test tube" graspable="True" position="leftmost" nth="3"/>
+      <Shake name="ShakeThirdTubeThreeTimes" obj="{thirdTube}" times="3"/>
+      <FindOne name="FindFourthTubeFromLeft" key="fourthTube" type="test tube" graspable="True" position="leftmost" nth="4"/>
+      <Shake name="ShakeFourthTubeFourTimes" obj="{fourthTube}" times="4"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

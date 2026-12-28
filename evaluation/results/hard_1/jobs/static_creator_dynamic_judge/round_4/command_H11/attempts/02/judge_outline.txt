@@ -1,0 +1,4 @@
+Sequence [Root]
+    FindOne(key="redBox", type="box", color="red") [FindRedBox]
+    FindOne(key="blueBox", type="box", color="blue") [FindBlueBox]
+    FindOne(key="crate", type="crate") [FindCrate]

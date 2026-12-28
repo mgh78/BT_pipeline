@@ -1,0 +1,16 @@
+COMMAND: Leave one cube of every colour on the table, and put all the other cubes into the crate.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="crate", type="crate") [FindCrate]
+    FindAll(key="cubes", type="cube", graspable=true) [FindAllCubes]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Place(obj="{cube}", location="{crate}") [PlaceCubeInCrate]
+Verdict: reject
+Errors: The tree places every cube in the crate instead of leaving one cube of each colour on the table.
+Reason: FindAllCubes stores all graspable cubes in {cubes}, and ForEachCube places every one into {crate}, so no cube of any colour remains on the table.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="cubes", type="cube", graspable=true) [FindAllCubes]

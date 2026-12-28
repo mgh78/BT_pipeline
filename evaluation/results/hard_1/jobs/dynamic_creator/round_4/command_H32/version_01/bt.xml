@@ -1,0 +1,22 @@
+<!--
+  Scene:    boxes
+  Mode:     Dynamic creator
+  Command:  Put exactly two cubes into each box.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindBoxes" key="boxes" type="box"/>
+      <ForEach name="ForEachBox" source_key="boxes" target_key="box">
+        <Sequence name="FillEachBox" memory="true">
+          <FindAll name="FindTwoCubes" key="cubes" type="cube" graspable="True" limit="2"/>
+          <HasCount name="HasTwoCubes" key="cubes" count="2" comparison="exactly"/>
+          <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+            <Place name="PlaceCubeInBox" obj="{cube}" location="{box}"/>
+          </ForEach>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

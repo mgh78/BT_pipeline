@@ -1,0 +1,19 @@
+COMMAND: Put the cubes into the two crates in turn, from left to right: the first cube into the left crate, the second cube into the right crate, the third cube into the left crate, and so on.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftCrate" key="leftCrate" type="crate" position="leftmost" nth="1"/>
+      <FindOne name="FindRightCrate" key="rightCrate" type="crate" position="leftmost" nth="2"/>
+      <FindOne name="FindFirstCube" key="firstCube" type="cube" position="leftmost" nth="1"/>
+      <Place name="PlaceFirstCubeInLeftCrate" obj="{firstCube}" location="{leftCrate}"/>
+      <FindOne name="FindSecondCube" key="secondCube" type="cube" position="leftmost" nth="2"/>
+      <Place name="PlaceSecondCubeInRightCrate" obj="{secondCube}" location="{rightCrate}"/>
+      <FindOne name="FindThirdCube" key="thirdCube" type="cube" position="leftmost" nth="3"/>
+      <Place name="PlaceThirdCubeInLeftCrate" obj="{thirdCube}" location="{leftCrate}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: FindThirdCube selects the wrong cube after earlier placements change the ordering.; The tree places only three of the six cubes..
+Reason: FindThirdCube stores red_cube_2 under key thirdCube because type="cube", position="leftmost", nth=3 counts the previously placed cubes at their new positions, and the tree then stops after three cubes instead of placing all six.

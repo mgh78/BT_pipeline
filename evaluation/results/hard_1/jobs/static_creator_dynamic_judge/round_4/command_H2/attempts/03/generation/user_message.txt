@@ -1,0 +1,14 @@
+COMMAND: Put all cubes into the right crate, except the leftmost cube.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindSecondCubeFromLeft" key="cube" type="cube" position="leftmost" nth="2"/>
+      <FindOne name="FindRightmostCrate" key="crate" type="crate" position="rightmost"/>
+      <Place name="PlaceSecondCubeInCrate" obj="{cube}" location="{crate}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree places only the second-leftmost cube, not all cubes except the leftmost..
+Reason: FindOne key=cube with type=cube, position=leftmost and nth=2 finds only one cube, so Place moves that cube but leaves the other non-leftmost cubes out of the right crate.

@@ -1,0 +1,1 @@
+{"analysis":"Red-liquid tubes get three shakes; the other tubes get one shake. Open liquid tubes are capped before shaking, so nothing spills. The tubes open at the start are saved and placed on the foam holder afterward. Unused caps are found after capping and placed in the box.","verdict":"accept","errors":[],"reason":""}

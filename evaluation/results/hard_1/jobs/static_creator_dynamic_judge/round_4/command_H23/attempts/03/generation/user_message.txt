@@ -1,0 +1,38 @@
+COMMAND: Shake every test tube two times, except the leftmost one with red liquid. Nothing may spill.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostRedLiquidTube" key="leftmostRedTube" type="test tube" liquid_color="red" position="leftmost"/>
+      <FindAll name="FindTestTubes" key="tubes" type="test tube" graspable="True"/>
+      <ForEach name="ForEachTestTube" source_key="tubes" target_key="tube">
+        <Selector name="SkipRedTubesAndShakeOthers" memory="true">
+          <HasProperty name="TubeHasRedLiquid" obj="{tube}" property="liquid_color" value="red"/>
+          <Sequence name="ShakeNonRedTube" memory="true">
+            <Inverter name="TubeDoesNotHaveRedLiquid">
+              <HasProperty name="TubeIsRed" obj="{tube}" property="liquid_color" value="red"/>
+            </Inverter>
+            <Selector name="CloseTubeIfNeededBeforeShaking" memory="true">
+              <Sequence name="SecureLiquidInClosedTube" memory="true">
+                <HasProperty name="TubeHoldsLiquid" obj="{tube}" property="holds_liquid" value="True"/>
+                <Selector name="CloseOnlyIfTubeIsOpen" memory="true">
+                  <HasProperty name="TubeIsAlreadyClosed" obj="{tube}" property="closed" value="True"/>
+                  <Sequence name="FindCapAndCloseTube" memory="true">
+                    <HasProperty name="TubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                    <FindOne name="FindUnusedTestTubeCap" key="cap" type="test tube cap" in_use="False" graspable="True"/>
+                    <Close name="CloseTube" obj="{tube}" closing_obj="{cap}"/>
+                  </Sequence>
+                </Selector>
+              </Sequence>
+              <HasProperty name="TubeHoldsNoLiquid" obj="{tube}" property="holds_liquid" value="False"/>
+            </Selector>
+            <Shake name="ShakeTubeTwice" obj="{tube}" times="2"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree skips both red-liquid tubes instead of only the leftmost one, so the other red-liquid tube is not shaken..
+Reason: Selector [SkipRedTubesAndShakeOthers] checks only whether {tube} has liquid_color="red" and never compares it with {leftmostRedTube}, so it skips the non-leftmost red test tube too.

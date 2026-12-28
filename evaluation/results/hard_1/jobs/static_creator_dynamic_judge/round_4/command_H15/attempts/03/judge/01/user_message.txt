@@ -1,0 +1,36 @@
+COMMAND: Pour the leftmost measuring cylinder into the next one on its right, then that one into the next one, and so on, until all the liquid is in the rightmost measuring cylinder.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="leftmostCylinder", type="measuring cylinder", graspable=true, holds_liquid=true, position="leftmost") [FindLeftmostCylinder]
+    FindOne(key="nextCylinder", type="measuring cylinder", graspable=true, pour_container=true, position="leftmost", nth=2) [FindNextCylinder]
+    Pour(source="{leftmostCylinder}", target="{nextCylinder}") [PourIntoNextCylinder]
+Verdict: reject
+Errors: Only one adjacent pour is performed; the liquid is not cascaded to the rightmost cylinder.
+Reason: The Pour node uses leftmostCylinder and nextCylinder, found by type="measuring cylinder" and position="leftmost" (with holds_liquid=true for leftmostCylinder and nth=2 for nextCylinder), but it transfers liquid only from the first cylinder to the second and never pours onward to the rightmost cylinder.
+
+Attempt 2
+Tree:
+Sequence [Root]
+    FindOne(key="cylinder1", type="measuring cylinder", graspable=true, holds_liquid=true, position="leftmost") [FindLeftmostCylinder]
+    FindOne(key="cylinder2", type="measuring cylinder", graspable=true, pour_container=true, position="leftmost", nth=2) [FindSecondCylinder]
+    Pour(source="{cylinder1}", target="{cylinder2}") [PourFirstIntoSecond]
+    FindOne(key="cylinder2WithLiquid", type="measuring cylinder", graspable=true, holds_liquid=true, position="leftmost", nth=2) [FindSecondCylinderWithLiquid]
+    FindOne(key="cylinder3", type="measuring cylinder", graspable=true, pour_container=true, position="leftmost", nth=3) [FindThirdCylinder]
+    Pour(source="{cylinder2WithLiquid}", target="{cylinder3}") [PourSecondIntoThird]
+Verdict: reject
+Errors: The second pour selects the wrong source and does not continue the cascade to the rightmost cylinder.
+Reason: FindOne key="cylinder2WithLiquid" with type="measuring cylinder", graspable=true, holds_liquid=true, position="leftmost", nth=2 finds the blue-liquid fourth cylinder after the first pour empties the leftmost one, so the following Pour sends that liquid into the third cylinder and leaves liquid outside the rightmost cylinder.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="cylinder1", type="measuring cylinder", graspable=true, position="leftmost") [FindLeftmostCylinder]
+    FindOne(key="cylinder2", type="measuring cylinder", graspable=true, pour_container=true, position="leftmost", nth=2) [FindSecondCylinder]
+    Pour(source="{cylinder1}", target="{cylinder2}") [PourFirstIntoSecond]
+    FindOne(key="cylinder2Again", type="measuring cylinder", graspable=true, position="leftmost", nth=2) [FindSecondCylinderForNextPour]
+    FindOne(key="cylinder3", type="measuring cylinder", graspable=true, pour_container=true, position="leftmost", nth=3) [FindThirdCylinder]
+    Pour(source="{cylinder2Again}", target="{cylinder3}") [PourSecondIntoThird]
+    FindOne(key="cylinder3Again", type="measuring cylinder", graspable=true, position="leftmost", nth=3) [FindThirdCylinderForNextPour]
+    FindOne(key="cylinder4", type="measuring cylinder", graspable=true, pour_container=true, position="leftmost", nth=4) [FindFourthCylinder]
+    Pour(source="{cylinder3Again}", target="{cylinder4}") [PourThirdIntoFourth]

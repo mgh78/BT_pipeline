@@ -1,0 +1,20 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCube" key="leftmost_cube" type="cube" graspable="True" position="leftmost"/>
+      <Selector name="ChooseGreenCubeCase" memory="true">
+        <Sequence name="IfLeftmostCubeIsGreen" memory="true">
+          <HasProperty name="LeftmostCubeIsGreen" obj="{leftmost_cube}" property="color" value="green"/>
+          <FindOne name="FindCrate" key="crate" type="crate"/>
+          <FindAll name="FindOtherGreenCubes" key="other_green_cubes" type="cube" color="green" graspable="True" position="rightmost" limit="3"/>
+          <ForEach name="ForEachOtherGreenCube" source_key="other_green_cubes" target_key="cube">
+            <Place name="PlaceOtherGreenCubeInCrate" obj="{cube}" location="{crate}"/>
+          </ForEach>
+        </Sequence>
+        <Inverter name="LeftmostCubeIsNotGreen">
+          <HasProperty name="LeftmostCubeIsGreenForNoOp" obj="{leftmost_cube}" property="color" value="green"/>
+        </Inverter>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,13 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftCrate" key="leftCrate" type="crate" position="leftmost"/>
+      <FindOne name="FindLeftmostCube" key="cubeOne" type="cube" graspable="True" position="leftmost" nth="1"/>
+      <FindOne name="FindSecondLeftmostCube" key="cubeTwo" type="cube" graspable="True" position="leftmost" nth="2"/>
+      <FindOne name="FindThirdLeftmostCube" key="cubeThree" type="cube" graspable="True" position="leftmost" nth="3"/>
+      <Place name="PlaceFirstCubeInLeftCrate" obj="{cubeOne}" location="{leftCrate}"/>
+      <Place name="PlaceSecondCubeInLeftCrate" obj="{cubeTwo}" location="{leftCrate}"/>
+      <Place name="PlaceThirdCubeInLeftCrate" obj="{cubeThree}" location="{leftCrate}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

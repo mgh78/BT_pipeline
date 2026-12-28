@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: exclude the leftmost cube — passes, since FindOne selects the second cube in leftmost order; use the right crate — passes, since FindOne selects the rightmost crate; place all other cubes — fails, since the tree places only the one cube stored under key cube.",
+  "verdict": "reject",
+  "errors": [
+    "The tree places only the second-leftmost cube, not all cubes except the leftmost."
+  ],
+  "reason": "FindOne key=cube with type=cube, position=leftmost and nth=2 finds only one cube, so Place moves that cube but leaves the other non-leftmost cubes out of the right crate."
+}

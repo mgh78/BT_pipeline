@@ -1,0 +1,34 @@
+<!--
+  Scene:    tubes
+  Mode:     Static creator
+  Command:  Shake the leftmost test tube once, the second one from the left two times, the third one three times, and so on. Nothing may spill.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindTestTubes" key="tubes" type="test tube"/>
+      <ForEach name="ForEachTestTube" source_key="tubes" target_key="tube">
+        <Sequence name="PrepareAndShakeTube" memory="true">
+          <Selector name="EnsureTubeWillNotSpill" memory="true">
+            <Sequence name="CloseOpenLiquidTube" memory="true">
+              <HasProperty name="TubeHoldsLiquid" obj="{tube}" property="holds_liquid" value="True"/>
+              <Sequence name="CloseTubeIfOpen" memory="true">
+                <Selector name="CheckTubeClosure" memory="true">
+                  <Sequence name="FindCapAndCloseTube" memory="true">
+                    <HasProperty name="TubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                    <FindOne name="FindUnusedTubeCap" key="cap" type="closure" in_use="False"/>
+                    <Close name="CloseTube" obj="{tube}" closing_obj="{cap}"/>
+                  </Sequence>
+                  <HasProperty name="TubeIsAlreadyClosed" obj="{tube}" property="closed" value="True"/>
+                </Selector>
+              </Sequence>
+            </Sequence>
+            <HasProperty name="TubeHoldsNoLiquid" obj="{tube}" property="holds_liquid" value="False"/>
+          </Selector>
+          <Shake name="ShakeTestTubeOnce" obj="{tube}" times="1"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

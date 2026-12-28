@@ -1,0 +1,53 @@
+COMMAND: If at least three blocks are not red, put all blocks that are not red into the blue box. Otherwise, put them onto the palette. The red blocks go into the crate in both cases.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindBlocksForCount" key="blocksForCount" type="block" graspable="True"/>
+      <Selector name="ChooseBlockDestination" memory="true">
+        <Sequence name="AtLeastThreeBlocks" memory="true">
+          <HasCount name="HasAtLeastThreeBlocks" key="blocksForCount" count="3" comparison="at least"/>
+          <ForEach name="ForEachBlockWhenCountReached" source_key="blocksForCount" target_key="blockCountBranch">
+            <Selector name="PlaceBlockWhenCountReached" memory="true">
+              <Sequence name="PlaceRedBlockInCrateWhenCountReached" memory="true">
+                <HasProperty name="BlockIsRedWhenCountReached" obj="{blockCountBranch}" property="color" value="red"/>
+                <FindOne name="FindCrateWhenCountReached" key="crateWhenCountReached" type="crate"/>
+                <Place name="PlaceRedBlockInCrateWhenCountReached" obj="{blockCountBranch}" location="{crateWhenCountReached}"/>
+              </Sequence>
+              <Sequence name="PlaceNonRedBlockInBlueBox" memory="true">
+                <Inverter name="BlockIsNotRedWhenCountReached">
+                  <HasProperty name="BlockIsRedForInverterWhenCountReached" obj="{blockCountBranch}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+                <Place name="PlaceNonRedBlockInBlueBox" obj="{blockCountBranch}" location="{blueBox}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FewerThanThreeBlocks" memory="true">
+          <Inverter name="FewerThanThreeBlocksCondition">
+            <HasCount name="HasAtLeastThreeBlocksOtherwise" key="blocksForCount" count="3" comparison="at least"/>
+          </Inverter>
+          <ForEach name="ForEachBlockWhenCountNotReached" source_key="blocksForCount" target_key="blockElseBranch">
+            <Selector name="PlaceBlockWhenCountNotReached" memory="true">
+              <Sequence name="PlaceRedBlockInCrateWhenCountNotReached" memory="true">
+                <HasProperty name="BlockIsRedWhenCountNotReached" obj="{blockElseBranch}" property="color" value="red"/>
+                <FindOne name="FindCrateWhenCountNotReached" key="crateWhenCountNotReached" type="crate"/>
+                <Place name="PlaceRedBlockInCrateWhenCountNotReached" obj="{blockElseBranch}" location="{crateWhenCountNotReached}"/>
+              </Sequence>
+              <Sequence name="PlaceNonRedBlockOnPalette" memory="true">
+                <Inverter name="BlockIsNotRedWhenCountNotReached">
+                  <HasProperty name="BlockIsRedForInverterWhenCountNotReached" obj="{blockElseBranch}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindPalette" key="palette" type="palette"/>
+                <Place name="PlaceNonRedBlockOnPalette" obj="{blockElseBranch}" location="{palette}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Every node name is unique: used more than once: PlaceNonRedBlockInBlueBox, PlaceNonRedBlockOnPalette, PlaceRedBlockInCrateWhenCountNotReached, PlaceRedBlockInCrateWhenCountReached

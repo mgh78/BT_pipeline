@@ -1,0 +1,12 @@
+COMMAND: Pour all measuring cylinders into the bowl. Then shake the one that held the red liquid three times, and put all the others onto the palette.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="redCylinder", type="measuring cylinder", liquid_color="red", holds_liquid=true, graspable=true) [FindRedLiquidCylinder]
+    FindAll(key="cylinders", type="measuring cylinder", graspable=true) [FindAllMeasuringCylinders]
+    FindOne(key="bowl", type="bowl", graspable=false) [FindBowl]
+    ForEach(source_key="cylinders", target_key="cylinderToPour") [PourEveryCylinder]
+        Pour(source="{cylinderToPour}", target="{bowl}") [PourCylinderIntoBowl]
+    Shake(obj="{redCylinder}", times=3) [ShakeRedLiquidCylinder]
+    FindOne(key="palette", type="palette", graspable=false) [FindPalette]
+    ForEach(source_key="cylinders", target_key="cylinderToPlace") [PlaceOtherCylindersOnPalette]
+        Place(obj="{cylinderToPlace}", location="{palette}") [PlaceCylinderOnPalette]

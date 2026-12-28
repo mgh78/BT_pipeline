@@ -1,0 +1,1 @@
+COMMAND: Shake the leftmost test tube once, the second one from the left two times, the third one three times, and so on. Nothing may spill.

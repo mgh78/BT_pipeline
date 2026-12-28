@@ -1,0 +1,1 @@
+COMMAND: If at least three blocks are not red, put all blocks that are not red into the blue box. Otherwise, put them onto the palette. The red blocks go into the crate in both cases.

@@ -1,0 +1,56 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEmptyCylinders" key="emptyCylinders" type="measuring cylinder" holds_liquid="False"/>
+      <FindAll name="FindLiquidCylinders" key="liquidCylinders" type="measuring cylinder" holds_liquid="True"/>
+      <!-- HasCount cannot compare the sizes of two lists or express a dynamic ratio.
+           These branches cover empty-cylinder counts from zero through three. -->
+      <Selector name="ChooseAction" memory="true">
+        <Sequence name="PourWhenNoCylindersAreEmpty" memory="true">
+          <HasCount name="NoEmptyCylinders" key="emptyCylinders" count="0"/>
+          <ForEach name="ForEachLiquidCylinderWhenNoneAreEmpty" source_key="liquidCylinders" target_key="liquidCylinderZeroEmpty">
+            <Sequence name="PourLiquidCylinderWhenNoneAreEmpty" memory="true">
+              <FindOne name="FindBowlWhenNoneAreEmpty" key="bowlWhenNoneAreEmpty" type="bowl"/>
+              <Pour name="PourLiquidCylinderWhenNoneAreEmptyAction" source="{liquidCylinderZeroEmpty}" target="{bowlWhenNoneAreEmpty}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="PourWhenOneCylinderIsEmptyAndRatioHolds" memory="true">
+          <HasCount name="ExactlyOneEmptyCylinder" key="emptyCylinders" count="1"/>
+          <HasCount name="AtLeastTwoLiquidCylindersForOneEmpty" key="liquidCylinders" count="2" comparison="at least"/>
+          <ForEach name="ForEachLiquidCylinderForOneEmpty" source_key="liquidCylinders" target_key="liquidCylinderOneEmpty">
+            <Sequence name="PourLiquidCylinderForOneEmpty" memory="true">
+              <FindOne name="FindBowlForOneEmpty" key="bowlForOneEmpty" type="bowl"/>
+              <Pour name="PourLiquidCylinderForOneEmptyAction" source="{liquidCylinderOneEmpty}" target="{bowlForOneEmpty}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="PourWhenTwoCylindersAreEmptyAndRatioHolds" memory="true">
+          <HasCount name="ExactlyTwoEmptyCylinders" key="emptyCylinders" count="2"/>
+          <HasCount name="AtLeastFourLiquidCylindersForTwoEmpty" key="liquidCylinders" count="4" comparison="at least"/>
+          <ForEach name="ForEachLiquidCylinderForTwoEmpty" source_key="liquidCylinders" target_key="liquidCylinderTwoEmpty">
+            <Sequence name="PourLiquidCylinderForTwoEmpty" memory="true">
+              <FindOne name="FindBowlForTwoEmpty" key="bowlForTwoEmpty" type="bowl"/>
+              <Pour name="PourLiquidCylinderForTwoEmptyAction" source="{liquidCylinderTwoEmpty}" target="{bowlForTwoEmpty}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="PourWhenThreeCylindersAreEmptyAndRatioHolds" memory="true">
+          <HasCount name="ExactlyThreeEmptyCylinders" key="emptyCylinders" count="3"/>
+          <HasCount name="AtLeastSixLiquidCylindersForThreeEmpty" key="liquidCylinders" count="6" comparison="at least"/>
+          <ForEach name="ForEachLiquidCylinderForThreeEmpty" source_key="liquidCylinders" target_key="liquidCylinderThreeEmpty">
+            <Sequence name="PourLiquidCylinderForThreeEmpty" memory="true">
+              <FindOne name="FindBowlForThreeEmpty" key="bowlForThreeEmpty" type="bowl"/>
+              <Pour name="PourLiquidCylinderForThreeEmptyAction" source="{liquidCylinderThreeEmpty}" target="{bowlForThreeEmpty}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <ForEach name="ForEachEmptyCylinderToShake" source_key="emptyCylinders" target_key="emptyCylinder">
+          <Shake name="ShakeEmptyCylinder" obj="{emptyCylinder}" times="2"/>
+        </ForEach>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

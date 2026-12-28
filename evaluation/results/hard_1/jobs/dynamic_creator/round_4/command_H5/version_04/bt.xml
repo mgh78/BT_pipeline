@@ -1,0 +1,29 @@
+<!--
+  Scene:    colours
+  Mode:     Dynamic creator
+  Command:  Put as many red cubes into the crate as there are blue cubes. If there are fewer red cubes than blue ones, put all red cubes into the crate.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindBlueCubes" key="blueCubes" type="cube" color="blue"/>
+      <ForEach name="ForEachBlueCube" source_key="blueCubes" target_key="blueCube">
+        <Sequence name="HandleOneBlueCube" memory="true">
+          <FindAll name="FindRemainingRedCubes" key="remainingRedCubes" type="cube" color="red" graspable="True"/>
+          <Selector name="PlaceRedIfAvailable" memory="true">
+            <Sequence name="PlaceOneRedCube" memory="true">
+              <HasCount name="RedCubeAvailable" key="remainingRedCubes" count="1" comparison="at least"/>
+              <FindOne name="FindRedCubeToPlace" key="redCubeToPlace" type="cube" color="red" graspable="True"/>
+              <FindOne name="FindCrateForRedCube" key="crateForRedCube" type="crate"/>
+              <Place name="PlaceRedCubeInCrate" obj="{redCubeToPlace}" location="{crateForRedCube}"/>
+            </Sequence>
+            <Sequence name="NoRedCubeAvailable" memory="true">
+              <HasCount name="NoRedCubesRemain" key="remainingRedCubes" count="0"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

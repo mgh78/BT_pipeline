@@ -1,0 +1,11 @@
+COMMAND: Put the cubes from the left side of the table into the right crate, and the cubes from the right side of the table into the left crate.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="leftCubes", type="cube", area="left", graspable=true) [FindLeftSideCubes]
+    FindOne(key="rightCrate", type="crate", area="right") [FindRightCrate]
+    FindAll(key="rightCubes", type="cube", area="right", graspable=true) [FindRightSideCubes]
+    FindOne(key="leftCrate", type="crate", area="left") [FindLeftCrate]
+    ForEach(source_key="leftCubes", target_key="leftCube") [ForEachLeftSideCube]
+        Place(obj="{leftCube}", location="{rightCrate}") [PlaceLeftCubeInRightCrate]
+    ForEach(source_key="rightCubes", target_key="rightCube") [ForEachRightSideCube]
+        Place(obj="{rightCube}", location="{leftCrate}") [PlaceRightCubeInLeftCrate]

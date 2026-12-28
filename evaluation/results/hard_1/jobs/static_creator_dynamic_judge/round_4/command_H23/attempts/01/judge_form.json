@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: FindAll selects every test tube — passes. Exemption applies only to the leftmost red-liquid tube — fails, because the selector skips every red-liquid tube. Remaining tubes are shaken twice — passes for tubes that reach the shake action. Spill prevention — passes: open liquid-holding tubes are closed before shaking, and already-closed tubes stay closed.",
+  "verdict": "reject",
+  "errors": [
+    "The tree skips all red-liquid tubes rather than only the leftmost one, so it fails to shake the other red-liquid tube."
+  ],
+  "reason": "In Selector [SkipRedTubesAndShakeOthers], HasProperty on key {tube} checks only liquid_color=red, so it skips both red tubes, including the non-leftmost tube that must be shaken."
+}

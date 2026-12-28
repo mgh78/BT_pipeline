@@ -1,0 +1,19 @@
+COMMAND: Put exactly one cube into each box.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBoxes" key="boxes" type="box"/>
+      <FindAll name="FindAllCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Sequence name="PlaceCubeInBox" memory="true">
+          <FindOne name="FindBoxForCube" key="box" type="box"/>
+          <Place name="PlaceCubeInBoxAction" obj="{cube}" location="{box}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree places every cube into the same box, leaving the other boxes empty and putting multiple cubes in one box..
+Reason: FindBoxForCube stores the first type="box" match under key="box" on every iteration, so all eight cubes go into that same box instead of exactly one cube going into each box.

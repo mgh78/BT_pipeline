@@ -1,0 +1,403 @@
+{
+  "round": 4,
+  "mode": "static_creator_dynamic_judge",
+  "command": "H4",
+  "command_text": "Put half of the cubes into the left crate. If the number of cubes is odd, round down.",
+  "scene": "crates",
+  "level": "numbers",
+  "version": null,
+  "change": null,
+  "table_shown": "tables/crates_version_01.txt",
+  "status": "accepted",
+  "counts": {
+    "generator_calls": 3,
+    "syntax_failures": 1,
+    "judge_calls": 2,
+    "judge_rejections": 1,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Every key is a plain name that is stored once: line 14: key=\"cube\": \"cube\" is already stored on line 8; every key is stored once; line 15: key=\"crate\": \"crate\" is already stored on line 9; every key is stored once",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 2,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": "reject",
+      "judge_errors": [
+        "The tree does not place three cubes when there are six; its fallback succeeds without acting."
+      ],
+      "judge_reason": "FindAllCubes stores six graspable cubes under key cubes, but HandleSupportedCounts only handles counts 2 or 3, and NoSupportedCount succeeds without placing the required three cubes.",
+      "judge_calls": 1
+    },
+    {
+      "n": 3,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": "accept",
+      "judge_errors": [],
+      "judge_reason": "",
+      "judge_calls": 1
+    }
+  ],
+  "final_attempt": 3,
+  "tokens": {
+    "input_tokens": 21012,
+    "cached_input_tokens": 18600,
+    "output_tokens": 8042,
+    "reasoning_tokens": 6081
+  },
+  "llm_seconds": 36.266,
+  "wall_seconds": 36.596,
+  "started": "2026-12-28T00:19:49",
+  "finished": "2026-12-28T00:20:26",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4203,
+      "cached_input_tokens": 4200,
+      "output_tokens": 2258,
+      "reasoning_tokens": 1858,
+      "seconds": 9.975,
+      "time": "2026-12-28T00:19:49",
+      "usage": {
+        "input_tokens": 4203,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 4200,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 2258,
+        "output_tokens_details": {
+          "reasoning_tokens": 1858
+        },
+        "total_tokens": 6461
+      }
+    },
+    {
+      "tag": "attempts/02/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4665,
+      "cached_input_tokens": 4173,
+      "output_tokens": 2177,
+      "reasoning_tokens": 1756,
+      "seconds": 9.086,
+      "time": "2026-12-28T00:19:59",
+      "usage": {
+        "input_tokens": 4665,
+        "input_tokens_details": {
+          "cache_write_tokens": 489,
+          "cached_tokens": 4173,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 489
+          }
+        },
+        "output_tokens": 2177,
+        "output_tokens_details": {
+          "reasoning_tokens": 1756
+        },
+        "total_tokens": 6842
+      }
+    },
+    {
+      "tag": "attempts/02/judge/01",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 3354,
+      "cached_input_tokens": 3027,
+      "output_tokens": 404,
+      "reasoning_tokens": 249,
+      "seconds": 2.871,
+      "time": "2026-12-28T00:20:08",
+      "usage": {
+        "input_tokens": 3354,
+        "input_tokens_details": {
+          "cache_write_tokens": 324,
+          "cached_tokens": 3027,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 324
+          }
+        },
+        "output_tokens": 404,
+        "output_tokens_details": {
+          "reasoning_tokens": 249
+        },
+        "total_tokens": 3758
+      }
+    },
+    {
+      "tag": "attempts/03/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4684,
+      "cached_input_tokens": 4173,
+      "output_tokens": 2776,
+      "reasoning_tokens": 1887,
+      "seconds": 11.335,
+      "time": "2026-12-28T00:20:11",
+      "usage": {
+        "input_tokens": 4684,
+        "input_tokens_details": {
+          "cache_write_tokens": 508,
+          "cached_tokens": 4173,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 508
+          }
+        },
+        "output_tokens": 2776,
+        "output_tokens_details": {
+          "reasoning_tokens": 1887
+        },
+        "total_tokens": 7460
+      }
+    },
+    {
+      "tag": "attempts/03/judge/01",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4106,
+      "cached_input_tokens": 3027,
+      "output_tokens": 427,
+      "reasoning_tokens": 331,
+      "seconds": 2.999,
+      "time": "2026-12-28T00:20:23",
+      "usage": {
+        "input_tokens": 4106,
+        "input_tokens_details": {
+          "cache_write_tokens": 1076,
+          "cached_tokens": 3027,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1076
+          }
+        },
+        "output_tokens": 427,
+        "output_tokens_details": {
+          "reasoning_tokens": 331
+        },
+        "total_tokens": 4533
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 1,
+      "change": "nothing: the original table",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 2,
+      "change": "the yellow cube is gone",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 3,
+      "change": "seven more cubes",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 4,
+      "change": "the cubes are at other places",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 5,
+      "change": "the two crates are swapped",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 6,
+      "change": "four cubes have other colours",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 7,
+      "change": "two cuboids are added on the left",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 8,
+      "change": "a red box is added on the far left",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 9,
+      "change": "no cube on the right side",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 10,
+      "change": "one cube is already in the right crate",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 1,
+      "change": "nothing: the original table",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 2,
+      "change": "the yellow cube is gone",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 3,
+      "change": "seven more cubes",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "FAILURE",
+      "table_right": false,
+      "outcome": "failure"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 4,
+      "change": "the cubes are at other places",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 5,
+      "change": "the two crates are swapped",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 6,
+      "change": "four cubes have other colours",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 7,
+      "change": "two cuboids are added on the left",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 8,
+      "change": "a red box is added on the far left",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 9,
+      "change": "no cube on the right side",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 10,
+      "change": "one cube is already in the right crate",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

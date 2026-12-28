@@ -1,0 +1,48 @@
+<!--
+  Scene:    tubes
+  Mode:     Dynamic creator
+  Command:  Shake every test tube two times, except the leftmost one with red liquid. Nothing may spill.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindTestTubes" key="tubes" type="test tube" graspable="True"/>
+      <ForEach name="ForEachTestTube" source_key="tubes" target_key="tube">
+        <Selector name="ChooseTubeAction" memory="true">
+          <HasProperty name="TubeHasRedLiquid" obj="{tube}" property="liquid_color" value="red"/>
+          <Sequence name="HandleNonRedTube" memory="true">
+            <Inverter name="TubeDoesNotHaveRedLiquid">
+              <HasProperty name="TubeHasRedLiquidCheck" obj="{tube}" property="liquid_color" value="red"/>
+            </Inverter>
+            <Selector name="PreventSpilling" memory="true">
+              <Sequence name="HandleLiquidTube" memory="true">
+                <HasProperty name="TubeHoldsLiquid" obj="{tube}" property="holds_liquid" value="True"/>
+                <Selector name="HandleLiquidTubeClosure" memory="true">
+                  <Sequence name="ShakeClosedTube" memory="true">
+                    <HasProperty name="TubeIsClosed" obj="{tube}" property="closed" value="True"/>
+                    <Shake name="ShakeClosedTubeTwice" obj="{tube}" times="2"/>
+                  </Sequence>
+                  <Sequence name="CloseThenShakeTube" memory="true">
+                    <Inverter name="TubeIsOpen">
+                      <HasProperty name="TubeIsClosedCheck" obj="{tube}" property="closed" value="True"/>
+                    </Inverter>
+                    <FindOne name="FindAvailableTubeCap" key="cap" type="closure" graspable="True" in_use="False"/>
+                    <Close name="CloseTubeBeforeShaking" obj="{tube}" closing_obj="{cap}"/>
+                    <Shake name="ShakeNewlyClosedTubeTwice" obj="{tube}" times="2"/>
+                  </Sequence>
+                </Selector>
+              </Sequence>
+              <Sequence name="ShakeTubeWithoutLiquid" memory="true">
+                <Inverter name="TubeDoesNotHoldLiquid">
+                  <HasProperty name="TubeHoldsNoLiquid" obj="{tube}" property="holds_liquid" value="True"/>
+                </Inverter>
+                <Shake name="ShakeEmptyTubeTwice" obj="{tube}" times="2"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

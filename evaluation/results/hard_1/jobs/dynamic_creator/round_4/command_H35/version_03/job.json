@@ -1,0 +1,120 @@
+{
+  "round": 4,
+  "mode": "dynamic_creator",
+  "command": "H35",
+  "command_text": "If at least three blocks are not red, put all blocks that are not red into the blue box. Otherwise, put them onto the palette. The red blocks go into the crate in both cases.",
+  "scene": "mixed",
+  "level": "long",
+  "version": 3,
+  "change": "seven more objects",
+  "table_shown": "tables/mixed_version_03.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 2,
+    "syntax_failures": 1,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Every key is a plain name that is stored once: line 27: target_key=\"block\": \"block\" is already stored on line 8; every key is stored once\n- Every object is a {key} stored before it is used: line 30: obj=\"{block}\": \"block\" is the target of the ForEach on line 8 and can only be used inside it; line 32: obj=\"{block}\": \"block\" is the target of the ForEach on line 8 and can only be used inside it; line 36: obj=\"{block}\": \"block\" is the target of the ForEach on line 8 and can only be used inside it; line 39: obj=\"{block}\": \"block\" is the target of the ForEach on line 8 and can only be used inside it",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 2,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 2,
+  "tokens": {
+    "input_tokens": 11907,
+    "cached_input_tokens": 10938,
+    "output_tokens": 5054,
+    "reasoning_tokens": 3629
+  },
+  "llm_seconds": 32.848,
+  "wall_seconds": 32.917,
+  "started": "2026-12-28T10:34:22",
+  "finished": "2026-12-28T10:34:54",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5518,
+      "cached_input_tokens": 5469,
+      "output_tokens": 2798,
+      "reasoning_tokens": 2103,
+      "seconds": 18.272,
+      "time": "2026-12-28T10:34:22",
+      "usage": {
+        "input_tokens": 5518,
+        "input_tokens_details": {
+          "cache_write_tokens": 46,
+          "cached_tokens": 5469,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 46
+          }
+        },
+        "output_tokens": 2798,
+        "output_tokens_details": {
+          "reasoning_tokens": 2103
+        },
+        "total_tokens": 8316
+      }
+    },
+    {
+      "tag": "attempts/02/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 6389,
+      "cached_input_tokens": 5469,
+      "output_tokens": 2256,
+      "reasoning_tokens": 1526,
+      "seconds": 14.576,
+      "time": "2026-12-28T10:34:40",
+      "usage": {
+        "input_tokens": 6389,
+        "input_tokens_details": {
+          "cache_write_tokens": 917,
+          "cached_tokens": 5469,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 917
+          }
+        },
+        "output_tokens": 2256,
+        "output_tokens_details": {
+          "reasoning_tokens": 1526
+        },
+        "total_tokens": 8645
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 3,
+      "change": "seven more objects",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

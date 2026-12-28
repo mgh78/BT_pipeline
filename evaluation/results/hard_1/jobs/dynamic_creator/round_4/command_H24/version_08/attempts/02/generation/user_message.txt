@@ -1,0 +1,47 @@
+COMMAND: Shake the test tubes with red liquid three times and all other test tubes once. Nothing may spill. Then put every test tube that was open at the start onto the foam holder, and all caps that are still unused into the box.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindTubesOpenAtStart" key="open_tubes_at_start" type="test_tube" closed="False" graspable="True"/>
+      <FindAll name="FindOpenLiquidTubes" key="open_liquid_tubes" type="test_tube" holds_liquid="True" closed="False" graspable="True"/>
+      <ForEach name="ForEachOpenLiquidTube" source_key="open_liquid_tubes" target_key="liquid_tube">
+        <Sequence name="CloseOpenLiquidTube" memory="true">
+          <FindOne name="FindUnusedCapForLiquidTube" key="cap_for_liquid_tube" type="closure" in_use="False" graspable="True"/>
+          <Close name="CloseLiquidTube" obj="{liquid_tube}" closing_obj="{cap_for_liquid_tube}"/>
+        </Sequence>
+      </ForEach>
+      <FindAll name="FindRedLiquidTubes" key="red_tubes" type="test_tube" liquid_color="red" graspable="True"/>
+      <ForEach name="ForEachRedTube" source_key="red_tubes" target_key="red_tube">
+        <Shake name="ShakeRedTubeThreeTimes" obj="{red_tube}" times="3"/>
+      </ForEach>
+      <FindAll name="FindAllTestTubesForOtherShakes" key="all_tubes" type="test_tube" graspable="True"/>
+      <ForEach name="ForEachTubeForOtherShakes" source_key="all_tubes" target_key="tube">
+        <Selector name="ShakeOnlyNonRedTubes" memory="true">
+          <HasProperty name="TubeHasRedLiquid" obj="{tube}" property="liquid_color" value="red"/>
+          <Sequence name="ShakeNonRedTubeOnce" memory="true">
+            <Inverter name="TubeDoesNotHaveRedLiquid">
+              <HasProperty name="TubeIsRedLiquid" obj="{tube}" property="liquid_color" value="red"/>
+            </Inverter>
+            <Shake name="ShakeOtherTubeOnce" obj="{tube}" times="1"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+      <ForEach name="ForEachTubeOpenAtStart" source_key="open_tubes_at_start" target_key="originally_open_tube">
+        <Sequence name="PlaceOriginallyOpenTube" memory="true">
+          <FindOne name="FindFoamTestTubeHolder" key="foam_holder" type="foam test tube holder"/>
+          <Place name="PlaceTubeOnFoamHolder" obj="{originally_open_tube}" location="{foam_holder}"/>
+        </Sequence>
+      </ForEach>
+      <FindAll name="FindUnusedCaps" key="unused_caps" type="closure" in_use="False" graspable="True"/>
+      <ForEach name="ForEachUnusedCap" source_key="unused_caps" target_key="unused_cap">
+        <Sequence name="PlaceUnusedCapInBox" memory="true">
+          <FindOne name="FindBoxForCaps" key="cap_box" type="box"/>
+          <Place name="PlaceCapInBox" obj="{unused_cap}" location="{cap_box}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Objects are described with properties the robot has: line 4: type="test_tube" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 5: type="test_tube" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 12: type="test_tube" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 16: type="test_tube" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder)

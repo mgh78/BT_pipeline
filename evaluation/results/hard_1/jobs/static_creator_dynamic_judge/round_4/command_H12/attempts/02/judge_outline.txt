@@ -1,0 +1,4 @@
+Sequence [Root]
+    FindAll(key="cubes", type="cube") [FindAllCubes]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        FindAll(key="boxes", type="box") [FindAllBoxes]

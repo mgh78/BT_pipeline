@@ -1,0 +1,31 @@
+<!--
+  Scene:    liquids
+  Mode:     Dynamic creator
+  Command:  If at least twice as many measuring cylinders hold liquid as are empty, pour all that hold liquid into the bowl. Otherwise, shake every empty one two times.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEmptyMeasuringCylinders" key="emptyCylinders" type="measuring cylinder" graspable="True" holds_liquid="False"/>
+      <Selector name="ChooseAction" memory="true">
+        <Sequence name="NoEmptyCylindersCase" memory="true">
+          <HasCount name="NoEmptyCylinders" key="emptyCylinders" count="0"/>
+          <FindOne name="FindBowl" key="bowl" type="bowl"/>
+          <FindAll name="FindLiquidMeasuringCylinders" key="liquidCylinders" type="measuring cylinder" graspable="True" holds_liquid="True"/>
+          <ForEach name="PourEachLiquidCylinder" source_key="liquidCylinders" target_key="liquidCylinder">
+            <Pour name="PourCylinderIntoBowl" source="{liquidCylinder}" target="{bowl}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HasEmptyCylindersCase" memory="true">
+          <HasCount name="AtLeastOneEmptyCylinder" key="emptyCylinders" count="1" comparison="at least"/>
+          <ForEach name="ShakeEachEmptyCylinder" source_key="emptyCylinders" target_key="emptyCylinder">
+            <Repeat name="ShakeCylinderTwice" num_success="2">
+              <Shake name="ShakeEmptyCylinder" obj="{emptyCylinder}" times="1"/>
+            </Repeat>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

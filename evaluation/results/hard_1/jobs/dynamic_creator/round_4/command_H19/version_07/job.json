@@ -1,0 +1,83 @@
+{
+  "round": 4,
+  "mode": "dynamic_creator",
+  "command": "H19",
+  "command_text": "If at least twice as many measuring cylinders hold liquid as are empty, pour all that hold liquid into the bowl. Otherwise, shake every empty one two times.",
+  "scene": "liquids",
+  "level": "numbers",
+  "version": 7,
+  "change": "an open test tube with blue liquid and an empty cup are added",
+  "table_shown": "tables/liquids_version_07.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4773,
+    "cached_input_tokens": 4732,
+    "output_tokens": 3199,
+    "reasoning_tokens": 2626
+  },
+  "llm_seconds": 13.964,
+  "wall_seconds": 14.0,
+  "started": "2026-12-28T00:58:01",
+  "finished": "2026-12-28T00:58:15",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4773,
+      "cached_input_tokens": 4732,
+      "output_tokens": 3199,
+      "reasoning_tokens": 2626,
+      "seconds": 13.964,
+      "time": "2026-12-28T00:58:01",
+      "usage": {
+        "input_tokens": 4773,
+        "input_tokens_details": {
+          "cache_write_tokens": 38,
+          "cached_tokens": 4732,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 38
+          }
+        },
+        "output_tokens": 3199,
+        "output_tokens_details": {
+          "reasoning_tokens": 2626
+        },
+        "total_tokens": 7972
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 7,
+      "change": "an open test tube with blue liquid and an empty cup are added",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

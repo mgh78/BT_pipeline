@@ -1,0 +1,55 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllTestTubes" key="tubes" type="test tube" graspable="True"/>
+      <ForEach name="ForEachTestTube" source_key="tubes" target_key="tube">
+        <Selector name="ChooseTubeAction" memory="true">
+          <Sequence name="SkipRedTubeInLoop" memory="true">
+            <HasProperty name="TubeHasRedLiquid" obj="{tube}" property="liquid_color" value="red"/>
+          </Sequence>
+          <Sequence name="ShakeNonRedTube" memory="true">
+            <Inverter name="TubeDoesNotHaveRedLiquid">
+              <HasProperty name="TubeHasRedLiquidForInverse" obj="{tube}" property="liquid_color" value="red"/>
+            </Inverter>
+            <Selector name="EnsureNonRedTubeIsClosedAndShake" memory="true">
+              <Sequence name="ShakeAlreadyClosedNonRedTube" memory="true">
+                <HasProperty name="NonRedTubeIsClosed" obj="{tube}" property="closed" value="True"/>
+                <Shake name="ShakeClosedNonRedTube" obj="{tube}" times="2"/>
+              </Sequence>
+              <Sequence name="CloseAndShakeOpenNonRedTube" memory="true">
+                <HasProperty name="NonRedTubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                <FindOne name="FindUnusedCapForNonRedTube" key="non_red_cap" type="test tube cap" graspable="True" in_use="False"/>
+                <Close name="CloseNonRedTube" obj="{tube}" closing_obj="{non_red_cap}"/>
+                <Shake name="ShakeNewlyClosedNonRedTube" obj="{tube}" times="2"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+        </Selector>
+      </ForEach>
+      <FindAll name="FindAllRedLiquidTestTubes" key="red_tubes" type="test tube" graspable="True" liquid_color="red" position="leftmost"/>
+      <Selector name="ShakeRightmostRedTubeWhenThereAreSeveral" memory="true">
+        <Sequence name="ShakeRightmostRedTubeIfAtLeastTwo" memory="true">
+          <HasCount name="AtLeastTwoRedTubes" key="red_tubes" count="2" comparison="at least"/>
+          <FindOne name="FindRightmostRedTube" key="rightmost_red_tube" type="test tube" graspable="True" liquid_color="red" position="rightmost"/>
+          <Selector name="EnsureRightmostRedTubeIsClosedAndShake" memory="true">
+            <Sequence name="ShakeAlreadyClosedRightmostRedTube" memory="true">
+              <HasProperty name="RightmostRedTubeIsClosed" obj="{rightmost_red_tube}" property="closed" value="True"/>
+              <Shake name="ShakeClosedRightmostRedTube" obj="{rightmost_red_tube}" times="2"/>
+            </Sequence>
+            <Sequence name="CloseAndShakeOpenRightmostRedTube" memory="true">
+              <HasProperty name="RightmostRedTubeIsOpen" obj="{rightmost_red_tube}" property="closed" value="False"/>
+              <FindOne name="FindUnusedCapForRightmostRedTube" key="rightmost_red_cap" type="test tube cap" graspable="True" in_use="False"/>
+              <Close name="CloseRightmostRedTube" obj="{rightmost_red_tube}" closing_obj="{rightmost_red_cap}"/>
+              <Shake name="ShakeNewlyClosedRightmostRedTube" obj="{rightmost_red_tube}" times="2"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Sequence name="DoNothingWhenFewerThanTwoRedTubes" memory="true">
+          <Inverter name="FewerThanTwoRedTubes">
+            <HasCount name="AtLeastTwoRedTubesForInverse" key="red_tubes" count="2" comparison="at least"/>
+          </Inverter>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

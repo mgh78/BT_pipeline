@@ -1,0 +1,54 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindCube01" key="cube01" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindBox01" key="box01" type="box" position="leftmost" nth="1"/>
+      <Place name="PlaceCube01InBox01" obj="{cube01}" location="{box01}"/>
+      <FindOne name="FindCube02" key="cube02" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindBox02" key="box02" type="box" position="leftmost" nth="2"/>
+      <Place name="PlaceCube02InBox02" obj="{cube02}" location="{box02}"/>
+      <FindOne name="FindCube03" key="cube03" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindBox03" key="box03" type="box" position="leftmost" nth="3"/>
+      <Place name="PlaceCube03InBox03" obj="{cube03}" location="{box03}"/>
+      <FindOne name="FindCube04" key="cube04" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindBox04" key="box04" type="box" position="leftmost" nth="1"/>
+      <Place name="PlaceCube04InBox04" obj="{cube04}" location="{box04}"/>
+      <FindOne name="FindCube05" key="cube05" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindBox05" key="box05" type="box" position="leftmost" nth="2"/>
+      <Place name="PlaceCube05InBox05" obj="{cube05}" location="{box05}"/>
+      <FindOne name="FindCube06" key="cube06" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindBox06" key="box06" type="box" position="leftmost" nth="3"/>
+      <Place name="PlaceCube06InBox06" obj="{cube06}" location="{box06}"/>
+      <FindOne name="FindCube07" key="cube07" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindBox07" key="box07" type="box" position="leftmost" nth="1"/>
+      <Place name="PlaceCube07InBox07" obj="{cube07}" location="{box07}"/>
+      <FindOne name="FindCube08" key="cube08" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindBox08" key="box08" type="box" position="leftmost" nth="2"/>
+      <Place name="PlaceCube08InBox08" obj="{cube08}" location="{box08}"/>
+      <FindOne name="FindCube09" key="cube09" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindBox09" key="box09" type="box" position="leftmost" nth="3"/>
+      <Place name="PlaceCube09InBox09" obj="{cube09}" location="{box09}"/>
+      <FindOne name="FindCube10" key="cube10" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindBox10" key="box10" type="box" position="leftmost" nth="1"/>
+      <Place name="PlaceCube10InBox10" obj="{cube10}" location="{box10}"/>
+      <FindOne name="FindCube11" key="cube11" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindBox11" key="box11" type="box" position="leftmost" nth="2"/>
+      <Place name="PlaceCube11InBox11" obj="{cube11}" location="{box11}"/>
+      <FindOne name="FindCube12" key="cube12" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindBox12" key="box12" type="box" position="leftmost" nth="3"/>
+      <Place name="PlaceCube12InBox12" obj="{cube12}" location="{box12}"/>
+      <FindOne name="FindCube13" key="cube13" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindBox13" key="box13" type="box" position="leftmost" nth="1"/>
+      <Place name="PlaceCube13InBox13" obj="{cube13}" location="{box13}"/>
+      <FindOne name="FindCube14" key="cube14" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindBox14" key="box14" type="box" position="leftmost" nth="2"/>
+      <Place name="PlaceCube14InBox14" obj="{cube14}" location="{box14}"/>
+      <FindOne name="FindCube15" key="cube15" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindBox15" key="box15" type="box" position="leftmost" nth="3"/>
+      <Place name="PlaceCube15InBox15" obj="{cube15}" location="{box15}"/>
+      <FindOne name="FindCube16" key="cube16" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindBox16" key="box16" type="box" position="leftmost" nth="1"/>
+      <Place name="PlaceCube16InBox16" obj="{cube16}" location="{box16}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

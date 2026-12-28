@@ -1,0 +1,36 @@
+<!--
+  Scene:    colours
+  Mode:     Dynamic creator
+  Command:  Leave one cube of every colour on the table, and put all the other cubes into the crate.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <Sequence name="MoveSecondBlueCubeToCrate" memory="true">
+        <FindOne name="FindSecondLeftmostBlueCube" key="blueCube" type="cube" color="blue" graspable="True" position="leftmost" nth="2"/>
+        <FindOne name="FindCrateForBlueCube" key="blueCrate" type="crate" graspable="False"/>
+        <Place name="PlaceBlueCubeInCrate" obj="{blueCube}" location="{blueCrate}"/>
+      </Sequence>
+      <Sequence name="MoveExtraGreenCubesToCrate" memory="true">
+        <FindOne name="FindSecondLeftmostGreenCubeOne" key="greenCubeOne" type="cube" color="green" graspable="True" position="leftmost" nth="2"/>
+        <FindOne name="FindCrateForGreenCubeOne" key="greenCrateOne" type="crate" graspable="False"/>
+        <Place name="PlaceGreenCubeOneInCrate" obj="{greenCubeOne}" location="{greenCrateOne}"/>
+        <FindOne name="FindSecondLeftmostGreenCubeTwo" key="greenCubeTwo" type="cube" color="green" graspable="True" position="leftmost" nth="2"/>
+        <FindOne name="FindCrateForGreenCubeTwo" key="greenCrateTwo" type="crate" graspable="False"/>
+        <Place name="PlaceGreenCubeTwoInCrate" obj="{greenCubeTwo}" location="{greenCrateTwo}"/>
+        <FindOne name="FindSecondLeftmostGreenCubeThree" key="greenCubeThree" type="cube" color="green" graspable="True" position="leftmost" nth="2"/>
+        <FindOne name="FindCrateForGreenCubeThree" key="greenCrateThree" type="crate" graspable="False"/>
+        <Place name="PlaceGreenCubeThreeInCrate" obj="{greenCubeThree}" location="{greenCrateThree}"/>
+      </Sequence>
+      <Sequence name="MoveExtraRedCubesToCrate" memory="true">
+        <FindOne name="FindSecondLeftmostRedCubeOne" key="redCubeOne" type="cube" color="red" graspable="True" position="leftmost" nth="2"/>
+        <FindOne name="FindCrateForRedCubeOne" key="redCrateOne" type="crate" graspable="False"/>
+        <Place name="PlaceRedCubeOneInCrate" obj="{redCubeOne}" location="{redCrateOne}"/>
+        <FindOne name="FindSecondLeftmostRedCubeTwo" key="redCubeTwo" type="cube" color="red" graspable="True" position="leftmost" nth="2"/>
+        <FindOne name="FindCrateForRedCubeTwo" key="redCrateTwo" type="crate" graspable="False"/>
+        <Place name="PlaceRedCubeTwoInCrate" obj="{redCubeTwo}" location="{redCrateTwo}"/>
+      </Sequence>
+    </Sequence>
+  </BehaviorTree>
+</root>

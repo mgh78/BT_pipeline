@@ -1,0 +1,4 @@
+Sequence [Root]
+    FindOne(key="leftmost_cube", type="cube", graspable=true, position="leftmost") [FindLeftmostCube]
+    FindAll(key="cubes", type="cube", graspable=true) [FindCubes]
+    FindOne(key="crate", type="crate", graspable=false) [FindCrate]

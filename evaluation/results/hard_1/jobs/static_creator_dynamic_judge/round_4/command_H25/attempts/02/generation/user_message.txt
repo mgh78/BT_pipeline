@@ -1,0 +1,26 @@
+COMMAND: If there are enough unused caps to close every open test tube, close all of them. Otherwise, close none.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubes" key="openTubes" type="test tube" closed="False"/>
+      <FindAll name="FindUnusedTestTubeCaps" key="unusedCaps" type="test tube cap" in_use="False"/>
+      <Selector name="CloseTubesOnlyWhenCapsAreSufficient" memory="true">
+        <Sequence name="CloseSingleTubeWhenCapIsAvailable" memory="true">
+          <HasCount name="ThereIsOneOpenTube" key="openTubes" count="1"/>
+          <HasCount name="ThereIsAtLeastOneUnusedCap" key="unusedCaps" count="1" comparison="at least"/>
+          <ForEach name="CloseOpenTube" source_key="openTubes" target_key="tube">
+            <Sequence name="FindCapAndCloseTube" memory="true">
+              <FindOne name="FindUnusedCapForTube" key="cap" type="test tube cap" in_use="False"/>
+              <Close name="CloseTubeWithCap" obj="{tube}" closing_obj="{cap}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <HasCount name="NoOpenTubesToClose" key="openTubes" count="0"/>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree does not close the three open tubes despite having enough unused caps..
+Reason: HasCount on key "openTubes" requires exactly 1, but the table has 3 open test tubes and 5 caps with in_use=false, so the close branch is skipped and the zero-open-tubes fallback also fails.

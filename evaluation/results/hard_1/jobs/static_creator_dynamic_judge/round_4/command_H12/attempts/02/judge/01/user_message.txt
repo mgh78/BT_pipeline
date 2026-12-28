@@ -1,0 +1,25 @@
+COMMAND: Put every cube into the next box on its right. Cubes that have no box on their right stay where they are.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="cubes", type="cube", graspable=true) [FindAllCubes]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Sequence [HandleCube]
+            FindAll(key="boxes", type="box") [FindAllBoxes]
+            Selector [PlaceCubeIfBoxExists]
+                Sequence [PlaceCubeInRightmostBox]
+                    HasCount(key="boxes", count=1, comparison="at least") [AtLeastOneBox]
+                    FindOne(key="rightmostBox", type="box", position="rightmost") [FindRightmostBox]
+                    Place(obj="{cube}", location="{rightmostBox}") [PlaceCubeInBox]
+                Sequence [LeaveCubeIfNoBoxes]
+                    HasCount(key="boxes", count=0) [NoBoxes]
+Verdict: reject
+Errors: Places cubes in the globally rightmost box instead of their next box to the right.; Moves cubes that have no box to their right.
+Reason: FindOne stores a box under key "rightmostBox" using type="box" and position="rightmost", but does not check whether that box is to the right of the current cube or is the next box; consequently every cube is placed there, including the cube at y=0.46 that should stay put.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="cubes", type="cube") [FindAllCubes]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        FindAll(key="boxes", type="box") [FindAllBoxes]

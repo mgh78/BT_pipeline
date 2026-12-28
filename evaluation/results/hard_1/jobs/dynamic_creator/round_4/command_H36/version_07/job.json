@@ -1,0 +1,120 @@
+{
+  "round": 4,
+  "mode": "dynamic_creator",
+  "command": "H36",
+  "command_text": "Pour all measuring cylinders into the bowl. Then shake the one that held the red liquid three times, and put all the others onto the palette.",
+  "scene": "mixed",
+  "level": "remember",
+  "version": 7,
+  "change": "a white cuboid, a red package and a cup with red liquid are added",
+  "table_shown": "tables/mixed_version_07.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 2,
+    "syntax_failures": 1,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Every node name is unique: used more than once: CylinderHeldRedLiquid",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 2,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 2,
+  "tokens": {
+    "input_tokens": 11179,
+    "cached_input_tokens": 10662,
+    "output_tokens": 5341,
+    "reasoning_tokens": 4493
+  },
+  "llm_seconds": 30.746,
+  "wall_seconds": 30.806,
+  "started": "2026-12-28T10:41:53",
+  "finished": "2026-12-28T10:42:24",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5369,
+      "cached_input_tokens": 5331,
+      "output_tokens": 4401,
+      "reasoning_tokens": 3977,
+      "seconds": 25.551,
+      "time": "2026-12-28T10:41:53",
+      "usage": {
+        "input_tokens": 5369,
+        "input_tokens_details": {
+          "cache_write_tokens": 35,
+          "cached_tokens": 5331,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 35
+          }
+        },
+        "output_tokens": 4401,
+        "output_tokens_details": {
+          "reasoning_tokens": 3977
+        },
+        "total_tokens": 9770
+      }
+    },
+    {
+      "tag": "attempts/02/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5810,
+      "cached_input_tokens": 5331,
+      "output_tokens": 940,
+      "reasoning_tokens": 516,
+      "seconds": 5.195,
+      "time": "2026-12-28T10:42:18",
+      "usage": {
+        "input_tokens": 5810,
+        "input_tokens_details": {
+          "cache_write_tokens": 476,
+          "cached_tokens": 5331,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 476
+          }
+        },
+        "output_tokens": 940,
+        "output_tokens_details": {
+          "reasoning_tokens": 516
+        },
+        "total_tokens": 6750
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 7,
+      "change": "a white cuboid, a red package and a cup with red liquid are added",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    }
+  ]
+}

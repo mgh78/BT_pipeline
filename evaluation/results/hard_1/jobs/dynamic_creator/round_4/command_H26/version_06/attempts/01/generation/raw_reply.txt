@@ -1,0 +1,13 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindExtraUnusedCaps" key="extraCaps" type="closure" color="red" graspable="True" in_use="False" position="rightmost" limit="2"/>
+      <FindOne name="FindBox" key="box" type="box"/>
+      <ForEach name="ForEachExtraCap" source_key="extraCaps" target_key="cap">
+        <Place name="PlaceExtraCapInBox" obj="{cap}" location="{box}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

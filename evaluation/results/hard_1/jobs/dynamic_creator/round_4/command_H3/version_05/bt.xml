@@ -1,0 +1,26 @@
+<!--
+  Scene:    crates
+  Mode:     Dynamic creator
+  Command:  Put the cubes into the two crates in turn, from left to right: the first cube into the left crate, the second cube into the right crate, the third cube into the left crate, and so on.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftCrate" key="left_crate" type="crate" position="leftmost"/>
+      <FindOne name="FindRightCrate" key="right_crate" type="crate" position="rightmost"/>
+      <FindOne name="FindFirstCube" key="cube_one" type="cube" graspable="True" position="leftmost"/>
+      <Place name="PlaceFirstCubeInLeftCrate" obj="{cube_one}" location="{left_crate}"/>
+      <FindOne name="FindSecondCube" key="cube_two" type="cube" graspable="True" position="leftmost" nth="2"/>
+      <Place name="PlaceSecondCubeInRightCrate" obj="{cube_two}" location="{right_crate}"/>
+      <FindOne name="FindThirdCube" key="cube_three" type="cube" graspable="True" position="leftmost" nth="3"/>
+      <Place name="PlaceThirdCubeInLeftCrate" obj="{cube_three}" location="{left_crate}"/>
+      <FindOne name="FindFourthCube" key="cube_four" type="cube" graspable="True" position="leftmost" nth="4"/>
+      <Place name="PlaceFourthCubeInRightCrate" obj="{cube_four}" location="{right_crate}"/>
+      <FindOne name="FindFifthCube" key="cube_five" type="cube" graspable="True" position="leftmost" nth="5"/>
+      <Place name="PlaceFifthCubeInLeftCrate" obj="{cube_five}" location="{left_crate}"/>
+      <FindOne name="FindSixthCube" key="cube_six" type="cube" graspable="True" position="leftmost" nth="6"/>
+      <Place name="PlaceSixthCubeInRightCrate" obj="{cube_six}" location="{right_crate}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

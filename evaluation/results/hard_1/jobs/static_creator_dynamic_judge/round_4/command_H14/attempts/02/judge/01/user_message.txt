@@ -1,0 +1,12 @@
+COMMAND: Swap the red and the black liquid, so that each of them ends up in the measuring cylinder where the other one was. Use the empty cup as a helper.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="redCylinder", type="measuring cylinder", liquid_color="red", holds_liquid=true, graspable=true) [FindRedCylinder]
+    FindOne(key="helperCup", type="cup", holds_liquid=false, graspable=true) [FindEmptyHelperCup]
+    Pour(source="{redCylinder}", target="{helperCup}") [PourRedIntoHelper]
+    FindOne(key="blackCylinder", type="measuring cylinder", liquid_color="black", holds_liquid=true, graspable=true) [FindBlackCylinder]
+    FindOne(key="emptiedRedCylinder", type="measuring cylinder", holds_liquid=false) [FindEmptiedRedCylinder]
+    Pour(source="{blackCylinder}", target="{emptiedRedCylinder}") [PourBlackIntoRedCylinder]
+    FindOne(key="redInHelperCup", type="cup", liquid_color="red", holds_liquid=true, graspable=true) [FindRedInHelperCup]
+    FindOne(key="emptiedBlackCylinder", type="measuring cylinder", holds_liquid=false) [FindEmptiedBlackCylinder]
+    Pour(source="{redInHelperCup}", target="{emptiedBlackCylinder}") [PourRedIntoBlackCylinder]

@@ -1,0 +1,21 @@
+<!--
+  Scene:    liquids
+  Mode:     Static creator
+  Command:  Collect all the red liquid in the leftmost measuring cylinder that holds red liquid.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostRedMeasuringCylinder" key="target" type="measuring cylinder" holds_liquid="True" liquid_color="red" position="leftmost"/>
+      <FindAll name="FindRedLiquidBottles" key="bottles" type="bottle" graspable="True" holds_liquid="True" liquid_color="red"/>
+      <ForEach name="ForEachRedBottle" source_key="bottles" target_key="bottle">
+        <Pour name="PourBottleIntoTarget" source="{bottle}" target="{target}"/>
+      </ForEach>
+      <FindAll name="FindRedLiquidCups" key="cups" type="cup" graspable="True" holds_liquid="True" liquid_color="red"/>
+      <ForEach name="ForEachRedCup" source_key="cups" target_key="cup">
+        <Pour name="PourCupIntoTarget" source="{cup}" target="{target}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,34 @@
+COMMAND: Put half of the cubes into the left crate. If the number of cubes is odd, round down.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllCubes" key="cubes" type="cube" graspable="True"/>
+      <Selector name="HandleSupportedCounts" memory="true">
+        <Sequence name="HandleTwoCubes" memory="true">
+          <HasCount name="ThereAreTwoCubes" key="cubes" count="2"/>
+          <FindOne name="FindCubeForTwo" key="cubeForTwo" type="cube" graspable="True"/>
+          <FindOne name="FindLeftCrateForTwo" key="crateForTwo" type="crate" position="leftmost"/>
+          <Place name="PlaceCubeForTwo" obj="{cubeForTwo}" location="{crateForTwo}"/>
+        </Sequence>
+        <Sequence name="HandleThreeCubes" memory="true">
+          <HasCount name="ThereAreThreeCubes" key="cubes" count="3"/>
+          <FindOne name="FindCubeForThree" key="cubeForThree" type="cube" graspable="True"/>
+          <FindOne name="FindLeftCrateForThree" key="crateForThree" type="crate" position="leftmost"/>
+          <Place name="PlaceCubeForThree" obj="{cubeForThree}" location="{crateForThree}"/>
+        </Sequence>
+        <Sequence name="NoSupportedCount" memory="true">
+          <Inverter name="CountIsNotTwo">
+            <HasCount name="ThereAreTwoCubesForFallback" key="cubes" count="2"/>
+          </Inverter>
+          <Inverter name="CountIsNotThree">
+            <HasCount name="ThereAreThreeCubesForFallback" key="cubes" count="3"/>
+          </Inverter>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree does not place three cubes when there are six; its fallback succeeds without acting..
+Reason: FindAllCubes stores six graspable cubes under key cubes, but HandleSupportedCounts only handles counts 2 or 3, and NoSupportedCount succeeds without placing the required three cubes.

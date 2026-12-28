@@ -1,0 +1,53 @@
+COMMAND: If at least three blocks are not red, put all blocks that are not red into the blue box. Otherwise, put them onto the palette. The red blocks go into the crate in both cases.
+EARLIER JUDGEMENTS:
+Attempt 2
+Tree:
+Sequence [Root]
+    FindAll(key="blocks", type="block") [FindBlocks]
+    Selector [ChooseDestination]
+        Sequence [AtLeastThreeBlocks]
+            HasCount(key="blocks", count=3, comparison="at least") [AtLeastThreeBlocksCheck]
+            FindOne(key="blueBox", type="box", color="blue") [FindBlueBox]
+            ForEach(source_key="blocks", target_key="blueCandidate") [PlaceNonRedBlocksInBlueBox]
+                Selector [ChooseBlueBoxPlacement]
+                    Sequence [PlaceBlockIfNotRedInBlueBox]
+                        Inverter [BlueCandidateIsNotRed]
+                            HasProperty(obj="{blueCandidate}", property="color", value="red") [BlueCandidateIsRed]
+                        Place(obj="{blueCandidate}", location="{blueBox}") [PlaceNonRedBlockInBlueBox]
+                    HasProperty(obj="{blueCandidate}", property="color", value="red") [BlueCandidateIsRedForSkip]
+        Sequence [AtMostTwoBlocks]
+            HasCount(key="blocks", count=2, comparison="at most") [AtMostTwoBlocksCheck]
+            FindOne(key="palette", type="palette") [FindPalette]
+            ForEach(source_key="blocks", target_key="paletteCandidate") [PlaceNonRedBlocksOnPalette]
+                Selector [ChoosePalettePlacement]
+                    Sequence [PlaceBlockIfNotRedOnPalette]
+                        Inverter [PaletteCandidateIsNotRed]
+                            HasProperty(obj="{paletteCandidate}", property="color", value="red") [PaletteCandidateIsRed]
+                        Place(obj="{paletteCandidate}", location="{palette}") [PlaceNonRedBlockOnPalette]
+                    HasProperty(obj="{paletteCandidate}", property="color", value="red") [PaletteCandidateIsRedForSkip]
+    FindAll(key="redBlocks", type="block", color="red") [FindRedBlocks]
+    FindOne(key="crate", type="crate") [FindCrate]
+    ForEach(source_key="redBlocks", target_key="redBlock") [PlaceRedBlocksInCrate]
+        Place(obj="{redBlock}", location="{crate}") [PlaceRedBlockInCrate]
+Verdict: reject
+Errors: Branch condition counts all blocks instead of non-red blocks.
+Reason: AtLeastThreeBlocksCheck uses key blocks, which contains all objects found by FindBlocks with type=block, rather than counting blocks whose color is not red; it therefore selects the blue box even though only 2 blocks are not red.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="nonRedBlocks", type="block", color="not red") [FindNonRedBlocks]
+    Selector [ChooseDestination]
+        Sequence [AtLeastThreeNonRedBlocks]
+            HasCount(key="nonRedBlocks", count=3, comparison="at least") [AtLeastThreeNonRedBlocksCheck]
+            FindOne(key="blueBox", type="box", color="blue") [FindBlueBox]
+            ForEach(source_key="nonRedBlocks", target_key="nonRedBlock") [PlaceNonRedBlocksInBlueBox]
+                Place(obj="{nonRedBlock}", location="{blueBox}") [PlaceNonRedBlockInBlueBox]
+        Sequence [FewerThanThreeNonRedBlocks]
+            HasCount(key="nonRedBlocks", count=3, comparison="at most") [FewerThanThreeNonRedBlocksCheck]
+            FindOne(key="palette", type="palette") [FindPalette]
+            ForEach(source_key="nonRedBlocks", target_key="paletteNonRedBlock") [PlaceNonRedBlocksOnPalette]
+                Place(obj="{paletteNonRedBlock}", location="{palette}") [PlaceNonRedBlockOnPalette]
+    FindAll(key="redBlocks", type="block", color="red") [FindRedBlocks]
+    FindOne(key="crate", type="crate") [FindCrate]
+    ForEach(source_key="redBlocks", target_key="redBlock") [PlaceRedBlocksInCrate]
+        Place(obj="{redBlock}", location="{crate}") [PlaceRedBlockInCrate]

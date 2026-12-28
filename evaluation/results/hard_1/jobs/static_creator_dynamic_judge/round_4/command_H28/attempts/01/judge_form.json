@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: FindAll with key testTubes includes the five graspable test tubes — passes. FindFoamTestTubeHolder finds the foam holder — passes. Leave exactly one open and one closed tube where they are, and place the others on the holder — fails: the selector leaves every closed tube and places every open tube. Actions are physically suitable — passes.",
+  "verdict": "reject",
+  "errors": [
+    "Leaves both closed tubes and moves every open tube instead of leaving one of each."
+  ],
+  "reason": "ForEachTestTube processes every object in key testTubes, and LeaveClosedTubesOrPlaceOpenTubes branches on closed=true or closed=false, so it leaves both closed tubes in place and places all three open tubes, rather than leaving one open and one closed tube where they are."
+}

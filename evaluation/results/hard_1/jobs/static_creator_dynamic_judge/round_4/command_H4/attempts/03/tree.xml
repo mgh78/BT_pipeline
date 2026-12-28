@@ -1,0 +1,53 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllCubes" key="cubes" type="cube" graspable="True"/>
+      <Selector name="HandleCubeCounts" memory="true">
+        <HasCount name="ThereAreZeroCubes" key="cubes" count="0"/>
+        <HasCount name="ThereIsOneCube" key="cubes" count="1"/>
+        <Sequence name="HandleTwoCubes" memory="true">
+          <HasCount name="ThereAreTwoCubes" key="cubes" count="2"/>
+          <FindOne name="FindCubeForTwo" key="cubeForTwo" type="cube" graspable="True"/>
+          <FindOne name="FindLeftCrateForTwo" key="crateForTwo" type="crate" position="leftmost"/>
+          <Place name="PlaceCubeForTwo" obj="{cubeForTwo}" location="{crateForTwo}"/>
+        </Sequence>
+        <Sequence name="HandleThreeCubes" memory="true">
+          <HasCount name="ThereAreThreeCubes" key="cubes" count="3"/>
+          <FindOne name="FindCubeForThree" key="cubeForThree" type="cube" graspable="True"/>
+          <FindOne name="FindLeftCrateForThree" key="crateForThree" type="crate" position="leftmost"/>
+          <Place name="PlaceCubeForThree" obj="{cubeForThree}" location="{crateForThree}"/>
+        </Sequence>
+        <Sequence name="HandleFourCubes" memory="true">
+          <HasCount name="ThereAreFourCubes" key="cubes" count="4"/>
+          <FindAll name="FindTwoCubesForFour" key="cubesForFour" type="cube" graspable="True" limit="2"/>
+          <ForEach name="ForEachCubeForFour" source_key="cubesForFour" target_key="cubeForFour">
+            <Sequence name="PlaceCubeForFour" memory="true">
+              <FindOne name="FindLeftCrateForFour" key="crateForFour" type="crate" position="leftmost"/>
+              <Place name="PlaceSelectedCubeForFour" obj="{cubeForFour}" location="{crateForFour}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HandleFiveCubes" memory="true">
+          <HasCount name="ThereAreFiveCubes" key="cubes" count="5"/>
+          <FindAll name="FindTwoCubesForFive" key="cubesForFive" type="cube" graspable="True" limit="2"/>
+          <ForEach name="ForEachCubeForFive" source_key="cubesForFive" target_key="cubeForFive">
+            <Sequence name="PlaceCubeForFive" memory="true">
+              <FindOne name="FindLeftCrateForFive" key="crateForFive" type="crate" position="leftmost"/>
+              <Place name="PlaceSelectedCubeForFive" obj="{cubeForFive}" location="{crateForFive}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HandleSixCubes" memory="true">
+          <HasCount name="ThereAreSixCubes" key="cubes" count="6"/>
+          <FindAll name="FindThreeCubesForSix" key="cubesForSix" type="cube" graspable="True" limit="3"/>
+          <ForEach name="ForEachCubeForSix" source_key="cubesForSix" target_key="cubeForSix">
+            <Sequence name="PlaceCubeForSix" memory="true">
+              <FindOne name="FindLeftCrateForSix" key="crateForSix" type="crate" position="leftmost"/>
+              <Place name="PlaceSelectedCubeForSix" obj="{cubeForSix}" location="{crateForSix}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

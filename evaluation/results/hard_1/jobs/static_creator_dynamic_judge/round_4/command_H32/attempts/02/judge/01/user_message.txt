@@ -1,0 +1,24 @@
+COMMAND: Put exactly two cubes into each box.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="boxes", type="box") [FindBoxes]
+    ForEach(source_key="boxes", target_key="box") [ForEachBox]
+        Sequence [PutTwoCubesInBox]
+            FindAll(key="cubes", type="cube", graspable=true, limit=2) [FindTwoCubes]
+            HasCount(key="cubes", count=2) [HasExactlyTwoCubes]
+            ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+                Place(obj="{cube}", location="{box}") [PlaceCubeInBox]
+Verdict: reject
+Errors: The repeated cube search moves the same cubes out of the first box.
+Reason: FindAll [FindTwoCubes], key="cubes", filters type="cube" and graspable=true with limit=2, runs anew for each box and selects the cubes just placed in the first box, so PlaceCubeInBox moves them to the next box and the first box is left without two cubes.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="boxes", type="box") [FindBoxes]
+    FindAll(key="cubes", type="cube", graspable=true, limit=2) [FindTwoCubes]
+    HasCount(key="cubes", count=2) [HasExactlyTwoCubes]
+    ForEach(source_key="boxes", target_key="box") [ForEachBox]
+        ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+            Place(obj="{cube}", location="{box}") [PlaceCubeInBox]

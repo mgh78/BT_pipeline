@@ -1,0 +1,25 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEmptyCylinders" key="emptyCylinders" type="measuring cylinder" holds_liquid="False"/>
+      <FindAll name="FindLiquidCylinders" key="liquidCylinders" type="measuring cylinder" holds_liquid="True"/>
+      <Selector name="ChooseAction" memory="true">
+        <Sequence name="EnoughLiquidForTwoEmpty" memory="true">
+          <HasCount name="HasTwoEmptyCylinders" key="emptyCylinders" count="2"/>
+          <HasCount name="HasAtLeastFourLiquidCylinders" key="liquidCylinders" count="4" comparison="at least"/>
+          <ForEach name="ForEachLiquidCylinderToPour" source_key="liquidCylinders" target_key="liquidCylinder">
+            <Sequence name="PourLiquidCylinderIntoBowl" memory="true">
+              <FindOne name="FindBowl" key="bowl" type="bowl"/>
+              <Pour name="PourLiquidCylinder" source="{liquidCylinder}" target="{bowl}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <ForEach name="ForEachEmptyCylinderToShake" source_key="emptyCylinders" target_key="emptyCylinder">
+          <Shake name="ShakeEmptyCylinder" obj="{emptyCylinder}" times="2"/>
+        </ForEach>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

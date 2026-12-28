@@ -1,0 +1,30 @@
+COMMAND: Put the test tubes onto the foam holder, but leave one open and one closed test tube where they are.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="testTubes", type="test tube", graspable=true) [FindTestTubes]
+    ForEach(source_key="testTubes", target_key="testTube") [ForEachTestTube]
+        Selector [LeaveClosedTubesOrPlaceOpenTubes]
+            Sequence [LeaveClosedTubeInPlace]
+                HasProperty(obj="{testTube}", property="closed", value=true) [TestTubeIsClosed]
+            Sequence [PlaceOpenTubeOnFoamHolder]
+                HasProperty(obj="{testTube}", property="closed", value=false) [TestTubeIsOpen]
+                FindOne(key="foamHolder", type="foam test tube holder") [FindFoamTestTubeHolder]
+                Place(obj="{testTube}", location="{foamHolder}") [PlaceOpenTestTubeOnFoamHolder]
+Verdict: reject
+Errors: Leaves both closed tubes and moves every open tube instead of leaving one of each.
+Reason: ForEachTestTube processes every object in key testTubes, and LeaveClosedTubesOrPlaceOpenTubes branches on closed=true or closed=false, so it leaves both closed tubes in place and places all three open tubes, rather than leaving one open and one closed tube where they are.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="openTubesToMove", type="test tube", closed=false, position="rightmost", limit=2) [FindOpenTubesToMove]
+    ForEach(source_key="openTubesToMove", target_key="openTube") [ForEachOpenTubeToMove]
+        Sequence [MoveOpenTubeToHolder]
+            FindOne(key="foamHolderForOpenTube", type="foam test tube holder") [FindFoamHolderForOpenTube]
+            Place(obj="{openTube}", location="{foamHolderForOpenTube}") [PlaceOpenTubeOnHolder]
+    FindAll(key="closedTubesToMove", type="test tube", closed=true, position="rightmost", limit=1) [FindClosedTubesToMove]
+    ForEach(source_key="closedTubesToMove", target_key="closedTube") [ForEachClosedTubeToMove]
+        Sequence [MoveClosedTubeToHolder]
+            FindOne(key="foamHolderForClosedTube", type="foam test tube holder") [FindFoamHolderForClosedTube]
+            Place(obj="{closedTube}", location="{foamHolderForClosedTube}") [PlaceClosedTubeOnHolder]

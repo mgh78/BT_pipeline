@@ -1,0 +1,10 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindOpenTubeToLeave" key="openTube" type="test tube" closed="False" graspable="True"/>
+      <FindOne name="FindClosedTubeToLeave" key="closedTube" type="test tube" closed="True" graspable="True"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

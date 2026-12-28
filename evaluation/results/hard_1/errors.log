@@ -1,0 +1,153 @@
+2026-12-28T03:19:11  round 4, static_creator_dynamic_judge, command H29  try 1: StageError: Could not reach the API (APIConnectionError). Check the connection. (caused by APIConnectionError: Connection error.)
+    Traceback (most recent call last):
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 98, in map_httpcore_exceptions
+        yield
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 245, in handle_request
+        resp = self._pool.handle_request(req)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/httpcore2/_sync/connection_pool.py", line 242, in handle_request
+        raise exc from None
+    httpcore2.RemoteProtocolError: Server disconnected without sending a response.
+    
+    The above exception was the direct cause of the following exception:
+    
+    Traceback (most recent call last):
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/openai/_base_client.py", line 1147, in request
+        response = self._send_request(
+                   ^^^^^^^^^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/openai/_client.py", line 601, in _send_request
+        response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/openai/_client.py", line 580, in _send_with_auth_retry
+        response = super()._send_request(request, stream=stream, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    httpx2.RemoteProtocolError: Server disconnected without sending a response.
+    
+    The above exception was the direct cause of the following exception:
+    
+    Traceback (most recent call last):
+      File "/Users/mahdi/Desktop/Contextual-asr/pipeline/modules/llm.py", line 244, in ask
+        response = create(**arguments)
+                   ^^^^^^^^^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/openai/resources/responses/responses.py", line 1045, in create
+        return self._post(
+               ^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/openai/_base_client.py", line 1439, in post
+        return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    openai.APIConnectionError: Connection error.
+    
+    The above exception was the direct cause of the following exception:
+    
+    Traceback (most recent call last):
+      File "/Users/mahdi/Desktop/Contextual-asr/pipeline/evaluation/run.py", line 112, in run_with_retries
+        return jobs.write_job(job, results_dir)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/pipeline/evaluation/jobs.py", line 258, in write_job
+        data = run_job(job, temporary, results_dir / 'prompts')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/pipeline/evaluation/jobs.py", line 195, in run_job
+        GenerationLoopStage().execute(context, payload)
+    core.pipeline.StageError: Could not reach the API (APIConnectionError). Check the connection.
+2026-12-28T05:58:29  round 4, static_creator_dynamic_judge, command H29  try 2: StageError: Could not reach the API (APIConnectionError). Check the connection. (caused by APIConnectionError: Connection error.)
+    Traceback (most recent call last):
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 98, in map_httpcore_exceptions
+        yield
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 245, in handle_request
+        resp = self._pool.handle_request(req)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/httpcore2/_sync/connection_pool.py", line 242, in handle_request
+        raise exc from None
+    httpcore2.RemoteProtocolError: Server disconnected without sending a response.
+    
+    The above exception was the direct cause of the following exception:
+    
+    Traceback (most recent call last):
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/openai/_base_client.py", line 1147, in request
+        response = self._send_request(
+                   ^^^^^^^^^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/openai/_client.py", line 601, in _send_request
+        response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/openai/_client.py", line 580, in _send_with_auth_retry
+        response = super()._send_request(request, stream=stream, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    httpx2.RemoteProtocolError: Server disconnected without sending a response.
+    
+    The above exception was the direct cause of the following exception:
+    
+    Traceback (most recent call last):
+      File "/Users/mahdi/Desktop/Contextual-asr/pipeline/modules/llm.py", line 244, in ask
+        response = create(**arguments)
+                   ^^^^^^^^^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/openai/resources/responses/responses.py", line 1045, in create
+        return self._post(
+               ^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/openai/_base_client.py", line 1439, in post
+        return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    openai.APIConnectionError: Connection error.
+    
+    The above exception was the direct cause of the following exception:
+    
+    Traceback (most recent call last):
+      File "/Users/mahdi/Desktop/Contextual-asr/pipeline/evaluation/run.py", line 112, in run_with_retries
+        return jobs.write_job(job, results_dir)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/pipeline/evaluation/jobs.py", line 258, in write_job
+        data = run_job(job, temporary, results_dir / 'prompts')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/pipeline/evaluation/jobs.py", line 195, in run_job
+        GenerationLoopStage().execute(context, payload)
+    core.pipeline.StageError: Could not reach the API (APIConnectionError). Check the connection.
+2026-12-28T08:43:57  round 4, static_creator_dynamic_judge, command H29  try 3: StageError: Could not reach the API (APIConnectionError). Check the connection. (caused by APIConnectionError: Connection error.)
+    Traceback (most recent call last):
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 98, in map_httpcore_exceptions
+        yield
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 245, in handle_request
+        resp = self._pool.handle_request(req)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/httpcore2/_sync/connection_pool.py", line 242, in handle_request
+        raise exc from None
+    httpcore2.RemoteProtocolError: Server disconnected without sending a response.
+    
+    The above exception was the direct cause of the following exception:
+    
+    Traceback (most recent call last):
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/openai/_base_client.py", line 1147, in request
+        response = self._send_request(
+                   ^^^^^^^^^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/openai/_client.py", line 601, in _send_request
+        response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/openai/_client.py", line 580, in _send_with_auth_retry
+        response = super()._send_request(request, stream=stream, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    httpx2.RemoteProtocolError: Server disconnected without sending a response.
+    
+    The above exception was the direct cause of the following exception:
+    
+    Traceback (most recent call last):
+      File "/Users/mahdi/Desktop/Contextual-asr/pipeline/modules/llm.py", line 244, in ask
+        response = create(**arguments)
+                   ^^^^^^^^^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/openai/resources/responses/responses.py", line 1045, in create
+        return self._post(
+               ^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/contextual-asr/venv/lib/python3.12/site-packages/openai/_base_client.py", line 1439, in post
+        return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    openai.APIConnectionError: Connection error.
+    
+    The above exception was the direct cause of the following exception:
+    
+    Traceback (most recent call last):
+      File "/Users/mahdi/Desktop/Contextual-asr/pipeline/evaluation/run.py", line 112, in run_with_retries
+        return jobs.write_job(job, results_dir)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/pipeline/evaluation/jobs.py", line 258, in write_job
+        data = run_job(job, temporary, results_dir / 'prompts')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/Users/mahdi/Desktop/Contextual-asr/pipeline/evaluation/jobs.py", line 195, in run_job
+        GenerationLoopStage().execute(context, payload)
+    core.pipeline.StageError: Could not reach the API (APIConnectionError). Check the connection.

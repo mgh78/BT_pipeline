@@ -1,0 +1,51 @@
+COMMAND: If at least three blocks are not red, put all blocks that are not red into the blue box. Otherwise, put them onto the palette. The red blocks go into the crate in both cases.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBlocks" key="blocks" type="block"/>
+      <Selector name="ChooseDestination" memory="true">
+        <Sequence name="AtLeastThreeBlocks" memory="true">
+          <HasCount name="AtLeastThreeBlocksCondition" key="blocks" count="3" comparison="at least"/>
+          <ForEach name="ForEachBlockForBlueBox" source_key="blocks" target_key="blueCaseBlock">
+            <Selector name="SortBlockForBlueBoxCase" memory="true">
+              <Sequence name="PlaceRedBlockInCrateBlueCase" memory="true">
+                <HasProperty name="BlockIsRedBlueCase" obj="{blueCaseBlock}" property="color" value="red"/>
+                <FindOne name="FindCrateBlueCase" key="crateBlueCase" type="crate"/>
+                <Place name="PlaceRedBlockInCrateBlueCase" obj="{blueCaseBlock}" location="{crateBlueCase}"/>
+              </Sequence>
+              <Sequence name="PlaceNonRedBlockInBlueBox" memory="true">
+                <Inverter name="BlockIsNotRedBlueCase">
+                  <HasProperty name="BlockIsRedCheckBlueCase" obj="{blueCaseBlock}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+                <Place name="PlaceNonRedBlockInBlueBox" obj="{blueCaseBlock}" location="{blueBox}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FewerThanThreeBlocks" memory="true">
+          <HasCount name="AtMostTwoBlocksCondition" key="blocks" count="2" comparison="at most"/>
+          <ForEach name="ForEachBlockForPalette" source_key="blocks" target_key="paletteCaseBlock">
+            <Selector name="SortBlockForPaletteCase" memory="true">
+              <Sequence name="PlaceRedBlockInCratePaletteCase" memory="true">
+                <HasProperty name="BlockIsRedPaletteCase" obj="{paletteCaseBlock}" property="color" value="red"/>
+                <FindOne name="FindCratePaletteCase" key="cratePaletteCase" type="crate"/>
+                <Place name="PlaceRedBlockInCratePaletteCase" obj="{paletteCaseBlock}" location="{cratePaletteCase}"/>
+              </Sequence>
+              <Sequence name="PlaceNonRedBlockOnPalette" memory="true">
+                <Inverter name="BlockIsNotRedPaletteCase">
+                  <HasProperty name="BlockIsRedCheckPaletteCase" obj="{paletteCaseBlock}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindPalette" key="palette" type="palette"/>
+                <Place name="PlaceNonRedBlockOnPalette" obj="{paletteCaseBlock}" location="{palette}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Every node name is unique: used more than once: PlaceNonRedBlockInBlueBox, PlaceNonRedBlockOnPalette, PlaceRedBlockInCrateBlueCase, PlaceRedBlockInCratePaletteCase

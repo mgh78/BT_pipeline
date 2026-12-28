@@ -1,0 +1,83 @@
+{
+  "round": 4,
+  "mode": "dynamic_creator",
+  "command": "H33",
+  "command_text": "Tidy up the table: put the cubes into the red box, the cuboids into the crate, the marked packages onto the palette and the other packages into the blue box. But leave everything that is white where it is, and also the leftmost cuboid.",
+  "scene": "mixed",
+  "level": "long",
+  "version": 4,
+  "change": "the blocks, packages and cylinders are at other places",
+  "table_shown": "tables/mixed_version_04.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 5298,
+    "cached_input_tokens": 0,
+    "output_tokens": 3381,
+    "reasoning_tokens": 2517
+  },
+  "llm_seconds": 20.02,
+  "wall_seconds": 20.079,
+  "started": "2026-12-28T10:22:12",
+  "finished": "2026-12-28T10:22:32",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5298,
+      "cached_input_tokens": 0,
+      "output_tokens": 3381,
+      "reasoning_tokens": 2517,
+      "seconds": 20.02,
+      "time": "2026-12-28T10:22:12",
+      "usage": {
+        "input_tokens": 5298,
+        "input_tokens_details": {
+          "cache_write_tokens": 5295,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 5295
+          }
+        },
+        "output_tokens": 3381,
+        "output_tokens_details": {
+          "reasoning_tokens": 2517
+        },
+        "total_tokens": 8679
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 4,
+      "change": "the blocks, packages and cylinders are at other places",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "FAILURE",
+      "table_right": false,
+      "outcome": "failure"
+    }
+  ]
+}

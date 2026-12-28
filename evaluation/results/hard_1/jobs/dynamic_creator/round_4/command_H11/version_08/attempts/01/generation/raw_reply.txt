@@ -1,0 +1,17 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRedBox" key="red_box" type="box" color="red"/>
+      <FindOne name="FindBlueBox" key="blue_box" type="box" color="blue"/>
+      <FindAll name="FindGraspableObjects" key="objects_to_move" graspable="True"/>
+      <ForEach name="ForEachObject" source_key="objects_to_move" target_key="object">
+        <Sequence name="MoveObjectToCrate" memory="true">
+          <FindOne name="FindCrate" key="crate" type="crate"/>
+          <Place name="PlaceObjectInCrate" obj="{object}" location="{crate}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

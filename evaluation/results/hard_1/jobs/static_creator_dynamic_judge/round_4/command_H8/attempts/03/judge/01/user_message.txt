@@ -1,0 +1,25 @@
+COMMAND: Put all cubes that have the same colour as the leftmost cube into the crate, but leave the leftmost cube itself where it is.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="leftmost_cube", type="cube", graspable=true, position="leftmost") [FindLeftmostCube]
+Verdict: reject
+Errors: The tree only finds the leftmost cube and does not find or place the other cubes of its colour.
+Reason: FindLeftmostCube stores the leftmost cube under leftmost_cube using type=cube and position=leftmost, but the tree never checks its colour, finds the matching cubes, or places them in the crate.
+
+Attempt 2
+Tree:
+Sequence [Root]
+    FindOne(key="leftmost_cube", type="cube", graspable=true, position="leftmost") [FindLeftmostCube]
+    FindAll(key="cubes", type="cube", graspable=true) [FindCubes]
+    FindOne(key="crate", type="crate", graspable=false) [FindCrate]
+Verdict: reject
+Errors: The tree finds objects but does not select and place the required cubes.
+Reason: FindAll stores every graspable cube under cubes without checking that its color matches leftmost_cube, and the tree has no Place action to put the matching cubes in crate while leaving leftmost_cube out.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="leftmost_cube", type="cube", graspable=true, position="leftmost") [FindLeftmostCube]
+    FindAll(key="cubes", type="cube", graspable=true) [FindCubes]
+    FindOne(key="crate", type="crate", graspable=false) [FindCrate]

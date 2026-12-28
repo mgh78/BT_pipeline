@@ -1,0 +1,8 @@
+COMMAND: Put all cubes that stand to the left of the red box into the red box.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="cubes", type="cube", graspable=true, position="leftmost") [FindCubes]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Sequence [PlaceCubeInRedBoxSequence]
+            FindOne(key="redBox", type="box", color="red") [FindRedBox]
+            Place(obj="{cube}", location="{redBox}") [PlaceCubeInRedBox]

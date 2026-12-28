@@ -1,0 +1,62 @@
+<!--
+  Scene:    mixed
+  Mode:     Dynamic creator
+  Command:  Tidy up the table: put the cubes into the red box, the cuboids into the crate, the marked packages onto the palette and the other packages into the blue box. But leave everything that is white where it is, and also the leftmost cuboid.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="HandleCubeColor" memory="true">
+          <Sequence name="PlaceNonwhiteCube" memory="true">
+            <Inverter name="CubeIsNotWhite">
+              <HasProperty name="CubeIsWhite" obj="{cube}" property="color" value="white"/>
+            </Inverter>
+            <FindOne name="FindRedBoxForCube" key="red_box" type="box" color="red"/>
+            <Place name="PlaceCubeInRedBox" obj="{cube}" location="{red_box}"/>
+          </Sequence>
+          <HasProperty name="LeaveWhiteCube" obj="{cube}" property="color" value="white"/>
+        </Selector>
+      </ForEach>
+      <FindOne name="FindRightmostCuboid" key="rightmost_cuboid" type="cuboid" graspable="True" position="rightmost"/>
+      <Selector name="HandleRightmostCuboidColor" memory="true">
+        <Sequence name="PlaceNonwhiteRightmostCuboid" memory="true">
+          <Inverter name="RightmostCuboidIsNotWhite">
+            <HasProperty name="RightmostCuboidIsWhite" obj="{rightmost_cuboid}" property="color" value="white"/>
+          </Inverter>
+          <FindOne name="FindCrateForRightmostCuboid" key="crate" type="crate"/>
+          <Place name="PlaceRightmostCuboidInCrate" obj="{rightmost_cuboid}" location="{crate}"/>
+        </Sequence>
+        <HasProperty name="LeaveWhiteRightmostCuboid" obj="{rightmost_cuboid}" property="color" value="white"/>
+      </Selector>
+      <FindAll name="FindMarkedPackages" key="marked_packages" type="package" graspable="True" marked="True"/>
+      <ForEach name="ForEachMarkedPackage" source_key="marked_packages" target_key="marked_package">
+        <Selector name="HandleMarkedPackageColor" memory="true">
+          <Sequence name="PlaceNonwhiteMarkedPackage" memory="true">
+            <Inverter name="MarkedPackageIsNotWhite">
+              <HasProperty name="MarkedPackageIsWhite" obj="{marked_package}" property="color" value="white"/>
+            </Inverter>
+            <FindOne name="FindPaletteForMarkedPackage" key="palette" type="palette"/>
+            <Place name="PlaceMarkedPackageOnPalette" obj="{marked_package}" location="{palette}"/>
+          </Sequence>
+          <HasProperty name="LeaveWhiteMarkedPackage" obj="{marked_package}" property="color" value="white"/>
+        </Selector>
+      </ForEach>
+      <FindAll name="FindUnmarkedPackages" key="unmarked_packages" type="package" graspable="True" marked="False"/>
+      <ForEach name="ForEachUnmarkedPackage" source_key="unmarked_packages" target_key="unmarked_package">
+        <Selector name="HandleUnmarkedPackageColor" memory="true">
+          <Sequence name="PlaceNonwhiteUnmarkedPackage" memory="true">
+            <Inverter name="UnmarkedPackageIsNotWhite">
+              <HasProperty name="UnmarkedPackageIsWhite" obj="{unmarked_package}" property="color" value="white"/>
+            </Inverter>
+            <FindOne name="FindBlueBoxForUnmarkedPackage" key="blue_box" type="box" color="blue"/>
+            <Place name="PlaceUnmarkedPackageInBlueBox" obj="{unmarked_package}" location="{blue_box}"/>
+          </Sequence>
+          <HasProperty name="LeaveWhiteUnmarkedPackage" obj="{unmarked_package}" property="color" value="white"/>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

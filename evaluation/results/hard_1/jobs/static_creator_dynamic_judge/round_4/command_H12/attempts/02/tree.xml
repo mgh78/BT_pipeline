@@ -1,0 +1,11 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <!-- The available nodes cannot select the next box to the right of each cube: position selects only a global end, and no node tests relative position. No cubes are moved rather than placing them in an incorrect box. -->
+      <FindAll name="FindAllCubes" key="cubes" type="cube"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <FindAll name="FindAllBoxes" key="boxes" type="box"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

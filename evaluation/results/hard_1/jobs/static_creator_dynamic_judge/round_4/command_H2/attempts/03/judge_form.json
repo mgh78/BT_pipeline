@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: Finds all cubes — passes. Selects the right crate — passes, since the rightmost crate is the grey crate. Excludes the leftmost cube — fails; the ForEach processes every cube, including the leftmost one.",
+  "verdict": "reject",
+  "errors": [
+    "The tree also places the leftmost cube."
+  ],
+  "reason": "ForEach key=cubes processes every object found by FindAll type=cube, including the leftmost cube, so it does not honor the exception."
+}

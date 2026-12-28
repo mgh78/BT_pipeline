@@ -1,0 +1,33 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidCylinders" key="liquidCylinders" type="measuring cylinder" holds_liquid="True" graspable="True"/>
+      <FindAll name="FindEmptyCylinders" key="emptyCylinders" type="measuring cylinder" holds_liquid="False" graspable="True"/>
+      <Selector name="ChooseByCylinderCounts" memory="true">
+        <Sequence name="PourWhenCountsMeetThreshold" memory="true">
+          <HasCount name="AtLeastFourLiquidCylinders" key="liquidCylinders" count="4" comparison="at least"/>
+          <HasCount name="AtMostTwoEmptyCylinders" key="emptyCylinders" count="2" comparison="at most"/>
+          <ForEach name="ForEachLiquidCylinderToPour" source_key="liquidCylinders" target_key="liquidCylinder">
+            <Sequence name="PourCurrentLiquidCylinder" memory="true">
+              <FindOne name="FindBowlForPouring" key="bowl" type="bowl"/>
+              <Pour name="PourLiquidCylinderIntoBowl" source="{liquidCylinder}" target="{bowl}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ShakeWhenFewerThanFourHoldLiquid" memory="true">
+          <HasCount name="FewerThanFourLiquidCylinders" key="liquidCylinders" count="3" comparison="at most"/>
+          <ForEach name="ForEachEmptyCylinderToShake" source_key="emptyCylinders" target_key="emptyCylinder">
+            <Shake name="ShakeEmptyCylinderTwice" obj="{emptyCylinder}" times="2"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ShakeWhenMoreThanTwoAreEmpty" memory="true">
+          <HasCount name="AtLeastFourLiquidCylindersForElseCase" key="liquidCylinders" count="4" comparison="at least"/>
+          <HasCount name="MoreThanTwoEmptyCylinders" key="emptyCylinders" count="3" comparison="at least"/>
+          <ForEach name="ForEachEmptyCylinderToShakeForElseCase" source_key="emptyCylinders" target_key="emptyCylinderElse">
+            <Shake name="ShakeEmptyCylinderTwiceForElseCase" obj="{emptyCylinderElse}" times="2"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

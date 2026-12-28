@@ -1,0 +1,22 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftCrate" key="leftCrate" type="crate" position="leftmost" nth="1"/>
+      <FindOne name="FindRightCrate" key="rightCrate" type="crate" position="leftmost" nth="2"/>
+      <FindOne name="FindFirstCube" key="firstCube" type="cube" graspable="True" position="leftmost" nth="1"/>
+      <FindOne name="FindSecondCube" key="secondCube" type="cube" graspable="True" position="leftmost" nth="2"/>
+      <FindOne name="FindThirdCube" key="thirdCube" type="cube" graspable="True" position="leftmost" nth="3"/>
+      <FindOne name="FindFourthCube" key="fourthCube" type="cube" graspable="True" position="leftmost" nth="4"/>
+      <FindOne name="FindFifthCube" key="fifthCube" type="cube" graspable="True" position="leftmost" nth="5"/>
+      <FindOne name="FindSixthCube" key="sixthCube" type="cube" graspable="True" position="leftmost" nth="6"/>
+      <Place name="PlaceFirstCubeInLeftCrate" obj="{firstCube}" location="{leftCrate}"/>
+      <Place name="PlaceSecondCubeInRightCrate" obj="{secondCube}" location="{rightCrate}"/>
+      <Place name="PlaceThirdCubeInLeftCrate" obj="{thirdCube}" location="{leftCrate}"/>
+      <Place name="PlaceFourthCubeInRightCrate" obj="{fourthCube}" location="{rightCrate}"/>
+      <Place name="PlaceFifthCubeInLeftCrate" obj="{fifthCube}" location="{leftCrate}"/>
+      <Place name="PlaceSixthCubeInRightCrate" obj="{sixthCube}" location="{rightCrate}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

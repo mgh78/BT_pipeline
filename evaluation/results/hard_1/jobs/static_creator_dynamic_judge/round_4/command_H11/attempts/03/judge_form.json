@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: red box and blue box are found by their type and color — pass. Crate is found — pass. The objects list is limited to items between the boxes — fail; FindAll selects every graspable object. Placing selected objects in the fixed crate is physically valid, but would move objects outside the requested interval.",
+  "verdict": "reject",
+  "errors": [
+    "The object list includes graspable objects that are not between the boxes."
+  ],
+  "reason": "FindAll [FindGraspableObjects] stores every object with graspable=true in key \"objectsToMove\", not just objects between the red and blue boxes, so the tree would also move items such as blue_cube_1."
+}

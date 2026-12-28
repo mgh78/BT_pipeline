@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: identify the leftmost cube — passes; find all cubes matching its colour — fails; place those cubes in the crate while leaving the leftmost cube in place — fails.",
+  "verdict": "reject",
+  "errors": [
+    "The tree only finds the leftmost cube and does not find or place the other cubes of its colour."
+  ],
+  "reason": "FindLeftmostCube stores the leftmost cube under leftmost_cube using type=cube and position=leftmost, but the tree never checks its colour, finds the matching cubes, or places them in the crate."
+}

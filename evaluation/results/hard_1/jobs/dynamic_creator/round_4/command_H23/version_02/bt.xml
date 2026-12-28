@@ -1,0 +1,37 @@
+<!--
+  Scene:    tubes
+  Mode:     Dynamic creator
+  Command:  Shake every test tube two times, except the leftmost one with red liquid. Nothing may spill.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEveryTube" key="tubes" type="test tube" graspable="True"/>
+      <ForEach name="ForEachTube" source_key="tubes" target_key="tube">
+        <Selector name="ChooseTubeAction" memory="true">
+          <Sequence name="ShakeNonRedTube" memory="true">
+            <Inverter name="TubeIsNotRed">
+              <HasProperty name="TubeIsRed" obj="{tube}" property="liquid_color" value="red"/>
+            </Inverter>
+            <Selector name="CloseIfOpenThenShake" memory="true">
+              <Sequence name="CloseOpenTubeThenShake" memory="true">
+                <HasProperty name="TubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                <FindOne name="FindUnusedCap" key="cap" type="test tube cap" graspable="True" in_use="False"/>
+                <Close name="CloseTube" obj="{tube}" closing_obj="{cap}"/>
+                <Shake name="ShakeTubeTwice" obj="{tube}" times="2"/>
+              </Sequence>
+              <Sequence name="ShakeClosedTube" memory="true">
+                <HasProperty name="TubeIsClosed" obj="{tube}" property="closed" value="True"/>
+                <Shake name="ShakeClosedTubeTwice" obj="{tube}" times="2"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+          <Sequence name="LeaveRedTubeUnshaken" memory="true">
+            <HasProperty name="LeaveTubeIsRed" obj="{tube}" property="liquid_color" value="red"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

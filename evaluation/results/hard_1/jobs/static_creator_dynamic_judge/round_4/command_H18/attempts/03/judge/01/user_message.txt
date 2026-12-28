@@ -1,0 +1,28 @@
+COMMAND: Collect all the red liquid in the leftmost measuring cylinder that holds red liquid.
+EARLIER JUDGEMENTS:
+Attempt 2
+Tree:
+Sequence [Root]
+    FindOne(key="target", type="measuring cylinder", liquid_color="red", holds_liquid=true, position="leftmost") [FindLeftmostRedMeasuringCylinder]
+    FindAll(key="red_bottles", type="bottle", liquid_color="red", holds_liquid=true, graspable=true, pour_container=true) [FindRedBottles]
+    ForEach(source_key="red_bottles", target_key="bottle_source") [ForEachRedBottle]
+        Pour(source="{bottle_source}", target="{target}") [PourRedBottleIntoCylinder]
+    FindAll(key="red_cups", type="cup", liquid_color="red", holds_liquid=true, graspable=true, pour_container=true) [FindRedCups]
+    ForEach(source_key="red_cups", target_key="cup_source") [ForEachRedCup]
+        Pour(source="{cup_source}", target="{target}") [PourRedCupIntoCylinder]
+Verdict: reject
+Errors: The tree omits the other red-liquid measuring cylinders as pour sources.
+Reason: FindAll key="red_bottles" only finds red bottles and FindAll key="red_cups" only finds red cups, so neither includes the red-liquid measuring cylinders at y=0.000 and y=0.320 that must be poured into the target.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="target", type="measuring cylinder", liquid_color="red", holds_liquid=true, graspable=true, pour_container=true, position="leftmost") [FindLeftmostRedMeasuringCylinder]
+    FindAll(key="red_bottles", type="bottle", liquid_color="red", holds_liquid=true, graspable=true, pour_container=true) [FindRedBottles]
+    ForEach(source_key="red_bottles", target_key="bottle_source") [ForEachRedBottle]
+        Pour(source="{bottle_source}", target="{target}") [PourRedBottleIntoCylinder]
+    FindAll(key="red_cups", type="cup", liquid_color="red", holds_liquid=true, graspable=true, pour_container=true) [FindRedCups]
+    ForEach(source_key="red_cups", target_key="cup_source") [ForEachRedCup]
+        Pour(source="{cup_source}", target="{target}") [PourRedCupIntoCylinder]
+    FindAll(key="red_measuring_cylinders", type="measuring cylinder", liquid_color="red", holds_liquid=true, graspable=true, pour_container=true, position="rightmost") [FindOtherRedMeasuringCylinders]
+    ForEach(source_key="red_measuring_cylinders", target_key="cylinder_source") [ForEachOtherRedMeasuringCylinder]
+        Pour(source="{cylinder_source}", target="{target}") [PourRedMeasuringCylinderIntoTarget]

@@ -1,0 +1,8 @@
+{
+  "analysis": "- Identify measuring cylinders by holds_liquid: passes; the lists contain 2 empty and 4 liquid-holding cylinders.\n- Choose the command's ratio branch: fails as general task logic. The condition only accepts exactly 2 empty cylinders and at least 4 liquid-holding cylinders, rather than checking whether liquid-holding cylinders are at least twice the number of empty cylinders.\n- Pour all liquid-holding cylinders into the bowl: passes on this table; the bowl is found and each listed source can be poured into it.\n- Otherwise shake every empty cylinder twice: passes on this table's selected branch behavior, but the branch is selected incorrectly for other qualifying counts.",
+  "verdict": "reject",
+  "errors": [
+    "The branch condition hard-codes counts instead of checking the required two-to-one ratio."
+  ],
+  "reason": "HasCount key=\"emptyCylinders\" requires exactly 2 and HasCount key=\"liquidCylinders\" requires at least 4, so the tree does not implement the ratio condition for these properties on other tables (for example, 3 empty and 6 liquid-holding cylinders would incorrectly select shaking)."
+}

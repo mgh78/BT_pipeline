@@ -1,0 +1,18 @@
+COMMAND: Deal the cubes out to the boxes, always from left to right: the first cube into the first box, the second cube into the second box, and so on. After the last box, start again with the first box, until every cube is in a box.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubesLeftToRight" key="cubes" type="cube" graspable="True" position="leftmost"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Sequence name="PlaceCubeInLeftmostBox" memory="true">
+          <FindOne name="FindLeftmostBox" key="box" type="box" graspable="False" position="leftmost"/>
+          <Place name="PlaceCubeInBox" obj="{cube}" location="{box}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: Every cube is placed in the same box instead of being dealt round-robin..
+Reason: FindOne [FindLeftmostBox] stores the leftmost object matching key="box" and properties type="box", graspable=false, position="leftmost" on every iteration, so all cubes go into the red box rather than cycling through the boxes.

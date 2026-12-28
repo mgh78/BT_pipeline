@@ -1,0 +1,83 @@
+{
+  "round": 4,
+  "mode": "dynamic_creator",
+  "command": "H11",
+  "command_text": "Put everything that stands between the red box and the blue box into the crate.",
+  "scene": "row",
+  "level": "relation",
+  "version": 5,
+  "change": "the red and the blue box are swapped",
+  "table_shown": "tables/row_version_05.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4776,
+    "cached_input_tokens": 4751,
+    "output_tokens": 2107,
+    "reasoning_tokens": 1925
+  },
+  "llm_seconds": 9.229,
+  "wall_seconds": 9.256,
+  "started": "2026-12-28T00:36:34",
+  "finished": "2026-12-28T00:36:44",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4776,
+      "cached_input_tokens": 4751,
+      "output_tokens": 2107,
+      "reasoning_tokens": 1925,
+      "seconds": 9.229,
+      "time": "2026-12-28T00:36:34",
+      "usage": {
+        "input_tokens": 4776,
+        "input_tokens_details": {
+          "cache_write_tokens": 22,
+          "cached_tokens": 4751,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 22
+          }
+        },
+        "output_tokens": 2107,
+        "output_tokens_details": {
+          "reasoning_tokens": 1925
+        },
+        "total_tokens": 6883
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 5,
+      "change": "the red and the blue box are swapped",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    }
+  ]
+}

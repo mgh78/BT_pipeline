@@ -1,0 +1,47 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBlocks" key="blocks" type="block"/>
+      <Selector name="ChooseBlockDestinations" memory="true">
+        <Sequence name="AtLeastThreeBlocks" memory="true">
+          <HasCount name="AtLeastThreeBlocksCondition" key="blocks" count="3" comparison="at least"/>
+          <ForEach name="ForEachBlockWhenCountMet" source_key="blocks" target_key="blockWhenCountMet">
+            <Selector name="RouteBlockWhenCountMet" memory="true">
+              <Sequence name="PutRedBlockInCrateWhenCountMet" memory="true">
+                <HasProperty name="BlockIsRedWhenCountMet" obj="{blockWhenCountMet}" property="color" value="red"/>
+                <FindOne name="FindCrateWhenCountMet" key="crateWhenCountMet" type="crate"/>
+                <Place name="PlaceRedBlockInCrateWhenCountMet" obj="{blockWhenCountMet}" location="{crateWhenCountMet}"/>
+              </Sequence>
+              <Sequence name="PutNonRedBlockInBlueBox" memory="true">
+                <Inverter name="BlockIsNotRedWhenCountMet">
+                  <HasProperty name="BlockIsRedForInverterWhenCountMet" obj="{blockWhenCountMet}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+                <Place name="PlaceNonRedBlockInBlueBox" obj="{blockWhenCountMet}" location="{blueBox}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+        <Sequence name="AtMostTwoBlocks" memory="true">
+          <HasCount name="AtMostTwoBlocksCondition" key="blocks" count="2" comparison="at most"/>
+          <ForEach name="ForEachBlockWhenCountNotMet" source_key="blocks" target_key="blockWhenCountNotMet">
+            <Selector name="RouteBlockWhenCountNotMet" memory="true">
+              <Sequence name="PutRedBlockInCrateWhenCountNotMet" memory="true">
+                <HasProperty name="BlockIsRedWhenCountNotMet" obj="{blockWhenCountNotMet}" property="color" value="red"/>
+                <FindOne name="FindCrateWhenCountNotMet" key="crateWhenCountNotMet" type="crate"/>
+                <Place name="PlaceRedBlockInCrateWhenCountNotMet" obj="{blockWhenCountNotMet}" location="{crateWhenCountNotMet}"/>
+              </Sequence>
+              <Sequence name="PutNonRedBlockOnPalette" memory="true">
+                <Inverter name="BlockIsNotRedWhenCountNotMet">
+                  <HasProperty name="BlockIsRedForInverterWhenCountNotMet" obj="{blockWhenCountNotMet}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindPalette" key="palette" type="palette"/>
+                <Place name="PlaceNonRedBlockOnPalette" obj="{blockWhenCountNotMet}" location="{palette}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

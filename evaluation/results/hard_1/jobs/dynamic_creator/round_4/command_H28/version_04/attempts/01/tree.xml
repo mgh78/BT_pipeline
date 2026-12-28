@@ -1,0 +1,27 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindFoamHolder" key="holder" type="foam test tube holder"/>
+      <FindAll name="FindOpenTubes" key="open_tubes" type="test tube" closed="False" graspable="True"/>
+      <FindAll name="FindClosedTubes" key="closed_tubes" type="test tube" closed="True" graspable="True"/>
+      <FindOne name="FindOpenTubeToLeave" key="open_tube_to_leave" type="test tube" closed="False" graspable="True"/>
+      <FindOne name="FindClosedTubeToLeave" key="closed_tube_to_leave" type="test tube" closed="True" graspable="True"/>
+      <ForEach name="ForEachOpenTube" source_key="open_tubes" target_key="tube">
+        <Selector name="LeaveOrPlaceOpenTube" memory="true">
+          <Sequence name="LeaveOpenTube" memory="true">
+            <HasProperty name="OpenTubeIsTheOneToLeave" obj="{tube}" property="position" value=""/>
+          </Sequence>
+          <Place name="PlaceOpenTubeOnHolder" obj="{tube}" location="{holder}"/>
+        </Selector>
+      </ForEach>
+      <ForEach name="ForEachClosedTube" source_key="closed_tubes" target_key="tube">
+        <Selector name="LeaveOrPlaceClosedTube" memory="true">
+          <Sequence name="LeaveClosedTube" memory="true">
+            <HasProperty name="ClosedTubeIsTheOneToLeave" obj="{tube}" property="position" value=""/>
+          </Sequence>
+          <Place name="PlaceClosedTubeOnHolder" obj="{tube}" location="{holder}"/>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

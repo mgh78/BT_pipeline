@@ -1,0 +1,6 @@
+COMMAND: Pour the leftmost measuring cylinder into the next one on its right, then that one into the next one, and so on, until all the liquid is in the rightmost measuring cylinder.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="leftmostCylinder", type="measuring cylinder", graspable=true, holds_liquid=true, position="leftmost") [FindLeftmostCylinder]
+    FindOne(key="nextCylinder", type="measuring cylinder", graspable=true, pour_container=true, position="leftmost", nth=2) [FindNextCylinder]
+    Pour(source="{leftmostCylinder}", target="{nextCylinder}") [PourIntoNextCylinder]

@@ -1,0 +1,27 @@
+COMMAND: Put every cube into the next box on its right. Cubes that have no box on their right stay where they are.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Sequence name="HandleCube" memory="true">
+          <FindAll name="FindAllBoxes" key="boxes" type="box"/>
+          <Selector name="PlaceCubeIfBoxExists" memory="true">
+            <Sequence name="PlaceCubeInRightmostBox" memory="true">
+              <HasCount name="AtLeastOneBox" key="boxes" count="1" comparison="at least"/>
+              <FindOne name="FindRightmostBox" key="rightmostBox" type="box" position="rightmost"/>
+              <Place name="PlaceCubeInBox" obj="{cube}" location="{rightmostBox}"/>
+            </Sequence>
+            <Sequence name="LeaveCubeIfNoBoxes" memory="true">
+              <HasCount name="NoBoxes" key="boxes" count="0"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: Places cubes in the globally rightmost box instead of their next box to the right.; Moves cubes that have no box to their right..
+Reason: FindOne stores a box under key "rightmostBox" using type="box" and position="rightmost", but does not check whether that box is to the right of the current cube or is the next box; consequently every cube is placed there, including the cube at y=0.46 that should stay put.

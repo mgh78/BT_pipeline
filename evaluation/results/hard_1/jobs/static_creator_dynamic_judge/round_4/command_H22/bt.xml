@@ -1,0 +1,97 @@
+<!--
+  Scene:    tubes
+  Mode:     Static creator & Dynamic judge
+  Command:  Shake the leftmost test tube once, the second one from the left two times, the third one three times, and so on. Nothing may spill.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllTestTubes" key="tubes" type="test tube" closable="True" graspable="True"/>
+      <Selector name="ShakeLeftmostTubeIfPresent" memory="true">
+        <Sequence name="ShakeLeftmostTubeBranch" memory="true">
+          <HasCount name="AtLeastOneTube" key="tubes" count="1" comparison="at least"/>
+          <FindOne name="FindLeftmostTube" key="tube1" type="test tube" closable="True" graspable="True" position="leftmost"/>
+          <Selector name="EnsureLeftmostTubeClosedAndShake" memory="true">
+            <Sequence name="LeftmostTubeAlreadyClosed" memory="true">
+              <HasProperty name="LeftmostTubeIsClosed" obj="{tube1}" property="closed" value="True"/>
+              <Shake name="ShakeLeftmostTubeOnce" obj="{tube1}" times="1"/>
+            </Sequence>
+            <Sequence name="CloseLeftmostTubeThenShake" memory="true">
+              <HasProperty name="LeftmostTubeIsOpen" obj="{tube1}" property="closed" value="False"/>
+              <FindOne name="FindUnusedCapForLeftmostTube" key="cap1" type="test tube cap" in_use="False"/>
+              <Close name="CloseLeftmostTube" obj="{tube1}" closing_obj="{cap1}"/>
+              <Shake name="ShakeLeftmostTubeOnceAfterClosing" obj="{tube1}" times="1"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Inverter name="NoTubeForFirstStep">
+          <HasCount name="AtLeastOneTubeForFirstStep" key="tubes" count="1" comparison="at least"/>
+        </Inverter>
+      </Selector>
+      <Selector name="ShakeSecondTubeIfPresent" memory="true">
+        <Sequence name="ShakeSecondTubeBranch" memory="true">
+          <HasCount name="AtLeastTwoTubes" key="tubes" count="2" comparison="at least"/>
+          <FindOne name="FindSecondTubeFromLeft" key="tube2" type="test tube" closable="True" graspable="True" position="leftmost" nth="2"/>
+          <Selector name="EnsureSecondTubeClosedAndShake" memory="true">
+            <Sequence name="SecondTubeAlreadyClosed" memory="true">
+              <HasProperty name="SecondTubeIsClosed" obj="{tube2}" property="closed" value="True"/>
+              <Shake name="ShakeSecondTubeTwice" obj="{tube2}" times="2"/>
+            </Sequence>
+            <Sequence name="CloseSecondTubeThenShake" memory="true">
+              <HasProperty name="SecondTubeIsOpen" obj="{tube2}" property="closed" value="False"/>
+              <FindOne name="FindUnusedCapForSecondTube" key="cap2" type="test tube cap" in_use="False"/>
+              <Close name="CloseSecondTube" obj="{tube2}" closing_obj="{cap2}"/>
+              <Shake name="ShakeSecondTubeTwiceAfterClosing" obj="{tube2}" times="2"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Inverter name="FewerThanTwoTubes">
+          <HasCount name="AtLeastTwoTubesForSecondStep" key="tubes" count="2" comparison="at least"/>
+        </Inverter>
+      </Selector>
+      <Selector name="ShakeThirdTubeIfPresent" memory="true">
+        <Sequence name="ShakeThirdTubeBranch" memory="true">
+          <HasCount name="AtLeastThreeTubes" key="tubes" count="3" comparison="at least"/>
+          <FindOne name="FindThirdTubeFromLeft" key="tube3" type="test tube" closable="True" graspable="True" position="leftmost" nth="3"/>
+          <Selector name="EnsureThirdTubeClosedAndShake" memory="true">
+            <Sequence name="ThirdTubeAlreadyClosed" memory="true">
+              <HasProperty name="ThirdTubeIsClosed" obj="{tube3}" property="closed" value="True"/>
+              <Shake name="ShakeThirdTubeThreeTimes" obj="{tube3}" times="3"/>
+            </Sequence>
+            <Sequence name="CloseThirdTubeThenShake" memory="true">
+              <HasProperty name="ThirdTubeIsOpen" obj="{tube3}" property="closed" value="False"/>
+              <FindOne name="FindUnusedCapForThirdTube" key="cap3" type="test tube cap" in_use="False"/>
+              <Close name="CloseThirdTube" obj="{tube3}" closing_obj="{cap3}"/>
+              <Shake name="ShakeThirdTubeThreeTimesAfterClosing" obj="{tube3}" times="3"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Inverter name="FewerThanThreeTubes">
+          <HasCount name="AtLeastThreeTubesForThirdStep" key="tubes" count="3" comparison="at least"/>
+        </Inverter>
+      </Selector>
+      <Selector name="ShakeFourthTubeIfPresent" memory="true">
+        <Sequence name="ShakeFourthTubeBranch" memory="true">
+          <HasCount name="AtLeastFourTubes" key="tubes" count="4" comparison="at least"/>
+          <FindOne name="FindFourthTubeFromLeft" key="tube4" type="test tube" closable="True" graspable="True" position="leftmost" nth="4"/>
+          <Selector name="EnsureFourthTubeClosedAndShake" memory="true">
+            <Sequence name="FourthTubeAlreadyClosed" memory="true">
+              <HasProperty name="FourthTubeIsClosed" obj="{tube4}" property="closed" value="True"/>
+              <Shake name="ShakeFourthTubeFourTimes" obj="{tube4}" times="4"/>
+            </Sequence>
+            <Sequence name="CloseFourthTubeThenShake" memory="true">
+              <HasProperty name="FourthTubeIsOpen" obj="{tube4}" property="closed" value="False"/>
+              <FindOne name="FindUnusedCapForFourthTube" key="cap4" type="test tube cap" in_use="False"/>
+              <Close name="CloseFourthTube" obj="{tube4}" closing_obj="{cap4}"/>
+              <Shake name="ShakeFourthTubeFourTimesAfterClosing" obj="{tube4}" times="4"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+        <Inverter name="FewerThanFourTubes">
+          <HasCount name="AtLeastFourTubesForFourthStep" key="tubes" count="4" comparison="at least"/>
+        </Inverter>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

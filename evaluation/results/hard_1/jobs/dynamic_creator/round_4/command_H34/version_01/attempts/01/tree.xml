@@ -1,0 +1,42 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindMarkedPackagesForCount" key="markedPackagesForCount" type="package" marked="True" graspable="True"/>
+      <Selector name="ChoosePackageHandling" memory="true">
+        <Sequence name="HandleTwoOrMoreMarkedPackages" memory="true">
+          <HasCount name="AtLeastTwoMarkedPackages" key="markedPackagesForCount" count="2" comparison="at least"/>
+          <FindAll name="FindFrontmostTwoMarkedPackages" key="frontmostMarkedPackages" type="package" marked="True" graspable="True" position="frontmost" limit="2"/>
+          <FindAll name="FindAllPackagesForBlueBox" key="packagesForBlueBox" type="package" graspable="True"/>
+          <ForEach name="ForEachPackageToBlueBox" source_key="packagesForBlueBox" target_key="packageForBlueBox">
+            <Sequence name="PlacePackageInBlueBox" memory="true">
+              <FindOne name="FindBlueBoxForPackage" key="blueBoxForPackage" type="box" color="blue" graspable="False"/>
+              <Place name="PlacePackageInBlueBoxAction" obj="{packageForBlueBox}" location="{blueBoxForPackage}"/>
+            </Sequence>
+          </ForEach>
+          <ForEach name="ForEachFrontmostMarkedPackageToPalette" source_key="frontmostMarkedPackages" target_key="frontmostMarkedPackage">
+            <Sequence name="PlaceFrontmostMarkedPackageOnPalette" memory="true">
+              <FindOne name="FindPaletteForMarkedPackage" key="paletteForMarkedPackage" type="palette" graspable="False"/>
+              <Place name="PlaceFrontmostMarkedPackageOnPaletteAction" obj="{frontmostMarkedPackage}" location="{paletteForMarkedPackage}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="HandleExactlyOneMarkedPackage" memory="true">
+          <HasCount name="ExactlyOneMarkedPackage" key="markedPackagesForCount" count="1" comparison="exactly"/>
+          <FindOne name="FindMarkedPackageForRedBox" key="markedPackageForRedBox" type="package" marked="True" graspable="True"/>
+          <FindOne name="FindRedBox" key="redBox" type="box" color="red" graspable="False"/>
+          <Place name="PlaceMarkedPackageInRedBox" obj="{markedPackageForRedBox}" location="{redBox}"/>
+        </Sequence>
+        <Sequence name="LeavePackagesAloneWhenNoneAreMarked" memory="true">
+          <HasCount name="NoMarkedPackages" key="markedPackagesForCount" count="0" comparison="exactly"/>
+        </Sequence>
+      </Selector>
+      <FindAll name="FindOpenTestTubes" key="openTestTubes" type="test tube" closed="False" graspable="True" closable="True"/>
+      <ForEach name="ForEachOpenTestTube" source_key="openTestTubes" target_key="openTestTube">
+        <Sequence name="CloseOpenTestTube" memory="true">
+          <FindOne name="FindAvailableTestTubeCap" key="availableTestTubeCap" type="test tube cap" in_use="False" graspable="True"/>
+          <Close name="CloseTestTubeWithCap" obj="{openTestTube}" closing_obj="{availableTestTubeCap}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

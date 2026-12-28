@@ -1,0 +1,1 @@
+COMMAND: Put everything that stands between the red box and the blue box into the crate.

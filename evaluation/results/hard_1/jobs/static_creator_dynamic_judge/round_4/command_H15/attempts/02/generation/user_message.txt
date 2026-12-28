@@ -1,0 +1,14 @@
+COMMAND: Pour the leftmost measuring cylinder into the next one on its right, then that one into the next one, and so on, until all the liquid is in the rightmost measuring cylinder.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCylinder" key="leftmostCylinder" type="measuring cylinder" graspable="True" holds_liquid="True" position="leftmost"/>
+      <FindOne name="FindNextCylinder" key="nextCylinder" type="measuring cylinder" graspable="True" pour_container="True" position="leftmost" nth="2"/>
+      <Pour name="PourIntoNextCylinder" source="{leftmostCylinder}" target="{nextCylinder}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: Only one adjacent pour is performed; the liquid is not cascaded to the rightmost cylinder..
+Reason: The Pour node uses leftmostCylinder and nextCylinder, found by type="measuring cylinder" and position="leftmost" (with holds_liquid=true for leftmostCylinder and nth=2 for nextCylinder), but it transfers liquid only from the first cylinder to the second and never pours onward to the rightmost cylinder.

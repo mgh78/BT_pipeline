@@ -1,0 +1,30 @@
+COMMAND: Put the object that stands directly to the right of the red box into the crate.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="red_box", type="box", color="red") [FindRedBox]
+    FindOne(key="object", graspable=true, position="rightmost") [FindRightmostGraspableObject]
+    FindOne(key="crate", type="crate") [FindCrate]
+    Place(obj="{object}", location="{crate}") [PlaceObjectInCrate]
+Verdict: reject
+Errors: The tree selects and places the rightmost graspable object instead of the object directly right of the red box.
+Reason: FindRightmostGraspableObject stores the rightmost object matching graspable=true (white_cube), not the object directly right of the red box (green_cube).
+
+Attempt 2
+Tree:
+Sequence [Root]
+    FindOne(key="red_box", type="box", color="red") [FindRedBox]
+    FindOne(key="object", graspable=true, position="leftmost") [FindObjectToRight]
+    FindOne(key="crate", type="crate") [FindCrate]
+    Place(obj="{object}", location="{crate}") [PlaceObjectInCrate]
+Verdict: reject
+Errors: FindObjectToRight selects the leftmost graspable object, not the object directly right of the red box.
+Reason: FindObjectToRight stores the leftmost object matching graspable=true under key object (blue_cube_1), rather than the object directly right of the red box (green_cube).
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="red_box", type="box", color="red") [FindRedBox]
+    FindOne(key="object", graspable=true, position="rightmost") [FindObjectToRight]
+    FindOne(key="crate", type="crate") [FindCrate]
+    Place(obj="{object}", location="{crate}") [PlaceObjectInCrate]

@@ -1,0 +1,24 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubes" key="open_tubes" type="test tube" graspable="True" closed="False"/>
+      <FindAll name="FindUnusedCaps" key="unused_caps" type="test tube cap" in_use="False"/>
+      <Selector name="CloseOnlyWhenEnoughCaps" memory="true">
+        <Sequence name="CloseAllIfAtLeastEightCaps" memory="true">
+          <HasCount name="AtLeastEightUnusedCaps" key="unused_caps" count="8" comparison="at least"/>
+          <ForEach name="ForEachOpenTube" source_key="open_tubes" target_key="tube">
+            <Sequence name="FindCapAndCloseTube" memory="true">
+              <FindOne name="FindUnusedCapForTube" key="cap_for_tube" type="test tube cap" in_use="False" graspable="True"/>
+              <Close name="CloseTubeWithCap" obj="{tube}" closing_obj="{cap_for_tube}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Inverter name="NotEnoughCaps">
+          <HasCount name="AtLeastEightUnusedCapsForOpposite" key="unused_caps" count="8" comparison="at least"/>
+        </Inverter>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

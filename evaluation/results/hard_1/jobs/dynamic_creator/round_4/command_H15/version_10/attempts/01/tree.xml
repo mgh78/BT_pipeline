@@ -1,0 +1,17 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCylinder" key="Cylinder1" type="measuring cylinder" graspable="True" position="leftmost"/>
+      <FindOne name="FindSecondCylinder" key="Cylinder2" type="measuring cylinder" graspable="True" position="leftmost" nth="2"/>
+      <Pour name="PourFirstIntoSecond" source="{Cylinder1}" target="{Cylinder2}"/>
+      <FindOne name="FindThirdCylinder" key="Cylinder3" type="measuring cylinder" graspable="True" position="leftmost" nth="3"/>
+      <Pour name="PourSecondIntoThird" source="{Cylinder2}" target="{Cylinder3}"/>
+      <FindOne name="FindFourthCylinder" key="Cylinder4" type="measuring cylinder" graspable="True" position="leftmost" nth="4"/>
+      <Pour name="PourThirdIntoFourth" source="{Cylinder3}" target="{Cylinder4}"/>
+      <FindOne name="FindFifthCylinder" key="Cylinder5" type="measuring cylinder" graspable="True" position="leftmost" nth="5"/>
+      <Pour name="PourFourthIntoFifth" source="{Cylinder4}" target="{Cylinder5}"/>
+      <FindOne name="FindRightmostCylinder" key="Cylinder6" type="measuring cylinder" graspable="True" position="rightmost"/>
+      <Pour name="PourFifthIntoRightmost" source="{Cylinder5}" target="{Cylinder6}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

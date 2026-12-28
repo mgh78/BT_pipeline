@@ -1,0 +1,31 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubes" key="openTubes" type="test tube" closed="False"/>
+      <FindAll name="FindUnusedCaps" key="unusedCaps" type="test tube cap" in_use="False"/>
+      <Selector name="CheckCapsAndCloseTubes" memory="true">
+        <Sequence name="CloseWhenEnoughCapsForThreeTubes" memory="true">
+          <HasCount name="ThereAreThreeOpenTubes" key="openTubes" count="3"/>
+          <HasCount name="ThereAreAtLeastThreeUnusedCaps" key="unusedCaps" count="3" comparison="at least"/>
+          <ForEach name="ForEachOpenTube" source_key="openTubes" target_key="tube">
+            <Sequence name="FindCapAndCloseTube" memory="true">
+              <FindOne name="FindUnusedCapForTube" key="cap" type="test tube cap" in_use="False" graspable="True"/>
+              <Close name="CloseTubeWithCap" obj="{tube}" closing_obj="{cap}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="DoNothingWhenThreeTubesLackCaps" memory="true">
+          <HasCount name="ThereAreThreeOpenTubesForNoOp" key="openTubes" count="3"/>
+          <Inverter name="NotEnoughUnusedCaps">
+            <HasCount name="ThereAreAtLeastThreeUnusedCapsForNoOp" key="unusedCaps" count="3" comparison="at least"/>
+          </Inverter>
+        </Sequence>
+        <Inverter name="NotThreeOpenTubes">
+          <HasCount name="ThereAreThreeOpenTubesForNoOpCheck" key="openTubes" count="3"/>
+        </Inverter>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

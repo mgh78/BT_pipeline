@@ -1,0 +1,33 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindFirstCube" key="cube1" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindFirstBox" key="box1" type="box" graspable="False" position="leftmost"/>
+      <Place name="PlaceFirstCubeInFirstBox" obj="{cube1}" location="{box1}"/>
+
+      <FindOne name="FindSecondCube" key="cube2" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindSecondBox" key="box2" type="box" graspable="False" position="leftmost" nth="2"/>
+      <Place name="PlaceSecondCubeInSecondBox" obj="{cube2}" location="{box2}"/>
+
+      <FindOne name="FindThirdCube" key="cube3" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindThirdBox" key="box3" type="box" graspable="False" position="leftmost" nth="3"/>
+      <Place name="PlaceThirdCubeInThirdBox" obj="{cube3}" location="{box3}"/>
+
+      <FindOne name="FindFourthCube" key="cube4" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindFourthBox" key="box4" type="box" graspable="False" position="leftmost" nth="4"/>
+      <Place name="PlaceFourthCubeInFourthBox" obj="{cube4}" location="{box4}"/>
+
+      <FindOne name="FindFifthCube" key="cube5" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindFifthBox" key="box5" type="box" graspable="False" position="leftmost"/>
+      <Place name="PlaceFifthCubeInFirstBox" obj="{cube5}" location="{box5}"/>
+
+      <FindOne name="FindSixthCube" key="cube6" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindSixthBox" key="box6" type="box" graspable="False" position="leftmost" nth="2"/>
+      <Place name="PlaceSixthCubeInSecondBox" obj="{cube6}" location="{box6}"/>
+
+      <FindOne name="FindSeventhCube" key="cube7" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindSeventhBox" key="box7" type="box" graspable="False" position="leftmost" nth="3"/>
+      <Place name="PlaceSeventhCubeInThirdBox" obj="{cube7}" location="{box7}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

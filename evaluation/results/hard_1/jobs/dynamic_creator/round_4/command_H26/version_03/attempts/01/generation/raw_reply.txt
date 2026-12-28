@@ -1,0 +1,33 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubes" key="openTubes" type="test tube" graspable="True" closed="False"/>
+      <ForEach name="ForEachOpenTube" source_key="openTubes" target_key="tube">
+        <Sequence name="HandleOpenTube" memory="true">
+          <FindAll name="FindUnusedCapsForTube" key="availableCaps" type="test tube cap" graspable="True" in_use="False"/>
+          <Selector name="UseCapIfAvailable" memory="true">
+            <Sequence name="CloseTubeWhenCapAvailable" memory="true">
+              <HasCount name="HasAvailableCap" key="availableCaps" count="1" comparison="at least"/>
+              <FindOne name="FindCapForTube" key="cap" type="test tube cap" graspable="True" in_use="False"/>
+              <Close name="CloseOpenTube" obj="{tube}" closing_obj="{cap}"/>
+            </Sequence>
+            <HasCount name="HasNoAvailableCap" key="availableCaps" count="0"/>
+          </Selector>
+        </Sequence>
+      </ForEach>
+      <FindAll name="FindRemainingUnusedCaps" key="remainingCaps" type="test tube cap" graspable="True" in_use="False"/>
+      <Selector name="PutRemainingCapsAwayIfAny" memory="true">
+        <Sequence name="PlaceRemainingCapsInBox" memory="true">
+          <HasCount name="HasRemainingCaps" key="remainingCaps" count="1" comparison="at least"/>
+          <FindOne name="FindBox" key="box" type="box"/>
+          <ForEach name="ForEachRemainingCap" source_key="remainingCaps" target_key="remainingCap">
+            <Place name="PlaceRemainingCapInBox" obj="{remainingCap}" location="{box}"/>
+          </ForEach>
+        </Sequence>
+        <HasCount name="HasNoRemainingCaps" key="remainingCaps" count="0"/>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

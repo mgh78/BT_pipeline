@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: Find all cubes — passes; find a crate — passes; identify the most common cube colour (green) and select only cubes of that colour — fails; place the selected cubes in the crate — fails because the loop places every cube.",
+  "verdict": "reject",
+  "errors": [
+    "The tree places cubes of every colour instead of only the most common colour."
+  ],
+  "reason": "FindAll key \"cubes\" uses type=\"cube\" and graspable=true to collect cubes of every colour, and ForEachCube places every item without selecting the green cubes, which are the most common colour."
+}

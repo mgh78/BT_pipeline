@@ -1,0 +1,16 @@
+COMMAND: Put all cubes into the right crate, except the leftmost cube.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube"/>
+      <FindOne name="FindRightCrate" key="crate" type="crate"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Place name="PlaceCubeInCrate" obj="{cube}" location="{crate}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree places the leftmost cube instead of excluding it.; The tree selects the left crate, not the right crate..
+Reason: ForEach key=cubes processes every object found by FindAll, type=cube, including the leftmost cube; FindOne key=crate, type=crate has no right-side criterion and selects the dark green crate on the left.

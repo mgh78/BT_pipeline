@@ -1,0 +1,29 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllCubes" key="cubes" type="cube" graspable="True"/>
+      <Selector name="HandleSupportedCounts" memory="true">
+        <Sequence name="HandleTwoCubes" memory="true">
+          <HasCount name="ThereAreTwoCubes" key="cubes" count="2"/>
+          <FindOne name="FindCubeForTwo" key="cubeForTwo" type="cube" graspable="True"/>
+          <FindOne name="FindLeftCrateForTwo" key="crateForTwo" type="crate" position="leftmost"/>
+          <Place name="PlaceCubeForTwo" obj="{cubeForTwo}" location="{crateForTwo}"/>
+        </Sequence>
+        <Sequence name="HandleThreeCubes" memory="true">
+          <HasCount name="ThereAreThreeCubes" key="cubes" count="3"/>
+          <FindOne name="FindCubeForThree" key="cubeForThree" type="cube" graspable="True"/>
+          <FindOne name="FindLeftCrateForThree" key="crateForThree" type="crate" position="leftmost"/>
+          <Place name="PlaceCubeForThree" obj="{cubeForThree}" location="{crateForThree}"/>
+        </Sequence>
+        <Sequence name="NoSupportedCount" memory="true">
+          <Inverter name="CountIsNotTwo">
+            <HasCount name="ThereAreTwoCubesForFallback" key="cubes" count="2"/>
+          </Inverter>
+          <Inverter name="CountIsNotThree">
+            <HasCount name="ThereAreThreeCubesForFallback" key="cubes" count="3"/>
+          </Inverter>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

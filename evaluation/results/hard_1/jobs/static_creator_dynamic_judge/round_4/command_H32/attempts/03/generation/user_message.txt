@@ -1,0 +1,19 @@
+COMMAND: Put exactly two cubes into each box.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindBoxes" key="boxes" type="box"/>
+      <FindAll name="FindTwoCubes" key="cubes" type="cube" graspable="True" limit="2"/>
+      <HasCount name="HasExactlyTwoCubes" key="cubes" count="2"/>
+      <ForEach name="ForEachBox" source_key="boxes" target_key="box">
+        <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+          <Place name="PlaceCubeInBox" obj="{cube}" location="{box}"/>
+        </ForEach>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The same two cubes are moved from box to box, so earlier boxes are left empty..
+Reason: FindAll [FindTwoCubes], key="cubes", selects only two objects with type="cube" and graspable=true, and ForEachBox reuses those references, so PlaceCubeInBox moves the cubes out of each earlier box instead of leaving exactly two in every box.

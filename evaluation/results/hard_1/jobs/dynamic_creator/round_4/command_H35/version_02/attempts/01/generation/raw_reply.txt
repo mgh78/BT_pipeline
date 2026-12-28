@@ -1,0 +1,51 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindBlocksForCount" key="blocksForCount" type="block" graspable="True"/>
+      <Selector name="ChooseBlockDestination" memory="true">
+        <Sequence name="AtLeastThreeBlocks" memory="true">
+          <HasCount name="HasAtLeastThreeBlocks" key="blocksForCount" count="3" comparison="at least"/>
+          <ForEach name="ForEachBlockWhenCountReached" source_key="blocksForCount" target_key="block">
+            <Selector name="PlaceBlockWhenCountReached" memory="true">
+              <Sequence name="PlaceRedBlockInCrateWhenCountReached" memory="true">
+                <HasProperty name="BlockIsRedWhenCountReached" obj="{block}" property="color" value="red"/>
+                <FindOne name="FindCrateWhenCountReached" key="crateWhenCountReached" type="crate"/>
+                <Place name="PlaceRedBlockInCrateWhenCountReached" obj="{block}" location="{crateWhenCountReached}"/>
+              </Sequence>
+              <Sequence name="PlaceNonRedBlockInBlueBox" memory="true">
+                <Inverter name="BlockIsNotRedWhenCountReached">
+                  <HasProperty name="BlockIsRedWhenCountReachedForInverter" obj="{block}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+                <Place name="PlaceNonRedBlockInBlueBox" obj="{block}" location="{blueBox}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FewerThanThreeBlocks" memory="true">
+          <Inverter name="FewerThanThreeBlocksCondition">
+            <HasCount name="HasAtLeastThreeBlocksOtherwise" key="blocksForCount" count="3" comparison="at least"/>
+          </Inverter>
+          <ForEach name="ForEachBlockWhenCountNotReached" source_key="blocksForCount" target_key="block">
+            <Selector name="PlaceBlockWhenCountNotReached" memory="true">
+              <Sequence name="PlaceRedBlockInCrateWhenCountNotReached" memory="true">
+                <HasProperty name="BlockIsRedWhenCountNotReached" obj="{block}" property="color" value="red"/>
+                <FindOne name="FindCrateWhenCountNotReached" key="crateWhenCountNotReached" type="crate"/>
+                <Place name="PlaceRedBlockInCrateWhenCountNotReached" obj="{block}" location="{crateWhenCountNotReached}"/>
+              </Sequence>
+              <Sequence name="PlaceNonRedBlockOnPalette" memory="true">
+                <Inverter name="BlockIsNotRedWhenCountNotReached">
+                  <HasProperty name="BlockIsRedWhenCountNotReachedForInverter" obj="{block}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindPalette" key="palette" type="palette"/>
+                <Place name="PlaceNonRedBlockOnPalette" obj="{block}" location="{palette}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

@@ -1,0 +1,22 @@
+COMMAND: Keep one unused cap for every open test tube, and put all other unused caps into the box.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubes" key="open_tubes" type="test_tube" closed="False" graspable="True"/>
+      <ForEach name="ForEachOpenTube" source_key="open_tubes" target_key="tube">
+        <Sequence name="CloseTubeWithUnusedCap" memory="true">
+          <FindOne name="FindUnusedCapForTube" key="cap_for_tube" type="closure" in_use="False" graspable="True"/>
+          <Close name="CloseOpenTube" obj="{tube}" closing_obj="{cap_for_tube}"/>
+        </Sequence>
+      </ForEach>
+      <FindOne name="FindBox" key="box" type="box"/>
+      <FindAll name="FindOtherUnusedCaps" key="other_unused_caps" type="closure" in_use="False" graspable="True"/>
+      <ForEach name="ForEachOtherUnusedCap" source_key="other_unused_caps" target_key="other_cap">
+        <Place name="PlaceOtherUnusedCapInBox" obj="{other_cap}" location="{box}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Objects are described with properties the robot has: line 4: type="test_tube" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder)

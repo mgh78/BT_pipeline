@@ -1,0 +1,36 @@
+COMMAND: If at least twice as many measuring cylinders hold liquid as are empty, pour all that hold liquid into the bowl. Otherwise, shake every empty one two times.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="emptyCylinders", type="measuring cylinder", holds_liquid=false) [FindEmptyCylinders]
+    Selector [ChooseAction]
+        Sequence [NoEmptyCylindersCase]
+            HasCount(key="emptyCylinders", count=0) [NoEmptyCylinders]
+            FindAll(key="liquidCylinders", type="measuring cylinder", holds_liquid=true) [FindLiquidCylinders]
+            ForEach(source_key="liquidCylinders", target_key="liquidCylinder") [ForEachLiquidCylinder]
+                Sequence [PourCylinderIntoBowl]
+                    FindOne(key="bowl", type="bowl") [FindBowl]
+                    Pour(source="{liquidCylinder}", target="{bowl}") [PourLiquidCylinder]
+        Sequence [HasEmptyCylindersCase]
+            HasCount(key="emptyCylinders", count=1, comparison="at least") [HasEmptyCylinders]
+            ForEach(source_key="emptyCylinders", target_key="emptyCylinder") [ForEachEmptyCylinder]
+                Shake(obj="{emptyCylinder}", times=2) [ShakeEmptyCylinder]
+Verdict: reject
+Errors: The tree shakes the empty cylinders instead of pouring all liquid-holding cylinders into the bowl.
+Reason: FindAll key="emptyCylinders" finds 2 cylinders with holds_liquid=false, so HasCount key="emptyCylinders" with comparison="at least" selects the shake branch without checking the 4 cylinders with holds_liquid=true; because 4 is at least twice 2, the tree should pour all liquid-holding cylinders into the bowl.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="emptyCylinders", type="measuring cylinder", holds_liquid=false) [FindEmptyCylinders]
+    FindAll(key="liquidCylinders", type="measuring cylinder", holds_liquid=true) [FindLiquidCylinders]
+    Selector [ChooseAction]
+        Sequence [EnoughLiquidForTwoEmpty]
+            HasCount(key="emptyCylinders", count=2) [HasTwoEmptyCylinders]
+            HasCount(key="liquidCylinders", count=4, comparison="at least") [HasAtLeastFourLiquidCylinders]
+            ForEach(source_key="liquidCylinders", target_key="liquidCylinder") [ForEachLiquidCylinderToPour]
+                Sequence [PourLiquidCylinderIntoBowl]
+                    FindOne(key="bowl", type="bowl") [FindBowl]
+                    Pour(source="{liquidCylinder}", target="{bowl}") [PourLiquidCylinder]
+        ForEach(source_key="emptyCylinders", target_key="emptyCylinder") [ForEachEmptyCylinderToShake]
+            Shake(obj="{emptyCylinder}", times=2) [ShakeEmptyCylinder]

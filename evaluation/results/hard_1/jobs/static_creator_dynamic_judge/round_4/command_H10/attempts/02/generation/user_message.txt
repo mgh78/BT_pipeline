@@ -1,0 +1,15 @@
+COMMAND: Put the object that stands directly to the right of the red box into the crate.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRedBox" key="red_box" type="box" color="red"/>
+      <FindOne name="FindRightmostGraspableObject" key="object" graspable="True" position="rightmost"/>
+      <FindOne name="FindCrate" key="crate" type="crate"/>
+      <Place name="PlaceObjectInCrate" obj="{object}" location="{crate}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree selects and places the rightmost graspable object instead of the object directly right of the red box..
+Reason: FindRightmostGraspableObject stores the rightmost object matching graspable=true (white_cube), not the object directly right of the red box (green_cube).

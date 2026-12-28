@@ -1,0 +1,15 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubes" key="open_tubes" type="test tube" closed="False" closable="True" graspable="True" position="leftmost"/>
+      <ForEach name="ForEachOpenTestTube" source_key="open_tubes" target_key="tube">
+        <FailureIsSuccess name="ContinueIfTubeCannotBeClosed">
+          <Sequence name="CloseTubeWithAvailableCap" memory="true">
+            <FindOne name="FindAvailableCap" key="cap" type="closure" in_use="False" graspable="True"/>
+            <Close name="CloseTestTube" obj="{tube}" closing_obj="{cap}"/>
+          </Sequence>
+        </FailureIsSuccess>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

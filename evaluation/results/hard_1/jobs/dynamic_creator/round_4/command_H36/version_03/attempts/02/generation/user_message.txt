@@ -1,0 +1,32 @@
+COMMAND: Pour all measuring cylinders into the bowl. Then shake the one that held the red liquid three times, and put all the others onto the palette.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindMeasuringCylinders" key="cylinders" type="measuring cylinder" graspable="True" holds_liquid="True"/>
+      <FindOne name="FindRedLiquidCylinder" key="redCylinder" type="measuring cylinder" graspable="True" holds_liquid="True" liquid_color="red"/>
+      <FindOne name="FindBowl" key="bowl" type="bowl" graspable="False"/>
+      <ForEach name="PourEachCylinder" source_key="cylinders" target_key="cylinder">
+        <Pour name="PourCylinderIntoBowl" source="{cylinder}" target="{bowl}"/>
+      </ForEach>
+      <Shake name="ShakeRedCylinder" obj="{redCylinder}" times="3"/>
+      <ForEach name="PlaceOtherCylinders" source_key="cylinders" target_key="cylinder">
+        <Selector name="ChooseCylinderPlacement" memory="true">
+          <Sequence name="SkipRedCylinder" memory="true">
+            <HasProperty name="CylinderHeldRedLiquid" obj="{cylinder}" property="liquid_color" value="red"/>
+          </Sequence>
+          <Sequence name="PlaceNonRedCylinder" memory="true">
+            <Inverter name="CylinderDidNotHoldRedLiquid">
+              <HasProperty name="CylinderHeldRedLiquidForPlacement" obj="{cylinder}" property="liquid_color" value="red"/>
+            </Inverter>
+            <FindOne name="FindPalette" key="palette" type="palette" graspable="False"/>
+            <Place name="PlaceCylinderOnPalette" obj="{cylinder}" location="{palette}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Every key is a plain name that is stored once: line 11: target_key="cylinder": "cylinder" is already stored on line 7; every key is stored once
+- Every object is a {key} stored before it is used: line 14: obj="{cylinder}": "cylinder" is the target of the ForEach on line 7 and can only be used inside it; line 18: obj="{cylinder}": "cylinder" is the target of the ForEach on line 7 and can only be used inside it; line 21: obj="{cylinder}": "cylinder" is the target of the ForEach on line 7 and can only be used inside it

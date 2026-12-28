@@ -1,0 +1,33 @@
+COMMAND: Put the test tubes onto the foam holder, but leave one open and one closed test tube where they are.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindFoamHolder" key="holder" type="foam test tube holder"/>
+      <FindAll name="FindOpenTubes" key="open_tubes" type="test tube" closed="False" graspable="True"/>
+      <FindAll name="FindClosedTubes" key="closed_tubes" type="test tube" closed="True" graspable="True"/>
+      <FindOne name="FindOpenTubeToLeave" key="open_tube_to_leave" type="test tube" closed="False" graspable="True"/>
+      <FindOne name="FindClosedTubeToLeave" key="closed_tube_to_leave" type="test tube" closed="True" graspable="True"/>
+      <ForEach name="ForEachOpenTube" source_key="open_tubes" target_key="tube">
+        <Selector name="LeaveOrPlaceOpenTube" memory="true">
+          <Sequence name="LeaveOpenTube" memory="true">
+            <HasProperty name="OpenTubeIsTheOneToLeave" obj="{tube}" property="position" value=""/>
+          </Sequence>
+          <Place name="PlaceOpenTubeOnHolder" obj="{tube}" location="{holder}"/>
+        </Selector>
+      </ForEach>
+      <ForEach name="ForEachClosedTube" source_key="closed_tubes" target_key="tube">
+        <Selector name="LeaveOrPlaceClosedTube" memory="true">
+          <Sequence name="LeaveClosedTube" memory="true">
+            <HasProperty name="ClosedTubeIsTheOneToLeave" obj="{tube}" property="position" value=""/>
+          </Sequence>
+          <Place name="PlaceClosedTubeOnHolder" obj="{tube}" location="{holder}"/>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Objects are described with properties the robot has: line 12: property="position" is not one of type, color, liquid_color, graspable, holds_liquid, closed, in_use, marked, pour_container, closable, area; line 20: property="position" is not one of type, color, liquid_color, graspable, holds_liquid, closed, in_use, marked, pour_container, closable, area
+- Every key is a plain name that is stored once: line 17: target_key="tube": "tube" is already stored on line 9; every key is stored once
+- Every object is a {key} stored before it is used: line 20: obj="{tube}": "tube" is the target of the ForEach on line 9 and can only be used inside it; line 22: obj="{tube}": "tube" is the target of the ForEach on line 9 and can only be used inside it

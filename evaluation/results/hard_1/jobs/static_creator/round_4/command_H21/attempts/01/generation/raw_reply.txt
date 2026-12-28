@@ -1,0 +1,24 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllTestTubes" key="testTubes" type="test tube" graspable="True"/>
+      <ForEach name="ForEachTestTube" source_key="testTubes" target_key="tube">
+        <Selector name="ChooseTestTubeAction" memory="true">
+          <Sequence name="CloseAndShakeOpenTube" memory="true">
+            <HasProperty name="TubeIsOpen" obj="{tube}" property="closed" value="False"/>
+            <FindOne name="FindUnusedTubeCap" key="cap" type="test tube cap" in_use="False"/>
+            <Close name="CloseTestTube" obj="{tube}" closing_obj="{cap}"/>
+            <Shake name="ShakeTestTube" obj="{tube}" times="2"/>
+          </Sequence>
+          <Sequence name="PlaceOtherTubeInFoamHolder" memory="true">
+            <HasProperty name="TubeIsAlreadyClosed" obj="{tube}" property="closed" value="True"/>
+            <FindOne name="FindFoamTestTubeHolder" key="foamHolder" type="foam test tube holder"/>
+            <Place name="PlaceTestTubeInFoamHolder" obj="{tube}" location="{foamHolder}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

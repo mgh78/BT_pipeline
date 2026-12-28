@@ -1,0 +1,9 @@
+{
+  "analysis": "Checks: Cubes—fails; white cubes are left alone, but the nonwhite-cube branch checks for white and then inverts that same condition, so it cannot place nonwhite cubes. Cuboids—fails; the tree has no cuboid handling, so it neither moves eligible cuboids into the crate nor preserves the leftmost cuboid as part of that logic. Packages—passes; white packages stay put, marked nonwhite packages go to the palette, and other nonwhite packages go to the blue box.",
+  "verdict": "reject",
+  "errors": [
+    "Nonwhite cubes are not placed because their branch requires the cube to be white and also requires the inverted white check to succeed.",
+    "Cuboids are not handled, so the required crate placement and leftmost-cuboid exception are not implemented."
+  ],
+  "reason": "In PlaceNonWhiteCube, key {cube} is checked for color=white by CubeIsNotWhite and then required to fail that same property by CubeIsNotWhiteResult, so nonwhite cubes are not placed; the tree also has no FindAll for type=cuboid or other cuboid-handling node to place eligible cuboids in the crate while leaving the leftmost one."
+}
