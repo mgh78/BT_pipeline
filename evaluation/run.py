@@ -196,8 +196,11 @@ def main(argv=None):
     say(f'{args.name}: {len(order)} jobs, {sum(jobs.is_complete(j, results_dir) for j in order)}'
         f' already complete, {done_calls} LLM calls so far')
     try:
+        if args.resume:
+            store.commit_resume(results_dir, args.name, settings)
         for round_number in range(1, rounds + 1):
             round_jobs = [j for j in order if j.round == round_number]
+            ran = False     # a round that was complete before this run is not committed again
             for job in round_jobs:
                 if jobs.is_complete(job, results_dir):
                     continue
@@ -207,11 +210,13 @@ def main(argv=None):
                 data = run_with_retries(job, results_dir, settings['fake'], errors)
                 if data is None:
                     continue
+                ran = True
                 done_calls += len(data['llm_calls'])
                 complete = sum(jobs.is_complete(j, results_dir) for j in order)
                 say(f'[{complete}/{len(order)}] {store.job_label(job)}: {data["status"]}, '
                     f'{len(data["llm_calls"])} call(s), {done_calls} in all')
-            store.finish_round(results_dir, args.name, round_number, settings)
+            if ran:
+                store.finish_round(results_dir, args.name, round_number, settings)
     except StopRun as stop:
         store.refresh(results_dir)
         say(f'Stopped: {stop}')

@@ -1606,7 +1606,9 @@ The one change a resume allows is more rounds: `python -m evaluation.run --name 
 
 **Where the results are:** `evaluation/results/<name>/`, which is in git. After every
 round the runner rebuilds the tables and commits only this folder ("Results: small_test,
-round 1"); a fake run is not committed. The folder has its own `README.md` saying what
+round 1"); a fake run is not committed. A resume first commits the changed settings as
+"Results: small_test, resumed" ("…, resumed with 5 rounds" when it adds rounds); a round
+that was complete before the resume is not committed again. The folder has its own `README.md` saying what
 every file holds: `settings.json`, `summary.md` (the metrics as tables, with the success for each kind of change, for each level of the set and for each command), `summary.csv`,
 `runs.csv` (one line for every tree on every table), `llm_calls.csv` (one line for every
 call, with input, cached, output and reasoning tokens), `errors.log`, `prompts/` (every exact
@@ -1698,7 +1700,7 @@ python -m pytest tests -q
 
 No test calls a model: the loop is driven with scripted replies. No test needs Unity:
 the Unity world is tested against a fake Unity server in the tests, which answers the
-protocol the same way. 682 tests:
+protocol the same way. 684 tests:
 
 | File | Tests | What it covers |
 |---|---|---|
@@ -1723,7 +1725,7 @@ protocol the same way. 682 tests:
 | [tests/test_location_layer.py](tests/test_location_layer.py) | 11 | `area` in find nodes and `HasProperty` on the mock world, the area after `Place`, no stored area, the front-blocks tree on scene7, the syntax check for areas and the renamed orders |
 | [tests/test_hard_set.py](tests/test_hard_set.py) | 74 | the hard set: 36 commands and 10 versions per table, the right tree of every command right on all 10 versions, the wrong trees found, the model sees "closed" and "in use" |
 | [tests/test_evaluation_summary.py](tests/test_evaluation_summary.py) | 1 | a run with one of five rounds: "Right on all 10 versions" counts only the finished pairs of command and round |
-| [tests/test_evaluation_resume.py](tests/test_evaluation_resume.py) | 3 | a resume may add rounds (the job count follows), but not remove them, change the set, or excuse another change |
+| [tests/test_evaluation_resume.py](tests/test_evaluation_resume.py) | 5 | a resume may add rounds (the job count follows), but not remove them, change the set, or excuse another change; it commits once as "resumed", and rounds complete before it are not committed again |
 | [tests/test_evaluation.py](tests/test_evaluation.py) | 53 | the study set: 36 + 6 commands and 10 versions per scene, the correct tree of every command right on all 10 versions, the wrong tree "only ten blocks" of P4 wrong on version 3 only (with SUCCESS), version 1 shown as the scene file lists it |
 | [tests/test_without_ontology.py](tests/test_without_ontology.py) | 2 | the prompts without the ontology name none of its words, and the syntax check refuses a class and an area only without it |
 

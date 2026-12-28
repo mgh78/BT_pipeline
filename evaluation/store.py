@@ -290,6 +290,19 @@ def refresh(results_dir):
     write_readme(results_dir, found)
 
 
+def commit_resume(results_dir, name, settings):
+    """At a resume: rebuild the files and commit the changed settings (not for a fake run),
+    as "Results: <name>, resumed", or "…, resumed with N rounds" when rounds were added."""
+    refresh(results_dir)
+    if settings['fake']:
+        return
+    added = settings['resumes'][-1].get('rounds') if settings['resumes'] else None
+    message = f'Results: {name}, resumed' + (f' with {added["to"]} rounds' if added else '')
+    commit = commit_results(results_dir, message)
+    if commit:
+        print(f'committed {commit}: {message}', flush=True)
+
+
 def finish_round(results_dir, name, round_number, settings):
     """After a round: rebuild the files, and commit the folder (not for a fake run)."""
     refresh(results_dir)

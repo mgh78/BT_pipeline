@@ -48,3 +48,41 @@ def test_more_rounds_do_not_excuse_another_change(tmp_path, monkeypatch):
     with pytest.raises(store.StoreError, match='model'):
         _resume(folder, rounds=2)
     assert json.loads((folder / 'settings.json').read_text(encoding='utf-8'))['rounds'] == 1
+
+
+def test_a_resume_commits_once_as_resumed_and_then_only_the_new_rounds(tmp_path, monkeypatch):
+    """The runner on the practice set with the fake API: round 1, then a resume to 2 rounds.
+    The rounds that were complete before the resume are not committed again."""
+    import sys
+    from evaluation import run
+    from modules import llm
+    monkeypatch.setitem(sys.modules, 'openai', sys.modules.get('openai'))
+    monkeypatch.setattr(llm, 'load_api_key', llm.load_api_key)   # install_fake replaces both
+    monkeypatch.setattr(store, 'RESULTS_DIR', tmp_path)
+    monkeypatch.setattr(store, 'require_committed_code', lambda: None)
+    commits = []
+    monkeypatch.setattr(store, 'finish_round',
+                        lambda folder, name, number, settings: commits.append(f'round {number}'))
+    real_resume = store.commit_resume
+    monkeypatch.setattr(store, 'commit_resume', lambda folder, name, settings: commits.append(
+        'resumed with %s rounds' % settings['resumes'][-1]['rounds']['to'])
+        or real_resume(folder, name, settings))
+    monkeypatch.setattr(run, 'say', lambda text: None)
+
+    assert run.main(['--set', 'practice', '--rounds', '1', '--name', 'r', '--fake']) == 0
+    assert run.main(['--name', 'r', '--resume', '--rounds', '2', '--fake']) == 0
+    assert commits == ['round 1', 'resumed with 2 rounds', 'round 2']
+    assert sum(1 for _ in (tmp_path / 'r' / 'jobs').rglob('job.json')) == 2 * 6 * 12
+
+
+def test_the_resume_commit_says_resumed_and_the_new_number_of_rounds(tmp_path, monkeypatch):
+    folder = _run(tmp_path)
+    settings = _resume(folder, rounds=5)
+    settings['fake'] = False
+    messages = []
+    monkeypatch.setattr(store, 'commit_results',
+                        lambda results_dir, message: messages.append(message))
+    store.commit_resume(folder, 'hard_x', settings)
+    settings['resumes'][-1].pop('rounds')
+    store.commit_resume(folder, 'hard_x', settings)
+    assert messages == ['Results: hard_x, resumed with 5 rounds', 'Results: hard_x, resumed']
