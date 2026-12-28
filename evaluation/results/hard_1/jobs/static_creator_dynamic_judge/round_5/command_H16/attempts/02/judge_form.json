@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: the initial liquid-cylinder list is captured left-to-right (passes); the leftmost liquid is poured into the bowl (passes); each remaining liquid is poured into the preceding liquid cylinder (fails, because the destination search picks an arbitrary leftmost empty cylinder); all liquids reach the requested destinations (fails).",
+  "verdict": "reject",
+  "errors": [
+    "The empty-cylinder search sends the last liquid to the wrong cylinder."
+  ],
+  "reason": "FindOne key=\"previousCylinder\" filters for holds_liquid=false and position=\"leftmost\", so for the last source it selects the empty cylinder at c3 instead of the preceding liquid cylinder at c4."
+}

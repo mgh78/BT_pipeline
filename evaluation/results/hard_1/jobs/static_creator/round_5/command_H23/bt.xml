@@ -1,0 +1,43 @@
+<!--
+  Scene:    tubes
+  Mode:     Static creator
+  Command:  Shake every test tube two times, except the leftmost one with red liquid. Nothing may spill.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindTestTubes" key="tubes" type="test tube"/>
+      <ForEach name="ForEachTestTube" source_key="tubes" target_key="tube">
+        <Selector name="ChooseTubeAction" memory="true">
+          <Sequence name="SkipRedLiquidTube" memory="true">
+            <HasProperty name="TubeHasRedLiquid" obj="{tube}" property="liquid_color" value="red"/>
+          </Sequence>
+          <Sequence name="HandleNonRedTube" memory="true">
+            <Inverter name="TubeIsNotRedLiquid">
+              <HasProperty name="TubeHasRedLiquidForCheck" obj="{tube}" property="liquid_color" value="red"/>
+            </Inverter>
+            <Selector name="ChooseSafeShake" memory="true">
+              <Sequence name="ShakeTubeWithoutLiquid" memory="true">
+                <HasProperty name="TubeHasNoLiquid" obj="{tube}" property="holds_liquid" value="False"/>
+                <Shake name="ShakeEmptyTube" obj="{tube}" times="2"/>
+              </Sequence>
+              <Sequence name="ShakeClosedTube" memory="true">
+                <HasProperty name="TubeHoldsLiquid" obj="{tube}" property="holds_liquid" value="True"/>
+                <HasProperty name="TubeIsClosed" obj="{tube}" property="closed" value="True"/>
+                <Shake name="ShakeClosedLiquidTube" obj="{tube}" times="2"/>
+              </Sequence>
+              <Sequence name="CloseThenShakeOpenTube" memory="true">
+                <HasProperty name="OpenTubeHoldsLiquid" obj="{tube}" property="holds_liquid" value="True"/>
+                <HasProperty name="TubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                <FindOne name="FindUnusedTubeCap" key="cap" type="test tube cap" in_use="False"/>
+                <Close name="CloseTubeBeforeShaking" obj="{tube}" closing_obj="{cap}"/>
+                <Shake name="ShakeNewlyClosedTube" obj="{tube}" times="2"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

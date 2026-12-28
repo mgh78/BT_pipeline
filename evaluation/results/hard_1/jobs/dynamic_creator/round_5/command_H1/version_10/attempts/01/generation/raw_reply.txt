@@ -1,0 +1,31 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="ChooseCrateBySide" memory="true">
+          <Sequence name="MoveLeftSideCube" memory="true">
+            <HasProperty name="CubeIsOnLeft" obj="{cube}" property="area" value="left"/>
+            <FindOne name="FindRightCrate" key="right_crate" type="crate" area="right"/>
+            <Place name="PlaceLeftSideCubeInRightCrate" obj="{cube}" location="{right_crate}"/>
+          </Sequence>
+          <Sequence name="MoveRightSideCube" memory="true">
+            <HasProperty name="CubeIsOnRight" obj="{cube}" property="area" value="right"/>
+            <FindOne name="FindLeftCrate" key="left_crate" type="crate" area="left"/>
+            <Place name="PlaceRightSideCubeInLeftCrate" obj="{cube}" location="{left_crate}"/>
+          </Sequence>
+          <Sequence name="SkipCubeOutsideBothSides" memory="true">
+            <Inverter name="CubeIsNotOnLeft">
+              <HasProperty name="CubeIsOnLeftForSkip" obj="{cube}" property="area" value="left"/>
+            </Inverter>
+            <Inverter name="CubeIsNotOnRight">
+              <HasProperty name="CubeIsOnRightForSkip" obj="{cube}" property="area" value="right"/>
+            </Inverter>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

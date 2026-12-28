@@ -1,0 +1,12 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubes" key="open_tubes" type="test tube" closed="False"/>
+      <FindOne name="FindBox" key="box" type="box"/>
+      <FindAll name="FindTwoUnusedCaps" key="extra_caps" type="closure" in_use="False" graspable="True" position="rightmost" limit="2"/>
+      <ForEach name="ForEachExtraCap" source_key="extra_caps" target_key="cap">
+        <Place name="PlaceExtraCapInBox" obj="{cap}" location="{box}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

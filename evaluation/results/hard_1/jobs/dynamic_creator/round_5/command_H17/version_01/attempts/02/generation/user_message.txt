@@ -1,0 +1,17 @@
+COMMAND: Pour one measuring cylinder that holds liquid into each empty measuring cylinder, and never use the same one twice.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEmptyMeasuringCylinders" key="empty_cylinders" type="measuring_cylinder" pour_container="True" holds_liquid="False"/>
+      <ForEach name="ForEachEmptyCylinder" source_key="empty_cylinders" target_key="empty_cylinder">
+        <Sequence name="PourIntoEmptyCylinder" memory="true">
+          <FindOne name="FindLiquidMeasuringCylinder" key="liquid_cylinder" type="measuring_cylinder" pour_container="True" graspable="True" holds_liquid="True"/>
+          <Pour name="PourLiquidIntoCylinder" source="{liquid_cylinder}" target="{empty_cylinder}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Objects are described with properties the robot has: line 4: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 7: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder)

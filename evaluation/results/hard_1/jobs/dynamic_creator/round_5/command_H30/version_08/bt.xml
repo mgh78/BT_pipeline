@@ -1,0 +1,31 @@
+<!--
+  Scene:    boxes
+  Mode:     Dynamic creator
+  Command:  Deal the cubes out to the boxes, always from left to right: the first cube into the first box, the second cube into the second box, and so on. After the last box, start again with the first box, until every cube is in a box.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubesForRounds" key="rounds" type="cube" graspable="True"/>
+      <ForEach name="ForEachRound" source_key="rounds" target_key="round">
+        <Sequence name="DealRound" memory="true">
+          <FindAll name="FindBoxesLeftToRight" key="boxes" type="box" graspable="False" position="leftmost"/>
+          <ForEach name="ForEachBox" source_key="boxes" target_key="box">
+            <Sequence name="PlaceNextCubeIfAvailable" memory="true">
+              <FindAll name="FindRemainingCubes" key="remaining" type="cube" graspable="True" position="leftmost"/>
+              <Selector name="PlaceCubeOrFinishBox" memory="true">
+                <Sequence name="PlaceNextCube" memory="true">
+                  <HasCount name="CubesRemain" key="remaining" count="1" comparison="at least"/>
+                  <FindOne name="FindNextCube" key="next_cube" type="cube" graspable="True" position="leftmost"/>
+                  <Place name="PlaceCubeInBox" obj="{next_cube}" location="{box}"/>
+                </Sequence>
+                <HasCount name="NoCubesRemain" key="remaining" count="0"/>
+              </Selector>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

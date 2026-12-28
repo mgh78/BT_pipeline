@@ -1,0 +1,49 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBlocks" key="blocks" type="block" graspable="True"/>
+      <Selector name="ChooseDestinationRule" memory="true">
+        <Sequence name="UseBoxRule" memory="true">
+          <HasCount name="AtLeastThreeBlocks" key="blocks" count="3" comparison="at least"/>
+          <ForEach name="ForEachBlockUsingBoxRule" source_key="blocks" target_key="block">
+            <Selector name="ChooseBoxRuleBlockDestination" memory="true">
+              <Sequence name="PlaceRedBlockInCrateForBoxRule" memory="true">
+                <HasProperty name="BlockIsRedForBoxRule" obj="{block}" property="color" value="red"/>
+                <FindOne name="FindCrateForBoxRule" key="crate_for_box_rule" type="crate"/>
+                <Place name="PlaceRedBlockInCrateForBoxRule" obj="{block}" location="{crate_for_box_rule}"/>
+              </Sequence>
+              <Sequence name="PlaceNonRedBlockInBlueBox" memory="true">
+                <Inverter name="BlockIsNotRedForBlueBox">
+                  <HasProperty name="BlockIsRedForBlueBox" obj="{block}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindBlueBox" key="blue_box" type="box" color="blue"/>
+                <Place name="PlaceNonRedBlockInBlueBox" obj="{block}" location="{blue_box}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+        <Sequence name="UsePaletteRule" memory="true">
+          <Inverter name="FewerThanThreeBlocks">
+            <HasCount name="AtLeastThreeBlocksForPalette" key="blocks" count="3" comparison="at least"/>
+          </Inverter>
+          <ForEach name="ForEachBlockUsingPaletteRule" source_key="blocks" target_key="palette_rule_block">
+            <Selector name="ChoosePaletteRuleBlockDestination" memory="true">
+              <Sequence name="PlaceRedBlockInCrateForPaletteRule" memory="true">
+                <HasProperty name="BlockIsRedForPaletteRule" obj="{palette_rule_block}" property="color" value="red"/>
+                <FindOne name="FindCrateForPaletteRule" key="crate_for_palette_rule" type="crate"/>
+                <Place name="PlaceRedBlockInCrateForPaletteRule" obj="{palette_rule_block}" location="{crate_for_palette_rule}"/>
+              </Sequence>
+              <Sequence name="PlaceNonRedBlockOnPalette" memory="true">
+                <Inverter name="BlockIsNotRedForPalette">
+                  <HasProperty name="BlockIsRedForPalette" obj="{palette_rule_block}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindPalette" key="palette" type="palette"/>
+                <Place name="PlaceNonRedBlockOnPalette" obj="{palette_rule_block}" location="{palette}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

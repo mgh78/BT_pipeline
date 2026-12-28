@@ -1,0 +1,7 @@
+Sequence [Root]
+    FindAll(key="cubes", type="cube", graspable=true, position="leftmost") [FindCubesLeftToRight]
+    FindAll(key="boxes", type="box", position="leftmost") [FindBoxesLeftToRight]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Sequence [PlaceCubeInCyclicBox]
+            ForEach(source_key="boxes", target_key="box") [ForEachBox]
+                Place(obj="{cube}", location="{box}") [PlaceCubeInBox]

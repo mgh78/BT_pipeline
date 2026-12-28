@@ -1,0 +1,569 @@
+{
+  "round": 5,
+  "mode": "static_creator_dynamic_judge",
+  "command": "H36",
+  "command_text": "Pour all measuring cylinders into the bowl. Then shake the one that held the red liquid three times, and put all the others onto the palette.",
+  "scene": "mixed",
+  "level": "remember",
+  "version": null,
+  "change": null,
+  "table_shown": "tables/mixed_version_01.txt",
+  "status": "accepted",
+  "counts": {
+    "generator_calls": 4,
+    "syntax_failures": 1,
+    "judge_calls": 3,
+    "judge_rejections": 2,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Every key is a plain name that is stored once: line 12: target_key=\"cylinder\": \"cylinder\" is already stored on line 7; every key is stored once\n- Every object is a {key} stored before it is used: line 13: obj=\"{cylinder}\": \"cylinder\" is the target of the ForEach on line 7 and can only be used inside it",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 2,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": "reject",
+      "judge_errors": [
+        "The palette placement loop includes the red-liquid cylinder, which the command excludes."
+      ],
+      "judge_reason": "PlaceMeasuringCylindersOnPalette iterates over key cylinders, which contains every object with type=measuring cylinder, including the one stored under redCylinder with liquid_color=red, so it places that cylinder as well as the others.",
+      "judge_calls": 1
+    },
+    {
+      "n": 3,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": "reject",
+      "judge_errors": [
+        "The placement loop also places the red-liquid cylinder, instead of only the other cylinders."
+      ],
+      "judge_reason": "FindAll [FindOtherMeasuringCylinders] stores key otherCylinders using type=\"measuring cylinder\" and liquid_color=\"\" after pouring, so it includes the redCylinder too, and PlaceOtherMeasuringCylindersOnPalette places it along with the others.",
+      "judge_calls": 1
+    },
+    {
+      "n": 4,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": "accept",
+      "judge_errors": [],
+      "judge_reason": "",
+      "judge_calls": 1
+    }
+  ],
+  "final_attempt": 4,
+  "tokens": {
+    "input_tokens": 30588,
+    "cached_input_tokens": 27573,
+    "output_tokens": 14721,
+    "reasoning_tokens": 12966
+  },
+  "llm_seconds": 94.894,
+  "wall_seconds": 95.3,
+  "started": "2026-12-28T12:56:40",
+  "finished": "2026-12-28T12:58:16",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4211,
+      "cached_input_tokens": 4173,
+      "output_tokens": 3198,
+      "reasoning_tokens": 2932,
+      "seconds": 19.305,
+      "time": "2026-12-28T12:56:40",
+      "usage": {
+        "input_tokens": 4211,
+        "input_tokens_details": {
+          "cache_write_tokens": 35,
+          "cached_tokens": 4173,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 35
+          }
+        },
+        "output_tokens": 3198,
+        "output_tokens_details": {
+          "reasoning_tokens": 2932
+        },
+        "total_tokens": 7409
+      }
+    },
+    {
+      "tag": "attempts/02/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4564,
+      "cached_input_tokens": 4173,
+      "output_tokens": 1641,
+      "reasoning_tokens": 1371,
+      "seconds": 10.894,
+      "time": "2026-12-28T12:57:00",
+      "usage": {
+        "input_tokens": 4564,
+        "input_tokens_details": {
+          "cache_write_tokens": 388,
+          "cached_tokens": 4173,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 388
+          }
+        },
+        "output_tokens": 1641,
+        "output_tokens_details": {
+          "reasoning_tokens": 1371
+        },
+        "total_tokens": 6205
+      }
+    },
+    {
+      "tag": "attempts/02/judge/01",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 3862,
+      "cached_input_tokens": 3627,
+      "output_tokens": 633,
+      "reasoning_tokens": 487,
+      "seconds": 4.926,
+      "time": "2026-12-28T12:57:11",
+      "usage": {
+        "input_tokens": 3862,
+        "input_tokens_details": {
+          "cache_write_tokens": 232,
+          "cached_tokens": 3627,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 232
+          }
+        },
+        "output_tokens": 633,
+        "output_tokens_details": {
+          "reasoning_tokens": 487
+        },
+        "total_tokens": 4495
+      }
+    },
+    {
+      "tag": "attempts/03/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4549,
+      "cached_input_tokens": 4173,
+      "output_tokens": 3936,
+      "reasoning_tokens": 3624,
+      "seconds": 24.947,
+      "time": "2026-12-28T12:57:16",
+      "usage": {
+        "input_tokens": 4549,
+        "input_tokens_details": {
+          "cache_write_tokens": 373,
+          "cached_tokens": 4173,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 373
+          }
+        },
+        "output_tokens": 3936,
+        "output_tokens_details": {
+          "reasoning_tokens": 3624
+        },
+        "total_tokens": 8485
+      }
+    },
+    {
+      "tag": "attempts/03/judge/01",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4179,
+      "cached_input_tokens": 3627,
+      "output_tokens": 634,
+      "reasoning_tokens": 468,
+      "seconds": 4.919,
+      "time": "2026-12-28T12:57:40",
+      "usage": {
+        "input_tokens": 4179,
+        "input_tokens_details": {
+          "cache_write_tokens": 549,
+          "cached_tokens": 3627,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 549
+          }
+        },
+        "output_tokens": 634,
+        "output_tokens_details": {
+          "reasoning_tokens": 468
+        },
+        "total_tokens": 4813
+      }
+    },
+    {
+      "tag": "attempts/04/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4600,
+      "cached_input_tokens": 4173,
+      "output_tokens": 4235,
+      "reasoning_tokens": 3737,
+      "seconds": 25.848,
+      "time": "2026-12-28T12:57:45",
+      "usage": {
+        "input_tokens": 4600,
+        "input_tokens_details": {
+          "cache_write_tokens": 424,
+          "cached_tokens": 4173,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 424
+          }
+        },
+        "output_tokens": 4235,
+        "output_tokens_details": {
+          "reasoning_tokens": 3737
+        },
+        "total_tokens": 8835
+      }
+    },
+    {
+      "tag": "attempts/04/judge/01",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4623,
+      "cached_input_tokens": 3627,
+      "output_tokens": 444,
+      "reasoning_tokens": 347,
+      "seconds": 4.055,
+      "time": "2026-12-28T12:58:11",
+      "usage": {
+        "input_tokens": 4623,
+        "input_tokens_details": {
+          "cache_write_tokens": 993,
+          "cached_tokens": 3627,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 993
+          }
+        },
+        "output_tokens": 444,
+        "output_tokens_details": {
+          "reasoning_tokens": 347
+        },
+        "total_tokens": 5067
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 1,
+      "change": "nothing: the original table",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 2,
+      "change": "two marked packages, one cube and one cylinder are gone",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 3,
+      "change": "seven more objects",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 4,
+      "change": "the blocks, packages and cylinders are at other places",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 5,
+      "change": "the two boxes are swapped, and the crate and the palette too",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 6,
+      "change": "other colours and other liquids",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 7,
+      "change": "a white cuboid, a red package and a cup with red liquid are added",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 8,
+      "change": "a green box and a grey mortar are added",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 9,
+      "change": "no marked packages and no red blocks",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 10,
+      "change": "one red cuboid is already in the crate, and all test tubes are closed",
+      "attempt": 2,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 1,
+      "change": "nothing: the original table",
+      "attempt": 3,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 2,
+      "change": "two marked packages, one cube and one cylinder are gone",
+      "attempt": 3,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 3,
+      "change": "seven more objects",
+      "attempt": 3,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 4,
+      "change": "the blocks, packages and cylinders are at other places",
+      "attempt": 3,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 5,
+      "change": "the two boxes are swapped, and the crate and the palette too",
+      "attempt": 3,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 6,
+      "change": "other colours and other liquids",
+      "attempt": 3,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 7,
+      "change": "a white cuboid, a red package and a cup with red liquid are added",
+      "attempt": 3,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 8,
+      "change": "a green box and a grey mortar are added",
+      "attempt": 3,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 9,
+      "change": "no marked packages and no red blocks",
+      "attempt": 3,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 10,
+      "change": "one red cuboid is already in the crate, and all test tubes are closed",
+      "attempt": 3,
+      "is_final": false,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 1,
+      "change": "nothing: the original table",
+      "attempt": 4,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 2,
+      "change": "two marked packages, one cube and one cylinder are gone",
+      "attempt": 4,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 3,
+      "change": "seven more objects",
+      "attempt": 4,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 4,
+      "change": "the blocks, packages and cylinders are at other places",
+      "attempt": 4,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 5,
+      "change": "the two boxes are swapped, and the crate and the palette too",
+      "attempt": 4,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 6,
+      "change": "other colours and other liquids",
+      "attempt": 4,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 7,
+      "change": "a white cuboid, a red package and a cup with red liquid are added",
+      "attempt": 4,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 8,
+      "change": "a green box and a grey mortar are added",
+      "attempt": 4,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 9,
+      "change": "no marked packages and no red blocks",
+      "attempt": 4,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    },
+    {
+      "way": "static_creator_dynamic_judge",
+      "version": 10,
+      "change": "one red cuboid is already in the crate, and all test tubes are closed",
+      "attempt": 4,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+COMMAND: Put all cubes that have the same colour as the leftmost cube into the crate, but leave the leftmost cube itself where it is.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="leftmostCube", type="cube", graspable=true, position="leftmost") [FindLeftmostCube]

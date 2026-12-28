@@ -1,0 +1,18 @@
+COMMAND: Put everything that stands between the red box and the blue box into the crate.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRedBox" key="red_box" type="box" color="red"/>
+      <FindOne name="FindBlueBox" key="blue_box" type="box" color="blue"/>
+      <FindOne name="FindCrate" key="crate" type="crate"/>
+      <FindAll name="FindCenterGraspableObjects" key="objects" graspable="True" area="center"/>
+      <ForEach name="ForEachCenterGraspableObject" source_key="objects" target_key="object">
+        <Place name="PlaceCenterObjectInCrate" obj="{object}" location="{crate}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: FindAll key="objects" includes the red cube, which is outside the boxes, and omits blue_cube_2, which is between them..
+Reason: FindAll key="objects" filters on graspable=true and area="center", which selects the red cube outside the y interval between the boxes (-0.04 to 0.37) and misses blue_cube_2 inside that interval.

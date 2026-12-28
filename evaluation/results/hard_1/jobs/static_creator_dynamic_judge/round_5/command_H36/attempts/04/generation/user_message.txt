@@ -1,0 +1,23 @@
+COMMAND: Pour all measuring cylinders into the bowl. Then shake the one that held the red liquid three times, and put all the others onto the palette.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidMeasuringCylinders" key="cylinders" type="measuring cylinder" holds_liquid="True"/>
+      <FindOne name="FindRedLiquidCylinder" key="redCylinder" type="measuring cylinder" liquid_color="red" holds_liquid="True"/>
+      <FindOne name="FindBowl" key="bowl" type="bowl"/>
+      <ForEach name="PourEveryMeasuringCylinder" source_key="cylinders" target_key="cylinder">
+        <Pour name="PourCylinderIntoBowl" source="{cylinder}" target="{bowl}"/>
+      </ForEach>
+      <Shake name="ShakeRedLiquidCylinder" obj="{redCylinder}" times="3"/>
+      <FindAll name="FindOtherMeasuringCylinders" key="otherCylinders" type="measuring cylinder" liquid_color=""/>
+      <FindOne name="FindPalette" key="palette" type="palette"/>
+      <ForEach name="PlaceOtherMeasuringCylindersOnPalette" source_key="otherCylinders" target_key="otherCylinder">
+        <Place name="PlaceOtherCylinderOnPalette" obj="{otherCylinder}" location="{palette}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The placement loop also places the red-liquid cylinder, instead of only the other cylinders..
+Reason: FindAll [FindOtherMeasuringCylinders] stores key otherCylinders using type="measuring cylinder" and liquid_color="" after pouring, so it includes the redCylinder too, and PlaceOtherMeasuringCylindersOnPalette places it along with the others.

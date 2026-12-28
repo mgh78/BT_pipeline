@@ -1,0 +1,13 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindCrate" key="crate" type="crate"/>
+      <FindAll name="FindGraspableBlocks" key="blocks" type="block" graspable="True"/>
+      <ForEach name="ForEachBlock" source_key="blocks" target_key="block">
+        <Place name="PlaceBlockInCrate" obj="{block}" location="{crate}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

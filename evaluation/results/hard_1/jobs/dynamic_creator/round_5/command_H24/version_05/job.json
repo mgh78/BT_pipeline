@@ -1,0 +1,120 @@
+{
+  "round": 5,
+  "mode": "dynamic_creator",
+  "command": "H24",
+  "command_text": "Shake the test tubes with red liquid three times and all other test tubes once. Nothing may spill. Then put every test tube that was open at the start onto the foam holder, and all caps that are still unused into the box.",
+  "scene": "tubes",
+  "level": "long",
+  "version": 5,
+  "change": "the foam holder is on the far left",
+  "table_shown": "tables/tubes_version_05.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 2,
+    "syntax_failures": 1,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Every node has the right number of children: ForEach \"ForEachTubeOpenAtStartToPlace\" (line 32) wraps 2 nodes; a decorator wraps exactly one; ForEach \"ForEachUnusedCapToPlace\" (line 37) wraps 2 nodes; a decorator wraps exactly one",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 2,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 2,
+  "tokens": {
+    "input_tokens": 10644,
+    "cached_input_tokens": 9760,
+    "output_tokens": 3518,
+    "reasoning_tokens": 2061
+  },
+  "llm_seconds": 23.807,
+  "wall_seconds": 23.877,
+  "started": "2026-12-28T12:08:38",
+  "finished": "2026-12-28T12:09:02",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4936,
+      "cached_input_tokens": 4880,
+      "output_tokens": 2360,
+      "reasoning_tokens": 1652,
+      "seconds": 16.492,
+      "time": "2026-12-28T12:08:38",
+      "usage": {
+        "input_tokens": 4936,
+        "input_tokens_details": {
+          "cache_write_tokens": 53,
+          "cached_tokens": 4880,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 53
+          }
+        },
+        "output_tokens": 2360,
+        "output_tokens_details": {
+          "reasoning_tokens": 1652
+        },
+        "total_tokens": 7296
+      }
+    },
+    {
+      "tag": "attempts/02/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5708,
+      "cached_input_tokens": 4880,
+      "output_tokens": 1158,
+      "reasoning_tokens": 409,
+      "seconds": 7.315,
+      "time": "2026-12-28T12:08:54",
+      "usage": {
+        "input_tokens": 5708,
+        "input_tokens_details": {
+          "cache_write_tokens": 825,
+          "cached_tokens": 4880,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 825
+          }
+        },
+        "output_tokens": 1158,
+        "output_tokens_details": {
+          "reasoning_tokens": 409
+        },
+        "total_tokens": 6866
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 5,
+      "change": "the foam holder is on the far left",
+      "attempt": 2,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

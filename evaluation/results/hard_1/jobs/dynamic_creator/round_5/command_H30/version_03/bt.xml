@@ -1,0 +1,17 @@
+<!--
+  Scene:    boxes
+  Mode:     Dynamic creator
+  Command:  Deal the cubes out to the boxes, always from left to right: the first cube into the first box, the second cube into the second box, and so on. After the last box, start again with the first box, until every cube is in a box.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindFirstBoxFromLeft" key="firstBox" type="box" position="leftmost" nth="1"/>
+      <FindAll name="FindAllCubesFromLeft" key="cubes" type="cube" graspable="True" position="leftmost"/>
+      <ForEach name="PlaceCubesInFirstBox" source_key="cubes" target_key="cube">
+        <Place name="PlaceCubeInFirstBox" obj="{cube}" location="{firstBox}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

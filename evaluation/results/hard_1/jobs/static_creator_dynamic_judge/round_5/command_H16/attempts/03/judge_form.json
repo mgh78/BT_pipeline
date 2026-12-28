@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: FindAll captures the initially liquid-filled measuring cylinders in left-to-right order — passes. The leftmost liquid is poured into the bowl — passes. Each remaining liquid is poured into the measuring cylinder immediately to its left — fails: the rightmost-empty search can select a cylinder that is not the source’s left neighbor.",
+  "verdict": "reject",
+  "errors": [
+    "The rightmost-empty search selects the wrong destination for the second cylinder’s liquid."
+  ],
+  "reason": "FindOne key=\"previousCylinder\" uses type=\"measuring cylinder\", holds_liquid=false and position=\"rightmost\"; when the second cylinder is processed, it finds the empty third cylinder rather than the leftmost cylinder, so the liquid is moved to the wrong place."
+}

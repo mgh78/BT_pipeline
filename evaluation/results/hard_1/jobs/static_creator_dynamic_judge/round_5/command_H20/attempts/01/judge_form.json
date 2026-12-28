@@ -1,0 +1,6 @@
+{
+  "analysis": "Checks: Select the two leftmost liquid-holding measuring cylinders — passes; the find order selects the cylinders at y=-0.480 and y=-0.160. Pour both into the bowl — passes; both contain liquid and the bowl is a valid target. Identify cylinders empty at the start — passes; the list is captured before pouring and includes the two initially empty cylinders. Shake each initially empty cylinder twice — passes; the saved list is iterated and each is shaken two times.",
+  "verdict": "accept",
+  "errors": [],
+  "reason": ""
+}

@@ -1,0 +1,48 @@
+COMMAND: Put the cubes into the two crates in turn, from left to right: the first cube into the left crate, the second cube into the right crate, the third cube into the left crate, and so on.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="firstCube", type="cube", graspable=true, position="leftmost") [FindFirstCube]
+    FindOne(key="leftCrate", type="crate", position="leftmost") [FindLeftCrate]
+    Place(obj="{firstCube}", location="{leftCrate}") [PlaceFirstCubeInLeftCrate]
+    FindOne(key="secondCube", type="cube", graspable=true, position="leftmost", nth=2) [FindSecondCube]
+    FindOne(key="rightCrate", type="crate", position="rightmost") [FindRightCrate]
+    Place(obj="{secondCube}", location="{rightCrate}") [PlaceSecondCubeInRightCrate]
+    FindOne(key="thirdCube", type="cube", graspable=true, position="leftmost", nth=3) [FindThirdCube]
+    Place(obj="{thirdCube}", location="{leftCrate}") [PlaceThirdCubeInLeftCrate]
+Verdict: reject
+Errors: Later cube selections use nth on the remaining cubes, skipping cubes and leaving some unmoved.
+Reason: FindSecondCube (key secondCube, type=cube, graspable=true, nth=2) runs after the first cube is removed, and FindThirdCube (key thirdCube, the same properties, nth=3) runs after another is removed, so they skip cubes in the original left-to-right order and leave cubes in place.
+
+Attempt 2
+Tree:
+Sequence [Root]
+    FindOne(key="firstCube", type="cube", graspable=true, position="leftmost") [FindFirstCube]
+    FindOne(key="leftCrate", type="crate", position="leftmost") [FindLeftCrate]
+    Place(obj="{firstCube}", location="{leftCrate}") [PlaceFirstCubeInLeftCrate]
+    FindOne(key="secondCube", type="cube", graspable=true, position="leftmost") [FindSecondCube]
+    FindOne(key="rightCrate", type="crate", position="rightmost") [FindRightCrate]
+    Place(obj="{secondCube}", location="{rightCrate}") [PlaceSecondCubeInRightCrate]
+    FindOne(key="thirdCube", type="cube", graspable=true, position="leftmost") [FindThirdCube]
+    Place(obj="{thirdCube}", location="{leftCrate}") [PlaceThirdCubeInLeftCrate]
+Verdict: reject
+Errors: The tree leaves three cubes unplaced.
+Reason: The sequence ends at PlaceThirdCubeInLeftCrate after FindFirstCube (key firstCube), FindSecondCube (key secondCube), and FindThirdCube (key thirdCube) select only three objects with type=cube and graspable=true, leaving the other three cubes unplaced.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="leftCrate", type="crate", position="leftmost") [FindLeftCrate]
+    FindOne(key="rightCrate", type="crate", position="rightmost") [FindRightCrate]
+    FindOne(key="firstCube", type="cube", graspable=true, position="leftmost", nth=1) [FindFirstCube]
+    Place(obj="{firstCube}", location="{leftCrate}") [PlaceFirstCubeInLeftCrate]
+    FindOne(key="secondCube", type="cube", graspable=true, position="leftmost", nth=2) [FindSecondCube]
+    Place(obj="{secondCube}", location="{rightCrate}") [PlaceSecondCubeInRightCrate]
+    FindOne(key="thirdCube", type="cube", graspable=true, position="leftmost", nth=3) [FindThirdCube]
+    Place(obj="{thirdCube}", location="{leftCrate}") [PlaceThirdCubeInLeftCrate]
+    FindOne(key="fourthCube", type="cube", graspable=true, position="leftmost", nth=4) [FindFourthCube]
+    Place(obj="{fourthCube}", location="{rightCrate}") [PlaceFourthCubeInRightCrate]
+    FindOne(key="fifthCube", type="cube", graspable=true, position="leftmost", nth=5) [FindFifthCube]
+    Place(obj="{fifthCube}", location="{leftCrate}") [PlaceFifthCubeInLeftCrate]
+    FindOne(key="sixthCube", type="cube", graspable=true, position="leftmost", nth=6) [FindSixthCube]
+    Place(obj="{sixthCube}", location="{rightCrate}") [PlaceSixthCubeInRightCrate]

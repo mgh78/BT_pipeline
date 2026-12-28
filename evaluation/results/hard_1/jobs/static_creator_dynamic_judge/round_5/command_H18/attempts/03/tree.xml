@@ -1,0 +1,19 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostRedMeasuringCylinder" key="target" type="measuring cylinder" graspable="True" holds_liquid="True" liquid_color="red" position="leftmost"/>
+      <FindAll name="FindOtherRedMeasuringCylinders" key="other_cylinders" type="measuring cylinder" graspable="True" pour_container="True" holds_liquid="True" liquid_color="red" position="rightmost" limit="2"/>
+      <ForEach name="ForEachOtherRedMeasuringCylinder" source_key="other_cylinders" target_key="source_cylinder">
+        <Pour name="PourRedLiquidFromMeasuringCylinder" source="{source_cylinder}" target="{target}"/>
+      </ForEach>
+      <FindAll name="FindRedLiquidBottles" key="bottles" type="bottle" graspable="True" pour_container="True" holds_liquid="True" liquid_color="red"/>
+      <ForEach name="ForEachRedLiquidBottle" source_key="bottles" target_key="bottle">
+        <Pour name="PourRedLiquidFromBottle" source="{bottle}" target="{target}"/>
+      </ForEach>
+      <FindAll name="FindRedLiquidCups" key="cups" type="cup" graspable="True" pour_container="True" holds_liquid="True" liquid_color="red"/>
+      <ForEach name="ForEachRedLiquidCup" source_key="cups" target_key="cup">
+        <Pour name="PourRedLiquidFromCup" source="{cup}" target="{target}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,26 @@
+<!--
+  Scene:    caps
+  Mode:     Dynamic creator
+  Command:  Put the test tubes onto the foam holder, but leave one open and one closed test tube where they are.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTubes" key="openTubes" type="test tube" graspable="True" closed="False"/>
+      <ForEach name="ForEachOpenTube" source_key="openTubes" target_key="openTube">
+        <Sequence name="PlaceOpenTubes" memory="true">
+          <FindOne name="FindFoamHolderForOpenTube" key="foamHolderForOpenTube" type="foam test tube holder"/>
+          <Place name="PlaceOpenTubeInFoamHolder" obj="{openTube}" location="{foamHolderForOpenTube}"/>
+        </Sequence>
+      </ForEach>
+      <FindAll name="FindClosedTubes" key="closedTubes" type="test tube" graspable="True" closed="True"/>
+      <ForEach name="ForEachClosedTube" source_key="closedTubes" target_key="closedTube">
+        <Sequence name="PlaceClosedTubes" memory="true">
+          <FindOne name="FindFoamHolderForClosedTube" key="foamHolderForClosedTube" type="foam test tube holder"/>
+          <Place name="PlaceClosedTubeInFoamHolder" obj="{closedTube}" location="{foamHolderForClosedTube}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

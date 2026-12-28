@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: identify the leftmost red test tube — passes; shake every other tube exactly twice — fails because another red tube is skipped; prevent spills — passes for tubes that are shaken, since open liquid tubes are closed first and closed tubes are shaken directly.",
+  "verdict": "reject",
+  "errors": [
+    "Skips the red-liquid tube that is not the leftmost."
+  ],
+  "reason": "The SkipRedTube sequence in Selector [SkipLeftmostRedOrShake] checks only that {tube} and {leftmostRedTube} have liquid_color=\"red\", so it skips every red tube, including the red tube that is not leftmost."
+}

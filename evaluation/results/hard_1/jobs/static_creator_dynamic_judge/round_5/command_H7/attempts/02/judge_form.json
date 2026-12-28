@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: FindAll [FindCubes] finds the cubes on this table — passes; the crate is present and each cube can be placed into it — passes; leave one cube of every colour on the table — fails, because the loop places every found cube.",
+  "verdict": "reject",
+  "errors": [
+    "The tree places every cube in the crate instead of leaving one of each colour on the table."
+  ],
+  "reason": "FindAll [FindCubes] stores every object with type=\"cube\" under key \"cubes\", and ForEachCube places each one into the crate without checking color or leaving one per colour."
+}

@@ -1,0 +1,22 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTestTubes" key="open_tubes" type="test tube" closed="False"/>
+      <Selector name="HandleCaps" memory="true">
+        <Sequence name="KeepCapsForOpenTubes" memory="true">
+          <HasCount name="HasOpenTestTubes" key="open_tubes" count="1" comparison="at least"/>
+        </Sequence>
+        <Sequence name="BoxCapsWhenNoTubesAreOpen" memory="true">
+          <HasCount name="NoOpenTestTubes" key="open_tubes" count="0"/>
+          <FindAll name="FindUnusedCaps" key="unused_caps" type="test tube cap" in_use="False"/>
+          <FindOne name="FindBox" key="box" type="box"/>
+          <ForEach name="ForEachUnusedCap" source_key="unused_caps" target_key="cap">
+            <Place name="PlaceUnusedCapInBox" obj="{cap}" location="{box}"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

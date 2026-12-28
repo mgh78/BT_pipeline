@@ -1,0 +1,43 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindCrate" key="crate" type="crate"/>
+      <FailureIsSuccess name="TryMoveExtraBlueCube1">
+        <Sequence name="MoveExtraBlueCube1" memory="true">
+          <FindOne name="FindSecondLeftmostBlueCube1" key="blueCube1" type="cube" color="blue" graspable="True" position="leftmost" nth="2"/>
+          <Place name="PlaceExtraBlueCube1InCrate" obj="{blueCube1}" location="{crate}"/>
+        </Sequence>
+      </FailureIsSuccess>
+      <FailureIsSuccess name="TryMoveExtraGreenCube1">
+        <Sequence name="MoveExtraGreenCube1" memory="true">
+          <FindOne name="FindSecondLeftmostGreenCube1" key="greenCube1" type="cube" color="green" graspable="True" position="leftmost" nth="2"/>
+          <Place name="PlaceExtraGreenCube1InCrate" obj="{greenCube1}" location="{crate}"/>
+        </Sequence>
+      </FailureIsSuccess>
+      <FailureIsSuccess name="TryMoveExtraGreenCube2">
+        <Sequence name="MoveExtraGreenCube2" memory="true">
+          <FindOne name="FindSecondLeftmostGreenCube2" key="greenCube2" type="cube" color="green" graspable="True" position="leftmost" nth="2"/>
+          <Place name="PlaceExtraGreenCube2InCrate" obj="{greenCube2}" location="{crate}"/>
+        </Sequence>
+      </FailureIsSuccess>
+      <FailureIsSuccess name="TryMoveExtraGreenCube3">
+        <Sequence name="MoveExtraGreenCube3" memory="true">
+          <FindOne name="FindSecondLeftmostGreenCube3" key="greenCube3" type="cube" color="green" graspable="True" position="leftmost" nth="2"/>
+          <Place name="PlaceExtraGreenCube3InCrate" obj="{greenCube3}" location="{crate}"/>
+        </Sequence>
+      </FailureIsSuccess>
+      <FailureIsSuccess name="TryMoveExtraRedCube1">
+        <Sequence name="MoveExtraRedCube1" memory="true">
+          <FindOne name="FindSecondLeftmostRedCube1" key="redCube1" type="cube" color="red" graspable="True" position="leftmost" nth="2"/>
+          <Place name="PlaceExtraRedCube1InCrate" obj="{redCube1}" location="{crate}"/>
+        </Sequence>
+      </FailureIsSuccess>
+      <FailureIsSuccess name="TryMoveExtraRedCube2">
+        <Sequence name="MoveExtraRedCube2" memory="true">
+          <FindOne name="FindSecondLeftmostRedCube2" key="redCube2" type="cube" color="red" graspable="True" position="leftmost" nth="2"/>
+          <Place name="PlaceExtraRedCube2InCrate" obj="{redCube2}" location="{crate}"/>
+        </Sequence>
+      </FailureIsSuccess>
+    </Sequence>
+  </BehaviorTree>
+</root>

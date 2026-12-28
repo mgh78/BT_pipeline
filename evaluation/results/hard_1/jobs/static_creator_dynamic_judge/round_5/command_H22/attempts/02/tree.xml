@@ -1,0 +1,71 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllTubes" key="tubes" type="test tube" graspable="True"/>
+      <Selector name="HandleLeftmostTube" memory="true">
+        <Sequence name="FirstTubeExists" memory="true">
+          <HasCount name="AtLeastOneTube" key="tubes" count="1" comparison="at least"/>
+          <FindOne name="FindLeftmostTube" key="tube1" type="test tube" graspable="True" position="leftmost" nth="1"/>
+          <Selector name="EnsureLeftmostTubeClosed" memory="true">
+            <HasProperty name="LeftmostTubeAlreadyClosed" obj="{tube1}" property="closed" value="True"/>
+            <Sequence name="CloseLeftmostTube" memory="true">
+              <HasProperty name="LeftmostTubeIsOpen" obj="{tube1}" property="closed" value="False"/>
+              <FindOne name="FindLeftmostTubeCap" key="cap1" type="test tube cap" in_use="False" graspable="True"/>
+              <Close name="CloseLeftmostTestTube" obj="{tube1}" closing_obj="{cap1}"/>
+            </Sequence>
+          </Selector>
+          <Shake name="ShakeLeftmostTubeOnce" obj="{tube1}" times="1"/>
+        </Sequence>
+        <HasCount name="NoTubesForFirstStep" key="tubes" count="0" comparison="at most"/>
+      </Selector>
+      <Selector name="HandleSecondTube" memory="true">
+        <Sequence name="SecondTubeExists" memory="true">
+          <HasCount name="AtLeastTwoTubes" key="tubes" count="2" comparison="at least"/>
+          <FindOne name="FindSecondTubeFromLeft" key="tube2" type="test tube" graspable="True" position="leftmost" nth="2"/>
+          <Selector name="EnsureSecondTubeClosed" memory="true">
+            <HasProperty name="SecondTubeAlreadyClosed" obj="{tube2}" property="closed" value="True"/>
+            <Sequence name="CloseSecondTube" memory="true">
+              <HasProperty name="SecondTubeIsOpen" obj="{tube2}" property="closed" value="False"/>
+              <FindOne name="FindSecondTubeCap" key="cap2" type="test tube cap" in_use="False" graspable="True"/>
+              <Close name="CloseSecondTestTube" obj="{tube2}" closing_obj="{cap2}"/>
+            </Sequence>
+          </Selector>
+          <Shake name="ShakeSecondTubeTwice" obj="{tube2}" times="2"/>
+        </Sequence>
+        <HasCount name="AtMostOneTube" key="tubes" count="1" comparison="at most"/>
+      </Selector>
+      <Selector name="HandleThirdTube" memory="true">
+        <Sequence name="ThirdTubeExists" memory="true">
+          <HasCount name="AtLeastThreeTubes" key="tubes" count="3" comparison="at least"/>
+          <FindOne name="FindThirdTubeFromLeft" key="tube3" type="test tube" graspable="True" position="leftmost" nth="3"/>
+          <Selector name="EnsureThirdTubeClosed" memory="true">
+            <HasProperty name="ThirdTubeAlreadyClosed" obj="{tube3}" property="closed" value="True"/>
+            <Sequence name="CloseThirdTube" memory="true">
+              <HasProperty name="ThirdTubeIsOpen" obj="{tube3}" property="closed" value="False"/>
+              <FindOne name="FindThirdTubeCap" key="cap3" type="test tube cap" in_use="False" graspable="True"/>
+              <Close name="CloseThirdTestTube" obj="{tube3}" closing_obj="{cap3}"/>
+            </Sequence>
+          </Selector>
+          <Shake name="ShakeThirdTubeThreeTimes" obj="{tube3}" times="3"/>
+        </Sequence>
+        <HasCount name="AtMostTwoTubes" key="tubes" count="2" comparison="at most"/>
+      </Selector>
+      <Selector name="HandleFourthTube" memory="true">
+        <Sequence name="FourthTubeExists" memory="true">
+          <HasCount name="AtLeastFourTubes" key="tubes" count="4" comparison="at least"/>
+          <FindOne name="FindFourthTubeFromLeft" key="tube4" type="test tube" graspable="True" position="leftmost" nth="4"/>
+          <Selector name="EnsureFourthTubeClosed" memory="true">
+            <HasProperty name="FourthTubeAlreadyClosed" obj="{tube4}" property="closed" value="True"/>
+            <Sequence name="CloseFourthTube" memory="true">
+              <HasProperty name="FourthTubeIsOpen" obj="{tube4}" property="closed" value="False"/>
+              <FindOne name="FindFourthTubeCap" key="cap4" type="test tube cap" in_use="False" graspable="True"/>
+              <Close name="CloseFourthTestTube" obj="{tube4}" closing_obj="{cap4}"/>
+            </Sequence>
+          </Selector>
+          <Shake name="ShakeFourthTubeFourTimes" obj="{tube4}" times="4"/>
+        </Sequence>
+        <HasCount name="AtMostThreeTubes" key="tubes" count="3" comparison="at most"/>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

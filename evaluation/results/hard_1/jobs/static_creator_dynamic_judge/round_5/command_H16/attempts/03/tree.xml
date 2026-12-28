@@ -1,0 +1,20 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidCylindersLeftToRight" key="liquidCylinders" type="measuring cylinder" holds_liquid="True" position="leftmost"/>
+      <FindOne name="FindBowl" key="bowl" type="bowl" pour_container="True"/>
+      <FindOne name="FindLeftmostLiquidCylinder" key="leftmostLiquidCylinder" type="measuring cylinder" holds_liquid="True" position="leftmost"/>
+      <Pour name="PourFirstCylinderIntoBowl" source="{leftmostLiquidCylinder}" target="{bowl}"/>
+      <ForEach name="ForEachInitialLiquidCylinder" source_key="liquidCylinders" target_key="currentCylinder">
+        <Selector name="PourIfCylinderStillHasLiquid" memory="true">
+          <Sequence name="PourCurrentIntoPrevious" memory="true">
+            <HasProperty name="CurrentCylinderHasLiquid" obj="{currentCylinder}" property="holds_liquid" value="True"/>
+            <FindOne name="FindPreviousEmptyCylinder" key="previousCylinder" type="measuring cylinder" holds_liquid="False" position="rightmost"/>
+            <Pour name="PourCurrentIntoPreviousCylinder" source="{currentCylinder}" target="{previousCylinder}"/>
+          </Sequence>
+          <HasProperty name="CurrentCylinderIsEmpty" obj="{currentCylinder}" property="holds_liquid" value="False"/>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

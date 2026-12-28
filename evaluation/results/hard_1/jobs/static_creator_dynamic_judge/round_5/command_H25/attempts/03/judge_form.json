@@ -1,0 +1,6 @@
+{
+  "analysis": "Open-tube check: finds the three open test tubes. Unused-cap check: finds five caps not in use, enough for all three. Closing-plan check: the multiple-tube branch passes its count conditions and closes each open tube with a newly found unused cap. Physical/action check: all targets are open closable test tubes and each closing object is a graspable unused test-tube cap; one cap is available per tube.",
+  "verdict": "accept",
+  "errors": [],
+  "reason": ""
+}

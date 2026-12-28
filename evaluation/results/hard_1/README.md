@@ -9,8 +9,8 @@ tree on the 10 versions of its table (`evaluation/study_set.py`).
 
 | | |
 |---|---|
-| State | not complete: 1728 of 2160 jobs |
-| LLM calls | 2383 |
+| State | complete |
+| LLM calls | 2980 |
 | API errors in `errors.log` | 3 |
 | Started | 2026-12-27T13:21:33 at commit `b12e4367e5` |
 | Model asked for | `gpt-6-luna`, reasoning effort `medium` (creator) and `medium` (judge) |

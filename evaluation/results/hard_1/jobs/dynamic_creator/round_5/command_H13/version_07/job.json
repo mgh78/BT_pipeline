@@ -1,0 +1,83 @@
+{
+  "round": 5,
+  "mode": "dynamic_creator",
+  "command": "H13",
+  "command_text": "Pour the red liquid into the measuring cylinder with the black liquid. Then pour this mixture into the measuring cylinder with the green liquid, and then pour that cylinder into the bowl.",
+  "scene": "cylinders",
+  "level": "remember",
+  "version": 7,
+  "change": "an open test tube with blue liquid is added on the far left",
+  "table_shown": "tables/cylinders_version_07.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4742,
+    "cached_input_tokens": 0,
+    "output_tokens": 1987,
+    "reasoning_tokens": 1647
+  },
+  "llm_seconds": 13.246,
+  "wall_seconds": 13.283,
+  "started": "2026-12-28T11:25:55",
+  "finished": "2026-12-28T11:26:08",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4742,
+      "cached_input_tokens": 0,
+      "output_tokens": 1987,
+      "reasoning_tokens": 1647,
+      "seconds": 13.246,
+      "time": "2026-12-28T11:25:55",
+      "usage": {
+        "input_tokens": 4742,
+        "input_tokens_details": {
+          "cache_write_tokens": 4739,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4739
+          }
+        },
+        "output_tokens": 1987,
+        "output_tokens_details": {
+          "reasoning_tokens": 1647
+        },
+        "total_tokens": 6729
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 7,
+      "change": "an open test tube with blue liquid is added on the far left",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "FAILURE",
+      "table_right": false,
+      "outcome": "failure"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+<!--
+  Scene:    liquids
+  Mode:     Dynamic creator
+  Command:  Pour one measuring cylinder that holds liquid into each empty measuring cylinder, and never use the same one twice.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindInitialLiquidCylinders" key="initial_liquid_cylinders" type="measuring cylinder" pour_container="True" graspable="True" holds_liquid="True"/>
+      <ForEach name="ForEachInitialLiquidCylinder" source_key="initial_liquid_cylinders" target_key="source_cylinder">
+        <Sequence name="HandleSourceCylinder" memory="true">
+          <FindAll name="FindCurrentlyEmptyCylinders" key="currently_empty_cylinders" type="measuring cylinder" pour_container="True" holds_liquid="False"/>
+          <Selector name="PourIfAnEmptyCylinderRemains" memory="true">
+            <Sequence name="PourIntoAnEmptyCylinder" memory="true">
+              <HasCount name="AtLeastOneEmptyCylinder" key="currently_empty_cylinders" count="1" comparison="at least"/>
+              <FindOne name="FindEmptyCylinder" key="empty_cylinder" type="measuring cylinder" pour_container="True" holds_liquid="False"/>
+              <Pour name="PourSourceIntoEmptyCylinder" source="{source_cylinder}" target="{empty_cylinder}"/>
+            </Sequence>
+            <HasCount name="NoEmptyCylindersRemain" key="currently_empty_cylinders" count="0"/>
+          </Selector>
+        </Sequence>
+      </ForEach>
+      <FindAll name="FindRemainingEmptyCylinders" key="remaining_empty_cylinders" type="measuring cylinder" pour_container="True" holds_liquid="False"/>
+      <HasCount name="NoEmptyCylindersLeftUnfilled" key="remaining_empty_cylinders" count="0"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

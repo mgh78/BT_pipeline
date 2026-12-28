@@ -1,0 +1,18 @@
+COMMAND: Leave one cube of every colour on the table, and put all the other cubes into the crate.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Sequence name="PlaceCubeInCrateSequence" memory="true">
+          <FindOne name="FindCrate" key="crate" type="crate"/>
+          <Place name="PlaceCubeInCrate" obj="{cube}" location="{crate}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree places every cube in the crate instead of leaving one of each colour on the table..
+Reason: FindAll [FindCubes] stores every object with type="cube" under key "cubes", and ForEachCube places each one into the crate without checking color or leaving one per colour.

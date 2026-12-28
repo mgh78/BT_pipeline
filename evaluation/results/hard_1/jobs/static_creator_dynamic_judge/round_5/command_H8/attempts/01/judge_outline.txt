@@ -1,0 +1,2 @@
+Sequence [Root]
+    FindOne(key="leftmostCube", type="cube", graspable=true, position="leftmost") [FindLeftmostCube]

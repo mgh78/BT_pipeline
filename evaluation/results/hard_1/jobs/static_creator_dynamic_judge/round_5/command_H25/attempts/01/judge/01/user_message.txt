@@ -1,0 +1,17 @@
+COMMAND: If there are enough unused caps to close every open test tube, close all of them. Otherwise, close none.
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="open_tubes", type="test tube", closed=false) [FindOpenTubes]
+    FindAll(key="unused_caps", type="test tube cap", in_use=false) [FindUnusedCaps]
+    Selector [CheckAndClose]
+        Sequence [OneTubeHasACap]
+            HasCount(key="open_tubes", count=1) [ExactlyOneOpenTube]
+            HasCount(key="unused_caps", count=1, comparison="at least") [AtLeastOneUnusedCap]
+            FindOne(key="tube", type="test tube", closed=false) [FindTubeToClose]
+            FindOne(key="cap", type="test tube cap", in_use=false) [FindCapForTube]
+            Close(obj="{tube}", closing_obj="{cap}") [CloseTube]
+        HasCount(key="open_tubes", count=0) [NoOpenTubes]
+        HasCount(key="open_tubes", count=2, comparison="at least") [MultipleOpenTubes]
+        Sequence [OneTubeHasNoCap]
+            HasCount(key="open_tubes", count=1) [OneOpenTubeWithoutEnoughCaps]
+            HasCount(key="unused_caps", count=0) [NoUnusedCaps]

@@ -1,0 +1,83 @@
+{
+  "round": 5,
+  "mode": "dynamic_creator",
+  "command": "H29",
+  "command_text": "Put exactly one cube into each box.",
+  "scene": "boxes",
+  "level": "in turn",
+  "version": 2,
+  "change": "the yellow cube is gone",
+  "table_shown": "tables/boxes_version_02.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4737,
+    "cached_input_tokens": 0,
+    "output_tokens": 849,
+    "reasoning_tokens": 695
+  },
+  "llm_seconds": 6.014,
+  "wall_seconds": 6.043,
+  "started": "2026-12-28T12:25:51",
+  "finished": "2026-12-28T12:25:57",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4737,
+      "cached_input_tokens": 0,
+      "output_tokens": 849,
+      "reasoning_tokens": 695,
+      "seconds": 6.014,
+      "time": "2026-12-28T12:25:51",
+      "usage": {
+        "input_tokens": 4737,
+        "input_tokens_details": {
+          "cache_write_tokens": 4734,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4734
+          }
+        },
+        "output_tokens": 849,
+        "output_tokens_details": {
+          "reasoning_tokens": 695
+        },
+        "total_tokens": 5586
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 2,
+      "change": "the yellow cube is gone",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    }
+  ]
+}

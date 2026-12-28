@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: target selection—passes, key \"target\" finds the leftmost red-liquid measuring cylinder. Source selection—passes, key \"other_cylinders\" selects the two other red-liquid cylinders. Collection capacity—fails: the target starts half full, and the two selected half-full sources contain more liquid than its remaining capacity. Bottle/cup sources—no issue; none are present.",
+  "verdict": "reject",
+  "errors": [
+    "The target cannot hold all the red liquid from the two selected cylinders."
+  ],
+  "reason": "FindAll key \"other_cylinders\" selects the two other measuring cylinders with holds_liquid=true and liquid_color=\"red\"; after the first PourRedLiquidFromMeasuringCylinder fills the half-full target under key \"target\", the second pour exceeds its capacity."
+}

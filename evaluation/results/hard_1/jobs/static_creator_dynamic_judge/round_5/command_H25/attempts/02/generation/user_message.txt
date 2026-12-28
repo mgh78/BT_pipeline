@@ -1,0 +1,28 @@
+COMMAND: If there are enough unused caps to close every open test tube, close all of them. Otherwise, close none.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTubes" key="open_tubes" type="test tube" closed="False"/>
+      <FindAll name="FindUnusedCaps" key="unused_caps" type="test tube cap" in_use="False"/>
+      <Selector name="CheckAndClose" memory="true">
+        <Sequence name="OneTubeHasACap" memory="true">
+          <HasCount name="ExactlyOneOpenTube" key="open_tubes" count="1"/>
+          <HasCount name="AtLeastOneUnusedCap" key="unused_caps" count="1" comparison="at least"/>
+          <FindOne name="FindTubeToClose" key="tube" type="test tube" closed="False"/>
+          <FindOne name="FindCapForTube" key="cap" type="test tube cap" in_use="False"/>
+          <Close name="CloseTube" obj="{tube}" closing_obj="{cap}"/>
+        </Sequence>
+        <HasCount name="NoOpenTubes" key="open_tubes" count="0"/>
+        <HasCount name="MultipleOpenTubes" key="open_tubes" count="2" comparison="at least"/>
+        <Sequence name="OneTubeHasNoCap" memory="true">
+          <HasCount name="OneOpenTubeWithoutEnoughCaps" key="open_tubes" count="1"/>
+          <HasCount name="NoUnusedCaps" key="unused_caps" count="0"/>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The multiple-open-tubes branch succeeds without closing the tubes..
+Reason: HasCount on key "open_tubes" with count 2 and comparison "at least" succeeds for the 3 open tubes, so the Selector stops before any Close action, despite 5 unused caps (key "unused_caps", in_use=false) being enough to close them all.

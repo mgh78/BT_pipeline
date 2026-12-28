@@ -1,0 +1,64 @@
+<!--
+  Scene:    tubes
+  Mode:     Dynamic creator
+  Command:  Shake the leftmost test tube once, the second one from the left two times, the third one three times, and so on. Nothing may spill.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostTube" key="TubeOne" type="test tube" graspable="True" position="leftmost" nth="1"/>
+      <Selector name="PrepareAndShakeLeftmostTube" memory="true">
+        <Sequence name="ShakeClosedLeftmostTube" memory="true">
+          <HasProperty name="LeftmostTubeIsClosed" obj="{TubeOne}" property="closed" value="True"/>
+          <Shake name="ShakeLeftmostTubeOnce" obj="{TubeOne}" times="1"/>
+        </Sequence>
+        <Sequence name="CloseAndShakeLeftmostTube" memory="true">
+          <HasProperty name="LeftmostTubeIsOpen" obj="{TubeOne}" property="closed" value="False"/>
+          <FindOne name="FindFirstFreeCap" key="CapOne" type="closure" graspable="True" in_use="False"/>
+          <Close name="CloseLeftmostTube" obj="{TubeOne}" closing_obj="{CapOne}"/>
+          <Shake name="ShakeLeftmostTubeOnceAfterClosing" obj="{TubeOne}" times="1"/>
+        </Sequence>
+      </Selector>
+      <FindOne name="FindSecondTubeFromLeft" key="TubeTwo" type="test tube" graspable="True" position="leftmost" nth="2"/>
+      <Selector name="PrepareAndShakeSecondTube" memory="true">
+        <Sequence name="ShakeClosedSecondTube" memory="true">
+          <HasProperty name="SecondTubeIsClosed" obj="{TubeTwo}" property="closed" value="True"/>
+          <Shake name="ShakeSecondTubeTwice" obj="{TubeTwo}" times="2"/>
+        </Sequence>
+        <Sequence name="CloseAndShakeSecondTube" memory="true">
+          <HasProperty name="SecondTubeIsOpen" obj="{TubeTwo}" property="closed" value="False"/>
+          <FindOne name="FindSecondFreeCap" key="CapTwo" type="closure" graspable="True" in_use="False"/>
+          <Close name="CloseSecondTube" obj="{TubeTwo}" closing_obj="{CapTwo}"/>
+          <Shake name="ShakeSecondTubeTwiceAfterClosing" obj="{TubeTwo}" times="2"/>
+        </Sequence>
+      </Selector>
+      <FindOne name="FindThirdTubeFromLeft" key="TubeThree" type="test tube" graspable="True" position="leftmost" nth="3"/>
+      <Selector name="PrepareAndShakeThirdTube" memory="true">
+        <Sequence name="ShakeClosedThirdTube" memory="true">
+          <HasProperty name="ThirdTubeIsClosed" obj="{TubeThree}" property="closed" value="True"/>
+          <Shake name="ShakeThirdTubeThreeTimes" obj="{TubeThree}" times="3"/>
+        </Sequence>
+        <Sequence name="CloseAndShakeThirdTube" memory="true">
+          <HasProperty name="ThirdTubeIsOpen" obj="{TubeThree}" property="closed" value="False"/>
+          <FindOne name="FindThirdFreeCap" key="CapThree" type="closure" graspable="True" in_use="False"/>
+          <Close name="CloseThirdTube" obj="{TubeThree}" closing_obj="{CapThree}"/>
+          <Shake name="ShakeThirdTubeThreeTimesAfterClosing" obj="{TubeThree}" times="3"/>
+        </Sequence>
+      </Selector>
+      <FindOne name="FindFourthTubeFromLeft" key="TubeFour" type="test tube" graspable="True" position="leftmost" nth="4"/>
+      <Selector name="PrepareAndShakeFourthTube" memory="true">
+        <Sequence name="ShakeClosedFourthTube" memory="true">
+          <HasProperty name="FourthTubeIsClosed" obj="{TubeFour}" property="closed" value="True"/>
+          <Shake name="ShakeFourthTubeFourTimes" obj="{TubeFour}" times="4"/>
+        </Sequence>
+        <Sequence name="CloseAndShakeFourthTube" memory="true">
+          <HasProperty name="FourthTubeIsOpen" obj="{TubeFour}" property="closed" value="False"/>
+          <FindOne name="FindFourthFreeCap" key="CapFour" type="closure" graspable="True" in_use="False"/>
+          <Close name="CloseFourthTube" obj="{TubeFour}" closing_obj="{CapFour}"/>
+          <Shake name="ShakeFourthTubeFourTimesAfterClosing" obj="{TubeFour}" times="4"/>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

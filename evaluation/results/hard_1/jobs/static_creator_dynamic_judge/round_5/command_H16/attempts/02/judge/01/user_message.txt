@@ -1,0 +1,28 @@
+COMMAND: Move every liquid one measuring cylinder to the left: pour the leftmost one into the bowl, then the second one into the leftmost one, then the third one into the second one, and so on.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="leftmostLiquidCylinder", type="measuring cylinder", holds_liquid=true, position="leftmost") [FindLeftmostLiquidCylinder]
+    FindOne(key="bowl", type="bowl", pour_container=true) [FindBowl]
+    Pour(source="{leftmostLiquidCylinder}", target="{bowl}") [PourLeftmostIntoBowl]
+    FindOne(key="secondLiquidCylinder", type="measuring cylinder", holds_liquid=true, position="leftmost", nth=2) [FindSecondLiquidCylinder]
+    FindOne(key="leftmostCylinder", type="measuring cylinder", position="leftmost") [FindLeftmostCylinder]
+    Pour(source="{secondLiquidCylinder}", target="{leftmostCylinder}") [PourSecondIntoLeftmost]
+Verdict: reject
+Errors: The second-liquid search selects the wrong cylinder after the first pour.; The tree stops before moving all the remaining liquids.
+Reason: FindOne key="secondLiquidCylinder" filters by holds_liquid=true after the first pour, so nth=2 selects the blue cylinder rather than the red one; the sequence also ends after that pour and leaves other liquids unmoved.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="liquidCylinders", type="measuring cylinder", holds_liquid=true, position="leftmost") [FindLiquidCylindersLeftToRight]
+    FindOne(key="bowl", type="bowl", pour_container=true) [FindBowl]
+    FindOne(key="leftmostLiquidCylinder", type="measuring cylinder", holds_liquid=true, position="leftmost") [FindLeftmostLiquidCylinder]
+    Pour(source="{leftmostLiquidCylinder}", target="{bowl}") [PourFirstCylinderIntoBowl]
+    ForEach(source_key="liquidCylinders", target_key="currentCylinder") [ForEachInitialLiquidCylinder]
+        Selector [PourIfCylinderStillHasLiquid]
+            Sequence [PourCurrentIntoPrevious]
+                HasProperty(obj="{currentCylinder}", property="holds_liquid", value=true) [CurrentCylinderHasLiquid]
+                FindOne(key="previousCylinder", type="measuring cylinder", holds_liquid=false, position="leftmost") [FindPreviousEmptyCylinder]
+                Pour(source="{currentCylinder}", target="{previousCylinder}") [PourCurrentIntoPreviousCylinder]
+            HasProperty(obj="{currentCylinder}", property="holds_liquid", value=false) [CurrentCylinderIsEmpty]

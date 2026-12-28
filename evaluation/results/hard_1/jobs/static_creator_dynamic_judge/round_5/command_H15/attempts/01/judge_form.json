@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: source selection—passes (leftmostCylinder finds the leftmost measuring cylinder holding liquid, the green one); first destination—passes (nextCylinder finds the second measuring cylinder from the left); pour action—passes (both are valid pour containers and the source holds liquid); complete cascade to the rightmost cylinder—fails (the tree performs only one pour).",
+  "verdict": "reject",
+  "errors": [
+    "The tree stops after pouring once; it does not continue the transfers to the rightmost cylinder."
+  ],
+  "reason": "FindOne key=leftmostCylinder with type=measuring cylinder and holds_liquid=true selects the green cylinder, and FindOne key=nextCylinder with type=measuring cylinder, position=leftmost, nth=2 selects the red cylinder, but the single Pour does not transfer the liquid onward to the rightmost cylinder."
+}

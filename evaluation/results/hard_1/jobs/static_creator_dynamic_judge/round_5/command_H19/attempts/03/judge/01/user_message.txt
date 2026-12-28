@@ -1,0 +1,41 @@
+COMMAND: If at least twice as many measuring cylinders hold liquid as are empty, pour all that hold liquid into the bowl. Otherwise, shake every empty one two times.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="liquidCylinders", type="measuring cylinder", holds_liquid=true) [FindLiquidMeasuringCylinders]
+    FindAll(key="emptyCylinders", type="measuring cylinder", holds_liquid=false) [FindEmptyMeasuringCylinders]
+    Selector [ChooseAction]
+        Sequence [PourBranch]
+            HasCount(key="liquidCylinders", count=2, comparison="at least") [AtLeastTwoLiquidCylinders]
+            FindOne(key="bowl", type="bowl") [FindBowl]
+            ForEach(source_key="liquidCylinders", target_key="liquidCylinder") [PourEachLiquidCylinder]
+                Pour(source="{liquidCylinder}", target="{bowl}") [PourCylinderIntoBowl]
+        Sequence [ShakeBranch]
+            Inverter [FewerThanTwoLiquidCylinders]
+                HasCount(key="liquidCylinders", count=2, comparison="at least") [AtLeastTwoLiquidCylindersCheck]
+            ForEach(source_key="emptyCylinders", target_key="emptyCylinder") [ShakeEachEmptyCylinder]
+                Shake(obj="{emptyCylinder}", times=2) [ShakeEmptyCylinderTwice]
+Verdict: reject
+Errors: The branch condition does not compare liquid and empty cylinder counts.
+Reason: The HasCount nodes for key "liquidCylinders" check only the holds_liquid=true count against 2, while the command requires comparing that count with twice the holds_liquid=false count in "emptyCylinders"; the tree happens to choose the correct branch on this table but would not reliably implement the command.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="liquidCylinders", type="measuring cylinder", holds_liquid=true) [FindLiquidMeasuringCylinders]
+    FindAll(key="emptyCylinders", type="measuring cylinder", holds_liquid=false) [FindEmptyMeasuringCylinders]
+    Selector [ChooseAction]
+        Sequence [PourBranch]
+            HasCount(key="liquidCylinders", count=2, comparison="at least") [AtLeastTwoLiquidCylinders]
+            HasCount(key="emptyCylinders", count=1, comparison="at most") [AtMostOneEmptyCylinder]
+            FindOne(key="bowl", type="bowl") [FindBowl]
+            ForEach(source_key="liquidCylinders", target_key="liquidCylinder") [PourEachLiquidCylinder]
+                Pour(source="{liquidCylinder}", target="{bowl}") [PourCylinderIntoBowl]
+        Sequence [ShakeBranch]
+            Selector [NotPourCountCondition]
+                Inverter [NotAtLeastTwoLiquidCylinders]
+                    HasCount(key="liquidCylinders", count=2, comparison="at least") [AtLeastTwoLiquidCylindersCheck]
+                Inverter [NotAtMostOneEmptyCylinder]
+                    HasCount(key="emptyCylinders", count=1, comparison="at most") [AtMostOneEmptyCylinderCheck]
+            ForEach(source_key="emptyCylinders", target_key="emptyCylinder") [ShakeEachEmptyCylinder]
+                Shake(obj="{emptyCylinder}", times=2) [ShakeEmptyCylinderTwice]

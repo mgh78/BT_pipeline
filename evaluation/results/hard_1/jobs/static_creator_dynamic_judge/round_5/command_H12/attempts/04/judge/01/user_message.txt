@@ -1,0 +1,57 @@
+COMMAND: Put every cube into the next box on its right. Cubes that have no box on their right stay where they are.
+EARLIER JUDGEMENTS:
+Attempt 2
+Tree:
+Sequence [Root]
+    FindAll(key="cubes", type="cube") [FindEveryCube]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Sequence [HandleCube]
+            FindAll(key="boxes", type="box") [FindBoxes]
+            Selector [PlaceIfABoxExists]
+                Sequence [BoxExistsAndPlaceCube]
+                    HasCount(key="boxes", count=1, comparison="at least") [AtLeastOneBox]
+                    FindOne(key="box", type="box", position="rightmost") [FindRightmostBox]
+                    Place(obj="{cube}", location="{box}") [PlaceCubeInBox]
+                Sequence [NoBoxesSoLeaveCube]
+                    Inverter [NoBoxExists]
+                        HasCount(key="boxes", count=1, comparison="at least") [NoBoxesCountCheck]
+Verdict: reject
+Errors: The tree places every cube in the globally rightmost box instead of its next box on the right, and moves a cube that has no box to its right.
+Reason: FindRightmostBox stores the globally rightmost box in key "box" using type="box", so PlaceCubeInBox puts every cube in the blue box, including the white cube with no box to its right and cubes whose next box is the red box.
+
+Attempt 3
+Tree:
+Sequence [Root]
+    FindAll(key="cubes", type="cube") [FindEveryCube]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Selector [ChooseCubeAction]
+            Sequence [LeaveRightSideCube]
+                HasProperty(obj="{cube}", property="area", value="right") [CubeIsOnRightSide]
+            Sequence [PlaceInLeftmostRightSideBox]
+                Inverter [CubeIsNotOnRightSide]
+                    HasProperty(obj="{cube}", property="area", value="right") [CubeIsOnRightSideForPlacement]
+                FindAll(key="rightSideBoxes", type="box", area="right") [FindRightSideBoxes]
+                Selector [PlaceIfRightSideBoxExists]
+                    Sequence [PlaceInRightSideBox]
+                        HasCount(key="rightSideBoxes", count=1, comparison="at least") [AtLeastOneRightSideBox]
+                        FindOne(key="rightSideBox", type="box", area="right", position="leftmost") [FindLeftmostRightSideBox]
+                        Place(obj="{cube}", location="{rightSideBox}") [PlaceCubeInRightSideBox]
+                    Sequence [LeaveCubeWithoutRightSideBox]
+                        HasCount(key="rightSideBoxes", count=0) [NoRightSideBoxes]
+Verdict: reject
+Errors: The tree leaves the blue cube at y=0.26 in place even though the blue box is to its right.; The tree puts cubes whose next box is the red box into the blue box.
+Reason: LeaveRightSideCube treats every cube with area="right" as having no box to its right, so it skips the blue cube at y=0.26; FindRightSideBoxes filters type="box" to area="right" and FindLeftmostRightSideBox then selects the blue box, causing cubes whose next box is the red box to be misplaced.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="cubes", type="cube") [FindEveryCube]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Sequence [HandleCube]
+            FindAll(key="boxes", type="box") [FindAllBoxes]
+            Selector [ChooseBoxAction]
+                Sequence [PlaceInRightmostBox]
+                    HasCount(key="boxes", count=1, comparison="at least") [AtLeastOneBox]
+                    FindOne(key="rightmostBox", type="box", position="rightmost") [FindRightmostBox]
+                    Place(obj="{cube}", location="{rightmostBox}") [PlaceCubeInRightmostBox]
+                Sequence [LeaveCubeWhenNoBoxesExist]
+                    HasCount(key="boxes", count=0) [NoBoxes]

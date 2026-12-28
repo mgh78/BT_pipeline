@@ -1,0 +1,22 @@
+COMMAND: Pour all measuring cylinders into the bowl. Then shake the one that held the red liquid three times, and put all the others onto the palette.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllMeasuringCylinders" key="cylinders" type="measuring cylinder"/>
+      <FindOne name="FindRedLiquidCylinder" key="redCylinder" type="measuring cylinder" liquid_color="red"/>
+      <FindOne name="FindBowl" key="bowl" type="bowl"/>
+      <ForEach name="PourEveryMeasuringCylinder" source_key="cylinders" target_key="cylinder">
+        <Pour name="PourCylinderIntoBowl" source="{cylinder}" target="{bowl}"/>
+      </ForEach>
+      <Shake name="ShakeRedLiquidCylinder" obj="{redCylinder}" times="3"/>
+      <FindOne name="FindPalette" key="palette" type="palette"/>
+      <ForEach name="PlaceMeasuringCylindersOnPalette" source_key="cylinders" target_key="cylinderForPalette">
+        <Place name="PlaceCylinderOnPalette" obj="{cylinderForPalette}" location="{palette}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The palette placement loop includes the red-liquid cylinder, which the command excludes..
+Reason: PlaceMeasuringCylindersOnPalette iterates over key cylinders, which contains every object with type=measuring cylinder, including the one stored under redCylinder with liquid_color=red, so it places that cylinder as well as the others.

@@ -1,0 +1,1 @@
+COMMAND: Find the most common colour of the cubes, and put all cubes with this colour into the crate.

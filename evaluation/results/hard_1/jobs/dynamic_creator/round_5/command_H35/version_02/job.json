@@ -1,0 +1,83 @@
+{
+  "round": 5,
+  "mode": "dynamic_creator",
+  "command": "H35",
+  "command_text": "If at least three blocks are not red, put all blocks that are not red into the blue box. Otherwise, put them onto the palette. The red blocks go into the crate in both cases.",
+  "scene": "mixed",
+  "level": "long",
+  "version": 2,
+  "change": "two marked packages, one cube and one cylinder are gone",
+  "table_shown": "tables/mixed_version_02.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 5148,
+    "cached_input_tokens": 5099,
+    "output_tokens": 2695,
+    "reasoning_tokens": 2406
+  },
+  "llm_seconds": 17.349,
+  "wall_seconds": 17.39,
+  "started": "2026-12-28T12:51:26",
+  "finished": "2026-12-28T12:51:44",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5148,
+      "cached_input_tokens": 5099,
+      "output_tokens": 2695,
+      "reasoning_tokens": 2406,
+      "seconds": 17.349,
+      "time": "2026-12-28T12:51:26",
+      "usage": {
+        "input_tokens": 5148,
+        "input_tokens_details": {
+          "cache_write_tokens": 46,
+          "cached_tokens": 5099,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 46
+          }
+        },
+        "output_tokens": 2695,
+        "output_tokens_details": {
+          "reasoning_tokens": 2406
+        },
+        "total_tokens": 7843
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 2,
+      "change": "two marked packages, one cube and one cylinder are gone",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": true,
+      "outcome": "right"
+    }
+  ]
+}

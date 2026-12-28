@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: Finds every cube: passes. Chooses the next box to the right for each cube: fails; it selects the globally rightmost box. Leaves cubes with no box to their right in place: fails; the box-exists branch succeeds for every cube.",
+  "verdict": "reject",
+  "errors": [
+    "The tree puts cubes whose next box is the red box into the blue box, and moves the white cube even though no box is to its right."
+  ],
+  "reason": "FindRightmostBox stores the globally rightmost object matching type=\"box\" in key \"rightmostBox\" (the blue box), so PlaceCubeInRightmostBox misplaces cubes that should go in the red box and also moves the white cube, which should stay where it is."
+}

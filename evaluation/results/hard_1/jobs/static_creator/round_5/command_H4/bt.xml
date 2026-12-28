@@ -1,0 +1,53 @@
+<!--
+  Scene:    crates
+  Mode:     Static creator
+  Command:  Put half of the cubes into the left crate. If the number of cubes is odd, round down.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubesForCounting" key="all_cubes" type="cube"/>
+      <Selector name="ChooseCubeCount" memory="true">
+        <Sequence name="ZeroCubes" memory="true">
+          <HasCount name="CountZeroCubes" key="all_cubes" count="0"/>
+        </Sequence>
+        <Sequence name="OneCube" memory="true">
+          <HasCount name="CountOneCube" key="all_cubes" count="1"/>
+        </Sequence>
+        <Sequence name="TwoCubes" memory="true">
+          <HasCount name="CountTwoCubes" key="all_cubes" count="2"/>
+          <FindOne name="FindLeftCrateForTwo" key="crate_for_two" type="crate"/>
+          <FindAll name="FindOneCubeForTwo" key="cubes_to_place_two" type="cube" limit="1" position="leftmost"/>
+          <ForEach name="PlaceHalfOfTwo" source_key="cubes_to_place_two" target_key="cube_two">
+            <Place name="PlaceCubeFromTwo" obj="{cube_two}" location="{crate_for_two}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ThreeCubes" memory="true">
+          <HasCount name="CountThreeCubes" key="all_cubes" count="3"/>
+          <FindOne name="FindLeftCrateForThree" key="crate_for_three" type="crate"/>
+          <FindAll name="FindOneCubeForThree" key="cubes_to_place_three" type="cube" limit="1" position="leftmost"/>
+          <ForEach name="PlaceHalfOfThree" source_key="cubes_to_place_three" target_key="cube_three">
+            <Place name="PlaceCubeFromThree" obj="{cube_three}" location="{crate_for_three}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FourCubes" memory="true">
+          <HasCount name="CountFourCubes" key="all_cubes" count="4"/>
+          <FindOne name="FindLeftCrateForFour" key="crate_for_four" type="crate"/>
+          <FindAll name="FindTwoCubesForFour" key="cubes_to_place_four" type="cube" limit="2" position="leftmost"/>
+          <ForEach name="PlaceHalfOfFour" source_key="cubes_to_place_four" target_key="cube_four">
+            <Place name="PlaceCubeFromFour" obj="{cube_four}" location="{crate_for_four}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FiveCubes" memory="true">
+          <HasCount name="CountFiveCubes" key="all_cubes" count="5"/>
+          <FindOne name="FindLeftCrateForFive" key="crate_for_five" type="crate"/>
+          <FindAll name="FindTwoCubesForFive" key="cubes_to_place_five" type="cube" limit="2" position="leftmost"/>
+          <ForEach name="PlaceHalfOfFive" source_key="cubes_to_place_five" target_key="cube_five">
+            <Place name="PlaceCubeFromFive" obj="{cube_five}" location="{crate_for_five}"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

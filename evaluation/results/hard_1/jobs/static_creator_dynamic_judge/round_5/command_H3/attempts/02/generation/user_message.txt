@@ -1,0 +1,19 @@
+COMMAND: Put the cubes into the two crates in turn, from left to right: the first cube into the left crate, the second cube into the right crate, the third cube into the left crate, and so on.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindFirstCube" key="firstCube" type="cube" graspable="True" position="leftmost"/>
+      <FindOne name="FindLeftCrate" key="leftCrate" type="crate" position="leftmost"/>
+      <Place name="PlaceFirstCubeInLeftCrate" obj="{firstCube}" location="{leftCrate}"/>
+      <FindOne name="FindSecondCube" key="secondCube" type="cube" graspable="True" position="leftmost" nth="2"/>
+      <FindOne name="FindRightCrate" key="rightCrate" type="crate" position="rightmost"/>
+      <Place name="PlaceSecondCubeInRightCrate" obj="{secondCube}" location="{rightCrate}"/>
+      <FindOne name="FindThirdCube" key="thirdCube" type="cube" graspable="True" position="leftmost" nth="3"/>
+      <Place name="PlaceThirdCubeInLeftCrate" obj="{thirdCube}" location="{leftCrate}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: Later cube selections use nth on the remaining cubes, skipping cubes and leaving some unmoved..
+Reason: FindSecondCube (key secondCube, type=cube, graspable=true, nth=2) runs after the first cube is removed, and FindThirdCube (key thirdCube, the same properties, nth=3) runs after another is removed, so they skip cubes in the original left-to-right order and leave cubes in place.

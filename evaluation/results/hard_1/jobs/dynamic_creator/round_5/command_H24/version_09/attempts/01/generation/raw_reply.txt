@@ -1,0 +1,45 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindInitiallyOpenTubes" key="initially_open_tubes" type="test tube" graspable="True" closed="False"/>
+      <FindAll name="FindAllTestTubes" key="all_tubes" type="test tube" graspable="True"/>
+      <ForEach name="ForEachTestTubeToShake" source_key="all_tubes" target_key="tube">
+        <Sequence name="PrepareAndShakeTube" memory="true">
+          <Selector name="CloseTubeIfOpen" memory="true">
+            <Sequence name="TubeAlreadyClosed" memory="true">
+              <HasProperty name="TubeIsClosed" obj="{tube}" property="closed" value="True"/>
+            </Sequence>
+            <Sequence name="CloseOpenTube" memory="true">
+              <HasProperty name="TubeIsOpen" obj="{tube}" property="closed" value="False"/>
+              <FindOne name="FindUnusedCapForTube" key="cap_for_tube" type="test tube cap" graspable="True" in_use="False"/>
+              <Close name="CloseTubeWithCap" obj="{tube}" closing_obj="{cap_for_tube}"/>
+            </Sequence>
+          </Selector>
+          <Selector name="ShakeAccordingToLiquidColor" memory="true">
+            <Sequence name="ShakeRedLiquidTubeThreeTimes" memory="true">
+              <HasProperty name="TubeHasRedLiquid" obj="{tube}" property="liquid_color" value="red"/>
+              <Shake name="ShakeRedTubeThreeTimes" obj="{tube}" times="3"/>
+            </Sequence>
+            <Sequence name="ShakeOtherTubeOnce" memory="true">
+              <Inverter name="TubeDoesNotHaveRedLiquid">
+                <HasProperty name="TubeHasRedLiquidForOtherCase" obj="{tube}" property="liquid_color" value="red"/>
+              </Inverter>
+              <Shake name="ShakeOtherTubeOnceAction" obj="{tube}" times="1"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+      </ForEach>
+      <FindOne name="FindFoamTestTubeHolder" key="foam_holder" type="foam test tube holder"/>
+      <ForEach name="ForEachInitiallyOpenTubeToHolder" source_key="initially_open_tubes" target_key="initially_open_tube">
+        <Place name="PlaceInitiallyOpenTubeOnHolder" obj="{initially_open_tube}" location="{foam_holder}"/>
+      </ForEach>
+      <FindOne name="FindBox" key="box" type="box"/>
+      <FindAll name="FindUnusedCaps" key="unused_caps" type="test tube cap" graspable="True" in_use="False"/>
+      <ForEach name="ForEachUnusedCapToBox" source_key="unused_caps" target_key="unused_cap">
+        <Place name="PlaceUnusedCapInBox" obj="{unused_cap}" location="{box}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

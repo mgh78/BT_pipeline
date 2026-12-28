@@ -1,0 +1,20 @@
+COMMAND: Pour the leftmost measuring cylinder into the next one on its right, then that one into the next one, and so on, until all the liquid is in the rightmost measuring cylinder.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="leftmostCylinder", type="measuring cylinder", holds_liquid=true, position="leftmost") [FindLeftmostCylinderWithLiquid]
+    FindOne(key="nextCylinder", type="measuring cylinder", position="leftmost", nth=2) [FindNextCylinderToRight]
+    Pour(source="{leftmostCylinder}", target="{nextCylinder}") [PourIntoNextCylinder]
+Verdict: reject
+Errors: The tree stops after pouring once; it does not continue the transfers to the rightmost cylinder.
+Reason: FindOne key=leftmostCylinder with type=measuring cylinder and holds_liquid=true selects the green cylinder, and FindOne key=nextCylinder with type=measuring cylinder, position=leftmost, nth=2 selects the red cylinder, but the single Pour does not transfer the liquid onward to the rightmost cylinder.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="leftmostCylinder", type="measuring cylinder", holds_liquid=true, position="leftmost") [FindLeftmostCylinderWithLiquid]
+    FindOne(key="nextCylinder", type="measuring cylinder", position="leftmost", nth=2) [FindNextCylinderToRight]
+    Pour(source="{leftmostCylinder}", target="{nextCylinder}") [PourIntoNextCylinder]
+    FindOne(key="secondCylinderWithLiquid", type="measuring cylinder", holds_liquid=true, position="leftmost", nth=2) [FindSecondCylinderWithLiquid]
+    FindOne(key="rightmostCylinder", type="measuring cylinder", position="leftmost", nth=3) [FindRightmostCylinder]
+    Pour(source="{secondCylinderWithLiquid}", target="{rightmostCylinder}") [PourIntoRightmostCylinder]

@@ -1,0 +1,24 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRedLiquidCylinder" key="redCylinder" type="measuring_cylinder" liquid_color="red" holds_liquid="True" graspable="True"/>
+      <FindAll name="FindAllCylinders" key="allCylinders" type="measuring_cylinder" graspable="True"/>
+      <FindAll name="FindCylindersWithLiquid" key="cylindersWithLiquid" type="measuring_cylinder" holds_liquid="True" graspable="True"/>
+      <ForEach name="PourEachCylinder" source_key="cylindersWithLiquid" target_key="cylinderToPour">
+        <Sequence name="PourCylinderSequence" memory="true">
+          <FindOne name="FindBowlForPour" key="bowlForPour" type="bowl" pour_container="True"/>
+          <Pour name="PourCylinderIntoBowl" source="{cylinderToPour}" target="{bowlForPour}"/>
+        </Sequence>
+      </ForEach>
+      <Shake name="ShakeRedCylinder" obj="{redCylinder}" times="3"/>
+      <ForEach name="PlaceEachCylinderOnPalette" source_key="allCylinders" target_key="cylinderToPlace">
+        <Sequence name="PlaceCylinderSequence" memory="true">
+          <FindOne name="FindPaletteForCylinder" key="paletteForCylinder" type="palette"/>
+          <Place name="PlaceCylinderOnPalette" obj="{cylinderToPlace}" location="{paletteForCylinder}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

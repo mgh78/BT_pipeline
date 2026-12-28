@@ -1,0 +1,60 @@
+COMMAND: Tidy up the table: put the cubes into the red box, the cuboids into the crate, the marked packages onto the palette and the other packages into the blue box. But leave everything that is white where it is, and also the leftmost cuboid.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="HandleCube" memory="true">
+          <HasProperty name="CubeIsWhite" obj="{cube}" property="color" value="white"/>
+          <Sequence name="PlaceNonWhiteCube" memory="true">
+            <Inverter name="CubeIsNotWhite">
+              <HasProperty name="CubeIsWhiteForPlacement" obj="{cube}" property="color" value="white"/>
+            </Inverter>
+            <FindOne name="FindRedBoxForCube" key="redBox" type="box" color="red"/>
+            <Place name="PlaceCubeInRedBox" obj="{cube}" location="{redBox}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+      <FindAll name="FindCuboids" key="cuboids" type="cuboid" graspable="True"/>
+      <ForEach name="ForEachCuboid" source_key="cuboids" target_key="cuboid">
+        <Selector name="HandleCuboid" memory="true">
+          <HasProperty name="CuboidIsWhite" obj="{cuboid}" property="color" value="white"/>
+          <Sequence name="PlaceNonWhiteCuboid" memory="true">
+            <Inverter name="CuboidIsNotWhite">
+              <HasProperty name="CuboidIsWhiteForPlacement" obj="{cuboid}" property="color" value="white"/>
+            </Inverter>
+            <FindOne name="FindCrateForCuboid" key="crate" type="crate"/>
+            <Place name="PlaceCuboidInCrate" obj="{cuboid}" location="{crate}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+      <FindAll name="FindPackages" key="packages" type="package" graspable="True"/>
+      <ForEach name="ForEachPackage" source_key="packages" target_key="package">
+        <Selector name="HandlePackage" memory="true">
+          <HasProperty name="PackageIsWhite" obj="{package}" property="color" value="white"/>
+          <Sequence name="HandleNonWhitePackage" memory="true">
+            <Inverter name="PackageIsNotWhite">
+              <HasProperty name="PackageIsWhiteForHandling" obj="{package}" property="color" value="white"/>
+            </Inverter>
+            <Selector name="ChoosePackageDestination" memory="true">
+              <Sequence name="PlaceMarkedPackage" memory="true">
+                <HasProperty name="PackageIsMarked" obj="{package}" property="marked" value="True"/>
+                <FindOne name="FindPaletteForPackage" key="palette" type="palette"/>
+                <Place name="PlaceMarkedPackageOnPalette" obj="{package}" location="{palette}"/>
+              </Sequence>
+              <Sequence name="PlaceUnmarkedPackage" memory="true">
+                <HasProperty name="PackageIsUnmarked" obj="{package}" property="marked" value="False"/>
+                <FindOne name="FindBlueBoxForPackage" key="blueBox" type="box" color="blue"/>
+                <Place name="PlaceUnmarkedPackageInBlueBox" obj="{package}" location="{blueBox}"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The leftmost cuboid is placed in the crate instead of being left where it is..
+Reason: FindAll key="cuboids" with type=cuboid includes the green cuboid at the leftmost position, and HandleCuboid only leaves color=white objects in place, so it places this nonwhite cuboid in the crate.

@@ -1,0 +1,23 @@
+<!--
+  Scene:    crates
+  Mode:     Static creator
+  Command:  Put the cubes into the two crates in turn, from left to right: the first cube into the left crate, the second cube into the right crate, the third cube into the left crate, and so on.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindTwoLeftmostCrates" key="crates" type="crate" position="leftmost" limit="2"/>
+      <HasCount name="CheckTwoCratesFound" key="crates" count="2"/>
+      <FindOne name="FindFirstCube" key="firstCube" type="cube" position="leftmost" nth="1"/>
+      <FindOne name="FindSecondCube" key="secondCube" type="cube" position="leftmost" nth="2"/>
+      <FindOne name="FindThirdCube" key="thirdCube" type="cube" position="leftmost" nth="3"/>
+      <FindOne name="FindLeftCrateForFirstCube" key="leftCrateFirst" type="crate" position="leftmost"/>
+      <Place name="PlaceFirstCubeInLeftCrate" obj="{firstCube}" location="{leftCrateFirst}"/>
+      <FindOne name="FindRightCrateForSecondCube" key="rightCrate" type="crate" position="rightmost"/>
+      <Place name="PlaceSecondCubeInRightCrate" obj="{secondCube}" location="{rightCrate}"/>
+      <FindOne name="FindLeftCrateForThirdCube" key="leftCrateThird" type="crate" position="leftmost"/>
+      <Place name="PlaceThirdCubeInLeftCrate" obj="{thirdCube}" location="{leftCrateThird}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

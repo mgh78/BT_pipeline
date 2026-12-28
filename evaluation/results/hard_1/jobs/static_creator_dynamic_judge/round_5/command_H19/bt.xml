@@ -1,0 +1,46 @@
+<!--
+  Scene:    liquids
+  Mode:     Static creator & Dynamic judge
+  Command:  If at least twice as many measuring cylinders hold liquid as are empty, pour all that hold liquid into the bowl. Otherwise, shake every empty one two times.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidMeasuringCylinders" key="liquidCylinders" type="measuring cylinder" holds_liquid="True"/>
+      <FindAll name="FindEmptyMeasuringCylinders" key="emptyCylinders" type="measuring cylinder" holds_liquid="False"/>
+      <Selector name="ChooseAction" memory="true">
+        <Sequence name="PourWhenNoEmptyCylinders" memory="true">
+          <HasCount name="NoEmptyCylinders" key="emptyCylinders" count="0"/>
+          <ForEach name="PourEachLiquidCylinderWhenNoEmpty" source_key="liquidCylinders" target_key="liquidCylinderNoEmpty">
+            <Sequence name="PourCylinderWhenNoEmpty" memory="true">
+              <FindOne name="FindBowlForNoEmptyCase" key="bowlNoEmpty" type="bowl"/>
+              <Pour name="PourCylinderIntoBowlNoEmpty" source="{liquidCylinderNoEmpty}" target="{bowlNoEmpty}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="PourWhenOneEmptyCylinder" memory="true">
+          <HasCount name="ExactlyOneEmptyCylinder" key="emptyCylinders" count="1"/>
+          <HasCount name="AtLeastTwoLiquidCylindersForOneEmpty" key="liquidCylinders" count="2" comparison="at least"/>
+          <FindOne name="FindBowlForOneEmptyCase" key="bowlOneEmpty" type="bowl"/>
+          <ForEach name="PourEachLiquidCylinderWhenOneEmpty" source_key="liquidCylinders" target_key="liquidCylinderOneEmpty">
+            <Pour name="PourCylinderIntoBowlOneEmpty" source="{liquidCylinderOneEmpty}" target="{bowlOneEmpty}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="PourWhenTwoEmptyCylinders" memory="true">
+          <HasCount name="ExactlyTwoEmptyCylinders" key="emptyCylinders" count="2"/>
+          <HasCount name="AtLeastFourLiquidCylindersForTwoEmpty" key="liquidCylinders" count="4" comparison="at least"/>
+          <FindOne name="FindBowlForTwoEmptyCase" key="bowlTwoEmpty" type="bowl"/>
+          <ForEach name="PourEachLiquidCylinderWhenTwoEmpty" source_key="liquidCylinders" target_key="liquidCylinderTwoEmpty">
+            <Pour name="PourCylinderIntoBowlTwoEmpty" source="{liquidCylinderTwoEmpty}" target="{bowlTwoEmpty}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="ShakeWhenNoPourCaseMatches" memory="true">
+          <ForEach name="ShakeEachEmptyCylinder" source_key="emptyCylinders" target_key="emptyCylinder">
+            <Shake name="ShakeEmptyCylinderTwice" obj="{emptyCylinder}" times="2"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,18 @@
+COMMAND: Put exactly one cube into each box.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Sequence name="PlaceCubeInBox" memory="true">
+          <FindOne name="FindBoxForCube" key="box" type="box"/>
+          <Place name="PlaceCubeInBoxAction" obj="{cube}" location="{box}"/>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: Every cube is placed in the same box instead of one cube per box..
+Reason: FindOne [FindBoxForCube] with key `box` and property type=box runs for each cube and selects the first box each time, so Place [PlaceCubeInBoxAction] puts all cubes in that box rather than exactly one in each box.

@@ -1,0 +1,21 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindCrate" key="crate" type="crate"/>
+      <FindAll name="FindExtraBlueCubes" key="extraBlueCubes" type="cube" color="blue" position="leftmost" limit="1"/>
+      <ForEach name="ForEachExtraBlueCube" source_key="extraBlueCubes" target_key="blueCube">
+        <Place name="PlaceExtraBlueCubeInCrate" obj="{blueCube}" location="{crate}"/>
+      </ForEach>
+      <FindAll name="FindExtraGreenCubes" key="extraGreenCubes" type="cube" color="green" position="leftmost" limit="3"/>
+      <ForEach name="ForEachExtraGreenCube" source_key="extraGreenCubes" target_key="greenCube">
+        <Place name="PlaceExtraGreenCubeInCrate" obj="{greenCube}" location="{crate}"/>
+      </ForEach>
+      <FindAll name="FindExtraRedCubes" key="extraRedCubes" type="cube" color="red" position="leftmost" limit="2"/>
+      <ForEach name="ForEachExtraRedCube" source_key="extraRedCubes" target_key="redCube">
+        <Place name="PlaceExtraRedCubeInCrate" obj="{redCube}" location="{crate}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

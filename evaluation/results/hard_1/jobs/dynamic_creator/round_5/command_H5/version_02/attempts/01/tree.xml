@@ -1,0 +1,21 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindBlueCubes" key="blueCubes" type="cube" color="blue"/>
+      <ForEach name="ForEachBlueCube" source_key="blueCubes" target_key="blueCube">
+        <Sequence name="TryPlaceOneRedCube" memory="true">
+          <FindAll name="FindAvailableRedCubes" key="availableRedCubes" type="cube" color="red" graspable="True"/>
+          <Selector name="PlaceRedCubeIfAvailable" memory="true">
+            <Sequence name="PlaceAvailableRedCube" memory="true">
+              <HasCount name="HasRedCubeAvailable" key="availableRedCubes" count="1" comparison="at least"/>
+              <FindOne name="FindRedCubeToPlace" key="redCube" type="cube" color="red" graspable="True"/>
+              <FindOne name="FindCrate" key="crate" type="crate"/>
+              <Place name="PlaceRedCubeInCrate" obj="{redCube}" location="{crate}"/>
+            </Sequence>
+            <HasCount name="NoRedCubeAvailable" key="availableRedCubes" count="0"/>
+          </Selector>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

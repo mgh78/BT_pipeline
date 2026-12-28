@@ -1,0 +1,57 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="ChooseCubeAction" memory="true">
+          <HasProperty name="CubeIsWhite" obj="{cube}" property="color" value="white"/>
+          <Sequence name="PlaceNonWhiteCube" memory="true">
+            <Inverter name="CubeIsNotWhite">
+              <HasProperty name="CheckCubeIsWhite" obj="{cube}" property="color" value="white"/>
+            </Inverter>
+            <FindOne name="FindRedBoxForCube" key="red_box" type="box" color="red"/>
+            <Place name="PlaceCubeInRedBox" obj="{cube}" location="{red_box}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+      <FindAll name="FindCuboidsExceptLeftmost" key="cuboids" type="cuboid" graspable="True" position="rightmost" limit="2"/>
+      <ForEach name="ForEachCuboid" source_key="cuboids" target_key="cuboid">
+        <Selector name="ChooseCuboidAction" memory="true">
+          <HasProperty name="CuboidIsWhite" obj="{cuboid}" property="color" value="white"/>
+          <Sequence name="PlaceNonWhiteCuboid" memory="true">
+            <Inverter name="CuboidIsNotWhite">
+              <HasProperty name="CheckCuboidIsWhite" obj="{cuboid}" property="color" value="white"/>
+            </Inverter>
+            <FindOne name="FindCrateForCuboid" key="crate" type="crate"/>
+            <Place name="PlaceCuboidInCrate" obj="{cuboid}" location="{crate}"/>
+          </Sequence>
+        </Selector>
+      </ForEach>
+      <FindAll name="FindPackages" key="packages" type="package" graspable="True"/>
+      <ForEach name="ForEachPackage" source_key="packages" target_key="package">
+        <Selector name="ChoosePackageAction" memory="true">
+          <HasProperty name="PackageIsWhite" obj="{package}" property="color" value="white"/>
+          <Sequence name="HandleNonWhitePackage" memory="true">
+            <Inverter name="PackageIsNotWhite">
+              <HasProperty name="CheckPackageIsWhite" obj="{package}" property="color" value="white"/>
+            </Inverter>
+            <Selector name="ChoosePackageDestination" memory="true">
+              <Sequence name="PlaceMarkedPackageOnPalette" memory="true">
+                <HasProperty name="PackageIsMarked" obj="{package}" property="marked" value="True"/>
+                <FindOne name="FindPaletteForMarkedPackage" key="palette" type="palette"/>
+                <Place name="PlaceMarkedPackageOnPaletteAction" obj="{package}" location="{palette}"/>
+              </Sequence>
+              <Sequence name="PlaceUnmarkedPackageInBlueBox" memory="true">
+                <HasProperty name="PackageIsUnmarked" obj="{package}" property="marked" value="False"/>
+                <FindOne name="FindBlueBoxForUnmarkedPackage" key="blue_box" type="box" color="blue"/>
+                <Place name="PlaceUnmarkedPackageInBlueBoxAction" obj="{package}" location="{blue_box}"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

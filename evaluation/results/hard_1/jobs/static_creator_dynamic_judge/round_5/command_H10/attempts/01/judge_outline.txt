@@ -1,0 +1,5 @@
+Sequence [Root]
+    FindOne(key="red_box", type="box", color="red") [FindRedBox]
+    FindOne(key="object", graspable=true, position="rightmost") [FindRightmostGraspableObject]
+    FindOne(key="crate", type="crate") [FindCrate]
+    Place(obj="{object}", location="{crate}") [PlaceObjectInCrate]

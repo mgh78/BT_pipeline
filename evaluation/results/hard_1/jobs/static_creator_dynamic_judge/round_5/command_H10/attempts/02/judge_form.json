@@ -1,0 +1,8 @@
+{
+  "analysis": "Identify the red box: passes. Select the object directly to its right: fails; the rightmost-order FindOne filters to graspable objects and its nth=2 selects the blue cube at y=0.26, not the adjacent green cube at y=0.08. Find the crate: passes. Place selected object in crate: the action is valid, but it uses the wrong object.",
+  "verdict": "reject",
+  "errors": [
+    "The selected object is not the one directly to the right of the red box."
+  ],
+  "reason": "FindOne [FindObjectDirectlyRightOfRedBox] stores the second object in rightmost order among objects with graspable=true under key \"object\"—the blue cube—not the green cube directly to the right of the red box."
+}

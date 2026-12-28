@@ -1,0 +1,12 @@
+COMMAND: Put all cubes that have the same colour as the leftmost cube into the crate, but leave the leftmost cube itself where it is.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCube" key="leftmostCube" type="cube" graspable="True" position="leftmost"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The tree only finds the leftmost cube and does not move the other matching-colour cubes into the crate..
+Reason: FindLeftmostCube stores the leftmost graspable cube in key leftmostCube, but the tree has no find for the other cubes with color green and no Place action targeting the crate.

@@ -1,0 +1,1 @@
+COMMAND: Put the cubes from the left side of the table into the right crate, and the cubes from the right side of the table into the left crate.

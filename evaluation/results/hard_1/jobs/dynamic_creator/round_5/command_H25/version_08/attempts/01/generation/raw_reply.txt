@@ -1,0 +1,29 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTubes" key="openTubes" type="test tube" graspable="True" closable="True" closed="False"/>
+      <FindAll name="FindUnusedCaps" key="unusedCaps" type="closure" graspable="True" in_use="False"/>
+      <Selector name="CloseIfEnoughCaps" memory="true">
+        <Sequence name="EnoughCapsForSixTubes" memory="true">
+          <HasCount name="ThereAreSixOpenTubes" key="openTubes" count="6"/>
+          <HasCount name="ThereAreAtLeastSixUnusedCaps" key="unusedCaps" count="6" comparison="at least"/>
+          <ForEach name="CloseEachOpenTube" source_key="openTubes" target_key="tube">
+            <Sequence name="FindCapAndCloseTube" memory="true">
+              <FindOne name="FindUnusedCapForTube" key="cap" type="closure" graspable="True" in_use="False"/>
+              <Close name="CloseTubeWithCap" obj="{tube}" closing_obj="{cap}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Inverter name="ThereAreNotSixOpenTubes">
+          <HasCount name="CheckForSixOpenTubes" key="openTubes" count="6"/>
+        </Inverter>
+        <Sequence name="SixTubesButNotEnoughCaps" memory="true">
+          <HasCount name="ThereAreSixOpenTubesForInsufficientCaps" key="openTubes" count="6"/>
+          <HasCount name="ThereAreAtMostFiveUnusedCaps" key="unusedCaps" count="5" comparison="at most"/>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

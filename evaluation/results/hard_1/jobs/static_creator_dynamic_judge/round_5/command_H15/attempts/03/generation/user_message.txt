@@ -1,0 +1,17 @@
+COMMAND: Pour the leftmost measuring cylinder into the next one on its right, then that one into the next one, and so on, until all the liquid is in the rightmost measuring cylinder.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCylinderWithLiquid" key="leftmostCylinder" type="measuring cylinder" holds_liquid="True" position="leftmost"/>
+      <FindOne name="FindNextCylinderToRight" key="nextCylinder" type="measuring cylinder" position="leftmost" nth="2"/>
+      <Pour name="PourIntoNextCylinder" source="{leftmostCylinder}" target="{nextCylinder}"/>
+      <FindOne name="FindSecondCylinderWithLiquid" key="secondCylinderWithLiquid" type="measuring cylinder" holds_liquid="True" position="leftmost" nth="2"/>
+      <FindOne name="FindRightmostCylinder" key="rightmostCylinder" type="measuring cylinder" position="leftmost" nth="3"/>
+      <Pour name="PourIntoRightmostCylinder" source="{secondCylinderWithLiquid}" target="{rightmostCylinder}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The later finds select the wrong source and target, so the remaining liquid is not transferred to the rightmost cylinder..
+Reason: FindOne key=secondCylinderWithLiquid with type=measuring cylinder, holds_liquid=true and position=leftmost nth=2 selects the blue cylinder after the first pour, while FindOne key=rightmostCylinder with type=measuring cylinder, position=leftmost nth=3 selects the third cylinder from the left, not the rightmost; the remaining liquids are therefore not accumulated in the rightmost cylinder.

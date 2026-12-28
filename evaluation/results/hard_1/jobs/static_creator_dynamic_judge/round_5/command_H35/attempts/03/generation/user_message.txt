@@ -1,0 +1,54 @@
+COMMAND: If at least three blocks are not red, put all blocks that are not red into the blue box. Otherwise, put them onto the palette. The red blocks go into the crate in both cases.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindBlocks" key="blocks" type="block"/>
+      <Selector name="ChooseDestination" memory="true">
+        <Sequence name="AtLeastThreeBlocks" memory="true">
+          <HasCount name="HasAtLeastThreeBlocks" key="blocks" count="3" comparison="at least"/>
+          <ForEach name="ForEachBlockForBlueBox" source_key="blocks" target_key="block">
+            <Selector name="RouteBlockToBlueBoxOrCrate" memory="true">
+              <Sequence name="RouteRedBlockToCrateInBlueCase" memory="true">
+                <HasProperty name="BlockIsRedForBlueCase" obj="{block}" property="color" value="red"/>
+                <FindOne name="FindCrateForRedBlockInBlueCase" key="crateBlueCase" type="crate"/>
+                <Place name="PlaceRedBlockInCrateInBlueCase" obj="{block}" location="{crateBlueCase}"/>
+              </Sequence>
+              <Sequence name="RouteNonRedBlockToBlueBox" memory="true">
+                <Inverter name="BlockIsNotRedForBlueBox">
+                  <HasProperty name="BlockIsRedForBlueBox" obj="{block}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+                <Place name="PlaceNonRedBlockInBlueBox" obj="{block}" location="{blueBox}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FewerThanThreeBlocks" memory="true">
+          <Inverter name="NotAtLeastThreeBlocks">
+            <HasCount name="HasAtLeastThreeBlocksForFallback" key="blocks" count="3" comparison="at least"/>
+          </Inverter>
+          <ForEach name="ForEachBlockForPalette" source_key="blocks" target_key="blockFallback">
+            <Selector name="RouteBlockToPaletteOrCrate" memory="true">
+              <Sequence name="RouteRedBlockToCrateInFallback" memory="true">
+                <HasProperty name="BlockIsRedForFallback" obj="{blockFallback}" property="color" value="red"/>
+                <FindOne name="FindCrateForRedBlockInFallback" key="crateFallback" type="crate"/>
+                <Place name="PlaceRedBlockInCrateInFallback" obj="{blockFallback}" location="{crateFallback}"/>
+              </Sequence>
+              <Sequence name="RouteNonRedBlockToPalette" memory="true">
+                <Inverter name="BlockIsNotRedForPalette">
+                  <HasProperty name="BlockIsRedForPalette" obj="{blockFallback}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindPalette" key="palette" type="palette"/>
+                <Place name="PlaceNonRedBlockOnPalette" obj="{blockFallback}" location="{palette}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: The branch condition counts red blocks toward the three-block threshold..
+Reason: HasAtLeastThreeBlocks checks the total count in key "blocks" without filtering for color, so it selects the blue-box branch for all six blocks even though only two have color other than red.

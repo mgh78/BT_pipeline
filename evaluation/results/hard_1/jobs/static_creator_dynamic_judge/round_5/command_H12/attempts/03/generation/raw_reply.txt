@@ -1,0 +1,32 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEveryCube" key="cubes" type="cube"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Selector name="ChooseCubeAction" memory="true">
+          <Sequence name="LeaveRightSideCube" memory="true">
+            <HasProperty name="CubeIsOnRightSide" obj="{cube}" property="area" value="right"/>
+          </Sequence>
+          <Sequence name="PlaceInLeftmostRightSideBox" memory="true">
+            <Inverter name="CubeIsNotOnRightSide">
+              <HasProperty name="CubeIsOnRightSideForPlacement" obj="{cube}" property="area" value="right"/>
+            </Inverter>
+            <FindAll name="FindRightSideBoxes" key="rightSideBoxes" type="box" area="right"/>
+            <Selector name="PlaceIfRightSideBoxExists" memory="true">
+              <Sequence name="PlaceInRightSideBox" memory="true">
+                <HasCount name="AtLeastOneRightSideBox" key="rightSideBoxes" count="1" comparison="at least"/>
+                <FindOne name="FindLeftmostRightSideBox" key="rightSideBox" type="box" area="right" position="leftmost"/>
+                <Place name="PlaceCubeInRightSideBox" obj="{cube}" location="{rightSideBox}"/>
+              </Sequence>
+              <Sequence name="LeaveCubeWithoutRightSideBox" memory="true">
+                <HasCount name="NoRightSideBoxes" key="rightSideBoxes" count="0"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

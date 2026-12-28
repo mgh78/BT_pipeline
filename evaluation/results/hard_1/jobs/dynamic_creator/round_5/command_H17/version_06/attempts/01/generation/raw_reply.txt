@@ -1,0 +1,24 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindLiquidCylinders" key="liquidCylinders" type="measuring cylinder" holds_liquid="True" graspable="True"/>
+      <ForEach name="ForEachLiquidCylinder" source_key="liquidCylinders" target_key="source">
+        <Sequence name="UseSourceIfTargetRemains" memory="true">
+          <FindAll name="FindEmptyCylinders" key="emptyCylinders" type="measuring cylinder" holds_liquid="False" pour_container="True"/>
+          <Selector name="PourIfTargetRemains" memory="true">
+            <Sequence name="PourIntoAnEmptyCylinder" memory="true">
+              <HasCount name="AnEmptyCylinderRemains" key="emptyCylinders" count="1" comparison="at least"/>
+              <FindOne name="FindEmptyCylinder" key="target" type="measuring cylinder" holds_liquid="False" pour_container="True"/>
+              <Pour name="PourIntoEmptyCylinder" source="{source}" target="{target}"/>
+            </Sequence>
+            <Sequence name="NoEmptyCylinderRemains" memory="true">
+              <HasCount name="NoEmptyCylindersRemain" key="emptyCylinders" count="0"/>
+            </Sequence>
+          </Selector>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

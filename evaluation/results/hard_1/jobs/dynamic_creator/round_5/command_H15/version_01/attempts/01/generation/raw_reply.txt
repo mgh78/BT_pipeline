@@ -1,0 +1,21 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindMeasuringCylinders" key="cylinders" type="measuring cylinder" graspable="True" position="leftmost"/>
+      <ForEach name="ForEachCylinder" source_key="cylinders" target_key="cylinder">
+        <Selector name="PourIfCylinderHasLiquid" memory="true">
+          <Sequence name="CylinderHasLiquidBranch" memory="true">
+            <HasProperty name="CylinderHoldsLiquid" obj="{cylinder}" property="holds_liquid" value="True"/>
+            <FindOne name="FindRightmostCylinder" key="rightmost" type="measuring cylinder" graspable="True" position="rightmost"/>
+            <FailureIsSuccess name="AllowRightmostSelfPourToFail">
+              <Pour name="PourCylinderIntoRightmost" source="{cylinder}" target="{rightmost}"/>
+            </FailureIsSuccess>
+          </Sequence>
+          <HasProperty name="CylinderIsEmpty" obj="{cylinder}" property="holds_liquid" value="False"/>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

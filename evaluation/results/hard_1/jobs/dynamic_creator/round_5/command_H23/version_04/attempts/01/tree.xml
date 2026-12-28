@@ -1,0 +1,35 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEveryTestTube" key="tubes" type="test tube" graspable="True"/>
+      <ForEach name="ForEachTestTube" source_key="tubes" target_key="tube">
+        <Selector name="SkipRedOrShakeTube" memory="true">
+          <HasProperty name="TubeHasRedLiquid" obj="{tube}" property="liquid_color" value="red"/>
+          <Sequence name="ShakeTubeUnlessRed" memory="true">
+            <Inverter name="TubeDoesNotHaveRedLiquid">
+              <HasProperty name="TubeHasRedLiquidForOpposite" obj="{tube}" property="liquid_color" value="red"/>
+            </Inverter>
+            <Selector name="CloseIfNeededThenShake" memory="true">
+              <Sequence name="CloseOpenLiquidTubeThenShake" memory="true">
+                <HasProperty name="TubeHoldsLiquid" obj="{tube}" property="holds_liquid" value="True"/>
+                <HasProperty name="TubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                <FindOne name="FindUnusedTestTubeCap" key="cap" type="test tube cap" graspable="True" in_use="False"/>
+                <Close name="CloseTube" obj="{tube}" closing_obj="{cap}"/>
+                <Shake name="ShakeTubeTwoTimesAfterClosing" obj="{tube}" times="2"/>
+              </Sequence>
+              <Sequence name="ShakeClosedLiquidTube" memory="true">
+                <HasProperty name="TubeHoldsLiquidForClosedCase" obj="{tube}" property="holds_liquid" value="True"/>
+                <HasProperty name="TubeIsClosed" obj="{tube}" property="closed" value="True"/>
+                <Shake name="ShakeClosedTubeTwoTimes" obj="{tube}" times="2"/>
+              </Sequence>
+              <Sequence name="ShakeTubeWithoutLiquid" memory="true">
+                <HasProperty name="TubeDoesNotHoldLiquid" obj="{tube}" property="holds_liquid" value="False"/>
+                <Shake name="ShakeTubeWithoutLiquidTwoTimes" obj="{tube}" times="2"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

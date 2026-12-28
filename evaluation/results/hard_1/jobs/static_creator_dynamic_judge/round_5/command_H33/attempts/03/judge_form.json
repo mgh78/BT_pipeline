@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: nonwhite cubes go into the red box while white cubes stay put — passes. Nonwhite cuboids other than the leftmost go into the crate, with white cuboids and the leftmost cuboid left in place — fails; cuboids are not handled. White packages stay put and other marked packages go on the palette while unmarked packages go in the blue box — passes.",
+  "verdict": "reject",
+  "errors": [
+    "Nonwhite cuboids other than the leftmost are not placed in the crate."
+  ],
+  "reason": "Root has no FindAll node with key=\"cuboids\" and type=\"cuboid\", so it does not place the nonwhite cuboids other than the leftmost into the crate."
+}

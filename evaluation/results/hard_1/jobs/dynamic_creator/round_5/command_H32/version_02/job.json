@@ -1,0 +1,83 @@
+{
+  "round": 5,
+  "mode": "dynamic_creator",
+  "command": "H32",
+  "command_text": "Put exactly two cubes into each box.",
+  "scene": "boxes",
+  "level": "in turn",
+  "version": 2,
+  "change": "the yellow cube is gone",
+  "table_shown": "tables/boxes_version_02.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 1,
+    "syntax_failures": 0,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 1,
+  "tokens": {
+    "input_tokens": 4737,
+    "cached_input_tokens": 4720,
+    "output_tokens": 2342,
+    "reasoning_tokens": 2158
+  },
+  "llm_seconds": 17.135,
+  "wall_seconds": 17.164,
+  "started": "2026-12-28T12:38:59",
+  "finished": "2026-12-28T12:39:16",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 4737,
+      "cached_input_tokens": 4720,
+      "output_tokens": 2342,
+      "reasoning_tokens": 2158,
+      "seconds": 17.135,
+      "time": "2026-12-28T12:38:59",
+      "usage": {
+        "input_tokens": 4737,
+        "input_tokens_details": {
+          "cache_write_tokens": 14,
+          "cached_tokens": 4720,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 14
+          }
+        },
+        "output_tokens": 2342,
+        "output_tokens_details": {
+          "reasoning_tokens": 2158
+        },
+        "total_tokens": 7079
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 2,
+      "change": "the yellow cube is gone",
+      "attempt": 1,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    }
+  ]
+}

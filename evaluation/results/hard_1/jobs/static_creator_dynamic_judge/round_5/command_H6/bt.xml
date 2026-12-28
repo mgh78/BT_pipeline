@@ -1,0 +1,17 @@
+<!--
+  Scene:    colours
+  Mode:     Static creator & Dynamic judge
+  Command:  Find the most common colour of the cubes, and put all cubes with this colour into the crate.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindCrate" key="crate" type="crate"/>
+      <FindAll name="FindGreenCubes" key="cubes" type="cube" color="green" graspable="True"/>
+      <ForEach name="ForEachGreenCube" source_key="cubes" target_key="cube">
+        <Place name="PlaceGreenCubeInCrate" obj="{cube}" location="{crate}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

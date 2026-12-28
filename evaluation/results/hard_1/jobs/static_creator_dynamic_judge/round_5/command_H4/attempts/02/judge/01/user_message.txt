@@ -1,0 +1,21 @@
+COMMAND: Put half of the cubes into the left crate. If the number of cubes is odd, round down.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="cubes", type="cube", graspable=true) [FindCubes]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Sequence [PlaceEachCube]
+            FindOne(key="leftCrate", type="crate", area="left") [FindLeftCrate]
+            Place(obj="{cube}", location="{leftCrate}") [PlaceCubeInLeftCrate]
+Verdict: reject
+Errors: The tree places all 6 cubes instead of half (3).
+Reason: ForEachCube iterates over all objects in the FindAll list stored under key "cubes" (type="cube", graspable=true), so it places all 6 cubes in the left crate instead of 3.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="cubes", type="cube", graspable=true, limit=3) [FindHalfOfCubes]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Sequence [PlaceEachCube]
+            FindOne(key="leftCrate", type="crate", position="leftmost") [FindLeftCrate]
+            Place(obj="{cube}", location="{leftCrate}") [PlaceCubeInLeftCrate]

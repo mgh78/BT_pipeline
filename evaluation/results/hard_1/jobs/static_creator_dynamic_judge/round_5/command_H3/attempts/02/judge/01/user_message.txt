@@ -1,0 +1,27 @@
+COMMAND: Put the cubes into the two crates in turn, from left to right: the first cube into the left crate, the second cube into the right crate, the third cube into the left crate, and so on.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindOne(key="firstCube", type="cube", graspable=true, position="leftmost") [FindFirstCube]
+    FindOne(key="leftCrate", type="crate", position="leftmost") [FindLeftCrate]
+    Place(obj="{firstCube}", location="{leftCrate}") [PlaceFirstCubeInLeftCrate]
+    FindOne(key="secondCube", type="cube", graspable=true, position="leftmost", nth=2) [FindSecondCube]
+    FindOne(key="rightCrate", type="crate", position="rightmost") [FindRightCrate]
+    Place(obj="{secondCube}", location="{rightCrate}") [PlaceSecondCubeInRightCrate]
+    FindOne(key="thirdCube", type="cube", graspable=true, position="leftmost", nth=3) [FindThirdCube]
+    Place(obj="{thirdCube}", location="{leftCrate}") [PlaceThirdCubeInLeftCrate]
+Verdict: reject
+Errors: Later cube selections use nth on the remaining cubes, skipping cubes and leaving some unmoved.
+Reason: FindSecondCube (key secondCube, type=cube, graspable=true, nth=2) runs after the first cube is removed, and FindThirdCube (key thirdCube, the same properties, nth=3) runs after another is removed, so they skip cubes in the original left-to-right order and leave cubes in place.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindOne(key="firstCube", type="cube", graspable=true, position="leftmost") [FindFirstCube]
+    FindOne(key="leftCrate", type="crate", position="leftmost") [FindLeftCrate]
+    Place(obj="{firstCube}", location="{leftCrate}") [PlaceFirstCubeInLeftCrate]
+    FindOne(key="secondCube", type="cube", graspable=true, position="leftmost") [FindSecondCube]
+    FindOne(key="rightCrate", type="crate", position="rightmost") [FindRightCrate]
+    Place(obj="{secondCube}", location="{rightCrate}") [PlaceSecondCubeInRightCrate]
+    FindOne(key="thirdCube", type="cube", graspable=true, position="leftmost") [FindThirdCube]
+    Place(obj="{thirdCube}", location="{leftCrate}") [PlaceThirdCubeInLeftCrate]

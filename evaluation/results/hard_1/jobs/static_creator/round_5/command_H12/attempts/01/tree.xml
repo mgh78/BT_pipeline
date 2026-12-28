@@ -1,0 +1,20 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindCubes" key="cubes" type="cube" graspable="True"/>
+      <ForEach name="ForEachCube" source_key="cubes" target_key="cube">
+        <Sequence name="HandleCube" memory="true">
+          <FindAll name="FindBoxes" key="boxes" type="box"/>
+          <Selector name="MoveIfBoxExists" memory="true">
+            <Sequence name="MoveToRightmostBox" memory="true">
+              <HasCount name="AtLeastOneBox" key="boxes" count="1" comparison="at least"/>
+              <FindOne name="FindRightmostBox" key="rightmost_box" type="box" position="rightmost"/>
+              <Place name="PlaceCubeInBox" obj="{cube}" location="{rightmost_box}"/>
+            </Sequence>
+            <HasCount name="NoBoxes" key="boxes" count="0"/>
+          </Selector>
+        </Sequence>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

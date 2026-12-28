@@ -1,0 +1,6 @@
+Sequence [Root]
+    FindAll(key="redCubes", type="cube", color="red", graspable=true) [FindRedCubes]
+    ForEach(source_key="redCubes", target_key="redCube") [ForEachRedCube]
+        Sequence [PlaceRedCubeSequence]
+            FindOne(key="crate", type="crate") [FindCrate]
+            Place(obj="{redCube}", location="{crate}") [PlaceRedCubeInCrate]

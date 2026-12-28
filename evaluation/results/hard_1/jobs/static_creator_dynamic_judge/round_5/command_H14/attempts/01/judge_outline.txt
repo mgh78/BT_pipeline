@@ -1,0 +1,8 @@
+Sequence [Root]
+    FindOne(key="redCylinder", type="measuring cylinder", graspable=true, holds_liquid=true, liquid_color="red") [FindRedCylinder]
+    FindOne(key="helperCup", type="cup", graspable=true, holds_liquid=false) [FindEmptyCup]
+    Pour(source="{redCylinder}", target="{helperCup}") [PourRedIntoHelperCup]
+    FindOne(key="blackCylinder", type="measuring cylinder", graspable=true, holds_liquid=true, liquid_color="black") [FindBlackCylinder]
+    Pour(source="{blackCylinder}", target="{redCylinder}") [PourBlackIntoRedCylinder]
+    FindOne(key="redInHelperCup", type="cup", graspable=true, holds_liquid=true, liquid_color="red") [FindRedInHelperCup]
+    Pour(source="{redInHelperCup}", target="{blackCylinder}") [PourRedIntoBlackCylinder]

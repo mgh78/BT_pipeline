@@ -1,0 +1,6 @@
+{
+  "analysis": "Open-tube selection and left-to-right order: passes; it selects the three open graspable test tubes in leftmost-first order. Cap availability and closing: passes; there are enough unused graspable caps to close all three, and each cap is used once. Loop behavior: passes; the optional failure wrapper does not prevent closing tubes when a cap is available.",
+  "verdict": "accept",
+  "errors": [],
+  "reason": ""
+}

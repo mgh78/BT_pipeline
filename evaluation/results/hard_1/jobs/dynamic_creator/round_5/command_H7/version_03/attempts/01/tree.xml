@@ -1,0 +1,25 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindCrate" key="crate" type="crate" graspable="False"/>
+      <Repeat name="MoveBlueCubes" num_success="6">
+        <Sequence name="MoveNextBlueCube" memory="true">
+          <FindOne name="FindNextBlueCube" key="blueCube" type="cube" color="blue" graspable="True" position="leftmost" nth="2"/>
+          <Place name="PlaceBlueCubeInCrate" obj="{blueCube}" location="{crate}"/>
+        </Sequence>
+      </Repeat>
+      <Repeat name="MoveGreenCubes" num_success="3">
+        <Sequence name="MoveNextGreenCube" memory="true">
+          <FindOne name="FindNextGreenCube" key="greenCube" type="cube" color="green" graspable="True" position="leftmost" nth="2"/>
+          <Place name="PlaceGreenCubeInCrate" obj="{greenCube}" location="{crate}"/>
+        </Sequence>
+      </Repeat>
+      <Repeat name="MoveRedCubes" num_success="5">
+        <Sequence name="MoveNextRedCube" memory="true">
+          <FindOne name="FindNextRedCube" key="redCube" type="cube" color="red" graspable="True" position="leftmost" nth="2"/>
+          <Place name="PlaceRedCubeInCrate" obj="{redCube}" location="{crate}"/>
+        </Sequence>
+      </Repeat>
+    </Sequence>
+  </BehaviorTree>
+</root>

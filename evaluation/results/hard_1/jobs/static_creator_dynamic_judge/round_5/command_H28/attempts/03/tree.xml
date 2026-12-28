@@ -1,0 +1,13 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostOpenTubeToLeave" key="openTubeToLeave" type="test tube" closed="False" position="leftmost"/>
+      <FindOne name="FindLeftmostClosedTubeToLeave" key="closedTubeToLeave" type="test tube" closed="True" position="leftmost"/>
+      <FindOne name="FindFoamHolder" key="foamHolder" type="foam test tube holder"/>
+      <FindOne name="FindRightmostOpenTubeToMove" key="openTubeToMove" type="test tube" closed="False" position="rightmost" nth="2"/>
+      <Place name="PlaceOpenTubeInFoamHolder" obj="{openTubeToMove}" location="{foamHolder}"/>
+      <FindOne name="FindRightmostClosedTubeToMove" key="closedTubeToMove" type="test tube" closed="True" position="rightmost" nth="2"/>
+      <Place name="PlaceClosedTubeInFoamHolder" obj="{closedTubeToMove}" location="{foamHolder}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,28 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindBlueCubes" key="blue_cubes" type="cube" color="blue" graspable="True"/>
+      <HasCount name="ThereAreTwoBlueCubes" key="blue_cubes" count="2"/>
+      <FindAll name="FindAllRedCubes" key="all_red_cubes" type="cube" color="red" graspable="True"/>
+      <Selector name="ChooseRedCubesToPlace" memory="true">
+        <Sequence name="PlaceAllIfAtMostTwoRedCubes" memory="true">
+          <HasCount name="AtMostTwoRedCubes" key="all_red_cubes" count="2" comparison="at most"/>
+          <FindOne name="FindCrateForAllRedCubes" key="crate_for_all" type="crate"/>
+          <ForEach name="PlaceEachRedCube" source_key="all_red_cubes" target_key="red_cube">
+            <Place name="PlaceRedCubeInCrate" obj="{red_cube}" location="{crate_for_all}"/>
+          </ForEach>
+        </Sequence>
+        <Sequence name="PlaceTwoRedCubes" memory="true">
+          <Inverter name="MoreThanTwoRedCubes">
+            <HasCount name="AtMostTwoRedCubesCheck" key="all_red_cubes" count="2" comparison="at most"/>
+          </Inverter>
+          <FindAll name="FindTwoRedCubes" key="two_red_cubes" type="cube" color="red" graspable="True" limit="2"/>
+          <FindOne name="FindCrateForTwoRedCubes" key="crate_for_two" type="crate"/>
+          <ForEach name="PlaceEachOfTwoRedCubes" source_key="two_red_cubes" target_key="red_cube_to_place">
+            <Place name="PlaceRedCubeInCrate" obj="{red_cube_to_place}" location="{crate_for_two}"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

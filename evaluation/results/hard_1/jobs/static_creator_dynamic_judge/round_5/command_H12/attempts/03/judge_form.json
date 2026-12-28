@@ -1,0 +1,9 @@
+{
+  "analysis": "Checks: Handle each cube separately — passes. Leave cubes with no box to their right — passes for the white cube, but fails for the blue cube at y=0.26, which has the blue box to its right. Put each other cube in its next box to the right — fails: the tree considers only boxes in area=\"right\" and selects the leftmost one, so cubes whose next box is the red box are put in the blue box instead.",
+  "verdict": "reject",
+  "errors": [
+    "The tree leaves the blue cube at y=0.26 in place even though the blue box is to its right.",
+    "The tree puts cubes whose next box is the red box into the blue box."
+  ],
+  "reason": "LeaveRightSideCube treats every cube with area=\"right\" as having no box to its right, so it skips the blue cube at y=0.26; FindRightSideBoxes filters type=\"box\" to area=\"right\" and FindLeftmostRightSideBox then selects the blue box, causing cubes whose next box is the red box to be misplaced."
+}

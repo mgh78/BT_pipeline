@@ -1,0 +1,157 @@
+{
+  "round": 5,
+  "mode": "dynamic_creator",
+  "command": "H33",
+  "command_text": "Tidy up the table: put the cubes into the red box, the cuboids into the crate, the marked packages onto the palette and the other packages into the blue box. But leave everything that is white where it is, and also the leftmost cuboid.",
+  "scene": "mixed",
+  "level": "long",
+  "version": 5,
+  "change": "the two boxes are swapped, and the crate and the palette too",
+  "table_shown": "tables/mixed_version_05.txt",
+  "status": "no_judge",
+  "counts": {
+    "generator_calls": 3,
+    "syntax_failures": 2,
+    "judge_calls": 0,
+    "judge_rejections": 0,
+    "judge_format_errors": 0
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Every node name is unique: used more than once: PlaceMarkedPackageOnPalette, PlaceUnmarkedPackageInBlueBox",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 2,
+      "kind": "code",
+      "syntax_passed": false,
+      "syntax_errors": "SYNTAX CHECK ERRORS:\n- Every node name is unique: used more than once: PlaceMarkedPackageOnPalette, PlaceUnmarkedPackageInBlueBox",
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    },
+    {
+      "n": 3,
+      "kind": "code",
+      "syntax_passed": true,
+      "syntax_errors": null,
+      "judge_verdict": null,
+      "judge_errors": null,
+      "judge_reason": null,
+      "judge_calls": 0
+    }
+  ],
+  "final_attempt": 3,
+  "tokens": {
+    "input_tokens": 17247,
+    "cached_input_tokens": 10470,
+    "output_tokens": 7148,
+    "reasoning_tokens": 5088
+  },
+  "llm_seconds": 44.489,
+  "wall_seconds": 44.573,
+  "started": "2026-12-28T12:41:43",
+  "finished": "2026-12-28T12:42:27",
+  "llm_calls": [
+    {
+      "tag": "attempts/01/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5298,
+      "cached_input_tokens": 0,
+      "output_tokens": 2524,
+      "reasoning_tokens": 1984,
+      "seconds": 17.19,
+      "time": "2026-12-28T12:41:43",
+      "usage": {
+        "input_tokens": 5298,
+        "input_tokens_details": {
+          "cache_write_tokens": 5295,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 5295
+          }
+        },
+        "output_tokens": 2524,
+        "output_tokens_details": {
+          "reasoning_tokens": 1984
+        },
+        "total_tokens": 7822
+      }
+    },
+    {
+      "tag": "attempts/02/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 5864,
+      "cached_input_tokens": 5235,
+      "output_tokens": 2457,
+      "reasoning_tokens": 1696,
+      "seconds": 15.24,
+      "time": "2026-12-28T12:42:00",
+      "usage": {
+        "input_tokens": 5864,
+        "input_tokens_details": {
+          "cache_write_tokens": 626,
+          "cached_tokens": 5235,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 626
+          }
+        },
+        "output_tokens": 2457,
+        "output_tokens_details": {
+          "reasoning_tokens": 1696
+        },
+        "total_tokens": 8321
+      }
+    },
+    {
+      "tag": "attempts/03/generation",
+      "model": "gpt-6-luna",
+      "model_reported": "gpt-6-luna",
+      "input_tokens": 6085,
+      "cached_input_tokens": 5235,
+      "output_tokens": 2167,
+      "reasoning_tokens": 1408,
+      "seconds": 12.059,
+      "time": "2026-12-28T12:42:15",
+      "usage": {
+        "input_tokens": 6085,
+        "input_tokens_details": {
+          "cache_write_tokens": 847,
+          "cached_tokens": 5235,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 847
+          }
+        },
+        "output_tokens": 2167,
+        "output_tokens_details": {
+          "reasoning_tokens": 1408
+        },
+        "total_tokens": 8252
+      }
+    }
+  ],
+  "results": [
+    {
+      "way": "dynamic_creator",
+      "version": 5,
+      "change": "the two boxes are swapped, and the crate and the palette too",
+      "attempt": 3,
+      "is_final": true,
+      "tree_status": "SUCCESS",
+      "table_right": false,
+      "outcome": "goal_mismatch"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "analysis": "Checks: Finds all four graspable test tubes and records the two open at the start — passes. Prevents spills by closing each open tube that holds liquid before shaking, while already-closed tubes need no action — passes; there are enough unused caps. Shakes red-liquid tubes three times and other tubes once — passes. Places the originally open tubes on the foam holder — passes. Finds caps still unused after closing and places them in the box — passes.",
+  "verdict": "accept",
+  "errors": [],
+  "reason": ""
+}

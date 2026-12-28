@@ -1,0 +1,17 @@
+<!--
+  Scene:    colours
+  Mode:     Dynamic creator
+  Command:  Put all cubes that have the same colour as the leftmost cube into the crate, but leave the leftmost cube itself where it is.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostCube" key="leftmost_cube" type="cube" graspable="True" position="leftmost"/>
+      <HasProperty name="LeftmostCubeIsPurple" obj="{leftmost_cube}" property="color" value="purple"/>
+      <FindOne name="FindNextPurpleCube" key="cube_to_place" type="cube" color="purple" graspable="True" position="leftmost" nth="2"/>
+      <FindOne name="FindCrate" key="crate" type="crate"/>
+      <Place name="PlaceMatchingCubeInCrate" obj="{cube_to_place}" location="{crate}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

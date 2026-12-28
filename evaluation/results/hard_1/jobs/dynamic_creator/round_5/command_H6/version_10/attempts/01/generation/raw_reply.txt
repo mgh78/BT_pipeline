@@ -1,0 +1,13 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindCrate" key="crate" type="crate" graspable="False"/>
+      <FindAll name="FindMostCommonColorCubes" key="cubes" type="cube" color="green" graspable="True"/>
+      <ForEach name="ForEachMatchingCube" source_key="cubes" target_key="cube">
+        <Place name="PlaceCubeInCrate" obj="{cube}" location="{crate}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

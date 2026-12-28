@@ -1,0 +1,39 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindGraspableTestTubes" key="tubes" type="test tube" graspable="True"/>
+      <ForEach name="ForEachTestTube" source_key="tubes" target_key="tube">
+        <Selector name="SkipRedTubesAndShakeOthers" memory="true">
+          <Sequence name="LeaveRedTubesUnshaken" memory="true">
+            <HasProperty name="TubeHasRedLiquid" obj="{tube}" property="liquid_color" value="red"/>
+          </Sequence>
+          <Sequence name="ShakeNonRedTubeSafely" memory="true">
+            <Inverter name="TubeDoesNotHaveRedLiquid">
+              <HasProperty name="TubeIsRedLiquid" obj="{tube}" property="liquid_color" value="red"/>
+            </Inverter>
+            <Selector name="HandleTubeLiquidAndClosure" memory="true">
+              <Sequence name="ShakeClosedLiquidTube" memory="true">
+                <HasProperty name="ClosedTubeHoldsLiquid" obj="{tube}" property="holds_liquid" value="True"/>
+                <HasProperty name="LiquidTubeIsClosed" obj="{tube}" property="closed" value="True"/>
+                <Shake name="ShakeClosedTubeTwice" obj="{tube}" times="2"/>
+              </Sequence>
+              <Sequence name="CloseLiquidTubeBeforeShaking" memory="true">
+                <HasProperty name="OpenTubeHoldsLiquid" obj="{tube}" property="holds_liquid" value="True"/>
+                <HasProperty name="LiquidTubeIsOpen" obj="{tube}" property="closed" value="False"/>
+                <FindOne name="FindAvailableTubeCap" key="cap" type="test tube cap" in_use="False" graspable="True"/>
+                <Close name="CloseTubeWithAvailableCap" obj="{tube}" closing_obj="{cap}"/>
+                <Shake name="ShakeClosedTubeTwiceAfterClosing" obj="{tube}" times="2"/>
+              </Sequence>
+              <Sequence name="ShakeTubeWithoutLiquid" memory="true">
+                <HasProperty name="TubeDoesNotHoldLiquid" obj="{tube}" property="holds_liquid" value="False"/>
+                <Shake name="ShakeEmptyTubeTwice" obj="{tube}" times="2"/>
+              </Sequence>
+            </Selector>
+          </Sequence>
+        </Selector>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

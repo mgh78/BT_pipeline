@@ -1,0 +1,11 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindFirstBoxFromLeft" key="firstBox" type="box" position="leftmost" nth="1"/>
+      <FindAll name="FindAllCubesFromLeft" key="cubes" type="cube" graspable="True" position="leftmost"/>
+      <ForEach name="PlaceCubesInFirstBox" source_key="cubes" target_key="cube">
+        <Place name="PlaceCubeInFirstBox" obj="{cube}" location="{firstBox}"/>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>

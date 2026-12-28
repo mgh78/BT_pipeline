@@ -1,0 +1,17 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTubesFromLeft" key="tubes" type="test tube" closed="False" closable="True" graspable="True" position="leftmost"/>
+      <ForEach name="ForEachOpenTube" source_key="tubes" target_key="tube">
+        <FailureIsSuccess name="ContinueIfTubeCannotBeClosed">
+          <Sequence name="CloseTubeIfCapAvailable" memory="true">
+            <FindOne name="FindAvailableCap" key="cap" type="test tube cap" in_use="False" graspable="True"/>
+            <Close name="CloseTube" obj="{tube}" closing_obj="{cap}"/>
+          </Sequence>
+        </FailureIsSuccess>
+      </ForEach>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

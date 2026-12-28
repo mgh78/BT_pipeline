@@ -1,0 +1,7 @@
+Sequence [Root]
+    FindAll(key="blueCubes", type="cube", color="blue") [FindBlueCubes]
+    HasCount(key="blueCubes", count=2) [ThereAreTwoBlueCubes]
+    FindAll(key="redCubes", type="cube", color="red", graspable=true, limit=2) [FindUpToTwoRedCubes]
+    FindOne(key="crate", type="crate") [FindCrate]
+    ForEach(source_key="redCubes", target_key="redCube") [ForEachSelectedRedCube]
+        Place(obj="{redCube}", location="{crate}") [PlaceRedCubeInCrate]

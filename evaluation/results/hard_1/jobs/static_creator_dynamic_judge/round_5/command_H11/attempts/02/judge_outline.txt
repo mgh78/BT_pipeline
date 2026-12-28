@@ -1,0 +1,7 @@
+Sequence [Root]
+    FindOne(key="red_box", type="box", color="red") [FindRedBox]
+    FindOne(key="blue_box", type="box", color="blue") [FindBlueBox]
+    FindOne(key="crate", type="crate") [FindCrate]
+    FindAll(key="objects", graspable=true, area="center") [FindCenterGraspableObjects]
+    ForEach(source_key="objects", target_key="object") [ForEachCenterGraspableObject]
+        Place(obj="{object}", location="{crate}") [PlaceCenterObjectInCrate]

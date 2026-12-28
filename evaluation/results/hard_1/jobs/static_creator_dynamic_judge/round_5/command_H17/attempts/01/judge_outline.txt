@@ -1,0 +1,6 @@
+Sequence [Root]
+    FindAll(key="emptyCylinders", type="measuring cylinder", holds_liquid=false) [FindEmptyMeasuringCylinders]
+    ForEach(source_key="emptyCylinders", target_key="targetCylinder") [ForEachEmptyMeasuringCylinder]
+        Sequence [PourIntoEachEmptyCylinder]
+            FindOne(key="sourceCylinder", type="measuring cylinder", holds_liquid=true) [FindLiquidMeasuringCylinder]
+            Pour(source="{sourceCylinder}", target="{targetCylinder}") [PourIntoEmptyCylinder]

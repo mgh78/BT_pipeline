@@ -1,0 +1,30 @@
+COMMAND: If at least twice as many measuring cylinders hold liquid as are empty, pour all that hold liquid into the bowl. Otherwise, shake every empty one two times.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindEmptyCylindersForCount" key="emptyCylindersForCount" type="measuring_cylinder" holds_liquid="False"/>
+      <Selector name="ChooseAction" memory="true">
+        <Sequence name="NoEmptyCylindersCase" memory="true">
+          <HasCount name="NoEmptyCylinders" key="emptyCylindersForCount" count="0"/>
+          <FindAll name="FindLiquidCylindersToPour" key="liquidCylindersToPour" type="measuring_cylinder" holds_liquid="True" graspable="True"/>
+          <ForEach name="ForEachLiquidCylinderToPour" source_key="liquidCylindersToPour" target_key="liquidCylinderToPour">
+            <Sequence name="PourLiquidCylinderIntoBowl" memory="true">
+              <FindOne name="FindBowlForPouring" key="pourBowl" type="bowl"/>
+              <Pour name="PourCylinderIntoBowl" source="{liquidCylinderToPour}" target="{pourBowl}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="AtLeastOneEmptyCylinderCase" memory="true">
+          <HasCount name="AtLeastOneEmptyCylinder" key="emptyCylindersForCount" count="1" comparison="at least"/>
+          <FindAll name="FindEmptyCylindersToShake" key="emptyCylindersToShake" type="measuring_cylinder" holds_liquid="False" graspable="True"/>
+          <ForEach name="ForEachEmptyCylinderToShake" source_key="emptyCylindersToShake" target_key="emptyCylinderToShake">
+            <Shake name="ShakeEmptyCylinderTwice" obj="{emptyCylinderToShake}" times="2"/>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+SYNTAX CHECK ERRORS:
+- Objects are described with properties the robot has: line 4: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 8: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder); line 18: type="measuring_cylinder" is not a type or class the robot knows (types: cube, cuboid, package, test tube, measuring cylinder, bottle, cup, test tube cap, box, crate, bowl, mortar, palette, test tube holder, foam test tube holder; classes: block, liquid_vessel, closure, receptacle, carrier, tube_holder)

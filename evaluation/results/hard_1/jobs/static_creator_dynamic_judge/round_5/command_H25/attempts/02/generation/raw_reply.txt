@@ -1,0 +1,39 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindOpenTubes" key="open_tubes" type="test tube" closed="False"/>
+      <FindAll name="FindUnusedCaps" key="unused_caps" type="test tube cap" in_use="False"/>
+      <Selector name="ChooseClosingPlan" memory="true">
+        <Sequence name="CloseSingleTubeWhenCapAvailable" memory="true">
+          <HasCount name="ExactlyOneOpenTube" key="open_tubes" count="1"/>
+          <HasCount name="AtLeastOneUnusedCap" key="unused_caps" count="1" comparison="at least"/>
+          <ForEach name="ForEachSingleOpenTube" source_key="open_tubes" target_key="tube">
+            <Sequence name="FindCapAndCloseSingleTube" memory="true">
+              <FindOne name="FindUnusedCapForSingleTube" key="cap" type="test tube cap" in_use="False"/>
+              <Close name="CloseSingleTube" obj="{tube}" closing_obj="{cap}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="CloseMultipleTubesWhenCapsAvailable" memory="true">
+          <HasCount name="AtLeastTwoOpenTubes" key="open_tubes" count="2" comparison="at least"/>
+          <HasCount name="AtLeastTwoUnusedCaps" key="unused_caps" count="2" comparison="at least"/>
+          <ForEach name="ForEachOpenTube" source_key="open_tubes" target_key="tube">
+            <Sequence name="FindCapAndCloseTube" memory="true">
+              <FindOne name="FindUnusedCapForTube" key="cap" type="test tube cap" in_use="False"/>
+              <Close name="CloseTube" obj="{tube}" closing_obj="{cap}"/>
+            </Sequence>
+          </ForEach>
+        </Sequence>
+        <Sequence name="LeaveAllOpenTubesUnclosed" memory="true">
+          <HasCount name="NoOpenTubes" key="open_tubes" count="0"/>
+        </Sequence>
+        <Sequence name="LeaveTubesUnclosedWhenCapsAreInsufficient" memory="true">
+          <HasCount name="OpenTubesRemain" key="open_tubes" count="1" comparison="at least"/>
+          <HasCount name="NoUnusedCaps" key="unused_caps" count="0"/>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

@@ -1,0 +1,20 @@
+COMMAND: Put all cubes into the right crate, except the leftmost cube.
+EARLIER JUDGEMENTS:
+Attempt 1
+Tree:
+Sequence [Root]
+    FindAll(key="cubes", type="cube") [FindCubes]
+    FindOne(key="crate", type="crate", position="rightmost") [FindRightmostCrate]
+    ForEach(source_key="cubes", target_key="cube") [ForEachCube]
+        Place(obj="{cube}", location="{crate}") [PlaceCubeInCrate]
+Verdict: reject
+Errors: The tree places the leftmost cube instead of excluding it.
+Reason: FindAll [FindCubes] stores every object matching key "cubes" and type="cube", including the leftmost cube (red_cube_1), so ForEach places it in the rightmost crate.
+
+BEHAVIOR TREE:
+Sequence [Root]
+    FindAll(key="cubes", type="cube") [FindCubes]
+    FindOne(key="leftmost_cube", type="cube", position="leftmost") [FindLeftmostCube]
+    FindOne(key="rightmost_cube", type="cube", position="rightmost", nth=2) [FindRightmostCube]
+    FindOne(key="crate", type="crate", position="rightmost") [FindRightmostCrate]
+    Place(obj="{rightmost_cube}", location="{crate}") [PlaceRightmostCubeInCrate]

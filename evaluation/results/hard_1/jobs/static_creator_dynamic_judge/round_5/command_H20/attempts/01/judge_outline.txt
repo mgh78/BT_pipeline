@@ -1,0 +1,8 @@
+Sequence [Root]
+    FindAll(key="initial_empty_cylinders", type="measuring cylinder", holds_liquid=false) [FindInitiallyEmptyCylinders]
+    FindAll(key="liquid_cylinders", type="measuring cylinder", holds_liquid=true, position="leftmost", limit=2) [FindTwoLeftmostLiquidCylinders]
+    FindOne(key="bowl", type="bowl") [FindBowl]
+    ForEach(source_key="liquid_cylinders", target_key="liquid_cylinder") [ForEachLiquidCylinder]
+        Pour(source="{liquid_cylinder}", target="{bowl}") [PourCylinderIntoBowl]
+    ForEach(source_key="initial_empty_cylinders", target_key="empty_cylinder") [ForEachInitiallyEmptyCylinder]
+        Shake(obj="{empty_cylinder}", times=2) [ShakeInitiallyEmptyCylinder]

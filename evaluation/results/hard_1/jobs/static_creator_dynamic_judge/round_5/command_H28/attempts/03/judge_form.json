@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: Identify the open and closed tubes to leave: passes. Find the foam test tube holder: passes. Move all other open tubes onto the holder: fails; only one of the three open tubes is moved. Move all other closed tubes onto the holder: passes; one of the two closed tubes is moved and one remains.",
+  "verdict": "reject",
+  "errors": [
+    "Leaves two open test tubes in place instead of one"
+  ],
+  "reason": "FindOne key=\"openTubeToMove\" with type=\"test tube\", closed=false, position=\"rightmost\", nth=2 selects only one of the three open tubes to place, leaving two open tubes in place rather than one."
+}

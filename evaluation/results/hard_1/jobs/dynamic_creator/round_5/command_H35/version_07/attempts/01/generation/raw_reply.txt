@@ -1,0 +1,51 @@
+```xml
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindAllBlocks" key="blocks" type="block"/>
+      <Selector name="ChooseBlockDestination" memory="true">
+        <Sequence name="AtLeastThreeBlocks" memory="true">
+          <HasCount name="AtLeastThreeBlocksCondition" key="blocks" count="3" comparison="at least"/>
+          <ForEach name="ForEachBlockAtLeastThree" source_key="blocks" target_key="block">
+            <Selector name="RouteBlockAtLeastThree" memory="true">
+              <Sequence name="PlaceRedBlockInCrateAtLeastThree" memory="true">
+                <HasProperty name="BlockIsRedAtLeastThree" obj="{block}" property="color" value="red"/>
+                <FindOne name="FindCrateAtLeastThree" key="crateAtLeastThree" type="crate"/>
+                <Place name="PlaceRedBlockInCrateAtLeastThree" obj="{block}" location="{crateAtLeastThree}"/>
+              </Sequence>
+              <Sequence name="PlaceNonRedBlockInBlueBox" memory="true">
+                <Inverter name="BlockIsNotRedAtLeastThree">
+                  <HasProperty name="BlockIsRedForBlueBox" obj="{block}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindBlueBox" key="blueBox" type="box" color="blue"/>
+                <Place name="PlaceNonRedBlockInBlueBox" obj="{block}" location="{blueBox}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+        <Sequence name="FewerThanThreeBlocks" memory="true">
+          <Inverter name="FewerThanThreeBlocksCondition">
+            <HasCount name="AtLeastThreeBlocksCheck" key="blocks" count="3" comparison="at least"/>
+          </Inverter>
+          <ForEach name="ForEachBlockFewerThanThree" source_key="blocks" target_key="block">
+            <Selector name="RouteBlockFewerThanThree" memory="true">
+              <Sequence name="PlaceRedBlockInCrateFewerThanThree" memory="true">
+                <HasProperty name="BlockIsRedFewerThanThree" obj="{block}" property="color" value="red"/>
+                <FindOne name="FindCrateFewerThanThree" key="crateFewerThanThree" type="crate"/>
+                <Place name="PlaceRedBlockInCrateFewerThanThree" obj="{block}" location="{crateFewerThanThree}"/>
+              </Sequence>
+              <Sequence name="PlaceNonRedBlockOnPalette" memory="true">
+                <Inverter name="BlockIsNotRedFewerThanThree">
+                  <HasProperty name="BlockIsRedForPalette" obj="{block}" property="color" value="red"/>
+                </Inverter>
+                <FindOne name="FindPalette" key="palette" type="palette"/>
+                <Place name="PlaceNonRedBlockOnPalette" obj="{block}" location="{palette}"/>
+              </Sequence>
+            </Selector>
+          </ForEach>
+        </Sequence>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>
+```

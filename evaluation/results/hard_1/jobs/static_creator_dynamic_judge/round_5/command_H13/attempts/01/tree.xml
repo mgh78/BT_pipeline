@@ -1,0 +1,15 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindRedLiquid" key="redLiquid" type="liquid_vessel" pour_container="True" graspable="True" holds_liquid="True" liquid_color="red"/>
+      <FindOne name="FindBlackMeasuringCylinder" key="blackCylinder" type="measuring cylinder" holds_liquid="True" liquid_color="black"/>
+      <Pour name="PourRedIntoBlack" source="{redLiquid}" target="{blackCylinder}"/>
+      <FindOne name="FindMixtureCylinder" key="mixtureCylinder" type="measuring cylinder" holds_liquid="True" graspable="True"/>
+      <FindOne name="FindGreenMeasuringCylinder" key="greenCylinder" type="measuring cylinder" holds_liquid="True" liquid_color="green"/>
+      <Pour name="PourMixtureIntoGreen" source="{mixtureCylinder}" target="{greenCylinder}"/>
+      <FindOne name="FindGreenMixtureCylinder" key="greenMixtureCylinder" type="measuring cylinder" holds_liquid="True" graspable="True"/>
+      <FindOne name="FindBowl" key="bowl" type="bowl" pour_container="True"/>
+      <Pour name="PourCylinderIntoBowl" source="{greenMixtureCylinder}" target="{bowl}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

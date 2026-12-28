@@ -1,0 +1,18 @@
+COMMAND: Put the test tubes onto the foam holder, but leave one open and one closed test tube where they are.
+PREVIOUS TREE:
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindOne name="FindLeftmostOpenTubeToLeave" key="openTubeToLeave" type="test tube" closed="False" position="leftmost"/>
+      <FindOne name="FindLeftmostClosedTubeToLeave" key="closedTubeToLeave" type="test tube" closed="True" position="leftmost"/>
+      <FindOne name="FindFoamHolder" key="foamHolder" type="foam test tube holder"/>
+      <FindOne name="FindRightmostOpenTubeToMove" key="openTubeToMove" type="test tube" closed="False" position="rightmost" nth="2"/>
+      <Place name="PlaceOpenTubeInFoamHolder" obj="{openTubeToMove}" location="{foamHolder}"/>
+      <FindOne name="FindRightmostClosedTubeToMove" key="closedTubeToMove" type="test tube" closed="True" position="rightmost" nth="2"/>
+      <Place name="PlaceClosedTubeInFoamHolder" obj="{closedTubeToMove}" location="{foamHolder}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
+REVIEWER FINDINGS:
+Problems: Leaves two open test tubes in place instead of one.
+Reason: FindOne key="openTubeToMove" with type="test tube", closed=false, position="rightmost", nth=2 selects only one of the three open tubes to place, leaving two open tubes in place rather than one.

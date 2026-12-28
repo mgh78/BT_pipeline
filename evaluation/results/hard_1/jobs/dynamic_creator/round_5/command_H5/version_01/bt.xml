@@ -1,0 +1,39 @@
+<!--
+  Scene:    colours
+  Mode:     Dynamic creator
+  Command:  Put as many red cubes into the crate as there are blue cubes. If there are fewer red cubes than blue ones, put all red cubes into the crate.
+  Model:    gpt-6-luna
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Root" memory="true">
+      <FindAll name="FindRedCubes" key="redCubes" type="cube" color="red" graspable="True"/>
+      <FindAll name="FindBlueCubes" key="blueCubes" type="cube" color="blue" graspable="True"/>
+      <Selector name="ChooseRedCubeCount" memory="true">
+        <Sequence name="PlaceTwoRedCubes" memory="true">
+          <HasCount name="ThereAreTwoBlueCubes" key="blueCubes" count="2"/>
+          <HasCount name="ThereAreAtLeastTwoRedCubes" key="redCubes" count="2" comparison="at least"/>
+          <FindOne name="FindLeftmostRedCube" key="redCubeOne" type="cube" color="red" graspable="True" position="leftmost"/>
+          <FindOne name="FindSecondLeftmostRedCube" key="redCubeTwo" type="cube" color="red" graspable="True" position="leftmost" nth="2"/>
+          <FindOne name="FindCrate" key="crate" type="crate"/>
+          <Place name="PlaceFirstRedCubeInCrate" obj="{redCubeOne}" location="{crate}"/>
+          <Place name="PlaceSecondRedCubeInCrate" obj="{redCubeTwo}" location="{crate}"/>
+        </Sequence>
+        <Sequence name="PlaceOneRedCube" memory="true">
+          <HasCount name="ThereAreTwoBlueCubesForOne" key="blueCubes" count="2"/>
+          <HasCount name="ThereIsOneRedCube" key="redCubes" count="1"/>
+          <FindOne name="FindOnlyRedCube" key="onlyRedCube" type="cube" color="red" graspable="True"/>
+          <FindOne name="FindCrateForOneRedCube" key="crateForOne" type="crate"/>
+          <Place name="PlaceOnlyRedCubeInCrate" obj="{onlyRedCube}" location="{crateForOne}"/>
+        </Sequence>
+        <Sequence name="NoRedCubesToPlace" memory="true">
+          <HasCount name="ThereAreTwoBlueCubesForNone" key="blueCubes" count="2"/>
+          <HasCount name="ThereAreNoRedCubes" key="redCubes" count="0"/>
+        </Sequence>
+        <Inverter name="BlueCubeCountIsNotTwo">
+          <HasCount name="ThereAreExactlyTwoBlueCubes" key="blueCubes" count="2"/>
+        </Inverter>
+      </Selector>
+    </Sequence>
+  </BehaviorTree>
+</root>

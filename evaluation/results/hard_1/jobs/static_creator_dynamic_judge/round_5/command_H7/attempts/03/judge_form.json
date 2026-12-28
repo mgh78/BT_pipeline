@@ -1,0 +1,8 @@
+{
+  "analysis": "Checks: identify all cubes—passes; leave one cube of each colour on the table—fails; place every other cube in the crate—fails.",
+  "verdict": "reject",
+  "errors": [
+    "The tree only finds cubes; it does not leave one of each colour or place the remaining cubes in the crate."
+  ],
+  "reason": "FindAll [FindCubes], key=\"cubes\" and type=\"cube\", finds the cubes but the tree has no node to select one per colour or place the others in the crate."
+}
